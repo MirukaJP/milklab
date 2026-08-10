@@ -1,0 +1,42 @@
+{
+  "name": "Typography",
+  "description": "見出し、本文、注釈などのテキストスタイルを包括的に管理するコンポーネント",
+  "allowedStates": [
+    "default"
+  ],
+  "base": {
+    "fontFamily": { "$value": "{font.family.sans}", "$type": "fontFamily" },
+    "color": { "$value": "{color.text.base}", "$type": "color" }
+  },
+  "variants": {
+    "hero": {
+      "fontSize": { "$value": "{font.size.4xl}", "$type": "dimension" },
+      "fontWeight": { "$value": "{font.weight.bold}", "$type": "fontWeight" }
+    },
+    "section": {
+      "fontSize": { "$value": "{font.size.3xl}", "$type": "dimension" },
+      "fontWeight": { "$value": "{font.weight.semibold}", "$type": "fontWeight" }
+    },
+    "title": {
+      "fontSize": { "$value": "{font.size.2xl}", "$type": "dimension" },
+      "fontWeight": { "$value": "{font.weight.semibold}", "$type": "fontWeight" }
+    },
+    "lead": {
+      "fontSize": { "$value": "{font.size.lg}", "$type": "dimension" },
+      "fontWeight": { "$value": "{font.weight.regular}", "$type": "fontWeight" }
+    },
+    "body": {
+      "fontSize": { "$value": "{font.size.base}", "$type": "dimension" },
+      "fontWeight": { "$value": "{font.weight.regular}", "$type": "fontWeight" }
+    },
+    "description": {
+      "fontSize": { "$value": "{font.size.sm}", "$type": "dimension" },
+      "fontWeight": { "$value": "{font.weight.regular}", "$type": "fontWeight" }
+    },
+    "muted": {
+      "fontSize": { "$value": "{font.size.sm}", "$type": "dimension" },
+      "fontWeight": { "$value": "{font.weight.regular}", "$type": "fontWeight" },
+      "color": { "$value": "{color.text.muted}", "$type": "color" }
+    }
+  }
+}

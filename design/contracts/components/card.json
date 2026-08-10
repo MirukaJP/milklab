@@ -1,0 +1,26 @@
+{
+  "name": "Card",
+  "description": "情報や要素をグルーピングして表示するコンテナコンポーネント",
+  "allowedStates": [
+    "default",
+    "hover"
+  ],
+  "base": {
+    "borderRadius": { "$value": "{radius.container}", "$type": "dimension" }
+  },
+  "variants": {
+    "outline": {
+      "background": { "$value": "transparent", "$type": "color" },
+      "border": { "$value": "1px solid {color.border.base}", "$type": "color" }
+    },
+    "filled": {
+      "background": { "$value": "{color.bg.surface}", "$type": "color" },
+      "boxShadow": { "$value": "{elevation.level-1}", "$type": "shadow" }
+    },
+    "glass": {
+      "background": { "$value": "{color.bg.glass}", "$type": "color" },
+      "boxShadow": { "$value": "{elevation.glass}", "$type": "shadow" },
+      "border": { "$value": "1px solid rgba(255, 255, 255, 0.1)", "$type": "color" }
+    }
+  }
+}

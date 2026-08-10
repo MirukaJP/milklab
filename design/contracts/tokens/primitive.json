@@ -91,8 +91,39 @@
   },
   "borderRadius": {
     "base": {
-      "fluid": { "$value": "9999px", "$type": "dimension" },
-      "soft": { "$value": "12px", "$type": "dimension" }
+      "0": { "$value": "0px", "$type": "dimension", "$description": "直角・シャープな要素・インジケーター用" },
+      "xs": { "$value": "2px", "$type": "dimension", "$description": "極小の丸み・チェックボックス等" },
+      "sm": { "$value": "4px", "$type": "dimension", "$description": "タグ、極小ボタン用" },
+      "md": { "$value": "8px", "$type": "dimension", "$description": "標準的なボタン、入力フォーム等の中核要素" },
+      "lg": { "$value": "12px", "$type": "dimension", "$description": "カード、ダイアログ等" },
+      "xl": { "$value": "24px", "$type": "dimension", "$description": "モーダル、大きな画像パネル等" },
+      "full": { "$value": "9999px", "$type": "dimension", "$description": "完全な円形・カプセル型バッジ用" }
+    }
+  },
+  "shadow": {
+    "base": {
+      "sm": { "$value": { "offsetX": "0px", "offsetY": "2px", "blur": "4px", "spread": "0px", "color": "rgba(0, 0, 0, 0.05)" }, "$type": "shadow", "$description": "カードなどの静的で薄い影" },
+      "md": { "$value": { "offsetX": "0px", "offsetY": "4px", "blur": "8px", "spread": "-1px", "color": "rgba(0, 0, 0, 0.1)" }, "$type": "shadow", "$description": "ドロップダウンなどの少し浮いた影" },
+      "lg": { "$value": { "offsetX": "0px", "offsetY": "12px", "blur": "24px", "spread": "-4px", "color": "rgba(0, 0, 0, 0.12)" }, "$type": "shadow", "$description": "強い浮遊感" },
+      "xl": { "$value": { "offsetX": "0px", "offsetY": "24px", "blur": "48px", "spread": "-8px", "color": "rgba(0, 0, 0, 0.15)" }, "$type": "shadow", "$description": "モーダル等の最前面の影" }
+    }
+  },
+  "blur": {
+    "base": {
+      "sm": { "$value": "4px", "$type": "dimension", "$description": "すりガラス(弱)" },
+      "md": { "$value": "8px", "$type": "dimension", "$description": "すりガラス(中)" },
+      "lg": { "$value": "16px", "$type": "dimension", "$description": "すりガラス(強)" },
+      "xl": { "$value": "24px", "$type": "dimension", "$description": "すりガラス(極強)" }
+    }
+  },
+  "zIndex": {
+    "base": {
+      "base": { "$value": 0, "$type": "number", "$description": "標準のレイヤー" },
+      "content": { "$value": 10, "$type": "number", "$description": "コンテンツレイヤー（内部浮き要素等）" },
+      "navigation": { "$value": 50, "$type": "number", "$description": "ヘッダーやナビゲーションバー" },
+      "overlay": { "$value": 100, "$type": "number", "$description": "ドロップダウン、ポップオーバー等のオーバーレイ" },
+      "modal": { "$value": 1000, "$type": "number", "$description": "画面を覆うモーダル" },
+      "toast": { "$value": 9999, "$type": "number", "$description": "最前面の通知（トースト）" }
     }
   },
   "spacing": {

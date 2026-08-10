@@ -1,0 +1,27 @@
+{
+  "name": "Input",
+  "description": "ユーザー入力を受け付けるフォーム要素コンポーネント",
+  "allowedStates": [
+    "default",
+    "focus",
+    "disabled"
+  ],
+  "base": {
+    "borderRadius": { "$value": "{radius.element}", "$type": "dimension" },
+    "padding": { "$value": "0.75em 1em", "$type": "string" },
+    "background": { "$value": "{color.bg.base}", "$type": "color" },
+    "color": { "$value": "{color.text.base}", "$type": "color" },
+    "border": { "$value": "1px solid {color.border.base}", "$type": "string" },
+    "outline": { "$value": "none", "$type": "string" }
+  },
+  "variants": {
+    "default": {},
+    "focus": {
+      "border": { "$value": "1px solid {color.border.focus}", "$type": "string" }
+    },
+    "disabled": {
+      "opacity": { "$value": "0.5", "$type": "number" },
+      "cursor": { "$value": "not-allowed", "$type": "string" }
+    }
+  }
+}

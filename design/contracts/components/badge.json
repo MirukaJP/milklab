@@ -1,0 +1,36 @@
+{
+  "name": "Badge",
+  "description": "ステータスや属性を示すための小さなラベルコンポーネント",
+  "allowedStates": [
+    "default"
+  ],
+  "base": {
+    "display": { "$value": "inline-flex", "$type": "string" },
+    "borderRadius": { "$value": "{radius.pill}", "$type": "dimension" },
+    "padding": { "$value": "{spacing.em.2xs} {spacing.em.sm}", "$type": "string" },
+    "fontWeight": { "$value": "600", "$type": "fontWeight" },
+    "fontSize": { "$value": "{font.size.sm}", "$type": "dimension" }
+  },
+  "variants": {
+    "success": {
+      "background": { "$value": "{color.bg.success-muted}", "$type": "color" },
+      "color": { "$value": "{color.text.success}", "$type": "color" }
+    },
+    "warning": {
+      "background": { "$value": "{color.bg.warning-muted}", "$type": "color" },
+      "color": { "$value": "{color.text.warning}", "$type": "color" }
+    },
+    "danger": {
+      "background": { "$value": "{color.bg.danger-muted}", "$type": "color" },
+      "color": { "$value": "{color.text.danger}", "$type": "color" }
+    },
+    "accent": {
+      "background": { "$value": "{color.bg.accent-muted}", "$type": "color" },
+      "color": { "$value": "{color.text.accent}", "$type": "color" }
+    },
+    "muted": {
+      "background": { "$value": "{color.bg.muted}", "$type": "color" },
+      "color": { "$value": "{color.text.muted}", "$type": "color" }
+    }
+  }
+}

@@ -9,38 +9,33 @@
     "disabled",
     "loading"
   ],
-  "variants": [
-    "solid",
-    "outline",
-    "ghost"
-  ],
-  "sizes": [
-    "sm",
-    "md",
-    "lg"
-  ],
-  "tokens": {
-    "bg": {
-      "default": { "$value": "{color.bg.primary}", "$type": "color" }
-    },
-    "state": {
-      "hover": { "$value": "{color.state.hover}", "$type": "color" },
-      "active": { "$value": "{color.state.active}", "$type": "color" }
-    },
-    "text": {
-      "default": { "$value": "{color.text.inverse}", "$type": "color" }
-    },
-    "paddingX": {
-      "sm": { "$value": "{size.spacing.sm}", "$type": "dimension" },
-      "md": { "$value": "{size.spacing.md}", "$type": "dimension" }
-    },
-    "radius": {
-      "default": { "$value": "{borderRadius.base.fluid}", "$type": "dimension" }
-    }
+  "base": {
+    "borderRadius": { "$value": "{radius.pill}", "$type": "dimension" },
+    "padding": { "$value": "{spacing.em.xs} {spacing.em.base}", "$type": "string" },
+    "fontWeight": { "$value": "600", "$type": "fontWeight" },
+    "cursor": { "$value": "pointer", "$type": "string" },
+    "border": { "$value": "none", "$type": "string" }
   },
-  "forbiddenStyles": [],
-  "a11y": {
-    "requiredRoles": ["button"],
-    "keyboardEvents": ["Enter", "Space"]
+  "variants": {
+    "primary": {
+      "background": { "$value": "{color.bg.primary}", "$type": "color" },
+      "color": { "$value": "{color.text.inverse}", "$type": "color" }
+    },
+    "success": {
+      "background": { "$value": "{color.bg.success}", "$type": "color" },
+      "color": { "$value": "{color.text.inverse}", "$type": "color" }
+    },
+    "danger": {
+      "background": { "$value": "{color.bg.danger}", "$type": "color" },
+      "color": { "$value": "{color.text.inverse}", "$type": "color" }
+    },
+    "accent": {
+      "background": { "$value": "{color.bg.accent}", "$type": "color" },
+      "color": { "$value": "{color.text.inverse}", "$type": "color" }
+    },
+    "muted": {
+      "background": { "$value": "{color.bg.muted}", "$type": "color" },
+      "color": { "$value": "{color.text.base}", "$type": "color" }
+    }
   }
 }

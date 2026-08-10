@@ -1,17 +1,9 @@
 :root {
-  --bg-color: #fafafa;
-  --sidebar-bg: #ffffff;
-  --text-main: #111827;
-  --text-sub: #6b7280;
-  --border-color: #e5e7eb;
-}
-
-[data-theme="dark"] {
-  --bg-color: #1a1511;
-  --sidebar-bg: #221d19;
-  --text-main: #f9fafb;
-  --text-sub: #9ca3af;
-  --border-color: #3f352e;
+  --bg-color: var(--color-bg-base);
+  --sidebar-bg: var(--color-bg-surface);
+  --text-main: var(--color-text-base);
+  --text-sub: var(--color-text-muted);
+  --border-color: var(--color-border-base);
 }
 
 /* Background Layer to prevent layout thrashing */
@@ -19,9 +11,9 @@
   position: fixed;
   inset: 0;
   z-index: -1;
-  background-color: var(--color-bg-default);
-  background-image: radial-gradient(circle at top right, rgba(74, 144, 226, 0.15) 0%, transparent 60%),
-                    radial-gradient(circle at bottom left, rgba(44, 123, 214, 0.08) 0%, transparent 60%);
+  background-color: var(--color-bg-base);
+  background-image: radial-gradient(circle at top right, color-mix(in srgb, var(--color-bg-surface) 15%, transparent) 0%, transparent 60%),
+                    radial-gradient(circle at bottom left, color-mix(in srgb, var(--color-bg-surface) 8%, transparent) 0%, transparent 60%);
   transition: background-color 0.4s ease;
 }
 
@@ -67,13 +59,40 @@ h1, h2, h3, h4, h5, h6 {
 .sidebar nav {
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+}
+
+.sidebar .nav-section-title {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-sub);
+  font-weight: 700;
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
+  padding-left: 0.75rem;
+}
+
+.sidebar .nav-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.sidebar .nav-list .nav-list {
+  padding-left: 1rem;
+  margin-top: 0.25rem;
+  border-left: 1px solid var(--border-color);
+  margin-left: 1rem;
 }
 
 .sidebar a {
+  display: block;
   text-decoration: none;
   color: var(--text-sub);
-  padding: 0.5rem 0.75rem;
+  padding: 0.4rem 0.75rem;
   border-radius: 6px;
   font-size: 0.9rem;
   transition: all 0.2s;
@@ -329,8 +348,13 @@ h2 {
   border: 1px dashed var(--border-color);
   border-radius: 12px;
   display: flex;
-  align-items: center;
-  justify-content: center;
+  align-items: flex-start;
+  justify-content: flex-start;
+}
+
+.component-preview .typography {
+  text-align: justify;
+  text-justify: inter-ideograph;
 }
 
 /* Milky Glass Demo */
@@ -553,3 +577,113 @@ h2 {
   background-color: #e0f2fe; /* sky-100 */
 }
 
+/* ============================
+   Primitive Tokens Extra Showcase
+   (Radius, Shadow, Blur, Z-index)
+   ============================ */
+
+.token-preview-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+.token-preview-card {
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem;
+  background: var(--sidebar-bg);
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  align-items: center;
+  text-align: center;
+  gap: 1rem;
+}
+
+.preview-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-color);
+  border: 1px solid var(--color-border-muted);
+}
+
+.preview-box.radius-box {
+  width: 80px;
+  height: 80px;
+  background: var(--color-bg-primary);
+  border: none;
+}
+
+.preview-box.shadow-box {
+  width: 100px;
+  height: 100px;
+  background: var(--bg-color);
+  border-radius: 8px;
+}
+
+.preview-box.blur-box {
+  width: 100px;
+  height: 100px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.preview-box.blur-box::before {
+  content: "";
+  position: absolute;
+  top: -20%; left: -20%; right: -20%; bottom: -20%;
+  background: repeating-linear-gradient(45deg, var(--color-bg-primary), var(--color-bg-primary) 15px, var(--color-bg-accent) 15px, var(--color-bg-accent) 30px);
+  z-index: -1;
+}
+
+.preview-box.blur-box .glass-panel {
+  width: 70%;
+  height: 70%;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 6px;
+}
+
+.preview-box.zindex-box {
+  width: 120px;
+  height: 100px;
+  position: relative;
+  perspective: 500px;
+}
+
+.zindex-layer {
+  position: absolute;
+  width: 60px;
+  height: 60px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  transition: transform 0.3s;
+}
+
+.token-info {
+  width: 100%;
+}
+
+.token-info .typography-var-name {
+  display: block;
+  margin-bottom: 0.25rem;
+}
+
+.token-info .typography-val {
+  display: inline-block;
+  margin-bottom: 0.5rem;
+}
+
+.token-info .typography-desc {
+  display: block;
+  text-align: left;
+  line-height: 1.4;
+}

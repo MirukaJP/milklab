@@ -116,7 +116,7 @@ document.addEventListener('DOMContentLoaded', () => {
       title: 'Border & Dividers (境界線・アウトライン)',
       desc: '空間と UI の輪郭を引き締めたり、ステータスを際立たせる充実した線定義。枠線サンプルで体感いただけます',
       tokens: [
-        { var: '--color-border-default', desc: '標準的な区切り線・コンポーネント枠 (Default)' },
+        { var: '--color-border-base', desc: '標準的な区切り線・コンポーネント枠 (Base)' },
         { var: '--color-border-muted', desc: 'さらに控えめな極薄ミュート区切り線 (Muted)' },
         { var: '--color-border-focus', desc: 'キーボードフォーカス・選択アウトライン (Sky)' },
         { var: '--color-border-primary', desc: 'プライマリー選択・強調フレーム線 (Sky)' },
@@ -534,5 +534,138 @@ document.addEventListener('DOMContentLoaded', () => {
       </div>
     `;
     autoShowcase.appendChild(card);
+  }
+
+  // ============================================
+  // 新規 Primitive Tokens Showcase
+  // ============================================
+
+  // Border Radius
+  const borderShowcase = document.getElementById('border-showcase');
+  if (borderShowcase) {
+    const radiusTokens = [
+      { var: '--borderRadius-base-0', name: '0', val: '0px', desc: '直角・シャープな要素・インジケーター用' },
+      { var: '--borderRadius-base-xs', name: 'xs', val: '2px', desc: '極小の丸み・チェックボックス等' },
+      { var: '--borderRadius-base-sm', name: 'sm', val: '4px', desc: 'タグ、極小ボタン用' },
+      { var: '--borderRadius-base-md', name: 'md', val: '8px', desc: '標準的なボタン、入力フォーム等の中核要素' },
+      { var: '--borderRadius-base-lg', name: 'lg', val: '12px', desc: 'カード、ダイアログ等' },
+      { var: '--borderRadius-base-xl', name: 'xl', val: '24px', desc: 'モーダル、大きな画像パネル等' },
+      { var: '--borderRadius-base-full', name: 'full', val: '9999px', desc: '完全な円形・カプセル型バッジ用' }
+    ];
+    radiusTokens.forEach(t => {
+      const card = document.createElement('div');
+      card.className = 'token-preview-card';
+      card.innerHTML = `
+        <div class="preview-box radius-box" style="border-radius: var(${t.var});"></div>
+        <div class="token-info">
+          <span class="typography-var-name">${t.name}</span>
+          <span class="typography-val">${t.val}</span>
+          <span class="typography-desc">${t.desc}</span>
+        </div>
+      `;
+      borderShowcase.appendChild(card);
+    });
+  }
+
+  // Shadow
+  const shadowShowcase = document.getElementById('shadow-showcase');
+  if (shadowShowcase) {
+    const shadowTokens = [
+      { var: '--shadow-base-sm', name: 'sm', val: 'y:2px blur:4px', desc: 'カードなどの静的で薄い影' },
+      { var: '--shadow-base-md', name: 'md', val: 'y:4px blur:8px', desc: 'ドロップダウンなどの少し浮いた影' },
+      { var: '--shadow-base-lg', name: 'lg', val: 'y:12px blur:24px', desc: '強い浮遊感' },
+      { var: '--shadow-base-xl', name: 'xl', val: 'y:24px blur:48px', desc: 'モーダル等の最前面の影' }
+    ];
+    shadowTokens.forEach(t => {
+      const card = document.createElement('div');
+      card.className = 'token-preview-card';
+      card.innerHTML = `
+        <div class="preview-box shadow-box" style="box-shadow: var(${t.var}); margin: 1rem 0;"></div>
+        <div class="token-info">
+          <span class="typography-var-name">${t.name}</span>
+          <span class="typography-val">${t.val}</span>
+          <span class="typography-desc">${t.desc}</span>
+        </div>
+      `;
+      shadowShowcase.appendChild(card);
+    });
+  }
+
+  // Blur
+  const blurShowcase = document.getElementById('blur-showcase');
+  if (blurShowcase) {
+    const blurTokens = [
+      { var: '--blur-base-sm', name: 'sm', val: '4px', desc: 'すりガラス(弱)' },
+      { var: '--blur-base-md', name: 'md', val: '8px', desc: 'すりガラス(中)' },
+      { var: '--blur-base-lg', name: 'lg', val: '16px', desc: 'すりガラス(強)' },
+      { var: '--blur-base-xl', name: 'xl', val: '24px', desc: 'すりガラス(極強)' }
+    ];
+    blurTokens.forEach(t => {
+      const card = document.createElement('div');
+      card.className = 'token-preview-card';
+      card.innerHTML = `
+        <div class="preview-box blur-box">
+          <div class="glass-panel" style="backdrop-filter: blur(var(${t.var})); -webkit-backdrop-filter: blur(var(${t.var}));"></div>
+        </div>
+        <div class="token-info">
+          <span class="typography-var-name">${t.name}</span>
+          <span class="typography-val">${t.val}</span>
+          <span class="typography-desc">${t.desc}</span>
+        </div>
+      `;
+      blurShowcase.appendChild(card);
+    });
+  }
+
+  // Z-index (スタック表現)
+  const zindexShowcase = document.getElementById('zindex-showcase');
+  if (zindexShowcase) {
+    const zindexTokens = [
+      { var: '--zIndex-base-base', name: 'base', val: '0', desc: '標準のレイヤー', color: '#e2d5c8' },
+      { var: '--zIndex-base-content', name: 'content', val: '10', desc: 'コンテンツレイヤー', color: '#bae2fd' },
+      { var: '--zIndex-base-navigation', name: 'navigation', val: '50', desc: 'ヘッダー等', color: '#fad170' },
+      { var: '--zIndex-base-overlay', name: 'overlay', val: '100', desc: 'ドロップダウン等', color: '#ffa0b3' },
+      { var: '--zIndex-base-modal', name: 'modal', val: '1000', desc: '画面を覆うモーダル', color: '#8a5cd2' },
+      { var: '--zIndex-base-toast', name: 'toast', val: '9999', desc: '最前面の通知', color: '#4a90e2' }
+    ];
+    
+    // Z-indexを視覚的に表現する立体スタック
+    const stackContainer = document.createElement('div');
+    stackContainer.className = 'token-preview-card';
+    stackContainer.style.flexDirection = 'row';
+    stackContainer.style.justifyContent = 'space-around';
+    stackContainer.style.alignItems = 'center';
+
+    const visualBox = document.createElement('div');
+    visualBox.className = 'preview-box zindex-box';
+    visualBox.style.border = 'none';
+    visualBox.style.background = 'transparent';
+
+    let listHTML = '<div class="token-info" style="text-align:left;">';
+    
+    zindexTokens.forEach((t, i) => {
+      // プレビュー用の箱
+      const layer = document.createElement('div');
+      layer.className = 'zindex-layer';
+      layer.textContent = t.val;
+      layer.style.backgroundColor = t.color;
+      layer.style.zIndex = i + 1; // 実際のzIndexトークンを入れると他のDOMより上に出る可能性があるのでプレビュー用のローカル値
+      layer.style.transform = `translateY(${(-i * 12)}px) translateZ(${i * 20}px) rotateX(60deg) rotateZ(-30deg)`;
+      visualBox.appendChild(layer);
+
+      // リスト表記
+      listHTML += `
+        <div style="margin-bottom: 0.75rem; border-left: 4px solid ${t.color}; padding-left: 0.75rem;">
+          <span class="typography-var-name" style="margin-bottom: 0;">${t.name}</span>
+          <span class="typography-val" style="font-size: 0.75rem;">Value: ${t.val}</span>
+          <div class="typography-desc" style="font-size: 0.8rem;">${t.desc}</div>
+        </div>
+      `;
+    });
+    listHTML += '</div>';
+
+    stackContainer.appendChild(visualBox);
+    stackContainer.insertAdjacentHTML('beforeend', listHTML);
+    zindexShowcase.appendChild(stackContainer);
   }
 });

@@ -51,5 +51,17 @@
       "md": { "$value": "{spacing.base.4}", "$type": "dimension" },
       "lg": { "$value": "{spacing.base.8}", "$type": "dimension" }
     }
+  },
+  "radius": {
+    "element": { "$value": "{borderRadius.base.md}", "$type": "dimension", "$description": "標準要素の丸み" },
+    "container": { "$value": "{borderRadius.base.lg}", "$type": "dimension", "$description": "カード・コンテナの丸み" },
+    "pill": { "$value": "{borderRadius.base.full}", "$type": "dimension", "$description": "カプセル形状" },
+    "sharp": { "$value": "{borderRadius.base.0}", "$type": "dimension", "$description": "完全な直角" }
+  },
+  "elevation": {
+    "level-1": { "$value": "{shadow.base.sm}", "$type": "shadow", "$description": "下層の浮き上がり（カード等）" },
+    "level-2": { "$value": "{shadow.base.md}", "$type": "shadow", "$description": "中層の浮き上がり（ドロップダウン等）" },
+    "level-3": { "$value": "{shadow.base.xl}", "$type": "shadow", "$description": "上層の最上位階層（モーダル等）" },
+    "glass": { "$value": "{shadow.base.sm}", "$type": "shadow", "$description": "すりガラス層（backdrop-filter: blur(md)と併用）" }
   }
 }
