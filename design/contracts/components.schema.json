@@ -1,0 +1,94 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Design System Component Schema",
+  "description": "UIコンポーネントの構造、バリアント、モディファイア、およびステートを定義するスキーマ",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "コンポーネント名（例: Card）"
+    },
+    "description": {
+      "type": "string"
+    },
+    "slots": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "コンポーネントを構成する内部要素（例: container, header, content）"
+    },
+    "allowedStates": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "許可される状態（例: hover, active, focus, disabled）"
+    },
+    "base": {
+      "$ref": "#/definitions/slotMap",
+      "description": "各スロットのベーススタイル"
+    },
+    "variants": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/definitions/slotMap"
+      },
+      "description": "単独のBEM Modifierとして展開されるメインバリアント（形など）"
+    },
+    "modifiers": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/definitions/slotMap"
+      },
+      "description": "複数のプロパティを変更し、独立したModifierクラスとして展開されるバリアント（色など）"
+    },
+    "contexts": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/definitions/slotMap"
+      },
+      "description": "特定のコンテキスト（ネスト等）でのオーバーライド"
+    },
+    "states": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/definitions/slotMap"
+      },
+      "description": "状態（hover, active等）や属性セレクタ（[data-interactive=\"true\"]:hover等）によるスタイル"
+    }
+  },
+  "required": ["name", "base"],
+  "definitions": {
+    "slotMap": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/definitions/styleMap"
+      }
+    },
+    "styleMap": {
+      "type": "object",
+      "additionalProperties": {
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "$value": { "type": ["string", "number"] },
+              "$type": { "type": "string" },
+              "$description": { "type": "string" }
+            },
+            "required": ["$value"]
+          },
+          {
+            "type": "object",
+            "description": "レスポンシブな値の指定（例: default, mobile）",
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "$value": { "type": ["string", "number"] },
+                "$type": { "type": "string" }
+              },
+              "required": ["$value"]
+            }
+          }
+        ]
+      }
+    }
+  }
+}

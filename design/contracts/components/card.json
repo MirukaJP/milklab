@@ -1,26 +1,87 @@
 {
   "name": "Card",
   "description": "情報や要素をグルーピングして表示するコンテナコンポーネント",
-  "allowedStates": [
-    "default",
-    "hover"
-  ],
+  "slots": ["container", "header", "content", "footer"],
+  "allowedStates": ["[data-interactive=\"true\"]:hover"],
   "base": {
-    "borderRadius": { "$value": "{radius.container}", "$type": "dimension" }
+    "container": {
+      "--card-bg-color": { "$value": "{color.bg.surface}", "$type": "color" },
+      "--card-text-color": { "$value": "{color.text.base}", "$type": "color" },
+      "--card-border-color": { "$value": "transparent", "$type": "color" },
+      "--card-radius": { "$value": "{radius.container}", "$type": "dimension" },
+      "--card-shadow": { "$value": "{elevation.level-1}", "$type": "shadow" },
+      
+      "background": { "$value": "var(--card-bg-color)", "$type": "color" },
+      "color": { "$value": "var(--card-text-color)", "$type": "color" },
+      "border": { "$value": "1px solid var(--card-border-color)", "$type": "color" },
+      "borderRadius": { "$value": "var(--card-radius)", "$type": "dimension" },
+      "boxShadow": { "$value": "var(--card-shadow)", "$type": "shadow" }
+    },
+    "header": {
+      "padding": {
+        "default": { "$value": "{spacing.lg}", "$type": "dimension" },
+        "mobile": { "$value": "{spacing.md}", "$type": "dimension" }
+      },
+      "borderBottom": { "$value": "1px solid {color.border.muted}", "$type": "color" }
+    },
+    "content": {
+      "padding": {
+        "default": { "$value": "{spacing.lg}", "$type": "dimension" },
+        "mobile": { "$value": "{spacing.md}", "$type": "dimension" }
+      }
+    },
+    "footer": {
+      "padding": {
+        "default": { "$value": "{spacing.lg}", "$type": "dimension" },
+        "mobile": { "$value": "{spacing.md}", "$type": "dimension" }
+      },
+      "borderTop": { "$value": "1px solid {color.border.muted}", "$type": "color" }
+    }
   },
   "variants": {
     "outline": {
-      "background": { "$value": "transparent", "$type": "color" },
-      "border": { "$value": "1px solid {color.border.base}", "$type": "color" }
-    },
-    "filled": {
-      "background": { "$value": "{color.bg.surface}", "$type": "color" },
-      "boxShadow": { "$value": "{elevation.level-1}", "$type": "shadow" }
+      "container": {
+        "--card-bg-color": { "$value": "transparent", "$type": "color" },
+        "--card-border-color": { "$value": "{color.border.base}", "$type": "color" },
+        "--card-shadow": { "$value": "none", "$type": "shadow" }
+      }
     },
     "glass": {
-      "background": { "$value": "{color.bg.glass}", "$type": "color" },
-      "boxShadow": { "$value": "{elevation.glass}", "$type": "shadow" },
-      "border": { "$value": "1px solid rgba(255, 255, 255, 0.1)", "$type": "color" }
+      "container": {
+        "--card-bg-color": { "$value": "{color.bg.glass}", "$type": "color" },
+        "--card-border-color": { "$value": "rgba(255, 255, 255, 0.1)", "$type": "color" },
+        "--card-shadow": { "$value": "{elevation.glass}", "$type": "shadow" }
+      }
+    }
+  },
+  "modifiers": {
+    "primary": {
+      "container": {
+        "--card-bg-color": { "$value": "{color.bg.primary}", "$type": "color" },
+        "--card-text-color": { "$value": "{color.text.inverse}", "$type": "color" },
+        "--card-border-color": { "$value": "transparent", "$type": "color" }
+      },
+      "header": {
+        "borderBottom": { "$value": "1px solid rgba(255, 255, 255, 0.2)", "$type": "color" }
+      },
+      "footer": {
+        "borderTop": { "$value": "1px solid rgba(255, 255, 255, 0.2)", "$type": "color" }
+      }
+    }
+  },
+  "contexts": {
+    "nested": {
+      "container": {
+        "--card-shadow": { "$value": "none", "$type": "shadow" },
+        "--card-bg-color": { "$value": "{color.bg.muted}", "$type": "color" }
+      }
+    }
+  },
+  "states": {
+    "[data-interactive=\"true\"]:hover": {
+      "container": {
+        "--card-shadow": { "$value": "{elevation.level-2}", "$type": "shadow" }
+      }
     }
   }
 }

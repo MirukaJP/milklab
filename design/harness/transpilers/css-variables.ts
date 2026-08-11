@@ -1,7 +1,7 @@
 import * as fs from 'fs';
 import * as path from 'path';
 
-console.log('⚙️ Starting CSS Variables Transpilation (Multi-Mode)...');
+console.log('⚙️ Starting CSS Variables Transpilation (Multi-Mode with Advanced Component Schema)...');
 
 const CONTRACTS_DIR = path.resolve(__dirname, '../../contracts');
 const OUTPUT_FILE = path.resolve(__dirname, '../../guideline/tokens.css');
@@ -45,15 +45,9 @@ const flatPrimitive = flattenTokens(primitive);
 const flatSemanticLight = flattenTokens(semanticLight);
 const flatSemanticDark = flattenTokens(semanticDark);
 
-// 各コンポーネントをフラット化してまとめる
-let flatComponentsLight: Record<string, string> = {};
-let flatComponentsDark: Record<string, string> = {};
-
 // 2. エイリアスの解決
 function resolveAlias(value: any, dictionary: Record<string, any>): string {
-  if (typeof value !== 'string') {
-    return String(value);
-  }
+  if (typeof value !== 'string') return String(value);
   const match = value.match(/^\{(.+)\}$/);
   if (match) {
     const aliasKey = match[1].replace(/\./g, '-');
@@ -93,14 +87,6 @@ function resolveAliasForClass(value: any): string {
   });
 }
 
-function resolveDictionaryForClass(source: Record<string, string>): Record<string, string> {
-  const resolved: Record<string, string> = {};
-  for (const key in source) {
-    resolved[key] = resolveAliasForClass(source[key]);
-  }
-  return resolved;
-}
-
 // 3. CSS変数の生成
 function generateCssBlock(selector: string, dicts: Record<string, string>[]) {
   let css = `${selector} {\n`;
@@ -120,41 +106,132 @@ finalCss += generateCssBlock(':root', [flatPrimitive]);
 finalCss += generateCssBlock(':root, [data-theme="light"]', [resolvedSemanticLight]);
 finalCss += generateCssBlock('[data-theme="dark"]', [resolvedSemanticDark]);
 
-// 4. コンポーネントクラスの生成
+// ==========================================
+// 4. 新しいコンポーネントクラスの生成 (Advanced Schema)
+// ==========================================
+
+const BREAKPOINTS = {
+  mobile: '(max-width: 768px)'
+};
+
+function processStyleMap(styleMap: any) {
+  const result: Record<string, Record<string, string>> = { default: {} };
+  for (const [prop, val] of Object.entries(styleMap)) {
+    const cssProp = toKebabCase(prop);
+    if (val && typeof val === 'object') {
+      if ('$value' in val) {
+        result.default[cssProp] = resolveAliasForClass((val as any).$value);
+      } else {
+        // Responsive variants
+        for (const [bp, bpVal] of Object.entries(val as any)) {
+          if (!result[bp]) result[bp] = {};
+          if (bpVal && typeof bpVal === 'object' && '$value' in bpVal) {
+            result[bp][cssProp] = resolveAliasForClass((bpVal as any).$value);
+          }
+        }
+      }
+    }
+  }
+  return result;
+}
+
+function buildCssRule(selector: string, styles: Record<string, string>) {
+  if (Object.keys(styles).length === 0) return '';
+  let css = `${selector} {\n`;
+  for (const [prop, val] of Object.entries(styles)) {
+    css += `  ${prop}: ${val};\n`;
+  }
+  css += `}\n`;
+  return css;
+}
+
 let componentClassesCss = `/* Component Classes */\n\n`;
 
 for (const [name, data] of Object.entries(components)) {
   const componentName = name.toLowerCase();
+  // slots[0] をルート要素とする（定義がない場合は 'container' やコンポーネント名自身）
+  const rootSlot = data.slots && data.slots.length > 0 ? data.slots[0] : 'container';
   
-  // base
-  if (data.base) {
-    const flatBase = flattenTokens(data.base);
-    const resolvedBase = resolveDictionaryForClass(flatBase);
-    componentClassesCss += `.${componentName} {\n`;
-    for (const key in resolvedBase) {
-      componentClassesCss += `  ${toKebabCase(key)}: ${resolvedBase[key]};\n`;
-    }
-    componentClassesCss += `}\n\n`;
+  function getSelector(baseClass: string, slot: string, pseudo = '') {
+    const slotPart = slot === rootSlot ? '' : `__${slot}`;
+    return `${baseClass}${slotPart}${pseudo}`;
   }
 
-  // variants
-  if (data.variants) {
-    // variants が配列のケースを除外（古いフォーマット）
-    if (!Array.isArray(data.variants)) {
-      for (const [variantName, variantData] of Object.entries(data.variants)) {
-        if (!variantData) continue;
-        const flatVariant = flattenTokens(variantData);
-        const resolvedVariant = resolveDictionaryForClass(flatVariant);
-        if (Object.keys(resolvedVariant).length === 0) continue;
-        
-        componentClassesCss += `.${componentName}-${variantName.toLowerCase()} {\n`;
-        for (const key in resolvedVariant) {
-          componentClassesCss += `  ${toKebabCase(key)}: ${resolvedVariant[key]};\n`;
+  function processSlotMap(slotMap: any, baseClass: string, pseudo = '') {
+    let css = '';
+    const responsiveStyles: Record<string, string> = {};
+
+    for (const [slot, styleMap] of Object.entries(slotMap)) {
+      const processed = processStyleMap(styleMap);
+      const selector = getSelector(baseClass, slot, pseudo);
+      
+      // Default styles
+      css += buildCssRule(selector, processed.default);
+      
+      // Responsive styles collection
+      for (const [bp, styles] of Object.entries(processed)) {
+        if (bp !== 'default') {
+          if (!responsiveStyles[bp]) responsiveStyles[bp] = '';
+          responsiveStyles[bp] += buildCssRule(selector, styles);
         }
-        componentClassesCss += `}\n\n`;
+      }
+    }
+    
+    // Append responsive styles wrapped in media queries
+    for (const [bp, stylesStr] of Object.entries(responsiveStyles)) {
+      if (stylesStr && BREAKPOINTS[bp as keyof typeof BREAKPOINTS]) {
+        css += `@media ${BREAKPOINTS[bp as keyof typeof BREAKPOINTS]} {\n${stylesStr.replace(/^/gm, '  ')}}\n`;
+      }
+    }
+    return css;
+  }
+
+  // --- Base ---
+  if (data.base) {
+    componentClassesCss += `/* ${data.name || name} Base */\n`;
+    componentClassesCss += processSlotMap(data.base, `.${componentName}`);
+  }
+
+  // --- Variants (1st Level BEM) ---
+  if (data.variants) {
+    componentClassesCss += `/* ${data.name || name} Variants */\n`;
+    for (const [variant, slotMap] of Object.entries(data.variants)) {
+      componentClassesCss += processSlotMap(slotMap, `.${componentName}--${variant.toLowerCase()}`);
+    }
+  }
+
+  // --- Modifiers (._modifier) ---
+  if (data.modifiers) {
+    componentClassesCss += `/* ${data.name || name} Modifiers */\n`;
+    for (const [modifier, slotMap] of Object.entries(data.modifiers)) {
+      componentClassesCss += processSlotMap(slotMap, `._${modifier.toLowerCase()}`);
+    }
+  }
+  
+  // --- Contexts (Nested etc.) ---
+  if (data.contexts) {
+    componentClassesCss += `/* ${data.name || name} Contexts */\n`;
+    for (const [context, slotMap] of Object.entries(data.contexts)) {
+      if (context === 'nested') {
+        componentClassesCss += processSlotMap(slotMap, `.${componentName} .${componentName}`);
+      } else {
+        componentClassesCss += processSlotMap(slotMap, `.${context} .${componentName}`);
       }
     }
   }
+
+  // --- States ---
+  if (data.states && Array.isArray(data.allowedStates)) {
+    componentClassesCss += `/* ${data.name || name} States */\n`;
+    for (const [state, slotMap] of Object.entries(data.states)) {
+      if (data.allowedStates.includes(state)) {
+        const pseudo = state.startsWith(':') || state.startsWith('[') ? state : `:${state}`;
+        componentClassesCss += processSlotMap(slotMap, `.${componentName}`, pseudo);
+      }
+    }
+  }
+
+  componentClassesCss += `\n`;
 }
 
 finalCss += componentClassesCss;

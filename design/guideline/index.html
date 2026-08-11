@@ -239,15 +239,15 @@
         <div class="component-preview" style="gap: 1.5rem; flex-direction: column; padding: 2rem; background: var(--color-bg-surface); border-radius: var(--radius-container);">
           <div style="display: flex; flex-direction: column; gap: 0.5rem; border-bottom: 1px solid var(--color-border-muted); padding-bottom: 1rem;">
             <span style="font-size: var(--font-size-xs); color: var(--color-text-muted);">variant: hero</span>
-            <div class="typography typography-hero" style="line-height: 1.25;">Designing the Future of Work</div>
+            <div class="typography typography--hero">Designing the Future of Work</div>
           </div>
           <div style="display: flex; flex-direction: column; gap: 0.5rem; border-bottom: 1px solid var(--color-border-muted); padding-bottom: 1rem;">
             <span style="font-size: var(--font-size-xs); color: var(--color-text-muted);">variant: section</span>
-            <div class="typography typography-section" style="line-height: 1.25;">Our Core Principles</div>
+            <div class="typography typography--section">Our Core Principles</div>
           </div>
           <div style="display: flex; flex-direction: column; gap: 0.5rem;">
             <span style="font-size: var(--font-size-xs); color: var(--color-text-muted);">variant: title</span>
-            <div class="typography typography-title" style="line-height: 1.25;">Component Architecture</div>
+            <div class="typography typography--title">Component Architecture</div>
           </div>
         </div>
       </div>
@@ -258,7 +258,7 @@
         <div class="component-preview" style="padding: 2rem; background: var(--color-bg-surface); border-radius: var(--radius-container);">
           <div style="display: flex; flex-direction: column; gap: 0.5rem; width: 100%;">
             <span style="font-size: var(--font-size-xs); color: var(--color-text-muted);">variant: lead</span>
-            <div class="typography typography-lead" style="line-height: 1.5;">
+            <div class="typography typography--lead">
               このシステムは、単なる色や余白の集合ではありません。ブランドの意図を正確に伝え、エンジニアとデザイナーが同じ言語で会話するための基盤です。
             </div>
           </div>
@@ -271,13 +271,13 @@
         <div class="component-preview" style="gap: 1.5rem; flex-direction: column; padding: 2rem; background: var(--color-bg-surface); border-radius: var(--radius-container);">
           <div style="display: flex; flex-direction: column; gap: 0.5rem; border-bottom: 1px solid var(--color-border-muted); padding-bottom: 1rem;">
             <span style="font-size: var(--font-size-xs); color: var(--color-text-muted);">variant: body</span>
-            <div class="typography typography-body" style="line-height: 1.5;">
+            <div class="typography typography--body">
               一般的なテキストコンテンツに使用される標準的なサイズとウェイトです。可読性を最優先に設計されており、長文でも疲れにくい行間が設定されています。
             </div>
           </div>
           <div style="display: flex; flex-direction: column; gap: 0.5rem;">
-            <span style="font-size: var(--font-size-xs); color: var(--color-text-muted);">variant: muted</span>
-            <div class="typography typography-muted" style="line-height: 1.5;">
+            <span style="font-size: var(--font-size-xs); color: var(--color-text-muted);">modifier: _muted</span>
+            <div class="typography typography--body _muted">
               重要度の低いメタデータや、控えめに表示したい補足テキストに使用されます。
             </div>
           </div>
@@ -290,7 +290,7 @@
         <div class="component-preview" style="padding: 2rem; background: var(--color-bg-surface); border-radius: var(--radius-container);">
           <div style="display: flex; flex-direction: column; gap: 0.5rem; width: 100%;">
             <span style="font-size: var(--font-size-xs); color: var(--color-text-muted);">variant: description</span>
-            <div class="typography typography-description" style="line-height: 1.5;">
+            <div class="typography typography--description">
               フォームのヘルプテキストや、画像キャプションなどの補足情報に使用される少し小さめの文字サイズです。
             </div>
           </div>
@@ -302,25 +302,86 @@
       <h3>Cards & Elevations Components</h3>
       <p style="color: var(--text-sub); margin-bottom: 1.5rem;">どのような背景色のコンポーネントでも、触れた瞬間に同じ質感の優雅な光・影のベールに満たされます。</p>
       
-      <div class="component-preview" style="gap: 2rem; flex-wrap: wrap; padding: 2rem; background: var(--color-bg-base); border-radius: var(--radius-container);">
+      <div class="component-preview" style="gap: 2rem; flex-wrap: wrap; padding: 2rem; background: var(--color-bg-base); border-radius: var(--radius-container); align-items: flex-start;">
         
-        <!-- variant: outline -->
-        <div class="card card-outline" style="padding: 1.5rem; max-width: 300px;">
-          <h5 class="typography typography-title" style="margin-bottom: 0.5rem;">Outline Card</h5>
-          <p class="typography typography-description" style="color: var(--color-text-muted); line-height: 1.5;">枠線のみで構成された控えめなカード。背景と同化させつつグループ化したい場合に適しています。</p>
+        <!-- Default (Filled) with All Slots + Interactive Hover -->
+        <div class="card" data-interactive="true" style="max-width: 300px;">
+          <div class="card__header">
+            <h5 class="typography typography--title">Default Card (Interactive)</h5>
+          </div>
+          <div class="card__content">
+            <p class="typography typography--description _muted">
+              Header, Content, Footerを全て含み、さらに data-interactive="true" 属性を持つため、ホバー時に浮き上がります。標準状態がFilledです。
+            </p>
+          </div>
+          <div class="card__footer">
+            <span class="typography typography--description _muted" style="font-size: var(--font-size-xs);">Action</span>
+          </div>
         </div>
 
-        <!-- variant: filled -->
-        <div class="card card-filled" style="padding: 1.5rem; max-width: 300px;">
-          <h5 class="typography typography-title" style="margin-bottom: 0.5rem;">Filled Card</h5>
-          <p class="typography typography-description" style="color: var(--color-text-muted); line-height: 1.5;">背景色と Level-1 のシャドウを持つ標準的なカード。メインコンテンツの区画として最も使用されます。</p>
+        <!-- Default (Filled) Content Only -->
+        <div class="card" style="max-width: 300px;">
+          <div class="card__content">
+            <h5 class="typography typography--title">Content Only</h5>
+            <p class="typography typography--description _muted" style="margin-top: 0.5rem;">
+              Contentスロットのみで構成されたシンプルなカードです。
+            </p>
+          </div>
+        </div>
+
+        <!-- Default (Filled) Header + Content -->
+        <div class="card" style="max-width: 300px;">
+          <div class="card__header">
+            <h5 class="typography typography--title">Header & Content</h5>
+          </div>
+          <div class="card__content">
+            <p class="typography typography--description _muted">
+              ヘッダーとコンテンツのみのカードです。
+            </p>
+          </div>
+        </div>
+
+        <!-- Default (Filled) Content + Footer -->
+        <div class="card" style="max-width: 300px;">
+          <div class="card__content">
+            <p class="typography typography--description _muted">
+              コンテンツとフッターのみで構成されたカードです。
+            </p>
+          </div>
+          <div class="card__footer">
+            <span class="typography typography--description _muted" style="font-size: var(--font-size-xs);">Footer Area</span>
+          </div>
+        </div>
+
+        <!-- variant: outline -->
+        <div class="card card--outline" style="max-width: 300px;">
+          <div class="card__header">
+            <h5 class="typography typography--title">Outline Variant</h5>
+          </div>
+          <div class="card__content">
+            <p class="typography typography--description _muted">枠線のみで構成されたカード。背景と同化させたい場合に適しています。</p>
+          </div>
+        </div>
+
+        <!-- modifier: primary -->
+        <div class="card _primary" data-interactive="true" style="max-width: 300px;">
+          <div class="card__header">
+            <h5 class="typography typography--title" style="color: inherit;">Primary Modifier</h5>
+          </div>
+          <div class="card__content">
+            <p class="typography typography--description" style="color: rgba(255, 255, 255, 0.9);">_primary モディファイアを使用して Component Token を上書きしたカードです。</p>
+          </div>
         </div>
 
         <!-- variant: glass (on a vivid background) -->
         <div style="position: relative; padding: 2rem; border-radius: var(--radius-container); background: linear-gradient(135deg, var(--color-bg-primary), var(--color-bg-accent)); overflow: hidden; max-width: 340px;">
-          <div class="card card-glass" style="padding: 1.5rem; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);">
-            <h5 class="typography typography-title" style="margin-bottom: 0.5rem; color: var(--color-text-inverse);">Glass Card</h5>
-            <p class="typography typography-description" style="color: rgba(255, 255, 255, 0.8); line-height: 1.5;">背景を美しく透過させるすりガラス風のカード。画像やグラデーションの上に重ねて使用します。</p>
+          <div class="card card--glass" style="backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);">
+            <div class="card__header" style="border-color: rgba(255,255,255,0.2);">
+              <h5 class="typography typography--title" style="color: var(--color-text-inverse);">Glass Variant</h5>
+            </div>
+            <div class="card__content">
+              <p class="typography typography--description" style="color: rgba(255, 255, 255, 0.8);">Component Tokenの上書きにより美しいすりガラス風になります。</p>
+            </div>
           </div>
         </div>
 
