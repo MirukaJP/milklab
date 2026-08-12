@@ -95,6 +95,20 @@
         "fontWeight": "{font.weight.medium}",
         "lineHeight": "{font.lineHeight.normal}"
       }
+    },
+    "code": {
+      "sm": {
+        "fontFamily": "{font.family.mono}",
+        "fontSize": "{font.size.sm}",
+        "fontWeight": "{font.weight.regular}",
+        "lineHeight": "{font.lineHeight.normal}"
+      },
+      "base": {
+        "fontFamily": "{font.family.mono}",
+        "fontSize": "{font.size.base}",
+        "fontWeight": "{font.weight.regular}",
+        "lineHeight": "{font.lineHeight.normal}"
+      }
     }
   }
 }

@@ -166,7 +166,8 @@
   },
   "font": {
     "family": {
-      "sans": { "$value": "'Outfit', 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', sans-serif", "$type": "fontFamily", "$description": "近未来的な幾何学性とカフェの親しみやすさが最高に溶け合う王道のモダンフォント" }
+      "sans": { "$value": "'Outfit', 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', sans-serif", "$type": "fontFamily", "$description": "近未来的な幾何学性とカフェの親しみやすさが最高に溶け合う王道のモダンフォント" },
+      "mono": { "$value": "'Fira Code', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace", "$type": "fontFamily", "$description": "コードやシステム変数のための等幅フォント" }
     },
     "size": {
       "xs": { "$value": "0.75rem", "$type": "dimension", "$description": "12px: バッジ・注釈・補足用" },
