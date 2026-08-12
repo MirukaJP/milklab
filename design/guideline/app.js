@@ -626,12 +626,12 @@ document.addEventListener('DOMContentLoaded', () => {
   const zindexShowcase = document.getElementById('zindex-showcase');
   if (zindexShowcase) {
     const zindexTokens = [
-      { var: '--zIndex-base-base', name: 'base', val: '0', desc: '標準のレイヤー', color: '#e2d5c8' },
-      { var: '--zIndex-base-content', name: 'content', val: '10', desc: 'コンテンツレイヤー', color: '#bae2fd' },
-      { var: '--zIndex-base-navigation', name: 'navigation', val: '50', desc: 'ヘッダー等', color: '#fad170' },
-      { var: '--zIndex-base-overlay', name: 'overlay', val: '100', desc: 'ドロップダウン等', color: '#ffa0b3' },
-      { var: '--zIndex-base-modal', name: 'modal', val: '1000', desc: '画面を覆うモーダル', color: '#8a5cd2' },
-      { var: '--zIndex-base-toast', name: 'toast', val: '9999', desc: '最前面の通知', color: '#4a90e2' }
+      { var: '--zIndex-base-base', name: 'base', val: '0', desc: '標準のレイヤー', color: 'var(--color-bg-muted)' },
+      { var: '--zIndex-base-content', name: 'content', val: '10', desc: 'コンテンツレイヤー', color: 'var(--color-bg-surface)' },
+      { var: '--zIndex-base-navigation', name: 'navigation', val: '50', desc: 'ヘッダー等', color: 'var(--color-bg-primary)' },
+      { var: '--zIndex-base-overlay', name: 'overlay', val: '100', desc: 'ドロップダウン等', color: 'var(--color-bg-accent)' },
+      { var: '--zIndex-base-modal', name: 'modal', val: '1000', desc: '画面を覆うモーダル', color: 'var(--color-bg-success)' },
+      { var: '--zIndex-base-toast', name: 'toast', val: '9999', desc: '最前面の通知', color: 'var(--color-bg-warning)' }
     ];
     
     // Z-indexを視覚的に表現する立体スタック
@@ -646,8 +646,6 @@ document.addEventListener('DOMContentLoaded', () => {
     visualBox.style.border = 'none';
     visualBox.style.background = 'transparent';
 
-    let listHTML = '<div class="token-info" style="text-align:left;">';
-    
     zindexTokens.forEach((t, i) => {
       // プレビュー用の箱
       const layer = document.createElement('div');
@@ -656,8 +654,18 @@ document.addEventListener('DOMContentLoaded', () => {
       layer.style.backgroundColor = t.color;
       layer.style.zIndex = i + 1; // 実際のzIndexトークンを入れると他のDOMより上に出る可能性があるのでプレビュー用のローカル値
       layer.style.transform = `translateY(${(-i * 12)}px) translateZ(${i * 20}px) rotateX(60deg) rotateZ(-30deg)`;
+      layer.style.border = '1px solid var(--color-border-muted)';
+      if (['base', 'content', 'toast'].includes(t.name)) {
+        layer.style.color = 'var(--color-text-base)';
+      } else {
+        layer.style.color = 'var(--color-text-inverse)';
+      }
       visualBox.appendChild(layer);
+    });
 
+    let listHTML = '<div class="token-info" style="text-align:left;">';
+    
+    [...zindexTokens].reverse().forEach(t => {
       // リスト表記
       listHTML += `
         <div style="margin-bottom: 0.75rem; border-left: 4px solid ${t.color}; padding-left: 0.75rem;">
