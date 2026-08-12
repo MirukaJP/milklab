@@ -1,6 +1,5 @@
 <!DOCTYPE html>
 <html lang="ja">
-
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,328 +8,231 @@
   <link rel="stylesheet" href="main.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
 </head>
-
 <body>
-  <!-- 背景描画ループ回避用レイヤー -->
   <div class="bg-layer"></div>
 
   <div class="sidebar">
     <h2>Milklab Design System</h2>
-    <nav>
-      <div class="nav-section-title">Overview</div>
-      <a href="#overview" class="active">概要・コンセプト</a>
-
-      <div class="nav-section-title">Foundations</div>
-      <ul class="nav-list">
-        <li><a href="#foundations-color">Color</a></li>
-        <li><a href="#foundations-typography">Typography</a></li>
-        <li><a href="#foundations-spacing">Spacing</a></li>
-        <li><a href="#foundations-shape">Shape</a></li>
-        <li><a href="#foundations-elevation">Elevation & Depth</a></li>
-      </ul>
-
-      <div class="nav-section-title">Components</div>
-      <ul class="nav-list">
-        <li><a href="#components-card">Card</a></li>
-      </ul>
-
-      <div class="nav-section-title">Primitives</div>
-      <ul class="nav-list">
-        <li><a href="#primitives-color">Color Palette</a></li>
-        <li><a href="#primitives-typography">Typography Scales</a></li>
-      </ul>
+    <nav id="sidebar-nav">
+      <!-- Rendered by JS -->
     </nav>
   </div>
 
   <main class="content">
-    <h2 id="overview-heading" style="font-size: 2.5rem; margin-bottom: 2rem; border-bottom: 2px solid var(--border-color); padding-bottom: 0.5rem;">Overview</h2>
-    
-    <!-- 概要・コンセプト -->
-    <section id="overview">
-      <header class="header">
-        <h1>Milklab Design Guidelines</h1>
-        <div class="theme-switcher">
-          <label for="theme-select">Theme:</label>
-          <select id="theme-select">
-            <option value="light">Light Mode</option>
-            <option value="dark">Dark Mode</option>
-          </select>
-        </div>
-        <p>このシステムは、単なる色や余白の集合ではありません。<br>温かく居心地の良いカフェ空間の美しさと、先進的でダイナミックな機能性を融合させるための基盤です。</p>
-      </header>
-
-      <!-- Milky Glass Demo Area -->
-      <div class="demo-area">
-        <div class="glass-card">
-          <h3>Milky Glass Theme</h3>
-          <p>Milk White or Espresso Black backgrounds with glassmorphism blur.</p>
-          <button class="btn btn-primary">Primary Button</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- ========================================== -->
-    <!-- FOUNDATIONS                                -->
-    <!-- ========================================== -->
-    <h2 id="foundations-heading" style="font-size: 2.5rem; margin-top: 6rem; margin-bottom: 2rem; border-bottom: 2px solid var(--border-color); padding-bottom: 0.5rem;">Foundations</h2>
-
-    <section id="foundations-color">
-      <h3>Color (Semantic)</h3>
-      <p style="color: var(--text-sub); margin-bottom: 2rem;">役割や意味を持たせた色。UIの背景、テキスト、状態などを定義します。</p>
-      <div class="semantic-groups-container" id="semantic-list">
-        <!-- Rendered by JS -->
-      </div>
-    </section>
-
-    <section id="foundations-typography" style="margin-top: 5rem;">
-      <h3>Typography (Composite Tokens)</h3>
-      <p style="color: var(--text-sub); margin-bottom: 2rem;">意味づけられたタイポグラフィ（複合トークン）。各コンポーネント内で <code>$mixin</code> を用いて継承されます。</p>
-      <div id="composite-typography-showcase">
-        <!-- Rendered dynamically by JS via semantic-typography.json -->
-      </div>
-    </section>
-
-    <section id="foundations-spacing" style="margin-top: 5rem;">
-      <div class="semantic-section-title">
-        <h3>Spacing</h3>
-        <span class="badge">Hybrid Space Scale</span>
-      </div>
-      <p style="color: var(--text-sub); margin-bottom: 2.5rem; line-height: 1.6;">
-        「静的4pxグリッド」と「錯視補正 (Micro)」の厳密性、文字に呼吸同調する「em比例 (Proportional)」、そして画面幅で開放感を変える「Fluidセクションスケール」を融合した全領域対応の間取り戦略です。
-      </p>
-
-      <div class="semantic-groups-container">
-        <!-- Static Scale & Micro Adjustment -->
-        <div class="semantic-group-section">
-          <div class="semantic-group-header">
-            <h4 class="semantic-group-title">Static Scale & Micro Optical Adjuster</h4>
-            <p class="semantic-group-desc">厳密なレイアウトを支える王道の4pxグリッド（1〜32）と、アイコンや線画の軸補正専用の 1px, 2px, 3px 錯視オフセットスケールです。</p>
-          </div>
-          <div id="space-static-showcase" class="spacing-showcase-grid">
-            <!-- Rendered by JS -->
-          </div>
-        </div>
-
-        <!-- Proportional Scale -->
-        <div class="semantic-group-section">
-          <div class="semantic-group-header">
-            <h4 class="semantic-group-title">Proportional Scale (Font-Synchronized Space)</h4>
-            <p class="semantic-group-desc">単位に em を採用し、隣合う文字（親フォントサイズ）の伸び縮みに完全にシンクロして広がりや詰めをキープするインテリジェントな文字比例余白です。</p>
-          </div>
-          <div id="space-em-showcase" class="spacing-showcase-grid">
-            <!-- Rendered by JS -->
-          </div>
-        </div>
-
-        <!-- Fluid Macro Scale -->
-        <div class="semantic-group-section">
-          <div class="semantic-group-header">
-            <h4 class="semantic-group-title">Fluid Macro Scale (Viewport-Responsive Sepration)</h4>
-            <p class="semantic-group-desc">スマホ等での過剰な無駄余白を除去し、PCワイド画面では豪快に余白を開放する clamp() クラスの大空間セクション・コンテナスケールです。</p>
-          </div>
-          <div id="space-fluid-showcase" class="spacing-showcase-grid">
-            <!-- Rendered by JS -->
-          </div>
-        </div>
-
-        <!-- Special Keyword -->
-        <div class="semantic-group-section">
-          <div class="semantic-group-header">
-            <h4 class="semantic-group-title">Special Keyword (Platform-Transparent Auto Spacer)</h4>
-            <p class="semantic-group-desc">Web CSSでは auto、モバイルアプリ(iOS/Android) 変換時には Spacer() や Modifier.weight(1f) に該当する余白充填シンボルです。</p>
-          </div>
-          <div id="space-auto-showcase" class="spacing-showcase-grid">
-            <!-- Rendered by JS -->
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="foundations-shape" style="margin-top: 5rem;">
-      <h3>Shape (Border Radius)</h3>
-      <div id="border-showcase" class="token-preview-grid">
-        <!-- Rendered by JS -->
-      </div>
-    </section>
-
-    <section id="foundations-elevation" style="margin-top: 5rem;">
-      <h3>Elevation & Depth</h3>
-      <p style="color: var(--text-sub); margin-bottom: 2rem;">Z軸方向の空間と光の表現。Shadow、Blur、Z-indexを組み合わせて要素の前後関係を示します。</p>
-
-      <h4 style="margin-top: 2rem; margin-bottom: 1rem;">Shadow</h4>
-      <div id="shadow-showcase" class="token-preview-grid">
-        <!-- Rendered by JS -->
-      </div>
-
-      <h4 style="margin-top: 3rem; margin-bottom: 1rem;">Blur (Glassmorphism)</h4>
-      <div id="blur-showcase" class="token-preview-grid">
-        <!-- Rendered by JS -->
-      </div>
-
-      <h4 style="margin-top: 3rem; margin-bottom: 1rem;">Z-index</h4>
-      <div id="zindex-showcase" class="token-preview-grid" style="display: flex; flex-direction: column;">
-        <!-- Rendered by JS -->
-      </div>
-    </section>
-
-    <!-- ========================================== -->
-    <!-- COMPONENTS                                 -->
-    <!-- ========================================== -->
-    <h2 id="components-heading" style="font-size: 2.5rem; margin-top: 6rem; margin-bottom: 2rem; border-bottom: 2px solid var(--border-color); padding-bottom: 0.5rem;">Components</h2>
-
-    <section id="components-card">
-      <h3>Card Component</h3>
-      <p style="color: var(--text-sub); margin-bottom: 1.5rem;">どのような背景色のコンポーネントでも、触れた瞬間に同じ質感の優雅な光・影のベールに満たされます。</p>
+    <div class="stack stack--gap-xl">
       
-      <div class="component-preview" style="gap: 2rem; flex-wrap: wrap; padding: 2rem; background: var(--color-bg-base); border-radius: var(--radius-container); align-items: flex-start;">
+      <!-- Overview -->
+      <section id="overview" class="stack stack--gap-lg">
+        <div class="stack stack--gap-sm" style="border-bottom: 1px solid var(--color-border-base); padding-bottom: 0.5rem;">
+          <h2 id="overview-heading" style="margin: 0; font-size: var(--font-size-3xl);">Overview</h2>
+        </div>
         
-        <!-- Default (Filled) with All Slots + Interactive Hover -->
-        <div class="card" data-interactive="true" style="max-width: 300px;">
-          <div class="card__header">
-            <div class="card__title">Default Card (Interactive)</div>
+        <header class="card card--glass" style="margin-bottom: 2rem;">
+          <div class="card__content stack stack--gap-lg">
+            <div class="stack stack--horizontal stack--gap-lg" style="justify-content: space-between;">
+              <h1 style="margin:0;">Milklab Design Guidelines</h1>
+              <div class="input" style="min-width: 150px;">
+                <label class="input__label" for="theme-select">Theme</label>
+                <select id="theme-select" class="input__field">
+                  <option value="light">Light Mode</option>
+                  <option value="dark">Dark Mode</option>
+                </select>
+              </div>
+            </div>
+            <p>このシステムは、単なる色や余白の集合ではありません。<br>温かく居心地の良いカフェ空間の美しさと、先進的でダイナミックな機能性を融合させるための基盤です。</p>
           </div>
-          <div class="card__content">
-            Header, Content, Footerを全て含み、さらに data-interactive="true" 属性を持つため、ホバー時に浮き上がります。標準状態がFilledです。
+        </header>
+
+        <div class="demo-area card card--glass" style="background: linear-gradient(135deg, var(--color-bg-primary), var(--color-bg-accent)); color: white; padding: 3rem; text-align: center;">
+          <div class="card card--glass" style="max-width: 400px; margin: 0 auto; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); text-align: left;">
+            <div class="card__header" style="border-bottom-color: rgba(255,255,255,0.2);">
+              <div class="card__title" style="color: var(--color-text-inverse);">Milky Glass Theme</div>
+            </div>
+            <div class="card__content" style="color: rgba(255, 255, 255, 0.9);">
+              <p>Milk White or Espresso Black backgrounds with glassmorphism blur.</p>
+              <button class="btn btn-primary" style="margin-top:1rem; padding: 0.5rem 1rem; border-radius: var(--radius-element); background: var(--color-bg-primary); color: var(--color-text-inverse); border: none; font-weight: bold;">Primary Button</button>
+            </div>
           </div>
-          <div class="card__footer" style="color: var(--color-text-muted); font-size: var(--font-size-xs);">
-            Action
+        </div>
+      </section>
+
+      <!-- Foundations -->
+      <section id="foundations" class="stack stack--gap-xl" style="margin-top: 4rem;">
+        <div class="stack stack--gap-sm" style="border-bottom: 1px solid var(--color-border-base); padding-bottom: 0.5rem;">
+          <h2 id="foundations-heading" style="margin: 0; font-size: var(--font-size-3xl);">Foundations</h2>
+        </div>
+
+        <!-- Color -->
+        <div id="foundations-color" class="stack stack--gap-lg">
+          <div>
+            <h3>Color (Semantic)</h3>
+            <p style="color: var(--color-text-muted);">役割や意味を持たせた色。UIの背景、テキスト、状態などを定義します。</p>
+          </div>
+          <div class="stack stack--gap-xl" id="semantic-list"></div>
+        </div>
+
+        <!-- Typography -->
+        <div id="foundations-typography" class="stack stack--gap-lg" style="margin-top: 4rem;">
+          <div>
+            <h3>Typography (Composite Tokens)</h3>
+            <p style="color: var(--color-text-muted);">意味づけられたタイポグラフィ（複合トークン）。各コンポーネント内で <code>$mixin</code> を用いて継承されます。</p>
+          </div>
+          <div id="composite-typography-showcase" class="grid grid--gap-lg grid--cols-wide"></div>
+        </div>
+
+        <!-- Spacing -->
+        <div id="foundations-spacing" class="stack stack--gap-lg" style="margin-top: 4rem;">
+          <div>
+            <div class="stack stack--horizontal stack--gap-sm">
+              <h3 style="margin:0;">Spacing</h3>
+              <span class="badge badge--accent badge--soft"><span class="badge__label">Hybrid Space Scale</span></span>
+            </div>
+            <p style="color: var(--color-text-muted); margin-top: 1rem; line-height: 1.6;">
+              「静的4pxグリッド」と「錯視補正 (Micro)」の厳密性、文字に呼吸同調する「em比例 (Proportional)」、そして画面幅で開放感を変える「Fluidセクションスケール」を融合した全領域対応の間取り戦略です。
+            </p>
+          </div>
+          <div class="stack stack--gap-xl" id="spacing-groups">
+            <!-- Rendered by JS -->
           </div>
         </div>
 
-        <!-- Default (Filled) Content Only -->
-        <div class="card" style="max-width: 300px;">
-          <div class="card__content">
-            <div class="card__title">Content Only</div>
-            <div style="margin-top: 0.5rem; color: var(--color-text-muted);">
-              Contentスロットのみで構成されたシンプルなカードです。
+        <!-- Shape -->
+        <div id="foundations-shape" class="stack stack--gap-lg" style="margin-top: 4rem;">
+          <h3>Shape (Border Radius)</h3>
+          <div id="border-showcase" class="grid grid--gap-lg grid--cols-dense"></div>
+        </div>
+
+        <!-- Elevation -->
+        <div id="foundations-elevation" class="stack stack--gap-xl" style="margin-top: 4rem;">
+          <div>
+            <h3>Elevation & Depth</h3>
+            <p style="color: var(--color-text-muted);">Z軸方向の空間と光の表現。Shadow、Blur、Z-indexを組み合わせて要素の前後関係を示します。</p>
+          </div>
+          <div class="stack stack--gap-lg">
+            <h4>Shadow</h4>
+            <div id="shadow-showcase" class="grid grid--gap-lg grid--cols-dense"></div>
+          </div>
+          <div class="stack stack--gap-lg">
+            <h4>Blur (Glassmorphism)</h4>
+            <div id="blur-showcase" class="grid grid--gap-lg grid--cols-dense"></div>
+          </div>
+          <div class="stack stack--gap-lg">
+            <h4>Z-index</h4>
+            <div id="zindex-showcase" class="grid grid--gap-lg" style="grid-template-columns: 1fr;"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Components -->
+      <section id="components" class="stack stack--gap-xl" style="margin-top: 4rem;">
+        <div class="stack stack--gap-sm" style="border-bottom: 1px solid var(--color-border-base); padding-bottom: 0.5rem;">
+          <h2 id="components-heading" style="margin: 0; font-size: var(--font-size-3xl);">Components</h2>
+        </div>
+
+        <div id="components-card" class="stack stack--gap-lg">
+          <div>
+            <h3>Card</h3>
+            <p style="color: var(--color-text-muted);">どのような背景色のコンポーネントでも、触れた瞬間に同じ質感の優雅な光・影のベールに満たされます。</p>
+          </div>
+          
+          <div class="grid grid--gap-lg grid--cols-wide">
+            
+            <div class="card" data-interactive="true">
+              <div class="card__header">
+                <div class="card__title">Default Card (Interactive)</div>
+              </div>
+              <div class="card__content">
+                Header, Content, Footerを全て含み、さらに data-interactive="true" 属性を持つため、ホバー時に浮き上がります。標準状態がFilledです。
+              </div>
+              <div class="card__footer" style="color: var(--color-text-muted); font-size: var(--font-size-xs);">
+                Action
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card__content stack stack--gap-sm">
+                <div class="card__title">Content Only</div>
+                <div style="color: var(--color-text-muted);">
+                  Contentスロットのみで構成されたシンプルなカードです。
+                </div>
+              </div>
+            </div>
+
+            <div class="card card--outline">
+              <div class="card__header">
+                <div class="card__title">Outline Variant</div>
+              </div>
+              <div class="card__content">
+                枠線のみで構成されたカード。背景と同化させたい場合に適しています。
+              </div>
+            </div>
+
+            <div class="card _primary" data-interactive="true">
+              <div class="card__header">
+                <div class="card__title" style="color: inherit;">Primary Modifier</div>
+              </div>
+              <div class="card__content" style="color: rgba(255, 255, 255, 0.9);">
+                _primary モディファイアを使用して Component Token を上書きしたカードです。
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+
+        <div id="components-badge" class="stack stack--gap-lg" style="margin-top: 2rem;">
+          <div>
+            <h3>Badge</h3>
+            <p style="color: var(--color-text-muted);">ステータスやタグ情報を視覚的に伝達する小さなコンポーネントです。</p>
+          </div>
+          <div class="card card--outline">
+            <div class="card__content stack stack--gap-lg" id="badge-showcase">
+              <!-- Rendered by JS -->
             </div>
           </div>
         </div>
 
-        <!-- Default (Filled) Header + Content -->
-        <div class="card" style="max-width: 300px;">
-          <div class="card__header">
-            <div class="card__title">Header & Content</div>
+        <div id="components-input" class="stack stack--gap-lg" style="margin-top: 2rem;">
+          <div>
+            <h3>Input</h3>
+            <p style="color: var(--color-text-muted);">ユーザーからの入力を受け付けるフォーム部品です。</p>
           </div>
-          <div class="card__content">
-            ヘッダーとコンテンツのみのカードです。
-          </div>
-        </div>
-
-        <!-- Default (Filled) Content + Footer -->
-        <div class="card" style="max-width: 300px;">
-          <div class="card__content">
-            コンテンツとフッターのみで構成されたカードです。
-          </div>
-          <div class="card__footer" style="color: var(--color-text-muted); font-size: var(--font-size-xs);">
-            Footer Area
-          </div>
-        </div>
-
-        <!-- variant: outline -->
-        <div class="card card--outline" style="max-width: 300px;">
-          <div class="card__header">
-            <div class="card__title">Outline Variant</div>
-          </div>
-          <div class="card__content">
-            枠線のみで構成されたカード。背景と同化させたい場合に適しています。
-          </div>
-        </div>
-
-        <!-- modifier: primary -->
-        <div class="card _primary" data-interactive="true" style="max-width: 300px;">
-          <div class="card__header">
-            <div class="card__title" style="color: inherit;">Primary Modifier</div>
-          </div>
-          <div class="card__content" style="color: rgba(255, 255, 255, 0.9);">
-            _primary モディファイアを使用して Component Token を上書きしたカードです。
-          </div>
-        </div>
-
-        <!-- variant: glass (on a vivid background) -->
-        <div style="position: relative; padding: 2rem; border-radius: var(--radius-container); background: linear-gradient(135deg, var(--color-bg-primary), var(--color-bg-accent)); overflow: hidden; max-width: 340px;">
-          <div class="card card--glass" style="backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);">
-            <div class="card__header" style="border-color: rgba(255,255,255,0.2);">
-              <div class="card__title" style="color: var(--color-text-inverse);">Glass Variant</div>
-            </div>
-            <div class="card__content" style="color: rgba(255, 255, 255, 0.8);">
-              Component Tokenの上書きにより美しいすりガラス風になります。
+          <div class="card card--outline">
+            <div class="card__content grid grid--cols-wide grid--gap-xl" id="input-showcase">
+              <!-- Rendered by JS -->
             </div>
           </div>
         </div>
+      </section>
 
-      </div>
-    </section>
-
-    <!-- ========================================== -->
-    <!-- PRIMITIVES                                 -->
-    <!-- ========================================== -->
-    <h2 id="primitives-heading" style="font-size: 2.5rem; margin-top: 6rem; margin-bottom: 2rem; border-bottom: 2px solid var(--border-color); padding-bottom: 0.5rem;">Primitives</h2>
-
-    <section id="primitives-color">
-      <h3>Color Palette</h3>
-      <p style="color: var(--text-sub); margin-bottom: 2rem;">システム内で利用可能な絶対値としての色定義です。</p>
-      <div class="palette-groups-container" id="palette-grid">
-        <!-- Rendered by JS -->
-      </div>
-    </section>
-
-    <section id="primitives-typography" style="margin-top: 5rem;">
-      <h3>Typography Scales</h3>
-      <p style="color: var(--text-sub); margin-bottom: 2rem;">絶対値としての文字スケール、行間、ウェイトの定義です。</p>
-      
-      <div class="semantic-groups-container" id="typography-groups">
-        <!-- Font Size -->
-        <div class="semantic-group-section">
-          <div class="semantic-group-header">
-            <h4 class="semantic-group-title">Font Size (Static)</h4>
-            <p class="semantic-group-desc">文字サイズ（固定階調スケール）。バッジやUIコントロールなど、スクリーンの大きさによらず一定のサイジングを求める基準・レイアウト向けのスケールです。</p>
-          </div>
-          <div id="typo-size-showcase" class="typography-list">
-            <!-- Rendered by JS -->
-          </div>
+      <!-- Primitives -->
+      <section id="primitives" class="stack stack--gap-xl" style="margin-top: 4rem;">
+        <div class="stack stack--gap-sm" style="border-bottom: 1px solid var(--color-border-base); padding-bottom: 0.5rem;">
+          <h2 id="primitives-heading" style="margin: 0; font-size: var(--font-size-3xl);">Primitives</h2>
         </div>
 
-        <!-- Fluid & Character Capacity Typography -->
-        <div class="semantic-group-section">
-          <div class="semantic-group-header">
-            <h4 class="semantic-group-title">Fluid Typography & Character Capacity (流動・文字数保証スケール)</h4>
-            <p class="semantic-group-desc">スクリーンの大きさに呼応して滑らかに可変し、正味80vw描画領域に対して「1行約20文字・30文字」の最適な文字密度を維持する知的可変タイポグラフィ群です。（ウィンドウ幅を変えると自動で伸縮します）</p>
+        <div id="primitives-color" class="stack stack--gap-lg">
+          <div>
+            <h3>Color Palette</h3>
+            <p style="color: var(--color-text-muted);">システム内で利用可能な絶対値としての色定義です。</p>
           </div>
-          <div id="typo-fluid-showcase" class="typography-list">
-            <!-- Rendered by JS -->
-          </div>
+          <div id="palette-grid" class="stack stack--gap-xl"></div>
         </div>
 
-        <!-- Font Weight -->
-        <div class="semantic-group-section">
-          <div class="semantic-group-header">
-            <h4 class="semantic-group-title">Font Weight</h4>
-            <p class="semantic-group-desc">文字の太さ。同じサイズでも骨格のウェイトにより適切な強弱と視線をコントロールします。</p>
+        <div id="primitives-typography" class="stack stack--gap-lg" style="margin-top: 4rem;">
+          <div>
+            <h3>Typography Scales</h3>
+            <p style="color: var(--color-text-muted);">絶対値としての文字スケール、行間、ウェイトの定義です。</p>
           </div>
-          <div id="typo-weight-showcase" class="typography-list">
-            <!-- Rendered by JS -->
-          </div>
+          <div id="typography-groups" class="stack stack--gap-xl"></div>
         </div>
+      </section>
 
-        <!-- Line Height -->
-        <div class="semantic-group-section">
-          <div class="semantic-group-header">
-            <h4 class="semantic-group-title">Line Height</h4>
-            <p class="semantic-group-desc">行間・余白の密度。見出し向きの引き締められた配置と、快適に読み進めるための贅沢な長文余白を提供します。</p>
-          </div>
-          <div id="typo-lh-showcase" class="typography-list">
-            <!-- Rendered by JS -->
-          </div>
-        </div>
-      </div>
-    </section>
-
+    </div>
   </main>
 
   <script src="app.js"></script>
 </body>
-
 </html>
