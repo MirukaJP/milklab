@@ -1,27 +1,59 @@
 {
   "name": "Input",
-  "description": "ユーザー入力を受け付けるフォーム要素コンポーネント",
-  "allowedStates": [
-    "default",
-    "focus",
-    "disabled"
-  ],
+  "description": "テキスト入力やセレクトボックスなどのフォーム要素",
+  "slots": ["container", "label", "field", "hint"],
+  "allowedStates": ["[data-invalid=\"true\"]", ":focus-within", "[disabled]"],
   "base": {
-    "borderRadius": { "$value": "{radius.element}", "$type": "dimension" },
-    "padding": { "$value": "0.75em 1em", "$type": "string" },
-    "background": { "$value": "{color.bg.base}", "$type": "color" },
-    "color": { "$value": "{color.text.base}", "$type": "color" },
-    "border": { "$value": "1px solid {color.border.base}", "$type": "string" },
-    "outline": { "$value": "none", "$type": "string" }
-  },
-  "variants": {
-    "default": {},
-    "focus": {
-      "border": { "$value": "1px solid {color.border.focus}", "$type": "string" }
+    "container": {
+      "display": { "$value": "flex" },
+      "flexDirection": { "$value": "column" },
+      "gap": { "$value": "{spacing.base.1}", "$type": "dimension" }
     },
-    "disabled": {
-      "opacity": { "$value": "0.5", "$type": "number" },
-      "cursor": { "$value": "not-allowed", "$type": "string" }
+    "label": {
+      "$mixin": "{typography.caption-base}",
+      "color": { "$value": "{color.text.base}", "$type": "color" }
+    },
+    "field": {
+      "--input-bg-color": { "$value": "{color.bg.surface}", "$type": "color" },
+      "--input-border-color": { "$value": "{color.border.base}", "$type": "color" },
+      "--input-text-color": { "$value": "{color.text.base}", "$type": "color" },
+      
+      "$mixin": "{typography.body-base}",
+      "background": { "$value": "var(--input-bg-color)", "$type": "color" },
+      "border": { "$value": "1px solid var(--input-border-color)", "$type": "color" },
+      "borderRadius": { "$value": "{radius.element}", "$type": "dimension" },
+      "color": { "$value": "var(--input-text-color)", "$type": "color" },
+      "padding": { "$value": "{spacing.base.2} {spacing.base.3}", "$type": "dimension" },
+      "outline": { "$value": "none" },
+      "transition": { "$value": "border-color 0.2s" }
+    },
+    "hint": {
+      "$mixin": "{typography.caption-sm}",
+      "color": { "$value": "{color.text.muted}", "$type": "color" },
+      "marginTop": { "$value": "{spacing.px}", "$type": "dimension" }
+    }
+  },
+  "states": {
+    ":focus-within": {
+      "field": {
+        "--input-border-color": { "$value": "{color.border.focus}", "$type": "color" },
+        "outline": { "$value": "1px solid {color.border.focus}" }
+      }
+    },
+    "[data-invalid=\"true\"]": {
+      "field": {
+        "--input-border-color": { "$value": "{color.border.danger-muted}", "$type": "color" },
+        "outline": { "$value": "1px solid {color.border.danger-muted}" }
+      },
+      "hint": {
+        "color": { "$value": "{color.text.danger}", "$type": "color" }
+      }
+    },
+    "[disabled]": {
+      "container": {
+        "opacity": { "$value": "0.5" },
+        "pointerEvents": { "$value": "none" }
+      }
     }
   }
 }

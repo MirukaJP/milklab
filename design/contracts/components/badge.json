@@ -1,36 +1,91 @@
 {
   "name": "Badge",
   "description": "ステータスや属性を示すための小さなラベルコンポーネント",
-  "allowedStates": [
-    "default"
-  ],
+  "slots": ["container", "icon", "label"],
   "base": {
-    "display": { "$value": "inline-flex", "$type": "string" },
-    "borderRadius": { "$value": "{radius.pill}", "$type": "dimension" },
-    "padding": { "$value": "{spacing.em.2xs} {spacing.em.sm}", "$type": "string" },
-    "fontWeight": { "$value": "600", "$type": "fontWeight" },
-    "fontSize": { "$value": "{font.size.sm}", "$type": "dimension" }
+    "container": {
+      "--badge-base-bg": { "$value": "{color.bg.muted}", "$type": "color" },
+      "--badge-base-text": { "$value": "{color.text.base}", "$type": "color" },
+      "--badge-base-border": { "$value": "transparent", "$type": "color" },
+      
+      "--badge-muted-bg": { "$value": "{color.bg.surface}", "$type": "color" },
+      "--badge-muted-text": { "$value": "{color.text.muted}", "$type": "color" },
+      "--badge-muted-border": { "$value": "{color.border.muted}", "$type": "color" },
+      
+      "--badge-bg-color": { "$value": "var(--badge-base-bg)", "$type": "color" },
+      "--badge-text-color": { "$value": "var(--badge-base-text)", "$type": "color" },
+      "--badge-border-color": { "$value": "var(--badge-base-border)", "$type": "color" },
+      
+      "display": { "$value": "inline-flex" },
+      "alignItems": { "$value": "center" },
+      "justifyContent": { "$value": "center" },
+      "gap": { "$value": "{spacing.base.1}", "$type": "dimension" },
+      "padding": { "$value": "{spacing.base.1} {spacing.base.2}", "$type": "dimension" },
+      
+      "background": { "$value": "var(--badge-bg-color)", "$type": "color" },
+      "color": { "$value": "var(--badge-text-color)", "$type": "color" },
+      "border": { "$value": "1px solid var(--badge-border-color)", "$type": "color" },
+      "borderRadius": { "$value": "{radius.pill}", "$type": "dimension" }
+    },
+    "label": {
+      "$mixin": "{typography.caption-base}"
+    },
+    "icon": {
+      "display": { "$value": "flex" },
+      "fontSize": { "$value": "1.1em", "$type": "dimension" }
+    }
   },
   "variants": {
+    "soft": {
+      "container": {
+        "--badge-bg-color": { "$value": "var(--badge-muted-bg)", "$type": "color" },
+        "--badge-text-color": { "$value": "var(--badge-muted-text)", "$type": "color" },
+        "--badge-border-color": { "$value": "var(--badge-muted-border)", "$type": "color" }
+      }
+    },
+    "outline": {
+      "container": {
+        "--badge-bg-color": { "$value": "transparent", "$type": "color" },
+        "--badge-border-color": { "$value": "currentColor", "$type": "color" }
+      }
+    }
+  },
+  "modifiers": {
+    "primary": {
+      "container": {
+        "--badge-base-bg": { "$value": "{color.bg.primary}", "$type": "color" },
+        "--badge-base-text": { "$value": "{color.text.on-primary}", "$type": "color" },
+        "--badge-muted-bg": { "$value": "{color.bg.primary-muted}", "$type": "color" },
+        "--badge-muted-text": { "$value": "{color.text.primary}", "$type": "color" },
+        "--badge-muted-border": { "$value": "{color.border.primary-muted}", "$type": "color" }
+      }
+    },
     "success": {
-      "background": { "$value": "{color.bg.success-muted}", "$type": "color" },
-      "color": { "$value": "{color.text.success}", "$type": "color" }
+      "container": {
+        "--badge-base-bg": { "$value": "{color.bg.success}", "$type": "color" },
+        "--badge-base-text": { "$value": "{color.text.on-success}", "$type": "color" },
+        "--badge-muted-bg": { "$value": "{color.bg.success-muted}", "$type": "color" },
+        "--badge-muted-text": { "$value": "{color.text.on-success-muted}", "$type": "color" },
+        "--badge-muted-border": { "$value": "{color.border.success-muted}", "$type": "color" }
+      }
     },
     "warning": {
-      "background": { "$value": "{color.bg.warning-muted}", "$type": "color" },
-      "color": { "$value": "{color.text.warning}", "$type": "color" }
+      "container": {
+        "--badge-base-bg": { "$value": "{color.bg.warning}", "$type": "color" },
+        "--badge-base-text": { "$value": "{color.text.on-warning}", "$type": "color" },
+        "--badge-muted-bg": { "$value": "{color.bg.warning-muted}", "$type": "color" },
+        "--badge-muted-text": { "$value": "{color.text.on-warning-muted}", "$type": "color" },
+        "--badge-muted-border": { "$value": "{color.border.warning-muted}", "$type": "color" }
+      }
     },
     "danger": {
-      "background": { "$value": "{color.bg.danger-muted}", "$type": "color" },
-      "color": { "$value": "{color.text.danger}", "$type": "color" }
-    },
-    "accent": {
-      "background": { "$value": "{color.bg.accent-muted}", "$type": "color" },
-      "color": { "$value": "{color.text.accent}", "$type": "color" }
-    },
-    "muted": {
-      "background": { "$value": "{color.bg.muted}", "$type": "color" },
-      "color": { "$value": "{color.text.muted}", "$type": "color" }
+      "container": {
+        "--badge-base-bg": { "$value": "{color.bg.danger}", "$type": "color" },
+        "--badge-base-text": { "$value": "{color.text.on-danger}", "$type": "color" },
+        "--badge-muted-bg": { "$value": "{color.bg.danger-muted}", "$type": "color" },
+        "--badge-muted-text": { "$value": "{color.text.on-danger-muted}", "$type": "color" },
+        "--badge-muted-border": { "$value": "{color.border.danger-muted}", "$type": "color" }
+      }
     }
   }
 }
