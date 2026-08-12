@@ -22,35 +22,31 @@
       <div class="nav-section-title">Overview</div>
       <a href="#overview" class="active">概要・コンセプト</a>
 
-      <div class="nav-section-title">Tokens</div>
+      <div class="nav-section-title">Foundations</div>
       <ul class="nav-list">
-        <li><a href="#colors">Color</a></li>
-        <li><a href="#typography">Font</a></li>
-        <li><a href="#spacing">Spacing</a></li>
-        <li><a href="#border">Border</a></li>
-        <li><a href="#shadow">Shadow</a></li>
-        <li><a href="#blur">Blur</a></li>
-        <li><a href="#zindex">Z-index</a></li>
+        <li><a href="#foundations-color">Color</a></li>
+        <li><a href="#foundations-typography">Typography</a></li>
+        <li><a href="#foundations-spacing">Spacing</a></li>
+        <li><a href="#foundations-shape">Shape</a></li>
+        <li><a href="#foundations-elevation">Elevation & Depth</a></li>
       </ul>
 
       <div class="nav-section-title">Components</div>
       <ul class="nav-list">
-        <li>
-          <a href="#components-typography">Typography</a>
-          <ul class="nav-list">
-            <li><a href="#components-typography-headings">Headings</a></li>
-            <li><a href="#components-typography-lead">Lead</a></li>
-            <li><a href="#components-typography-body">Body</a></li>
-            <li><a href="#components-typography-description">Description</a></li>
-          </ul>
-        </li>
         <li><a href="#components-card">Card</a></li>
+      </ul>
+
+      <div class="nav-section-title">Primitives</div>
+      <ul class="nav-list">
+        <li><a href="#primitives-color">Color Palette</a></li>
+        <li><a href="#primitives-typography">Typography Scales</a></li>
       </ul>
     </nav>
   </div>
 
   <main class="content">
-    <h2 style="font-size: 2.5rem; margin-bottom: 2rem; border-bottom: 2px solid var(--border-color); padding-bottom: 0.5rem;">Overview</h2>
+    <h2 id="overview-heading" style="font-size: 2.5rem; margin-bottom: 2rem; border-bottom: 2px solid var(--border-color); padding-bottom: 0.5rem;">Overview</h2>
+    
     <!-- 概要・コンセプト -->
     <section id="overview">
       <header class="header">
@@ -75,71 +71,28 @@
       </div>
     </section>
 
-    <h2 style="font-size: 2.5rem; margin-top: 6rem; margin-bottom: 2rem; border-bottom: 2px solid var(--border-color); padding-bottom: 0.5rem;">Tokens</h2>
+    <!-- ========================================== -->
+    <!-- FOUNDATIONS                                -->
+    <!-- ========================================== -->
+    <h2 id="foundations-heading" style="font-size: 2.5rem; margin-top: 6rem; margin-bottom: 2rem; border-bottom: 2px solid var(--border-color); padding-bottom: 0.5rem;">Foundations</h2>
 
-    <section id="colors">
-      <h3>Color</h3>
-      <div class="palette-groups-container" id="palette-grid">
-        <!-- Rendered by JS -->
-      </div>
-
-      <h3 style="margin-top: 4rem;">Semantic Colors</h3>
+    <section id="foundations-color">
+      <h3>Color (Semantic)</h3>
+      <p style="color: var(--text-sub); margin-bottom: 2rem;">役割や意味を持たせた色。UIの背景、テキスト、状態などを定義します。</p>
       <div class="semantic-groups-container" id="semantic-list">
         <!-- Rendered by JS -->
       </div>
     </section>
 
-    <section id="typography" style="margin-top: 4rem;">
-      <h3>Font</h3>
-      <div class="semantic-groups-container" id="typography-groups">
-        <!-- Font Size -->
-        <div class="semantic-group-section">
-          <div class="semantic-group-header">
-            <h4 class="semantic-group-title">Font Size (Static)</h4>
-            <p class="semantic-group-desc">文字サイズ（固定階調スケール）。バッジやUIコントロールなど、スクリーンの大きさによらず一定のサイジングを求める基準・レイアウト向けのスケールです。</p>
-          </div>
-          <div id="typo-size-showcase" class="typography-list">
-            <!-- Rendered by JS -->
-          </div>
-        </div>
-
-        <!-- Fluid & Character Capacity Typography -->
-        <div class="semantic-group-section">
-          <div class="semantic-group-header">
-            <h4 class="semantic-group-title">Fluid Typography & Character Capacity (流動・文字数保証スケール)</h4>
-            <p class="semantic-group-desc">スクリーンの大きさに呼応して滑らかに可変し、正味80vw描画領域に対して「1行約20文字・30文字」の最適な文字密度を維持する知的可変タイポグラフィ群です。（ウィンドウ幅を変えると自動で伸縮します）</p>
-          </div>
-          <div id="typo-fluid-showcase" class="typography-list">
-            <!-- Rendered by JS -->
-          </div>
-        </div>
-
-        <!-- Font Weight -->
-        <div class="semantic-group-section">
-          <div class="semantic-group-header">
-            <h4 class="semantic-group-title">Font Weight</h4>
-            <p class="semantic-group-desc">文字の太さ。同じサイズでも骨格のウェイトにより適切な強弱と視線をコントロールします。</p>
-          </div>
-          <div id="typo-weight-showcase" class="typography-list">
-            <!-- Rendered by JS -->
-          </div>
-        </div>
-
-        <!-- Line Height -->
-        <div class="semantic-group-section">
-          <div class="semantic-group-header">
-            <h4 class="semantic-group-title">Line Height</h4>
-            <p class="semantic-group-desc">行間・余白の密度。見出し向きの引き締められた配置と、快適に読み進めるための贅沢な長文余白を提供します。</p>
-          </div>
-          <div id="typo-lh-showcase" class="typography-list">
-            <!-- Rendered by JS -->
-          </div>
-        </div>
+    <section id="foundations-typography" style="margin-top: 5rem;">
+      <h3>Typography (Composite Tokens)</h3>
+      <p style="color: var(--text-sub); margin-bottom: 2rem;">意味づけられたタイポグラフィ（複合トークン）。各コンポーネント内で <code>$mixin</code> を用いて継承されます。</p>
+      <div id="composite-typography-showcase">
+        <!-- Rendered dynamically by JS via semantic-typography.json -->
       </div>
     </section>
 
-    <!-- Spacing System Showcase -->
-    <section id="spacing" style="margin-top: 5rem;">
+    <section id="foundations-spacing" style="margin-top: 5rem;">
       <div class="semantic-section-title">
         <h3>Spacing</h3>
         <span class="badge">Hybrid Space Scale</span>
@@ -195,111 +148,40 @@
       </div>
     </section>
 
-    <!-- Border Radius -->
-    <section id="border" style="margin-top: 5rem;">
-      <h3>Border Radius</h3>
+    <section id="foundations-shape" style="margin-top: 5rem;">
+      <h3>Shape (Border Radius)</h3>
       <div id="border-showcase" class="token-preview-grid">
         <!-- Rendered by JS -->
       </div>
     </section>
 
-    <!-- Shadow -->
-    <section id="shadow" style="margin-top: 5rem;">
-      <h3>Shadow</h3>
+    <section id="foundations-elevation" style="margin-top: 5rem;">
+      <h3>Elevation & Depth</h3>
+      <p style="color: var(--text-sub); margin-bottom: 2rem;">Z軸方向の空間と光の表現。Shadow、Blur、Z-indexを組み合わせて要素の前後関係を示します。</p>
+
+      <h4 style="margin-top: 2rem; margin-bottom: 1rem;">Shadow</h4>
       <div id="shadow-showcase" class="token-preview-grid">
         <!-- Rendered by JS -->
       </div>
-    </section>
 
-    <!-- Blur -->
-    <section id="blur" style="margin-top: 5rem;">
-      <h3>Blur (Glassmorphism)</h3>
+      <h4 style="margin-top: 3rem; margin-bottom: 1rem;">Blur (Glassmorphism)</h4>
       <div id="blur-showcase" class="token-preview-grid">
         <!-- Rendered by JS -->
       </div>
-    </section>
 
-    <!-- Z-index -->
-    <section id="zindex" style="margin-top: 5rem;">
-      <h3>Z-index</h3>
+      <h4 style="margin-top: 3rem; margin-bottom: 1rem;">Z-index</h4>
       <div id="zindex-showcase" class="token-preview-grid" style="display: flex; flex-direction: column;">
         <!-- Rendered by JS -->
       </div>
     </section>
 
-    <h2 id="components" style="font-size: 2.5rem; margin-top: 6rem; margin-bottom: 2rem; border-bottom: 2px solid var(--border-color); padding-bottom: 0.5rem;">Components</h2>
+    <!-- ========================================== -->
+    <!-- COMPONENTS                                 -->
+    <!-- ========================================== -->
+    <h2 id="components-heading" style="font-size: 2.5rem; margin-top: 6rem; margin-bottom: 2rem; border-bottom: 2px solid var(--border-color); padding-bottom: 0.5rem;">Components</h2>
 
-    <section id="components-typography">
-      <h3>Typography Components</h3>
-      <p style="color: var(--text-sub); margin-bottom: 2rem;">意味づけられたタイポグラフィ群。Component JSON からクラスとして自動生成されています。</p>
-      
-      <!-- Headings -->
-      <div id="components-typography-headings" style="margin-bottom: 3rem;">
-        <h4 style="margin-bottom: 1rem;">Headings</h4>
-        <div class="component-preview" style="gap: 1.5rem; flex-direction: column; padding: 2rem; background: var(--color-bg-surface); border-radius: var(--radius-container);">
-          <div style="display: flex; flex-direction: column; gap: 0.5rem; border-bottom: 1px solid var(--color-border-muted); padding-bottom: 1rem;">
-            <span style="font-size: var(--font-size-xs); color: var(--color-text-muted);">variant: hero</span>
-            <div class="typography typography--hero">Designing the Future of Work</div>
-          </div>
-          <div style="display: flex; flex-direction: column; gap: 0.5rem; border-bottom: 1px solid var(--color-border-muted); padding-bottom: 1rem;">
-            <span style="font-size: var(--font-size-xs); color: var(--color-text-muted);">variant: section</span>
-            <div class="typography typography--section">Our Core Principles</div>
-          </div>
-          <div style="display: flex; flex-direction: column; gap: 0.5rem;">
-            <span style="font-size: var(--font-size-xs); color: var(--color-text-muted);">variant: title</span>
-            <div class="typography typography--title">Component Architecture</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Lead -->
-      <div id="components-typography-lead" style="margin-bottom: 3rem;">
-        <h4 style="margin-bottom: 1rem;">Lead</h4>
-        <div class="component-preview" style="padding: 2rem; background: var(--color-bg-surface); border-radius: var(--radius-container);">
-          <div style="display: flex; flex-direction: column; gap: 0.5rem; width: 100%;">
-            <span style="font-size: var(--font-size-xs); color: var(--color-text-muted);">variant: lead</span>
-            <div class="typography typography--lead">
-              このシステムは、単なる色や余白の集合ではありません。ブランドの意図を正確に伝え、エンジニアとデザイナーが同じ言語で会話するための基盤です。
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Body -->
-      <div id="components-typography-body" style="margin-bottom: 3rem;">
-        <h4 style="margin-bottom: 1rem;">Body</h4>
-        <div class="component-preview" style="gap: 1.5rem; flex-direction: column; padding: 2rem; background: var(--color-bg-surface); border-radius: var(--radius-container);">
-          <div style="display: flex; flex-direction: column; gap: 0.5rem; border-bottom: 1px solid var(--color-border-muted); padding-bottom: 1rem;">
-            <span style="font-size: var(--font-size-xs); color: var(--color-text-muted);">variant: body</span>
-            <div class="typography typography--body">
-              一般的なテキストコンテンツに使用される標準的なサイズとウェイトです。可読性を最優先に設計されており、長文でも疲れにくい行間が設定されています。
-            </div>
-          </div>
-          <div style="display: flex; flex-direction: column; gap: 0.5rem;">
-            <span style="font-size: var(--font-size-xs); color: var(--color-text-muted);">modifier: _muted</span>
-            <div class="typography typography--body _muted">
-              重要度の低いメタデータや、控えめに表示したい補足テキストに使用されます。
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Description -->
-      <div id="components-typography-description">
-        <h4 style="margin-bottom: 1rem;">Description</h4>
-        <div class="component-preview" style="padding: 2rem; background: var(--color-bg-surface); border-radius: var(--radius-container);">
-          <div style="display: flex; flex-direction: column; gap: 0.5rem; width: 100%;">
-            <span style="font-size: var(--font-size-xs); color: var(--color-text-muted);">variant: description</span>
-            <div class="typography typography--description">
-              フォームのヘルプテキストや、画像キャプションなどの補足情報に使用される少し小さめの文字サイズです。
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="components-card" style="margin-top: 5rem;">
-      <h3>Cards & Elevations Components</h3>
+    <section id="components-card">
+      <h3>Card Component</h3>
       <p style="color: var(--text-sub); margin-bottom: 1.5rem;">どのような背景色のコンポーネントでも、触れた瞬間に同じ質感の優雅な光・影のベールに満たされます。</p>
       
       <div class="component-preview" style="gap: 2rem; flex-wrap: wrap; padding: 2rem; background: var(--color-bg-base); border-radius: var(--radius-container); align-items: flex-start;">
@@ -307,69 +189,63 @@
         <!-- Default (Filled) with All Slots + Interactive Hover -->
         <div class="card" data-interactive="true" style="max-width: 300px;">
           <div class="card__header">
-            <h5 class="typography typography--title">Default Card (Interactive)</h5>
+            <div class="card__title">Default Card (Interactive)</div>
           </div>
           <div class="card__content">
-            <p class="typography typography--description _muted">
-              Header, Content, Footerを全て含み、さらに data-interactive="true" 属性を持つため、ホバー時に浮き上がります。標準状態がFilledです。
-            </p>
+            Header, Content, Footerを全て含み、さらに data-interactive="true" 属性を持つため、ホバー時に浮き上がります。標準状態がFilledです。
           </div>
-          <div class="card__footer">
-            <span class="typography typography--description _muted" style="font-size: var(--font-size-xs);">Action</span>
+          <div class="card__footer" style="color: var(--color-text-muted); font-size: var(--font-size-xs);">
+            Action
           </div>
         </div>
 
         <!-- Default (Filled) Content Only -->
         <div class="card" style="max-width: 300px;">
           <div class="card__content">
-            <h5 class="typography typography--title">Content Only</h5>
-            <p class="typography typography--description _muted" style="margin-top: 0.5rem;">
+            <div class="card__title">Content Only</div>
+            <div style="margin-top: 0.5rem; color: var(--color-text-muted);">
               Contentスロットのみで構成されたシンプルなカードです。
-            </p>
+            </div>
           </div>
         </div>
 
         <!-- Default (Filled) Header + Content -->
         <div class="card" style="max-width: 300px;">
           <div class="card__header">
-            <h5 class="typography typography--title">Header & Content</h5>
+            <div class="card__title">Header & Content</div>
           </div>
           <div class="card__content">
-            <p class="typography typography--description _muted">
-              ヘッダーとコンテンツのみのカードです。
-            </p>
+            ヘッダーとコンテンツのみのカードです。
           </div>
         </div>
 
         <!-- Default (Filled) Content + Footer -->
         <div class="card" style="max-width: 300px;">
           <div class="card__content">
-            <p class="typography typography--description _muted">
-              コンテンツとフッターのみで構成されたカードです。
-            </p>
+            コンテンツとフッターのみで構成されたカードです。
           </div>
-          <div class="card__footer">
-            <span class="typography typography--description _muted" style="font-size: var(--font-size-xs);">Footer Area</span>
+          <div class="card__footer" style="color: var(--color-text-muted); font-size: var(--font-size-xs);">
+            Footer Area
           </div>
         </div>
 
         <!-- variant: outline -->
         <div class="card card--outline" style="max-width: 300px;">
           <div class="card__header">
-            <h5 class="typography typography--title">Outline Variant</h5>
+            <div class="card__title">Outline Variant</div>
           </div>
           <div class="card__content">
-            <p class="typography typography--description _muted">枠線のみで構成されたカード。背景と同化させたい場合に適しています。</p>
+            枠線のみで構成されたカード。背景と同化させたい場合に適しています。
           </div>
         </div>
 
         <!-- modifier: primary -->
         <div class="card _primary" data-interactive="true" style="max-width: 300px;">
           <div class="card__header">
-            <h5 class="typography typography--title" style="color: inherit;">Primary Modifier</h5>
+            <div class="card__title" style="color: inherit;">Primary Modifier</div>
           </div>
-          <div class="card__content">
-            <p class="typography typography--description" style="color: rgba(255, 255, 255, 0.9);">_primary モディファイアを使用して Component Token を上書きしたカードです。</p>
+          <div class="card__content" style="color: rgba(255, 255, 255, 0.9);">
+            _primary モディファイアを使用して Component Token を上書きしたカードです。
           </div>
         </div>
 
@@ -377,10 +253,10 @@
         <div style="position: relative; padding: 2rem; border-radius: var(--radius-container); background: linear-gradient(135deg, var(--color-bg-primary), var(--color-bg-accent)); overflow: hidden; max-width: 340px;">
           <div class="card card--glass" style="backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);">
             <div class="card__header" style="border-color: rgba(255,255,255,0.2);">
-              <h5 class="typography typography--title" style="color: var(--color-text-inverse);">Glass Variant</h5>
+              <div class="card__title" style="color: var(--color-text-inverse);">Glass Variant</div>
             </div>
-            <div class="card__content">
-              <p class="typography typography--description" style="color: rgba(255, 255, 255, 0.8);">Component Tokenの上書きにより美しいすりガラス風になります。</p>
+            <div class="card__content" style="color: rgba(255, 255, 255, 0.8);">
+              Component Tokenの上書きにより美しいすりガラス風になります。
             </div>
           </div>
         </div>
@@ -388,6 +264,69 @@
       </div>
     </section>
 
+    <!-- ========================================== -->
+    <!-- PRIMITIVES                                 -->
+    <!-- ========================================== -->
+    <h2 id="primitives-heading" style="font-size: 2.5rem; margin-top: 6rem; margin-bottom: 2rem; border-bottom: 2px solid var(--border-color); padding-bottom: 0.5rem;">Primitives</h2>
+
+    <section id="primitives-color">
+      <h3>Color Palette</h3>
+      <p style="color: var(--text-sub); margin-bottom: 2rem;">システム内で利用可能な絶対値としての色定義です。</p>
+      <div class="palette-groups-container" id="palette-grid">
+        <!-- Rendered by JS -->
+      </div>
+    </section>
+
+    <section id="primitives-typography" style="margin-top: 5rem;">
+      <h3>Typography Scales</h3>
+      <p style="color: var(--text-sub); margin-bottom: 2rem;">絶対値としての文字スケール、行間、ウェイトの定義です。</p>
+      
+      <div class="semantic-groups-container" id="typography-groups">
+        <!-- Font Size -->
+        <div class="semantic-group-section">
+          <div class="semantic-group-header">
+            <h4 class="semantic-group-title">Font Size (Static)</h4>
+            <p class="semantic-group-desc">文字サイズ（固定階調スケール）。バッジやUIコントロールなど、スクリーンの大きさによらず一定のサイジングを求める基準・レイアウト向けのスケールです。</p>
+          </div>
+          <div id="typo-size-showcase" class="typography-list">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <!-- Fluid & Character Capacity Typography -->
+        <div class="semantic-group-section">
+          <div class="semantic-group-header">
+            <h4 class="semantic-group-title">Fluid Typography & Character Capacity (流動・文字数保証スケール)</h4>
+            <p class="semantic-group-desc">スクリーンの大きさに呼応して滑らかに可変し、正味80vw描画領域に対して「1行約20文字・30文字」の最適な文字密度を維持する知的可変タイポグラフィ群です。（ウィンドウ幅を変えると自動で伸縮します）</p>
+          </div>
+          <div id="typo-fluid-showcase" class="typography-list">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <!-- Font Weight -->
+        <div class="semantic-group-section">
+          <div class="semantic-group-header">
+            <h4 class="semantic-group-title">Font Weight</h4>
+            <p class="semantic-group-desc">文字の太さ。同じサイズでも骨格のウェイトにより適切な強弱と視線をコントロールします。</p>
+          </div>
+          <div id="typo-weight-showcase" class="typography-list">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <!-- Line Height -->
+        <div class="semantic-group-section">
+          <div class="semantic-group-header">
+            <h4 class="semantic-group-title">Line Height</h4>
+            <p class="semantic-group-desc">行間・余白の密度。見出し向きの引き締められた配置と、快適に読み進めるための贅沢な長文余白を提供します。</p>
+          </div>
+          <div id="typo-lh-showcase" class="typography-list">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
 
   </main>
 

@@ -673,4 +673,57 @@ document.addEventListener('DOMContentLoaded', () => {
     stackContainer.insertAdjacentHTML('beforeend', listHTML);
     zindexShowcase.appendChild(stackContainer);
   }
+
+  // Composite Typography の描画 (semantic-typography.json をフェッチ)
+  const compositeTypoShowcase = document.getElementById('composite-typography-showcase');
+  if (compositeTypoShowcase) {
+    fetch('../contracts/tokens/semantic-typography.json')
+      .then(res => res.json())
+      .then(data => {
+        const typography = data.typography;
+        let html = '';
+        
+        const getSampleText = (category) => {
+          if (category === 'display') return 'Designing the Future of Work';
+          if (category === 'body') return '一般的なテキストコンテンツに使用される標準的なサイズとウェイトです。可読性を最優先に設計されており、長文でも疲れにくい行間が設定されています。';
+          return 'フォームのヘルプテキストや、画像キャプションなどの補足情報に使用される少し小さめの文字サイズです。';
+        };
+
+        const parseToken = (str) => {
+          if (typeof str === 'string' && str.startsWith('{') && str.endsWith('}')) {
+            return `var(--${str.slice(1, -1).replace(/\./g, '-')})`;
+          }
+          return str;
+        };
+
+        for (const [category, sizes] of Object.entries(typography)) {
+          html += `
+            <div style="margin-bottom: 3rem;">
+              <h4 style="margin-bottom: 1rem; text-transform: capitalize;">${category}</h4>
+              <div class="component-preview" style="gap: 1.5rem; flex-direction: column; padding: 2rem; background: var(--color-bg-surface); border-radius: var(--radius-container);">
+          `;
+          
+          for (const [size, tokens] of Object.entries(sizes)) {
+            const fs = parseToken(tokens.fontSize);
+            const fw = parseToken(tokens.fontWeight);
+            const lh = parseToken(tokens.lineHeight);
+
+            html += `
+              <div style="display: flex; flex-direction: column; gap: 0.5rem; border-bottom: 1px solid var(--color-border-muted); padding-bottom: 1rem; width: 100%;">
+                <span style="font-size: var(--font-size-xs); color: var(--color-text-muted);">variant: ${category}-${size}</span>
+                <div style="font-size: ${fs}; font-weight: ${fw}; line-height: ${lh};">
+                  ${getSampleText(category)}
+                </div>
+              </div>
+            `;
+          }
+          html += `</div></div>`;
+        }
+        compositeTypoShowcase.innerHTML = html;
+      })
+      .catch(err => {
+        console.error('Failed to load semantic-typography.json:', err);
+        compositeTypoShowcase.innerHTML = '<p style="color: var(--color-text-danger);">タイポグラフィデータの読み込みに失敗しました。</p>';
+      });
+  }
 });
