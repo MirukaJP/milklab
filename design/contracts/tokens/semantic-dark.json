@@ -17,14 +17,23 @@
     },
     "text": {
       "base": { "$value": "{color.base.milk.200}", "$type": "color", "$description": "基本テキスト(Milk 200)" },
-      "inverse": { "$value": "{color.base.milk.100}", "$type": "color", "$description": "反転・プライマリアクション等濃い背景上の白系テキスト" },
+      "inverse": { "$value": "{color.base.espresso.900}", "$type": "color", "$description": "反転テキスト(明るい背景の上用)" },
       "muted": { "$value": "{color.base.latte.400}", "$type": "color", "$description": "補助・ミュートテキスト(Latte 400)" },
       "disabled": { "$value": "{color.base.espresso.700}", "$type": "color", "$description": "無効・退行状態テキスト(Espresso 700)" },
       "primary": { "$value": "{color.base.sky.300}", "$type": "color", "$description": "プライマリテキスト・リンク" },
       "success": { "$value": "{color.base.herb.300}", "$type": "color", "$description": "成功・健康・安全を表すテキスト" },
       "warning": { "$value": "{color.base.toast.300}", "$type": "color", "$description": "警告・注意を促すテキスト" },
       "danger": { "$value": "{color.base.berry.300}", "$type": "color", "$description": "エラー・危険を表すテキスト" },
-      "accent": { "$value": "{color.base.lavender.300}", "$type": "color", "$description": "装飾・特別機能を彩るテキスト" }
+      "accent": { "$value": "{color.base.lavender.300}", "$type": "color", "$description": "装飾・特別機能を彩るテキスト" },
+      "on-primary": { "$value": "{color.base.milk.100}", "$type": "color", "$description": "bg.primary 上の文字色" },
+      "on-success": { "$value": "{color.base.milk.100}", "$type": "color", "$description": "bg.success 上の文字色" },
+      "on-success-muted": { "$value": "{color.base.herb.300}", "$type": "color", "$description": "bg.success-muted 上の文字色" },
+      "on-warning": { "$value": "{color.base.espresso.900}", "$type": "color", "$description": "bg.warning 上の文字色 (視認性担保のため黒系)" },
+      "on-warning-muted": { "$value": "{color.base.toast.300}", "$type": "color", "$description": "bg.warning-muted 上の文字色" },
+      "on-danger": { "$value": "{color.base.milk.100}", "$type": "color", "$description": "bg.danger 上の文字色" },
+      "on-danger-muted": { "$value": "{color.base.berry.300}", "$type": "color", "$description": "bg.danger-muted 上の文字色" },
+      "on-accent": { "$value": "{color.base.milk.100}", "$type": "color", "$description": "bg.accent 上の文字色" },
+      "on-accent-muted": { "$value": "{color.base.lavender.300}", "$type": "color", "$description": "bg.accent-muted 上の文字色" }
     },
     "border": {
       "base": { "$value": "{color.base.espresso.700}", "$type": "color", "$description": "標準的な区切り線・コンポーネント枠(Espresso 700)" },
@@ -44,11 +53,6 @@
       "hover": { "$value": "rgba(255, 255, 255, 0.12)", "$type": "color", "$description": "ホバー時に被せる月色のような半透明グロウベール" },
       "active": { "$value": "rgba(255, 255, 255, 0.18)", "$type": "color", "$description": "アクティブ・クリック時に明瞭に灯る半透明グロウベール" }
     }
-  },
-  "spacing": {
-    "sm": { "$value": "{spacing.base.2}", "$type": "dimension" },
-    "md": { "$value": "{spacing.base.4}", "$type": "dimension" },
-    "lg": { "$value": "{spacing.base.8}", "$type": "dimension" }
   },
   "radius": {
     "element": { "$value": "{borderRadius.base.md}", "$type": "dimension", "$description": "標準要素の丸み" },

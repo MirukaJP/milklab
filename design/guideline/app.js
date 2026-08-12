@@ -76,7 +76,7 @@ document.addEventListener('DOMContentLoaded', () => {
       title: 'Background & Surface (生活空間とレイヤー)',
       desc: '画面全体の背景からカード面、そして控えめなコンテナエリア(Muted)の構成',
       tokens: [
-        { var: '--color-bg-default', desc: 'メイン背景色 (Default)' },
+        { var: '--color-bg-base', desc: 'メイン背景色 (Base)' },
         { var: '--color-bg-surface', desc: 'カード・サイドバー手前レイヤー (Surface)' },
         { var: '--color-bg-muted', desc: '控えめなコンテナ背景 (Muted)' },
         { var: '--color-bg-glass', desc: 'すりガラス素材背景 (Glass)' },
@@ -101,15 +101,20 @@ document.addEventListener('DOMContentLoaded', () => {
       title: 'Text & Typography (文字・アイコン色)',
       desc: '厳格なアクセシビリティを保つテキスト群。色見本は文字「Ag」で体感できます',
       tokens: [
-        { var: '--color-text-default', desc: '基本テキスト (Default)' },
-        { var: '--color-text-inverse', desc: '反転白系テキスト (Inverse)' },
+        { var: '--color-text-base', desc: '基本テキスト (Base)' },
+        { var: '--color-text-inverse', desc: '反転テキスト (Inverse)' },
         { var: '--color-text-muted', desc: '補助・ミュートテキスト (Muted)' },
         { var: '--color-text-disabled', desc: '無効・退行テキスト (Disabled)' },
-        { var: '--color-text-primary', desc: 'プライマリオール / リンク (Sky)' },
-        { var: '--color-text-success', desc: '成功・完了文字 (Herb)' },
-        { var: '--color-text-warning', desc: '警告・注意文字 (Toast)' },
-        { var: '--color-text-danger', desc: '危険・エラー文字 (Berry)' },
-        { var: '--color-text-accent', desc: '装飾・アクセント文字 (Lavender)' }
+        { var: '--color-text-primary', desc: 'プライマリテキスト・リンク' },
+        { var: '--color-text-on-primary', desc: 'bg.primary 上の文字色' },
+        { var: '--color-text-success', desc: '成功・健康を表すテキスト' },
+        { var: '--color-text-on-success', desc: 'bg.success 上の文字色' },
+        { var: '--color-text-warning', desc: '警告を表すテキスト' },
+        { var: '--color-text-on-warning', desc: 'bg.warning 上の文字色' },
+        { var: '--color-text-danger', desc: 'エラー・危険を表すテキスト' },
+        { var: '--color-text-on-danger', desc: 'bg.danger 上の文字色' },
+        { var: '--color-text-accent', desc: '装飾・特別機能を彩るテキスト' },
+        { var: '--color-text-on-accent', desc: 'bg.accent 上の文字色' }
       ]
     },
     {

@@ -1,7 +1,7 @@
 {
   "name": "Card",
   "description": "情報や要素をグルーピングして表示するコンテナコンポーネント",
-  "slots": ["container", "header", "content", "footer"],
+  "slots": ["container", "header", "title", "content", "footer"],
   "allowedStates": ["[data-interactive=\"true\"]:hover"],
   "base": {
     "container": {
@@ -19,21 +19,25 @@
     },
     "header": {
       "padding": {
-        "default": { "$value": "{spacing.lg}", "$type": "dimension" },
-        "mobile": { "$value": "{spacing.md}", "$type": "dimension" }
+        "default": { "$value": "{spacing.base.8}", "$type": "dimension" },
+        "mobile": { "$value": "{spacing.base.4}", "$type": "dimension" }
       },
       "borderBottom": { "$value": "1px solid {color.border.muted}", "$type": "color" }
     },
+    "title": {
+      "$mixin": "{typography.display-sm}"
+    },
     "content": {
+      "$mixin": "{typography.body-base}",
       "padding": {
-        "default": { "$value": "{spacing.lg}", "$type": "dimension" },
-        "mobile": { "$value": "{spacing.md}", "$type": "dimension" }
+        "default": { "$value": "{spacing.base.8}", "$type": "dimension" },
+        "mobile": { "$value": "{spacing.base.4}", "$type": "dimension" }
       }
     },
     "footer": {
       "padding": {
-        "default": { "$value": "{spacing.lg}", "$type": "dimension" },
-        "mobile": { "$value": "{spacing.md}", "$type": "dimension" }
+        "default": { "$value": "{spacing.base.8}", "$type": "dimension" },
+        "mobile": { "$value": "{spacing.base.4}", "$type": "dimension" }
       },
       "borderTop": { "$value": "1px solid {color.border.muted}", "$type": "color" }
     }
@@ -58,7 +62,7 @@
     "primary": {
       "container": {
         "--card-bg-color": { "$value": "{color.bg.primary}", "$type": "color" },
-        "--card-text-color": { "$value": "{color.text.inverse}", "$type": "color" },
+        "--card-text-color": { "$value": "{color.text.on-primary}", "$type": "color" },
         "--card-border-color": { "$value": "transparent", "$type": "color" }
       },
       "header": {

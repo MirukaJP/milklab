@@ -1,0 +1,100 @@
+{
+  "typography": {
+    "display": {
+      "xs": {
+        "fontSize": "{font.size.fluid-xs}",
+        "fontWeight": "{font.weight.bold}",
+        "lineHeight": "{font.lineHeight.tight}"
+      },
+      "sm": {
+        "fontSize": "{font.size.fluid-sm}",
+        "fontWeight": "{font.weight.bold}",
+        "lineHeight": "{font.lineHeight.tight}"
+      },
+      "base": {
+        "fontSize": "{font.size.fluid-base}",
+        "fontWeight": "{font.weight.bold}",
+        "lineHeight": "{font.lineHeight.tight}"
+      },
+      "lg": {
+        "fontSize": "{font.size.fluid-lg}",
+        "fontWeight": "{font.weight.bold}",
+        "lineHeight": "{font.lineHeight.tight}"
+      },
+      "xl": {
+        "fontSize": "{font.size.fluid-xl}",
+        "fontWeight": "{font.weight.bold}",
+        "lineHeight": "{font.lineHeight.tight}"
+      },
+      "2xl": {
+        "fontSize": "{font.size.fluid-2xl}",
+        "fontWeight": "{font.weight.bold}",
+        "lineHeight": "{font.lineHeight.tight}"
+      }
+    },
+    "body": {
+      "xs": {
+        "fontSize": "{font.size.xs}",
+        "fontWeight": "{font.weight.regular}",
+        "lineHeight": "{font.lineHeight.relaxed}"
+      },
+      "sm": {
+        "fontSize": "{font.size.sm}",
+        "fontWeight": "{font.weight.regular}",
+        "lineHeight": "{font.lineHeight.relaxed}"
+      },
+      "base": {
+        "fontSize": "{font.size.base}",
+        "fontWeight": "{font.weight.regular}",
+        "lineHeight": "{font.lineHeight.relaxed}"
+      },
+      "lg": {
+        "fontSize": "{font.size.lg}",
+        "fontWeight": "{font.weight.regular}",
+        "lineHeight": "{font.lineHeight.relaxed}"
+      },
+      "xl": {
+        "fontSize": "{font.size.xl}",
+        "fontWeight": "{font.weight.regular}",
+        "lineHeight": "{font.lineHeight.normal}"
+      },
+      "2xl": {
+        "fontSize": "{font.size.2xl}",
+        "fontWeight": "{font.weight.regular}",
+        "lineHeight": "{font.lineHeight.tight}"
+      }
+    },
+    "caption": {
+      "xs": {
+        "fontSize": "{font.size.xs}",
+        "fontWeight": "{font.weight.medium}",
+        "lineHeight": "{font.lineHeight.normal}"
+      },
+      "sm": {
+        "fontSize": "{font.size.sm}",
+        "fontWeight": "{font.weight.medium}",
+        "lineHeight": "{font.lineHeight.normal}"
+      },
+      "base": {
+        "fontSize": "{font.size.base}",
+        "fontWeight": "{font.weight.medium}",
+        "lineHeight": "{font.lineHeight.normal}"
+      },
+      "lg": {
+        "fontSize": "{font.size.lg}",
+        "fontWeight": "{font.weight.medium}",
+        "lineHeight": "{font.lineHeight.normal}"
+      },
+      "xl": {
+        "fontSize": "{font.size.xl}",
+        "fontWeight": "{font.weight.medium}",
+        "lineHeight": "{font.lineHeight.normal}"
+      },
+      "2xl": {
+        "fontSize": "{font.size.2xl}",
+        "fontWeight": "{font.weight.medium}",
+        "lineHeight": "{font.lineHeight.normal}"
+      }
+    }
+  }
+}

@@ -10,6 +10,7 @@ const OUTPUT_FILE = path.resolve(__dirname, '../../guideline/tokens.css');
 const primitive = JSON.parse(fs.readFileSync(path.join(CONTRACTS_DIR, 'tokens/primitive.json'), 'utf8'));
 const semanticLight = JSON.parse(fs.readFileSync(path.join(CONTRACTS_DIR, 'tokens/semantic-light.json'), 'utf8'));
 const semanticDark = JSON.parse(fs.readFileSync(path.join(CONTRACTS_DIR, 'tokens/semantic-dark.json'), 'utf8'));
+const semanticTypography = JSON.parse(fs.readFileSync(path.join(CONTRACTS_DIR, 'tokens/semantic-typography.json'), 'utf8'));
 
 // コンポーネントの動的読み込み
 const componentsDir = path.join(CONTRACTS_DIR, 'components');
@@ -44,6 +45,30 @@ function flattenTokens(obj: any, prefix = ''): Record<string, string> {
 const flatPrimitive = flattenTokens(primitive);
 const flatSemanticLight = flattenTokens(semanticLight);
 const flatSemanticDark = flattenTokens(semanticDark);
+
+// Mixin の抽出 (semantic-typography 等の複合トークン)
+function flattenMixins(obj: any, prefix = ''): Record<string, any> {
+  const result: Record<string, any> = {};
+  for (const key in obj) {
+    if (obj.hasOwnProperty(key)) {
+      const val = obj[key];
+      const newKey = prefix ? `${prefix}-${key}` : key;
+      if (val && typeof val === 'object' && ('fontSize' in val || 'fontWeight' in val || 'lineHeight' in val)) {
+        // processStyleMap に渡せるようにプロパティを {$value: ...} 形式に変換
+        const mixinStyleMap: any = {};
+        for (const prop in val) {
+          mixinStyleMap[prop] = { $value: val[prop] };
+        }
+        result[newKey] = mixinStyleMap;
+      } else if (val && typeof val === 'object') {
+        Object.assign(result, flattenMixins(val, newKey));
+      }
+    }
+  }
+  return result;
+}
+
+const mixins = flattenMixins(semanticTypography);
 
 // 2. エイリアスの解決
 function resolveAlias(value: any, dictionary: Record<string, any>): string {
@@ -116,7 +141,17 @@ const BREAKPOINTS = {
 
 function processStyleMap(styleMap: any) {
   const result: Record<string, Record<string, string>> = { default: {} };
-  for (const [prop, val] of Object.entries(styleMap)) {
+  
+  let targetMap = { ...styleMap };
+  // Mixin展開
+  if (targetMap.$mixin) {
+    const mixinName = targetMap.$mixin.replace(/^\{|\}$/g, '').replace(/\./g, '-');
+    const mixinStyles = mixins[mixinName] || {};
+    delete targetMap.$mixin;
+    targetMap = { ...mixinStyles, ...targetMap };
+  }
+
+  for (const [prop, val] of Object.entries(targetMap)) {
     const cssProp = toKebabCase(prop);
     if (val && typeof val === 'object') {
       if ('$value' in val) {
@@ -130,6 +165,9 @@ function processStyleMap(styleMap: any) {
           }
         }
       }
+    } else if (typeof val === 'string') {
+      // { $value } でラップされていないプレーン文字列の場合もフォールバック対応
+      result.default[cssProp] = resolveAliasForClass(val);
     }
   }
   return result;
