@@ -299,9 +299,9 @@
   border-radius: var(--radius-pill);
 }
 .badge__label {
-  font-size: [object Object];
-  font-weight: [object Object];
-  line-height: [object Object];
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--font-lineHeight-normal);
 }
 .badge__icon {
   display: flex;
@@ -428,14 +428,14 @@
   border-bottom: 1px solid var(--color-border-muted);
 }
 .card__title {
-  font-size: [object Object];
-  font-weight: [object Object];
-  line-height: [object Object];
+  font-size: var(--font-size-fluid-sm);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--font-lineHeight-tight);
 }
 .card__content {
-  font-size: [object Object];
-  font-weight: [object Object];
-  line-height: [object Object];
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--font-lineHeight-relaxed);
   padding: var(--spacing-base-8);
 }
 .card__footer {
@@ -524,15 +524,15 @@
   gap: var(--spacing-base-1);
 }
 .input__label {
-  font-size: [object Object];
-  font-weight: [object Object];
-  line-height: [object Object];
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--font-lineHeight-normal);
   color: var(--color-text-base);
 }
 .input__field {
-  font-size: [object Object];
-  font-weight: [object Object];
-  line-height: [object Object];
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--font-lineHeight-relaxed);
   --input-bg-color: var(--color-bg-surface);
   --input-border-color: var(--color-border-base);
   --input-text-color: var(--color-text-base);
@@ -545,9 +545,9 @@
   transition: border-color 0.2s;
 }
 .input__hint {
-  font-size: [object Object];
-  font-weight: [object Object];
-  line-height: [object Object];
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--font-lineHeight-normal);
   color: var(--color-text-muted);
   margin-top: var(--spacing-px);
 }

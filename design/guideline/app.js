@@ -624,8 +624,8 @@ document.addEventListener('DOMContentLoaded', () => {
       titleEl.textContent = sectionTitle;
       sidebarNav.appendChild(titleEl);
       
-      // サブセクション (h3が含まれる id付きのdiv) を探す
-      const subItems = section.querySelectorAll('div[id]');
+      // サブセクション (section 直下の h3 が含まれる id付きのdiv) を探す
+      const subItems = section.querySelectorAll(':scope > div[id]');
       const validSubItems = Array.from(subItems).filter(item => item.querySelector('h3'));
       
       if (validSubItems.length > 0) {

@@ -57,7 +57,11 @@ function flattenMixins(obj: any, prefix = ''): Record<string, any> {
         // processStyleMap に渡せるようにプロパティを {$value: ...} 形式に変換
         const mixinStyleMap: any = {};
         for (const prop in val) {
-          mixinStyleMap[prop] = { $value: val[prop] };
+          if (val[prop] && typeof val[prop] === 'object' && '$value' in val[prop]) {
+            mixinStyleMap[prop] = val[prop];
+          } else {
+            mixinStyleMap[prop] = { $value: val[prop] };
+          }
         }
         result[newKey] = mixinStyleMap;
       } else if (val && typeof val === 'object') {
