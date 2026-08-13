@@ -407,7 +407,11 @@ document.addEventListener('DOMContentLoaded', () => {
           return 'フォームのヘルプテキストや、画像キャプションなどの補足情報に使用される少し小さめの文字サイズです。';
         };
 
-        const parseToken = (str) => {
+        const parseToken = (val) => {
+          let str = val;
+          if (val && typeof val === 'object' && '$value' in val) {
+            str = val.$value;
+          }
           if (typeof str === 'string' && str.startsWith('{') && str.endsWith('}')) {
             return `var(--${str.slice(1, -1).replace(/\./g, '-')})`;
           }
