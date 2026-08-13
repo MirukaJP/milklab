@@ -9,33 +9,46 @@
     "disabled",
     "loading"
   ],
+  "slots": ["container"],
   "base": {
-    "borderRadius": { "$value": "{radius.pill}", "$type": "dimension" },
-    "padding": { "$value": "{spacing.em.xs} {spacing.em.base}", "$type": "string" },
-    "fontWeight": { "$value": "600", "$type": "fontWeight" },
-    "cursor": { "$value": "pointer", "$type": "string" },
-    "border": { "$value": "none", "$type": "string" }
+    "container": {
+      "borderRadius": { "$value": "{radius.pill}", "$type": "dimension" },
+      "padding": { "$value": "{spacing.em.xs} {spacing.em.base}", "$type": "string" },
+      "fontWeight": { "$value": "600", "$type": "fontWeight" },
+      "cursor": { "$value": "pointer", "$type": "string" },
+      "border": { "$value": "none", "$type": "string" }
+    }
   },
   "variants": {
     "primary": {
-      "background": { "$value": "{color.bg.primary}", "$type": "color" },
-      "color": { "$value": "{color.text.inverse}", "$type": "color" }
+      "container": {
+        "background": { "$value": "{color.bg.primary}", "$type": "color" },
+        "color": { "$value": "{color.text.inverse}", "$type": "color" }
+      }
     },
     "success": {
-      "background": { "$value": "{color.bg.success}", "$type": "color" },
-      "color": { "$value": "{color.text.inverse}", "$type": "color" }
+      "container": {
+        "background": { "$value": "{color.bg.success}", "$type": "color" },
+        "color": { "$value": "{color.text.inverse}", "$type": "color" }
+      }
     },
     "danger": {
-      "background": { "$value": "{color.bg.danger}", "$type": "color" },
-      "color": { "$value": "{color.text.inverse}", "$type": "color" }
+      "container": {
+        "background": { "$value": "{color.bg.danger}", "$type": "color" },
+        "color": { "$value": "{color.text.inverse}", "$type": "color" }
+      }
     },
     "accent": {
-      "background": { "$value": "{color.bg.accent}", "$type": "color" },
-      "color": { "$value": "{color.text.inverse}", "$type": "color" }
+      "container": {
+        "background": { "$value": "{color.bg.accent}", "$type": "color" },
+        "color": { "$value": "{color.text.inverse}", "$type": "color" }
+      }
     },
     "muted": {
-      "background": { "$value": "{color.bg.muted}", "$type": "color" },
-      "color": { "$value": "{color.text.base}", "$type": "color" }
+      "container": {
+        "background": { "$value": "{color.bg.muted}", "$type": "color" },
+        "color": { "$value": "{color.text.base}", "$type": "color" }
+      }
     }
   }
 }
