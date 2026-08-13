@@ -15,49 +15,60 @@ document.addEventListener('DOMContentLoaded', () => {
   // Primitive カラーの描画
   const primitiveColorGroups = [
     {
-      name: 'Café Neutrals (Milk, Latte & Espresso)',
-      desc: '朝のミルク(50-200)、調和するカフェラテ(300-600)、そして深見のビターなエスプレッソ(700-950)を一続きにした、究極に美しい一本のメインキャンバススケール',
+      name: 'Milk (Cool Neutral)',
+      desc: '無彩色・非活性(Disabled)用のグレースケール',
       rows: [
         [
-          '--color-base-milk-50', '--color-base-milk-100', '--color-base-milk-200',
-          '--color-base-latte-300', '--color-base-latte-400', '--color-base-latte-500', '--color-base-latte-600',
-          '--color-base-espresso-700', '--color-base-espresso-800', '--color-base-espresso-900', '--color-base-espresso-950'
+          '--color-base-milk-50', '--color-base-milk-100', '--color-base-milk-200', '--color-base-milk-300', '--color-base-milk-400', '--color-base-milk-500', '--color-base-milk-600', '--color-base-milk-700', '--color-base-milk-800', '--color-base-milk-900', '--color-base-milk-950'
         ],
         [
-          '--color-base-milk-glass', '--color-base-espresso-glass'
+          '--color-base-milk-glass'
         ]
       ]
     },
     {
-      name: 'Sky (Scenery & Time)',
+      name: 'Latte & Espresso (Warm Neutral)',
+      desc: '調和するカフェラテ(50-600)、深みのビターなエスプレッソ(700-950)のベースキャンバススケール',
+      rows: [
+        [
+          '--color-base-latte-50', '--color-base-latte-100', '--color-base-latte-200', '--color-base-latte-300', '--color-base-latte-400', '--color-base-latte-500', '--color-base-latte-600',
+          '--color-base-espresso-700', '--color-base-espresso-800', '--color-base-espresso-900', '--color-base-espresso-950'
+        ],
+        [
+          '--color-base-latte-glass', '--color-base-espresso-glass'
+        ]
+      ]
+    },
+    {
+      name: 'Sky (Primary)',
       desc: '窓辺の快晴の朝食タイムから、日中のクリアな青（Primary）、そして静けさにとけゆく夜空の星陰まで',
       rows: [
         ['--color-base-sky-50', '--color-base-sky-100', '--color-base-sky-200', '--color-base-sky-300', '--color-base-sky-400', '--color-base-sky-500', '--color-base-sky-600', '--color-base-sky-700', '--color-base-sky-800', '--color-base-sky-900', '--color-base-sky-950']
       ]
     },
     {
-      name: 'Toast (Food & Dessert - Warning)',
-      desc: '朝のシリアルやとろけるバターから、香ばしくこんがり焼けたトースト、そして夜想のタルト・焼き菓子まで',
+      name: 'Patisserie (Warning)',
+      desc: '朝のシリアルやとろけるバターから、香ばしくこんがり焼けた焼き菓子・パティスリーまで',
       rows: [
-        ['--color-base-toast-50', '--color-base-toast-100', '--color-base-toast-200', '--color-base-toast-300', '--color-base-toast-400', '--color-base-toast-500', '--color-base-toast-600', '--color-base-toast-700', '--color-base-toast-800', '--color-base-toast-900', '--color-base-toast-950']
+        ['--color-base-patisserie-50', '--color-base-patisserie-100', '--color-base-patisserie-200', '--color-base-patisserie-300', '--color-base-patisserie-400', '--color-base-patisserie-500', '--color-base-patisserie-600', '--color-base-patisserie-700', '--color-base-patisserie-800', '--color-base-patisserie-900', '--color-base-patisserie-950']
       ]
     },
     {
-      name: 'Berry (Food & Dessert - Danger/Error)',
+      name: 'Berry (Danger)',
       desc: '朝の軽やかで可憐ないちごミルクから、暗がりでシックに映える夜食のフランボワーズまで',
       rows: [
         ['--color-base-berry-50', '--color-base-berry-100', '--color-base-berry-200', '--color-base-berry-300', '--color-base-berry-400', '--color-base-berry-500', '--color-base-berry-600', '--color-base-berry-700', '--color-base-berry-800', '--color-base-berry-900', '--color-base-berry-950']
       ]
     },
     {
-      name: 'Herb (Room & Decoration - Success)',
+      name: 'Herb (Success)',
       desc: '朝採り野菜サラダやミントから、就寝前の温かく心を沈静させるハーブティー・緑茶まで',
       rows: [
         ['--color-base-herb-50', '--color-base-herb-100', '--color-base-herb-200', '--color-base-herb-300', '--color-base-herb-400', '--color-base-herb-500', '--color-base-herb-600', '--color-base-herb-700', '--color-base-herb-800', '--color-base-herb-900', '--color-base-herb-950']
       ]
     },
     {
-      name: 'Lavender (Room & Decoration - Relax & Magic)',
+      name: 'Lavender (Accent)',
       desc: '朝のさわやかな涼みとハーブの香りから、夜のひとり時間を優しく包んで極上の安眠と集中を導くアロマ・バイオレット',
       rows: [
         ['--color-base-lavender-50', '--color-base-lavender-100', '--color-base-lavender-200', '--color-base-lavender-300', '--color-base-lavender-400', '--color-base-lavender-500', '--color-base-lavender-600', '--color-base-lavender-700', '--color-base-lavender-800', '--color-base-lavender-900', '--color-base-lavender-950']
