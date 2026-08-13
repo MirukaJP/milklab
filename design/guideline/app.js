@@ -9,7 +9,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function createBadge(text, modifier = '') {
-    return `<span class="badge badge--soft ${modifier}"><span class="badge__label" style="font-family: var(--font-family-mono);">${text}</span></span>`;
+    return `<span class="badge badge--soft ${modifier}"><span class="badge__label" class="font-mono">${text}</span></span>`;
   }
 
   // Primitive カラーの描画
@@ -163,7 +163,7 @@ document.addEventListener('DOMContentLoaded', () => {
       header.className = 'card__header stack stack--gap-sm';
       header.innerHTML = `
         <h3 class="card__title" style="margin:0;">${group.name}</h3>
-        <p style="margin:0; font-size: var(--font-size-sm); color: var(--color-text-muted);">${group.desc}</p>
+        <p style="margin:0;" class="text-sm text-muted">${group.desc}</p>
       `;
       groupCard.appendChild(header);
 
@@ -199,8 +199,8 @@ document.addEventListener('DOMContentLoaded', () => {
           const info = document.createElement('div');
           info.className = 'stack stack--gap-0';
           info.innerHTML = `
-            <div style="font-weight: 500; font-size: var(--font-size-sm);">${stepName}</div>
-            <div style="font-size: var(--font-size-xs); color: var(--color-text-muted); font-family: var(--font-family-mono);">${hexValue}</div>
+            <div class="font-medium text-sm">${stepName}</div>
+            <div class="text-xs text-muted font-mono">${hexValue}</div>
           `;
 
           tile.appendChild(swatch);
@@ -227,7 +227,7 @@ document.addEventListener('DOMContentLoaded', () => {
       header.className = 'card__header stack stack--gap-sm';
       header.innerHTML = `
         <h3 class="card__title" style="margin:0;">${group.title}</h3>
-        <p style="margin:0; font-size: var(--font-size-sm); color: var(--color-text-muted);">${group.desc}</p>
+        <p style="margin:0;" class="text-sm text-muted">${group.desc}</p>
       `;
       section.appendChild(header);
 
@@ -297,8 +297,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
         details.innerHTML = `
           <div>${createBadge(token.var.replace('--color-', ''), mod)}</div>
-          <div style="font-size: var(--font-size-sm); color: var(--color-text-muted); line-height: 1.4;">${token.desc}</div>
-          <div style="font-size: var(--font-size-xs); color: var(--color-text-muted); font-family: var(--font-family-mono);">${hexValue}</div>
+          <div class="text-sm text-muted leading-normal">${token.desc}</div>
+          <div class="text-xs text-muted font-mono">${hexValue}</div>
         `;
 
         card.appendChild(swatchWrapper);
@@ -331,8 +331,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 <div class="grid grid--cols-wide grid--gap-lg" style="align-items: center; border-bottom: 1px solid var(--color-border-muted); padding-bottom: 1rem;">
                   <div class="stack stack--gap-xs">
                     <div>${createBadge(key)}</div>
-                    <div style="font-size: var(--font-size-sm); color: var(--color-text-muted); font-family: var(--font-family-mono);">${item.$value}</div>
-                    <div style="font-size: var(--font-size-sm); color: var(--color-text-muted);">${item.$description || ''}</div>
+                    <div class="text-sm text-muted font-mono">${item.$value}</div>
+                    <div class="text-sm text-muted">${item.$description || ''}</div>
                   </div>
                   <div>${renderSample(key, item.$value)}</div>
                 </div>
@@ -369,13 +369,13 @@ document.addEventListener('DOMContentLoaded', () => {
                 <div class="stack stack--gap-sm">
                   <div class="stack stack--horizontal stack--gap-md" style="align-items:center;">
                     ${createBadge(`${prefix}-${key}`)}
-                    <span style="font-size: var(--font-size-sm); color: var(--color-text-muted); font-family: var(--font-family-mono);">${item.$value}</span>
-                    <span style="font-size: var(--font-size-sm); color: var(--color-text-muted);">${item.$description || ''}</span>
+                    <span class="text-sm text-muted font-mono">${item.$value}</span>
+                    <span class="text-sm text-muted">${item.$description || ''}</span>
                   </div>
                   <div style="display:flex; align-items:center;">
-                    <div style="width: 2rem; height: 2rem; background: var(--color-bg-muted); border-radius: var(--borderRadius-base-sm);"></div>
+                    <div style="width: 2rem; height: 2rem;" class="bg-muted rounded-sm"></div>
                     <div style="height: 1rem; width: var(--spacing-${prefix}-${key}); background: var(--color-bg-primary); opacity: 0.2;"></div>
-                    <div style="width: 2rem; height: 2rem; background: var(--color-bg-muted); border-radius: var(--borderRadius-base-sm);"></div>
+                    <div style="width: 2rem; height: 2rem;" class="bg-muted rounded-sm"></div>
                   </div>
                 </div>
               `).join('')}
@@ -532,8 +532,8 @@ document.addEventListener('DOMContentLoaded', () => {
           ${renderPreview(t)}
           <div class="stack stack--gap-xs" style="align-items:center;">
             ${createBadge(t.name)}
-            <span style="font-size: var(--font-size-sm); color: var(--color-text-muted); font-family: var(--font-family-mono);">${t.val}</span>
-            <span style="font-size: var(--font-size-xs); color: var(--color-text-muted);">${t.desc}</span>
+            <span class="text-sm text-muted font-mono">${t.val}</span>
+            <span class="text-xs text-muted">${t.desc}</span>
           </div>
         </div>
       `;
@@ -600,7 +600,7 @@ document.addEventListener('DOMContentLoaded', () => {
           ${[...zindexTokens].reverse().map(t => `
             <div class="stack stack--gap-xs" style="border-left: 4px solid ${t.color}; padding-left: 1rem;">
               <div>${createBadge(t.name)}</div>
-              <div style="font-size: var(--font-size-sm); color: var(--color-text-muted);">${t.desc} (val: ${t.val})</div>
+              <div class="text-sm text-muted">${t.desc} (val: ${t.val})</div>
             </div>
           `).join('')}
         </div>

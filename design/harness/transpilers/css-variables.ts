@@ -278,6 +278,86 @@ for (const [name, data] of Object.entries(components)) {
 
 finalCss += componentClassesCss;
 
+// 4.5. ユーティリティクラスの生成 (Foundation Utilities)
+function generateUtilityClasses(primitiveDict: Record<string, string>, semanticDict: Record<string, string>) {
+  let css = `/* Foundation Utility Classes */\n\n`;
+  const addedClasses = new Set<string>();
+
+  const addClass = (className: string, prop: string, value: string) => {
+    if (addedClasses.has(className)) return;
+    css += `.${className} { ${prop}: ${value}; }\n`;
+    addedClasses.add(className);
+  };
+
+  const allKeys = [...Object.keys(primitiveDict), ...Object.keys(semanticDict)];
+
+  for (const key of allKeys) {
+    const varValue = `var(--${key})`;
+    
+    // Semantic Colors (color-bg-base -> .bg-base)
+    if (key.startsWith('color-bg-')) {
+      addClass(key.replace('color-', ''), 'background-color', varValue);
+    }
+    else if (key.startsWith('color-text-')) {
+      addClass(key.replace('color-', ''), 'color', varValue);
+    }
+    else if (key.startsWith('color-border-')) {
+      addClass(key.replace('color-', ''), 'border-color', varValue);
+    }
+    
+    // Primitive Colors (color-milk-500 -> .bg-milk-500, .text-milk-500)
+    else if (key.startsWith('color-') && !key.startsWith('color-state-')) {
+      const colorName = key.replace('color-', '');
+      addClass(`bg-${colorName}`, 'background-color', varValue);
+      addClass(`text-${colorName}`, 'color', varValue);
+    }
+    
+    // Typography
+    else if (key.startsWith('font-size-')) {
+      const sizeName = key.replace('font-size-', '');
+      addClass(`text-${sizeName}`, 'font-size', varValue);
+    }
+    else if (key.startsWith('font-weight-')) {
+      const weightName = key.replace('font-weight-', '');
+      addClass(`font-${weightName}`, 'font-weight', varValue);
+    }
+    else if (key.startsWith('font-lineHeight-')) {
+      const lhName = key.replace('font-lineHeight-', '');
+      addClass(`leading-${lhName}`, 'line-height', varValue);
+    }
+    else if (key.startsWith('font-family-')) {
+      const famName = key.replace('font-family-', '');
+      addClass(`font-${famName}`, 'font-family', varValue);
+    }
+    
+    // Shape & Elevation
+    else if (key.startsWith('borderRadius-base-')) {
+      const radiusName = key.replace('borderRadius-base-', '');
+      addClass(`rounded-${radiusName}`, 'border-radius', varValue);
+    }
+    else if (key.startsWith('shadow-base-')) {
+      const shadowName = key.replace('shadow-base-', '');
+      addClass(`shadow-${shadowName}`, 'box-shadow', varValue);
+    }
+    else if (key.startsWith('blur-base-')) {
+      const blurName = key.replace('blur-base-', '');
+      addClass(`blur-${blurName}`, 'backdrop-filter', `blur(${varValue})`);
+      addClass(`blur-${blurName}`, '-webkit-backdrop-filter', `blur(${varValue})`);
+    }
+    
+    // Z-index
+    else if (key.startsWith('zIndex-base-')) {
+      const zName = key.replace('zIndex-base-', '');
+      addClass(`z-${zName}`, 'z-index', varValue);
+    }
+  }
+
+  css += `\n`;
+  return css;
+}
+
+finalCss += generateUtilityClasses(flatPrimitive, resolvedSemanticLight);
+
 // 5. 出力
 fs.writeFileSync(OUTPUT_FILE, finalCss, 'utf8');
 console.log(`✅ CSS Variables generated at: ${OUTPUT_FILE}`);
