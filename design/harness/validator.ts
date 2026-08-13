@@ -7,6 +7,7 @@ console.log('🔍 Starting Strict JSON Schema Validation...');
 const ajv = new Ajv({ allErrors: true, strictTypes: false });
 const contractsDir = path.resolve(__dirname, '../contracts');
 const tokensDir = path.join(contractsDir, 'tokens');
+const componentsDir = path.join(contractsDir, 'components');
 
 // 1. Load schema
 const tokenSchemaPath = path.join(contractsDir, 'tokens.schema.json');
@@ -109,8 +110,76 @@ function validateJsonFilesInDir(dir: string) {
   }
 }
 
+// 3. Validate component JSON files (Advanced Component Schema)
+function validateComponentFilesInDir(dir: string) {
+  if (!fs.existsSync(dir)) return;
+  
+  const files = fs.readdirSync(dir, { withFileTypes: true });
+
+  for (const file of files) {
+    const fullPath = path.join(dir, file.name);
+
+    if (file.isDirectory()) {
+      validateComponentFilesInDir(fullPath);
+    } else if (file.name.endsWith('.json')) {
+      try {
+        const content = fs.readFileSync(fullPath, 'utf8');
+        const data = JSON.parse(content);
+        const relPath = path.relative(contractsDir, fullPath);
+        
+        let isValid = true;
+        
+        // Check slots
+        if (!data.slots || !Array.isArray(data.slots) || data.slots.length === 0) {
+          console.error(`❌ [Component Schema Violation] ${relPath}: Missing or empty "slots" array. All components must define slots (e.g. ["container"]).`);
+          isValid = false;
+          hasError = true;
+        } else {
+          const validSlots = data.slots;
+          
+          // Helper to check if block keys are valid slots
+          const validateSlotsInBlock = (blockName: string, block: any) => {
+            if (!block) return;
+            for (const key in block) {
+              if (blockName === 'variants' || blockName === 'modifiers' || blockName === 'contexts' || blockName === 'states') {
+                for (const innerKey in block[key]) {
+                  if (!validSlots.includes(innerKey)) {
+                    console.error(`❌ [Component Schema Violation] ${relPath} at "${blockName}.${key}.${innerKey}": Invalid slot name "${innerKey}". Must be one of declared slots: [${validSlots.join(', ')}].`);
+                    isValid = false;
+                    hasError = true;
+                  }
+                }
+              } else {
+                if (!validSlots.includes(key)) {
+                  console.error(`❌ [Component Schema Violation] ${relPath} at "${blockName}.${key}": Invalid slot name "${key}". Must be one of declared slots: [${validSlots.join(', ')}].`);
+                  isValid = false;
+                  hasError = true;
+                }
+              }
+            }
+          };
+
+          validateSlotsInBlock('base', data.base);
+          validateSlotsInBlock('variants', data.variants);
+          validateSlotsInBlock('modifiers', data.modifiers);
+          validateSlotsInBlock('contexts', data.contexts);
+          validateSlotsInBlock('states', data.states);
+        }
+        
+        if (isValid) {
+          console.log(`✅ [Pass] ${relPath} complies with Advanced Component Schema rules.`);
+        }
+      } catch (err: any) {
+        console.error(`❌ [Parse Error] ${path.relative(contractsDir, fullPath)}: ${err.message}`);
+        hasError = true;
+      }
+    }
+  }
+}
+
 try {
   validateJsonFilesInDir(tokensDir);
+  validateComponentFilesInDir(componentsDir);
 
   if (hasError) {
     console.error('🚨 Validation Failed! Harness blocked the build.');
