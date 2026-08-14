@@ -3,6 +3,9 @@
   "title": "W3C DTCG Design Tokens Schema",
   "description": "デザイントークンの構造とエイリアスを定義するメタスキーマ",
   "type": "object",
+  "properties": {
+    "$schema": { "type": "string" }
+  },
   "patternProperties": {
     "^[a-zA-Z0-9_-]+$": {
       "anyOf": [
@@ -33,7 +36,7 @@
         },
         "$type": {
           "type": "string",
-          "enum": ["color", "dimension", "fontSize", "fontFamily", "fontWeight", "lineHeight", "duration", "cubicBezier", "shadow", "string", "keyword", "number"],
+          "enum": ["color", "dimension", "fontSize", "fontFamily", "fontWeight", "lineHeight", "duration", "cubicBezier", "shadow", "string", "keyword", "number", "mixin", "layout"],
           "description": "トークンの型"
         },
         "$description": {

@@ -164,6 +164,46 @@ function validateComponentFilesInDir(dir: string) {
           validateSlotsInBlock('modifiers', data.modifiers);
           validateSlotsInBlock('contexts', data.contexts);
           validateSlotsInBlock('states', data.states);
+
+          // Helper to check for hardcoded CSS values
+          const validateHardcodedValues = (node: any, pathStr: string) => {
+            if (typeof node !== 'object' || node === null) return;
+            for (const key in node) {
+              const fullPath = pathStr ? `${pathStr}.${key}` : key;
+              const child = node[key];
+              
+              if (typeof child === 'object' && child !== null) {
+                if ('$value' in child && typeof child.$value === 'string') {
+                  const val = child.$value;
+                  // Rule 1: No hex colors or color functions
+                  if (/(^|\s|:)(#[0-9a-fA-F]{3,8}|rgba?\(|hsla?\()/.test(val)) {
+                    console.error(`❌ [Design Rule Violation] ${relPath} at "${fullPath}": Hardcoded color "${val}" found. Use {color...} tokens instead.`);
+                    isValid = false;
+                    hasError = true;
+                  }
+                  // Rule 2: No raw units like px, em, rem
+                  if (/\b\d+(\.\d+)?(px|em|rem|vh|vw)\b/.test(val)) {
+                    console.error(`❌ [Design Rule Violation] ${relPath} at "${fullPath}": Hardcoded dimension "${val}" found. Use {spacing...} or {radius...} tokens instead.`);
+                    isValid = false;
+                    hasError = true;
+                  }
+                  // Rule 3: No CSS-specific layout functions
+                  if (/\b(repeat|minmax|calc)\(/.test(val)) {
+                    console.error(`❌ [Design Rule Violation] ${relPath} at "${fullPath}": Platform-specific CSS function "${val}" found. Abstract layout logic into semantic tokens or object structures.`);
+                    isValid = false;
+                    hasError = true;
+                  }
+                }
+                validateHardcodedValues(child, fullPath);
+              }
+            }
+          };
+
+          validateHardcodedValues(data.base, 'base');
+          validateHardcodedValues(data.variants, 'variants');
+          validateHardcodedValues(data.modifiers, 'modifiers');
+          validateHardcodedValues(data.contexts, 'contexts');
+          validateHardcodedValues(data.states, 'states');
         }
         
         if (isValid) {

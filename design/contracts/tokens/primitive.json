@@ -13,7 +13,9 @@
         "800": { "$value": "#92979a", "$type": "color" },
         "900": { "$value": "#83888b", "$type": "color" },
         "950": { "$value": "#7d8285", "$type": "color" },
-        "glass": { "$value": "rgba(255, 255, 255, 0.75)", "$type": "color" }
+        "glass": { "$value": "rgba(255, 255, 255, 0.75)", "$type": "color" },
+        "glass-border": { "$value": "rgba(255, 255, 255, 0.1)", "$type": "color" },
+        "glass-highlight": { "$value": "rgba(255, 255, 255, 0.2)", "$type": "color" }
       },
       "latte": {
         "50":  { "$value": "#fffcf9", "$type": "color" },

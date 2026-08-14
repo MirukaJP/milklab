@@ -24,7 +24,7 @@
       
       "background": { "$value": "var(--badge-bg-color)", "$type": "color" },
       "color": { "$value": "var(--badge-text-color)", "$type": "color" },
-      "border": { "$value": "1px solid var(--badge-border-color)", "$type": "color" },
+      "border": { "$value": "{spacing.base.px} solid var(--badge-border-color)", "$type": "color" },
       "borderRadius": { "$value": "{radius.pill}", "$type": "dimension" }
     },
     "label": {
@@ -32,7 +32,7 @@
     },
     "icon": {
       "display": { "$value": "flex" },
-      "fontSize": { "$value": "1.1em", "$type": "dimension" }
+      "fontSize": { "$value": "{spacing.em.base}", "$type": "dimension" }
     }
   },
   "variants": {

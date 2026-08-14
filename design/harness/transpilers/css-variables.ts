@@ -11,6 +11,18 @@ const primitive = JSON.parse(fs.readFileSync(path.join(CONTRACTS_DIR, 'tokens/pr
 const semanticLight = JSON.parse(fs.readFileSync(path.join(CONTRACTS_DIR, 'tokens/semantic-light.json'), 'utf8'));
 const semanticDark = JSON.parse(fs.readFileSync(path.join(CONTRACTS_DIR, 'tokens/semantic-dark.json'), 'utf8'));
 const semanticTypography = JSON.parse(fs.readFileSync(path.join(CONTRACTS_DIR, 'tokens/semantic-typography.json'), 'utf8'));
+let semanticMaterial = {};
+try {
+  semanticMaterial = JSON.parse(fs.readFileSync(path.join(CONTRACTS_DIR, 'tokens/semantic-material.json'), 'utf8'));
+} catch (e) {
+  // Ignore if not exists yet
+}
+let semanticLayout = {};
+try {
+  semanticLayout = JSON.parse(fs.readFileSync(path.join(CONTRACTS_DIR, 'tokens/semantic-layout.json'), 'utf8'));
+} catch (e) {
+  // Ignore if not exists yet
+}
 
 // コンポーネントの動的読み込み
 const componentsDir = path.join(CONTRACTS_DIR, 'components');
@@ -42,25 +54,29 @@ function flattenTokens(obj: any, prefix = ''): Record<string, string> {
   return result;
 }
 
-const flatPrimitive = flattenTokens(primitive);
+const flatPrimitive = { ...flattenTokens(primitive), ...flattenTokens(semanticLayout) };
 const flatSemanticLight = flattenTokens(semanticLight);
 const flatSemanticDark = flattenTokens(semanticDark);
 
-// Mixin の抽出 (semantic-typography 等の複合トークン)
+// Mixin の抽出 (semantic-typography, semantic-material 等の複合トークン)
 function flattenMixins(obj: any, prefix = ''): Record<string, any> {
   const result: Record<string, any> = {};
   for (const key in obj) {
     if (obj.hasOwnProperty(key)) {
       const val = obj[key];
       const newKey = prefix ? `${prefix}-${key}` : key;
-      if (val && typeof val === 'object' && ('fontSize' in val || 'fontWeight' in val || 'lineHeight' in val)) {
-        // processStyleMap に渡せるようにプロパティを {$value: ...} 形式に変換
+      
+      const isTypographyOld = val && typeof val === 'object' && ('fontSize' in val || 'fontWeight' in val || 'lineHeight' in val);
+      const isMixin = val && typeof val === 'object' && val.$type === 'mixin';
+      
+      if (isMixin || isTypographyOld) {
         const mixinStyleMap: any = {};
-        for (const prop in val) {
-          if (val[prop] && typeof val[prop] === 'object' && '$value' in val[prop]) {
-            mixinStyleMap[prop] = val[prop];
+        const content = isMixin ? val.$value : val;
+        for (const prop in content) {
+          if (content[prop] && typeof content[prop] === 'object' && '$value' in content[prop]) {
+            mixinStyleMap[prop] = content[prop];
           } else {
-            mixinStyleMap[prop] = { $value: val[prop] };
+            mixinStyleMap[prop] = { $value: content[prop] };
           }
         }
         result[newKey] = mixinStyleMap;
@@ -72,7 +88,7 @@ function flattenMixins(obj: any, prefix = ''): Record<string, any> {
   return result;
 }
 
-const mixins = flattenMixins(semanticTypography);
+const mixins = { ...flattenMixins(semanticTypography), ...flattenMixins(semanticMaterial) };
 
 // 2. エイリアスの解決
 function resolveAlias(value: any, dictionary: Record<string, any>): string {
@@ -155,17 +171,27 @@ function processStyleMap(styleMap: any) {
     targetMap = { ...mixinStyles, ...targetMap };
   }
 
+  function resolveTokenValue(token: any, cssProp: string) {
+    if (token.$type === 'layout' && typeof token.$value === 'object') {
+      const layoutObj = token.$value;
+      if (cssProp === 'grid-template-columns' && layoutObj.strategy === 'auto-fill') {
+        return `repeat(auto-fill, minmax(${resolveAliasForClass(layoutObj.minWidth)}, 1fr))`;
+      }
+    }
+    return resolveAliasForClass(token.$value);
+  }
+
   for (const [prop, val] of Object.entries(targetMap)) {
     const cssProp = toKebabCase(prop);
     if (val && typeof val === 'object') {
       if ('$value' in val) {
-        result.default[cssProp] = resolveAliasForClass((val as any).$value);
+        result.default[cssProp] = resolveTokenValue(val, cssProp);
       } else {
         // Responsive variants
         for (const [bp, bpVal] of Object.entries(val as any)) {
           if (!result[bp]) result[bp] = {};
           if (bpVal && typeof bpVal === 'object' && '$value' in bpVal) {
-            result[bp][cssProp] = resolveAliasForClass((bpVal as any).$value);
+            result[bp][cssProp] = resolveTokenValue(bpVal, cssProp);
           }
         }
       }

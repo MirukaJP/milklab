@@ -19,8 +19,8 @@
       "--input-text-color": { "$value": "{color.text.base}", "$type": "color" },
       
       "$mixin": "{typography.body-base}",
-      "background": { "$value": "var(--input-bg-color)", "$type": "color" },
-      "border": { "$value": "1px solid var(--input-border-color)", "$type": "color" },
+      "backgroundColor": { "$value": "var(--input-bg-color)", "$type": "color" },
+      "border": { "$value": "{spacing.base.px} solid var(--input-border-color)", "$type": "color" },
       "borderRadius": { "$value": "{radius.element}", "$type": "dimension" },
       "color": { "$value": "var(--input-text-color)", "$type": "color" },
       "padding": { "$value": "{spacing.base.2} {spacing.base.3}", "$type": "dimension" },
@@ -37,13 +37,13 @@
     ":focus-within": {
       "field": {
         "--input-border-color": { "$value": "{color.border.focus}", "$type": "color" },
-        "outline": { "$value": "1px solid {color.border.focus}" }
+        "outline": { "$value": "{spacing.base.px} solid {color.border.focus}" }
       }
     },
     "[data-invalid=\"true\"]": {
       "field": {
         "--input-border-color": { "$value": "{color.border.danger-muted}", "$type": "color" },
-        "outline": { "$value": "1px solid {color.border.danger-muted}" }
+        "outline": { "$value": "{spacing.base.px} solid {color.border.danger-muted}" }
       },
       "hint": {
         "color": { "$value": "{color.text.danger}", "$type": "color" }

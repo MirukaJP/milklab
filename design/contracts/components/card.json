@@ -11,9 +11,9 @@
       "--card-radius": { "$value": "{radius.container}", "$type": "dimension" },
       "--card-shadow": { "$value": "{elevation.level-1}", "$type": "shadow" },
       
-      "background": { "$value": "var(--card-bg-color)", "$type": "color" },
+      "backgroundColor": { "$value": "var(--card-bg-color)", "$type": "color" },
       "color": { "$value": "var(--card-text-color)", "$type": "color" },
-      "border": { "$value": "1px solid var(--card-border-color)", "$type": "color" },
+      "border": { "$value": "{spacing.base.px} solid var(--card-border-color)", "$type": "color" },
       "borderRadius": { "$value": "var(--card-radius)", "$type": "dimension" },
       "boxShadow": { "$value": "var(--card-shadow)", "$type": "shadow" }
     },
@@ -22,7 +22,7 @@
         "default": { "$value": "{spacing.base.8}", "$type": "dimension" },
         "mobile": { "$value": "{spacing.base.4}", "$type": "dimension" }
       },
-      "borderBottom": { "$value": "1px solid {color.border.muted}", "$type": "color" }
+      "borderBottom": { "$value": "{spacing.base.px} solid {color.border.muted}", "$type": "color" }
     },
     "title": {
       "$mixin": "{typography.display-sm}"
@@ -39,7 +39,7 @@
         "default": { "$value": "{spacing.base.8}", "$type": "dimension" },
         "mobile": { "$value": "{spacing.base.4}", "$type": "dimension" }
       },
-      "borderTop": { "$value": "1px solid {color.border.muted}", "$type": "color" }
+      "borderTop": { "$value": "{spacing.base.px} solid {color.border.muted}", "$type": "color" }
     }
   },
   "variants": {
@@ -52,8 +52,7 @@
     },
     "glass": {
       "container": {
-        "--card-bg-color": { "$value": "{color.bg.glass}", "$type": "color" },
-        "--card-border-color": { "$value": "rgba(255, 255, 255, 0.1)", "$type": "color" },
+        "$mixin": "{material.glass.milk}",
         "--card-shadow": { "$value": "{elevation.glass}", "$type": "shadow" }
       }
     }
@@ -66,10 +65,10 @@
         "--card-border-color": { "$value": "transparent", "$type": "color" }
       },
       "header": {
-        "borderBottom": { "$value": "1px solid rgba(255, 255, 255, 0.2)", "$type": "color" }
+        "borderBottom": { "$value": "{spacing.base.px} solid {color.base.milk.glass-highlight}", "$type": "color" }
       },
       "footer": {
-        "borderTop": { "$value": "1px solid rgba(255, 255, 255, 0.2)", "$type": "color" }
+        "borderTop": { "$value": "{spacing.base.px} solid {color.base.milk.glass-highlight}", "$type": "color" }
       }
     }
   },
