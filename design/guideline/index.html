@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Design Guidelines</title>
-  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="milklab.css">
   <link rel="stylesheet" href="main.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,7 +14,7 @@
   <div class="bg-layer"></div>
 
   <div class="sidebar">
-    <h2>Milklab Design System</h2>
+    <h2 id="sidebar-title">Design System</h2>
     <nav id="sidebar-nav">
       <!-- Rendered by JS -->
     </nav>
@@ -32,7 +32,7 @@
         <header class="card card--glass" style="margin-bottom: 2rem;">
           <div class="card__content stack stack--gap-lg">
             <div class="stack stack--horizontal stack--gap-lg" style="justify-content: space-between;">
-              <h1 style="margin:0;">Milklab Design Guidelines</h1>
+              <h1 id="brand-heading" style="margin:0;">Design Guidelines</h1>
               <div class="input" style="min-width: 150px;">
                 <label class="input__label" for="theme-select">Theme</label>
                 <select id="theme-select" class="input__field">
@@ -41,21 +41,9 @@
                 </select>
               </div>
             </div>
-            <p>このシステムは、単なる色や余白の集合ではありません。<br>温かく居心地の良いカフェ空間の美しさと、先進的でダイナミックな機能性を融合させるための基盤です。</p>
+            <p id="brand-desc">温かく居心地の良い空間の美しさと、先進的でダイナミックな機能性を融合させるための基盤です。</p>
           </div>
         </header>
-
-        <div class="demo-area card card--glass" style="background: linear-gradient(135deg, var(--color-bg-primary), var(--color-bg-accent)); color: white; padding: 3rem; text-align: center;">
-          <div class="card card--glass" style="max-width: 400px; margin: 0 auto; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); text-align: left;">
-            <div class="card__header" style="border-bottom-color: rgba(255,255,255,0.2);">
-              <div class="card__title" style="color: var(--color-text-inverse);">Milky Glass Theme</div>
-            </div>
-            <div class="card__content" style="color: rgba(255, 255, 255, 0.9);">
-              <p>Milk White or Espresso Black backgrounds with glassmorphism blur.</p>
-              <button class="btn btn-primary" style="margin-top:1rem; padding: 0.5rem 1rem; border-radius: var(--radius-element); background: var(--color-bg-primary); color: var(--color-text-inverse); border: none; font-weight: bold;">Primary Button</button>
-            </div>
-          </div>
-        </div>
       </section>
 
       <!-- Foundations -->
@@ -64,7 +52,7 @@
           <h2 id="foundations-heading" style="margin: 0; font-size: var(--font-size-3xl);">Foundations</h2>
         </div>
 
-        <!-- Color -->
+        <!-- Semantic Color -->
         <div id="foundations-color" class="stack stack--gap-lg">
           <div>
             <h3>Color (Semantic)</h3>
@@ -90,12 +78,10 @@
               <span class="badge badge--accent badge--soft"><span class="badge__label">Hybrid Space Scale</span></span>
             </div>
             <p style="color: var(--color-text-muted); margin-top: 1rem; line-height: 1.6;">
-              「静的4pxグリッド」と「錯視補正 (Micro)」の厳密性、文字に呼吸同調する「em比例 (Proportional)」、そして画面幅で開放感を変える「Fluidセクションスケール」を融合した全領域対応の間取り戦略です。
+              「静的4pxグリッド」と「錯視補正 (Micro)」、文字に呼吸同調する「em比例 (Proportional)」、そして画面幅で開放感を変える「Fluidセクションスケール」を融合した全領域対応の間取り戦略です。
             </p>
           </div>
-          <div class="stack stack--gap-xl" id="spacing-groups">
-            <!-- Rendered by JS -->
-          </div>
+          <div class="stack stack--gap-xl" id="spacing-groups"></div>
         </div>
 
         <!-- Shape -->
@@ -125,86 +111,15 @@
         </div>
       </section>
 
-      <!-- Components -->
+      <!-- Components (Dynamic Catalog) -->
       <section id="components" class="stack stack--gap-xl" style="margin-top: 4rem;">
         <div class="stack stack--gap-sm" style="border-bottom: 1px solid var(--color-border-base); padding-bottom: 0.5rem;">
           <h2 id="components-heading" style="margin: 0; font-size: var(--font-size-3xl);">Components</h2>
         </div>
+        <p style="color: var(--color-text-muted);">契約（Contracts JSON）から自動検出・動的生成されたコンポーネントカタログです。</p>
 
-        <div id="components-card" class="stack stack--gap-lg">
-          <div>
-            <h3>Card</h3>
-            <p style="color: var(--color-text-muted);">どのような背景色のコンポーネントでも、触れた瞬間に同じ質感の優雅な光・影のベールに満たされます。</p>
-          </div>
-          
-          <div class="grid grid--gap-lg grid--cols-wide">
-            
-            <div class="card" data-interactive="true">
-              <div class="card__header">
-                <div class="card__title">Default Card (Interactive)</div>
-              </div>
-              <div class="card__content">
-                Header, Content, Footerを全て含み、さらに data-interactive="true" 属性を持つため、ホバー時に浮き上がります。標準状態がFilledです。
-              </div>
-              <div class="card__footer" style="color: var(--color-text-muted); font-size: var(--font-size-xs);">
-                Action
-              </div>
-            </div>
-
-            <div class="card">
-              <div class="card__content stack stack--gap-sm">
-                <div class="card__title">Content Only</div>
-                <div style="color: var(--color-text-muted);">
-                  Contentスロットのみで構成されたシンプルなカードです。
-                </div>
-              </div>
-            </div>
-
-            <div class="card card--outline">
-              <div class="card__header">
-                <div class="card__title">Outline Variant</div>
-              </div>
-              <div class="card__content">
-                枠線のみで構成されたカード。背景と同化させたい場合に適しています。
-              </div>
-            </div>
-
-            <div class="card _primary" data-interactive="true">
-              <div class="card__header">
-                <div class="card__title" style="color: inherit;">Primary Modifier</div>
-              </div>
-              <div class="card__content" style="color: rgba(255, 255, 255, 0.9);">
-                _primary モディファイアを使用して Component Token を上書きしたカードです。
-              </div>
-            </div>
-
-          </div>
-        </div>
-
-
-        <div id="components-badge" class="stack stack--gap-lg" style="margin-top: 2rem;">
-          <div>
-            <h3>Badge</h3>
-            <p style="color: var(--color-text-muted);">ステータスやタグ情報を視覚的に伝達する小さなコンポーネントです。</p>
-          </div>
-          <div class="card card--outline">
-            <div class="card__content stack stack--gap-lg" id="badge-showcase">
-              <!-- Rendered by JS -->
-            </div>
-          </div>
-        </div>
-
-        <div id="components-input" class="stack stack--gap-lg" style="margin-top: 2rem;">
-          <div>
-            <h3>Input</h3>
-            <p style="color: var(--color-text-muted);">ユーザーからの入力を受け付けるフォーム部品です。</p>
-          </div>
-          <div class="card card--outline">
-            <div class="card__content grid grid--cols-wide grid--gap-xl" id="input-showcase">
-              <!-- Rendered by JS -->
-            </div>
-          </div>
-        </div>
+        <!-- Components dynamically rendered by app.js -->
+        <div id="components-list" class="stack stack--gap-2xl"></div>
       </section>
 
       <!-- Primitives -->

@@ -32,6 +32,7 @@ try {
 }
 
 const forbiddenKeys = rules.namingRules?.forbiddenKeys || [];
+const forbiddenStyles = rules.forbiddenStyles || [];
 const gridBasePx = rules.spacingRules?.gridBasePx || 4;
 const allowedMicroOffsets = rules.spacingRules?.allowedMicroOffsets || [];
 
@@ -143,6 +144,11 @@ function validateComponentFilesInDir(dir: string) {
             for (const key in block) {
               if (blockName === 'variants' || blockName === 'modifiers' || blockName === 'contexts' || blockName === 'states') {
                 for (const innerKey in block[key]) {
+                  if (blockName === 'states' && /[:\[\]]/.test(key)) {
+                    console.error(`❌ [Cross-Platform Violation] ${relPath} at "${blockName}.${key}": State key "${key}" contains DOM-specific selectors (:, [, ]). Use semantic state names (e.g. "focus", "disabled").`);
+                    isValid = false;
+                    hasError = true;
+                  }
                   if (!validSlots.includes(innerKey)) {
                     console.error(`❌ [Component Schema Violation] ${relPath} at "${blockName}.${key}.${innerKey}": Invalid slot name "${innerKey}". Must be one of declared slots: [${validSlots.join(', ')}].`);
                     isValid = false;
@@ -173,8 +179,21 @@ function validateComponentFilesInDir(dir: string) {
               const child = node[key];
               
               if (typeof child === 'object' && child !== null) {
+                // Check if key is a forbidden CSS style
+                if (forbiddenStyles.includes(key)) {
+                  console.error(`❌ [Cross-Platform Violation] ${relPath} at "${fullPath}": Property "${key}" is a Web/CSS specific style. Use abstract semantic structures instead.`);
+                  isValid = false;
+                  hasError = true;
+                }
+
                 if ('$value' in child && typeof child.$value === 'string') {
                   const val = child.$value;
+                  // Rule 0: No space-separated shorthand values
+                  if (child.$type !== 'fontFamily' && child.$type !== 'string' && val.includes(' ')) {
+                    console.error(`❌ [Cross-Platform Violation] ${relPath} at "${fullPath}": Value "${val}" contains space-separated shorthands. Deconstruct into object properties or semantic tokens.`);
+                    isValid = false;
+                    hasError = true;
+                  }
                   // Rule 1: No hex colors or color functions
                   if (/(^|\s|:)(#[0-9a-fA-F]{3,8}|rgba?\(|hsla?\()/.test(val)) {
                     console.error(`❌ [Design Rule Violation] ${relPath} at "${fullPath}": Hardcoded color "${val}" found. Use {color...} tokens instead.`);

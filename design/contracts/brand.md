@@ -1,3 +1,9 @@
+---
+name: milklab
+title: Milky Glass
+version: 1.0.0
+---
+
 # Brand Concept (Milky Glass)
 
 このドキュメントは、本プロジェクト（ブランド）固有のデザインコンセプトや意図を自然言語で定義するものです。

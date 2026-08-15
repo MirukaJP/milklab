@@ -2,11 +2,10 @@
   "name": "Input",
   "description": "テキスト入力やセレクトボックスなどのフォーム要素",
   "slots": ["container", "label", "field", "hint"],
-  "allowedStates": ["[data-invalid=\"true\"]", ":focus-within", "[disabled]"],
+  "allowedStates": ["invalid", "focus", "disabled"],
   "base": {
     "container": {
-      "display": { "$value": "flex" },
-      "flexDirection": { "$value": "column" },
+      "layout": { "$value": { "direction": "vertical" }, "$type": "layout" },
       "gap": { "$value": "{spacing.base.1}", "$type": "dimension" }
     },
     "label": {
@@ -20,12 +19,12 @@
       
       "$mixin": "{typography.body-base}",
       "backgroundColor": { "$value": "var(--input-bg-color)", "$type": "color" },
-      "border": { "$value": "{spacing.base.px} solid var(--input-border-color)", "$type": "color" },
+      "border": { "$value": { "width": "{spacing.base.px}", "style": "solid", "color": "var(--input-border-color)" }, "$type": "border" },
       "borderRadius": { "$value": "{radius.element}", "$type": "dimension" },
       "color": { "$value": "var(--input-text-color)", "$type": "color" },
-      "padding": { "$value": "{spacing.base.2} {spacing.base.3}", "$type": "dimension" },
+      "padding": { "$value": { "paddingY": "{spacing.base.2}", "paddingX": "{spacing.base.3}" }, "$type": "dimension" },
       "outline": { "$value": "none" },
-      "transition": { "$value": "border-color 0.2s" }
+      "transition": { "$value": "border-color 0.2s", "$type": "string" }
     },
     "hint": {
       "$mixin": "{typography.caption-sm}",
@@ -34,22 +33,22 @@
     }
   },
   "states": {
-    ":focus-within": {
+    "focus": {
       "field": {
         "--input-border-color": { "$value": "{color.border.focus}", "$type": "color" },
-        "outline": { "$value": "{spacing.base.px} solid {color.border.focus}" }
+        "outline": { "$value": { "width": "{spacing.base.px}", "style": "solid", "color": "{color.border.focus}" }, "$type": "border" }
       }
     },
-    "[data-invalid=\"true\"]": {
+    "invalid": {
       "field": {
         "--input-border-color": { "$value": "{color.border.danger-muted}", "$type": "color" },
-        "outline": { "$value": "{spacing.base.px} solid {color.border.danger-muted}" }
+        "outline": { "$value": { "width": "{spacing.base.px}", "style": "solid", "color": "{color.border.danger-muted}" }, "$type": "border" }
       },
       "hint": {
         "color": { "$value": "{color.text.danger}", "$type": "color" }
       }
     },
-    "[disabled]": {
+    "disabled": {
       "container": {
         "opacity": { "$value": "0.5" },
         "pointerEvents": { "$value": "none" }

@@ -48,9 +48,12 @@
     },
     "states": {
       "type": "object",
-      "additionalProperties": {
-        "$ref": "#/definitions/slotMap"
+      "patternProperties": {
+        "^[a-zA-Z0-9_-]+$": {
+          "$ref": "#/definitions/slotMap"
+        }
       },
+      "additionalProperties": false,
       "description": "状態（hover, active等）や属性セレクタ（[data-interactive=\"true\"]:hover等）によるスタイル"
     }
   },
@@ -69,7 +72,7 @@
           {
             "type": "object",
             "properties": {
-              "$value": { "type": ["string", "number"] },
+              "$value": { "type": ["string", "number", "object"] },
               "$type": { "type": "string" },
               "$description": { "type": "string" }
             },
@@ -81,7 +84,7 @@
             "additionalProperties": {
               "type": "object",
               "properties": {
-                "$value": { "type": ["string", "number"] },
+                "$value": { "type": ["string", "number", "object"] },
                 "$type": { "type": "string" }
               },
               "required": ["$value"]

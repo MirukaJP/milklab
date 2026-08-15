@@ -4,7 +4,40 @@ import * as path from 'path';
 console.log('⚙️ Starting CSS Variables Transpilation (Multi-Mode with Advanced Component Schema)...');
 
 const CONTRACTS_DIR = path.resolve(__dirname, '../../contracts');
-const OUTPUT_FILE = path.resolve(__dirname, '../../guideline/tokens.css');
+const GUIDELINE_DIR = path.resolve(__dirname, '../../guideline');
+
+// 0. brand.md からブランドメタデータをパース
+function parseBrandMetadata(brandPath: string): { name: string; title: string; version: string } {
+  const defaultMeta = { name: 'milklab', title: 'Milky Glass', version: '1.0.0' };
+  try {
+    if (!fs.existsSync(brandPath)) return defaultMeta;
+    const content = fs.readFileSync(brandPath, 'utf8');
+    const match = content.match(/^---\r?\n([\s\S]*?)\r?\n---/);
+    if (!match) return defaultMeta;
+    const meta: any = {};
+    match[1].split(/\r?\n/).forEach(line => {
+      const parts = line.split(':');
+      if (parts.length >= 2) {
+        const key = parts[0].trim();
+        const val = parts.slice(1).join(':').trim();
+        meta[key] = val;
+      }
+    });
+    return {
+      name: meta.name || defaultMeta.name,
+      title: meta.title || defaultMeta.title,
+      version: meta.version || defaultMeta.version
+    };
+  } catch (e) {
+    return defaultMeta;
+  }
+}
+
+const brandMeta = parseBrandMetadata(path.join(CONTRACTS_DIR, 'brand.md'));
+const brandSlug = brandMeta.name.toLowerCase().replace(/[^a-z0-9_-]/g, '-');
+const OUTPUT_CSS_FILE = path.join(GUIDELINE_DIR, `${brandSlug}.css`);
+const CATALOG_JSON_FILE = path.join(GUIDELINE_DIR, 'catalog.json');
+const INDEX_HTML_FILE = path.join(GUIDELINE_DIR, 'index.html');
 
 // JSONの読み込み
 const primitive = JSON.parse(fs.readFileSync(path.join(CONTRACTS_DIR, 'tokens/primitive.json'), 'utf8'));
@@ -171,27 +204,80 @@ function processStyleMap(styleMap: any) {
     targetMap = { ...mixinStyles, ...targetMap };
   }
 
-  function resolveTokenValue(token: any, cssProp: string) {
+  function resolveTokenProperties(token: any, cssProp: string): Record<string, string> {
+    const props: Record<string, string> = {};
     if (token.$type === 'layout' && typeof token.$value === 'object') {
       const layoutObj = token.$value;
-      if (cssProp === 'grid-template-columns' && layoutObj.strategy === 'auto-fill') {
-        return `repeat(auto-fill, minmax(${resolveAliasForClass(layoutObj.minWidth)}, 1fr))`;
+      // Grid auto-fill strategy
+      if (layoutObj.strategy === 'auto-fill' && layoutObj.minWidth) {
+        props['grid-template-columns'] = `repeat(auto-fill, minmax(${resolveAliasForClass(layoutObj.minWidth)}, 1fr))`;
+        if (!props['display']) props['display'] = 'grid';
+      }
+      // Stack / Flex layout
+      if (layoutObj.direction === 'horizontal') {
+        props['display'] = 'flex';
+        props['flex-direction'] = 'row';
+      } else if (layoutObj.direction === 'vertical') {
+        props['display'] = 'flex';
+        props['flex-direction'] = 'column';
+      }
+      if (layoutObj.wrap) {
+        props['flex-wrap'] = 'wrap';
+      }
+      if (layoutObj.alignment) {
+        props['align-items'] = layoutObj.alignment;
+      }
+      if (layoutObj.justify) {
+        props['justify-content'] = layoutObj.justify;
+      }
+      if (layoutObj.inline && props['display']) {
+        props['display'] = props['display'] === 'grid' ? 'inline-grid' : 'inline-flex';
+      }
+      return props;
+    }
+
+    if (typeof token.$value === 'object' && token.$value !== null) {
+      if (cssProp === 'padding' || cssProp === 'margin') {
+        const obj = token.$value;
+        if (obj.paddingY || obj.marginY) {
+          const val = resolveAliasForClass(obj.paddingY || obj.marginY);
+          props[`${cssProp}-top`] = val;
+          props[`${cssProp}-bottom`] = val;
+        }
+        if (obj.paddingX || obj.marginX) {
+          const val = resolveAliasForClass(obj.paddingX || obj.marginX);
+          props[`${cssProp}-left`] = val;
+          props[`${cssProp}-right`] = val;
+        }
+        for (const dir of ['top', 'bottom', 'left', 'right']) {
+          if (obj[dir]) props[`${cssProp}-${dir}`] = resolveAliasForClass(obj[dir]);
+        }
+        return props;
+      }
+      if (cssProp === 'border') {
+         const obj = token.$value;
+         if (obj.width && obj.style && obj.color) {
+            props['border'] = `${resolveAliasForClass(obj.width)} ${obj.style} ${resolveAliasForClass(obj.color)}`;
+         }
+         return props;
       }
     }
-    return resolveAliasForClass(token.$value);
+
+    props[cssProp] = resolveAliasForClass(token.$value);
+    return props;
   }
 
   for (const [prop, val] of Object.entries(targetMap)) {
     const cssProp = toKebabCase(prop);
     if (val && typeof val === 'object') {
       if ('$value' in val) {
-        result.default[cssProp] = resolveTokenValue(val, cssProp);
+        Object.assign(result.default, resolveTokenProperties(val, cssProp));
       } else {
         // Responsive variants
         for (const [bp, bpVal] of Object.entries(val as any)) {
           if (!result[bp]) result[bp] = {};
           if (bpVal && typeof bpVal === 'object' && '$value' in bpVal) {
-            result[bp][cssProp] = resolveTokenValue(bpVal, cssProp);
+            Object.assign(result[bp], resolveTokenProperties(bpVal, cssProp));
           }
         }
       }
@@ -293,7 +379,11 @@ for (const [name, data] of Object.entries(components)) {
     componentClassesCss += `/* ${data.name || name} States */\n`;
     for (const [state, slotMap] of Object.entries(data.states)) {
       if (data.allowedStates.includes(state)) {
-        const pseudo = state.startsWith(':') || state.startsWith('[') ? state : `:${state}`;
+        let pseudo = `:${state}`;
+        if (state === 'focus') pseudo = ':focus-within';
+        else if (state === 'disabled') pseudo = '[disabled]';
+        else if (state === 'invalid') pseudo = '[data-invalid="true"]';
+        
         componentClassesCss += processSlotMap(slotMap, `.${componentName}`, pseudo);
       }
     }
@@ -384,6 +474,40 @@ function generateUtilityClasses(primitiveDict: Record<string, string>, semanticD
 
 finalCss += generateUtilityClasses(flatPrimitive, resolvedSemanticLight);
 
-// 5. 出力
-fs.writeFileSync(OUTPUT_FILE, finalCss, 'utf8');
-console.log(`✅ CSS Variables generated at: ${OUTPUT_FILE}`);
+// 5. CSS出力
+fs.writeFileSync(OUTPUT_CSS_FILE, finalCss, 'utf8');
+console.log(`✅ CSS generated at: ${OUTPUT_CSS_FILE}`);
+
+// 古い tokens.css が残っていれば削除
+const oldTokensCss = path.join(GUIDELINE_DIR, 'tokens.css');
+if (oldTokensCss !== OUTPUT_CSS_FILE && fs.existsSync(oldTokensCss)) {
+  fs.unlinkSync(oldTokensCss);
+}
+
+// 6. カタログデータ (catalog.json) の自動生成
+const catalogData = {
+  brand: brandMeta,
+  tokens: {
+    primitive,
+    semanticLight,
+    semanticDark,
+    semanticTypography,
+    semanticMaterial,
+    semanticLayout
+  },
+  components
+};
+fs.writeFileSync(CATALOG_JSON_FILE, JSON.stringify(catalogData, null, 2), 'utf8');
+console.log(`✅ Catalog JSON generated at: ${CATALOG_JSON_FILE}`);
+
+// 7. index.html のスタイルシート読み込みリンクを自動同期
+try {
+  if (fs.existsSync(INDEX_HTML_FILE)) {
+    let html = fs.readFileSync(INDEX_HTML_FILE, 'utf8');
+    html = html.replace(/<link\s+rel="stylesheet"\s+href="[^"]+\.css">/i, `<link rel="stylesheet" href="${brandSlug}.css">`);
+    fs.writeFileSync(INDEX_HTML_FILE, html, 'utf8');
+    console.log(`✅ Updated index.html stylesheet link to: ${brandSlug}.css`);
+  }
+} catch (e) {
+  console.warn('⚠️ Could not update index.html link:', e);
+}

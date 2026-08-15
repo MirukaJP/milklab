@@ -31,8 +31,42 @@
       "type": "object",
       "properties": {
         "$value": {
-          "type": ["string", "number", "object"],
-          "description": "トークンの絶対値、またはエイリアス参照({path.to.token})"
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "strategy": { "type": "string" },
+                "minWidth": { "type": "string" },
+                "direction": { "type": "string" },
+                "alignment": { "type": "string" },
+                "justify": { "type": "string" },
+                "wrap": { "type": "boolean" },
+                "inline": { "type": "boolean" },
+                "paddingY": { "type": "string" },
+                "paddingX": { "type": "string" },
+                "paddingTop": { "type": "string" },
+                "paddingBottom": { "type": "string" },
+                "paddingLeft": { "type": "string" },
+                "paddingRight": { "type": "string" },
+                "marginY": { "type": "string" },
+                "marginX": { "type": "string" },
+                "marginTop": { "type": "string" },
+                "marginBottom": { "type": "string" },
+                "marginLeft": { "type": "string" },
+                "marginRight": { "type": "string" },
+                "width": { "type": "string" },
+                "style": { "type": "string" },
+                "color": { "type": "string" }
+              }
+            }
+          ],
+          "description": "トークンの絶対値、またはエイリアス参照({path.to.token})、もしくは構造体（layout等）"
         },
         "$type": {
           "type": "string",

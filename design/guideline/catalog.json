@@ -1,0 +1,2553 @@
+{
+  "brand": {
+    "name": "milklab",
+    "title": "Milky Glass",
+    "version": "1.0.0"
+  },
+  "tokens": {
+    "primitive": {
+      "color": {
+        "base": {
+          "milk": {
+            "50": {
+              "$value": "#ffffff",
+              "$type": "color"
+            },
+            "100": {
+              "$value": "#fbfbfc",
+              "$type": "color"
+            },
+            "200": {
+              "$value": "#f4f5f6",
+              "$type": "color"
+            },
+            "300": {
+              "$value": "#eceeed",
+              "$type": "color"
+            },
+            "400": {
+              "$value": "#e1e3e4",
+              "$type": "color"
+            },
+            "500": {
+              "$value": "#d3d5d7",
+              "$type": "color"
+            },
+            "600": {
+              "$value": "#c1c4c6",
+              "$type": "color"
+            },
+            "700": {
+              "$value": "#aab0b3",
+              "$type": "color"
+            },
+            "800": {
+              "$value": "#92979a",
+              "$type": "color"
+            },
+            "900": {
+              "$value": "#83888b",
+              "$type": "color"
+            },
+            "950": {
+              "$value": "#7d8285",
+              "$type": "color"
+            },
+            "glass": {
+              "$value": "rgba(255, 255, 255, 0.75)",
+              "$type": "color"
+            },
+            "glass-border": {
+              "$value": "rgba(255, 255, 255, 0.1)",
+              "$type": "color"
+            },
+            "glass-highlight": {
+              "$value": "rgba(255, 255, 255, 0.2)",
+              "$type": "color"
+            }
+          },
+          "latte": {
+            "50": {
+              "$value": "#fffcf9",
+              "$type": "color"
+            },
+            "100": {
+              "$value": "#fcf8f3",
+              "$type": "color"
+            },
+            "200": {
+              "$value": "#f9f3ea",
+              "$type": "color"
+            },
+            "300": {
+              "$value": "#f4ede4",
+              "$type": "color"
+            },
+            "400": {
+              "$value": "#e2d5c8",
+              "$type": "color"
+            },
+            "500": {
+              "$value": "#beab98",
+              "$type": "color"
+            },
+            "600": {
+              "$value": "#998471",
+              "$type": "color"
+            },
+            "glass": {
+              "$value": "rgba(252, 248, 243, 0.75)",
+              "$type": "color"
+            }
+          },
+          "espresso": {
+            "700": {
+              "$value": "#735f4c",
+              "$type": "color"
+            },
+            "800": {
+              "$value": "#4d3c2e",
+              "$type": "color"
+            },
+            "900": {
+              "$value": "#2b2017",
+              "$type": "color"
+            },
+            "950": {
+              "$value": "#140e0b",
+              "$type": "color"
+            },
+            "glass": {
+              "$value": "rgba(29, 22, 17, 0.75)",
+              "$type": "color"
+            }
+          },
+          "sky": {
+            "50": {
+              "$value": "#f2f7fc",
+              "$type": "color"
+            },
+            "100": {
+              "$value": "#e1eef8",
+              "$type": "color"
+            },
+            "200": {
+              "$value": "#cae0f3",
+              "$type": "color"
+            },
+            "300": {
+              "$value": "#a4caea",
+              "$type": "color"
+            },
+            "400": {
+              "$value": "#76aede",
+              "$type": "color"
+            },
+            "500": {
+              "$value": "#5290d2",
+              "$type": "color"
+            },
+            "600": {
+              "$value": "#3b74bc",
+              "$type": "color"
+            },
+            "700": {
+              "$value": "#315d9a",
+              "$type": "color"
+            },
+            "800": {
+              "$value": "#2a4e7e",
+              "$type": "color"
+            },
+            "900": {
+              "$value": "#254269",
+              "$type": "color"
+            },
+            "950": {
+              "$value": "#192a46",
+              "$type": "color"
+            }
+          },
+          "patisserie": {
+            "50": {
+              "$value": "#fff9f2",
+              "$type": "color"
+            },
+            "100": {
+              "$value": "#ffeedb",
+              "$type": "color"
+            },
+            "200": {
+              "$value": "#ffdcaf",
+              "$type": "color"
+            },
+            "300": {
+              "$value": "#ffc57a",
+              "$type": "color"
+            },
+            "400": {
+              "$value": "#ffa542",
+              "$type": "color"
+            },
+            "500": {
+              "$value": "#f58814",
+              "$type": "color"
+            },
+            "600": {
+              "$value": "#d9660c",
+              "$type": "color"
+            },
+            "700": {
+              "$value": "#b4470f",
+              "$type": "color"
+            },
+            "800": {
+              "$value": "#903612",
+              "$type": "color"
+            },
+            "900": {
+              "$value": "#742e13",
+              "$type": "color"
+            },
+            "950": {
+              "$value": "#411506",
+              "$type": "color"
+            }
+          },
+          "berry": {
+            "50": {
+              "$value": "#fdf3f5",
+              "$type": "color"
+            },
+            "100": {
+              "$value": "#fae4e9",
+              "$type": "color"
+            },
+            "200": {
+              "$value": "#f6cdd7",
+              "$type": "color"
+            },
+            "300": {
+              "$value": "#f0a8b9",
+              "$type": "color"
+            },
+            "400": {
+              "$value": "#e77792",
+              "$type": "color"
+            },
+            "500": {
+              "$value": "#d8476a",
+              "$type": "color"
+            },
+            "600": {
+              "$value": "#c12a52",
+              "$type": "color"
+            },
+            "700": {
+              "$value": "#a21e42",
+              "$type": "color"
+            },
+            "800": {
+              "$value": "#871b3a",
+              "$type": "color"
+            },
+            "900": {
+              "$value": "#731934",
+              "$type": "color"
+            },
+            "950": {
+              "$value": "#410a1b",
+              "$type": "color"
+            }
+          },
+          "herb": {
+            "50": {
+              "$value": "#f2f9f6",
+              "$type": "color"
+            },
+            "100": {
+              "$value": "#e0f3ea",
+              "$type": "color"
+            },
+            "200": {
+              "$value": "#c3e7d6",
+              "$type": "color"
+            },
+            "300": {
+              "$value": "#98d4bc",
+              "$type": "color"
+            },
+            "400": {
+              "$value": "#67bc9e",
+              "$type": "color"
+            },
+            "500": {
+              "$value": "#42a182",
+              "$type": "color"
+            },
+            "600": {
+              "$value": "#308267",
+              "$type": "color"
+            },
+            "700": {
+              "$value": "#286954",
+              "$type": "color"
+            },
+            "800": {
+              "$value": "#235445",
+              "$type": "color"
+            },
+            "900": {
+              "$value": "#1e463a",
+              "$type": "color"
+            },
+            "950": {
+              "$value": "#0f2821",
+              "$type": "color"
+            }
+          },
+          "lavender": {
+            "50": {
+              "$value": "#f7f5fb",
+              "$type": "color"
+            },
+            "100": {
+              "$value": "#eee8f6",
+              "$type": "color"
+            },
+            "200": {
+              "$value": "#ded2ed",
+              "$type": "color"
+            },
+            "300": {
+              "$value": "#c7b3e0",
+              "$type": "color"
+            },
+            "400": {
+              "$value": "#ad8ecf",
+              "$type": "color"
+            },
+            "500": {
+              "$value": "#926bba",
+              "$type": "color"
+            },
+            "600": {
+              "$value": "#7c51a5",
+              "$type": "color"
+            },
+            "700": {
+              "$value": "#664089",
+              "$type": "color"
+            },
+            "800": {
+              "$value": "#553770",
+              "$type": "color"
+            },
+            "900": {
+              "$value": "#462e5b",
+              "$type": "color"
+            },
+            "950": {
+              "$value": "#2c1a3e",
+              "$type": "color"
+            }
+          },
+          "white": {
+            "$value": "#ffffff",
+            "$type": "color"
+          },
+          "black": {
+            "$value": "#000000",
+            "$type": "color"
+          }
+        }
+      },
+      "borderRadius": {
+        "base": {
+          "0": {
+            "$value": "0px",
+            "$type": "dimension",
+            "$description": "直角・シャープな要素・インジケーター用"
+          },
+          "xs": {
+            "$value": "2px",
+            "$type": "dimension",
+            "$description": "極小の丸み・チェックボックス等"
+          },
+          "sm": {
+            "$value": "4px",
+            "$type": "dimension",
+            "$description": "タグ、極小ボタン用"
+          },
+          "md": {
+            "$value": "8px",
+            "$type": "dimension",
+            "$description": "標準的なボタン、入力フォーム等の中核要素"
+          },
+          "lg": {
+            "$value": "12px",
+            "$type": "dimension",
+            "$description": "カード、ダイアログ等"
+          },
+          "xl": {
+            "$value": "24px",
+            "$type": "dimension",
+            "$description": "モーダル、大きな画像パネル等"
+          },
+          "full": {
+            "$value": "9999px",
+            "$type": "dimension",
+            "$description": "完全な円形・カプセル型バッジ用"
+          }
+        }
+      },
+      "shadow": {
+        "base": {
+          "sm": {
+            "$value": {
+              "offsetX": "0px",
+              "offsetY": "2px",
+              "blur": "4px",
+              "spread": "0px",
+              "color": "rgba(0, 0, 0, 0.05)"
+            },
+            "$type": "shadow",
+            "$description": "カードなどの静的で薄い影"
+          },
+          "md": {
+            "$value": {
+              "offsetX": "0px",
+              "offsetY": "4px",
+              "blur": "8px",
+              "spread": "-1px",
+              "color": "rgba(0, 0, 0, 0.1)"
+            },
+            "$type": "shadow",
+            "$description": "ドロップダウンなどの少し浮いた影"
+          },
+          "lg": {
+            "$value": {
+              "offsetX": "0px",
+              "offsetY": "12px",
+              "blur": "24px",
+              "spread": "-4px",
+              "color": "rgba(0, 0, 0, 0.12)"
+            },
+            "$type": "shadow",
+            "$description": "強い浮遊感"
+          },
+          "xl": {
+            "$value": {
+              "offsetX": "0px",
+              "offsetY": "24px",
+              "blur": "48px",
+              "spread": "-8px",
+              "color": "rgba(0, 0, 0, 0.15)"
+            },
+            "$type": "shadow",
+            "$description": "モーダル等の最前面の影"
+          }
+        }
+      },
+      "blur": {
+        "base": {
+          "sm": {
+            "$value": "4px",
+            "$type": "dimension",
+            "$description": "すりガラス(弱)"
+          },
+          "md": {
+            "$value": "8px",
+            "$type": "dimension",
+            "$description": "すりガラス(中)"
+          },
+          "lg": {
+            "$value": "16px",
+            "$type": "dimension",
+            "$description": "すりガラス(強)"
+          },
+          "xl": {
+            "$value": "24px",
+            "$type": "dimension",
+            "$description": "すりガラス(極強)"
+          }
+        }
+      },
+      "zIndex": {
+        "base": {
+          "base": {
+            "$value": 0,
+            "$type": "number",
+            "$description": "標準のレイヤー"
+          },
+          "content": {
+            "$value": 10,
+            "$type": "number",
+            "$description": "コンテンツレイヤー（内部浮き要素等）"
+          },
+          "navigation": {
+            "$value": 50,
+            "$type": "number",
+            "$description": "ヘッダーやナビゲーションバー"
+          },
+          "overlay": {
+            "$value": 100,
+            "$type": "number",
+            "$description": "ドロップダウン、ポップオーバー等のオーバーレイ"
+          },
+          "modal": {
+            "$value": 1000,
+            "$type": "number",
+            "$description": "画面を覆うモーダル"
+          },
+          "toast": {
+            "$value": 9999,
+            "$type": "number",
+            "$description": "最前面の通知（トースト）"
+          }
+        }
+      },
+      "spacing": {
+        "base": {
+          "0": {
+            "$value": "0",
+            "$type": "dimension",
+            "$description": "0px: ゼロ余白"
+          },
+          "1": {
+            "$value": "0.25rem",
+            "$type": "dimension",
+            "$description": "4px: グリッドの起点"
+          },
+          "2": {
+            "$value": "0.5rem",
+            "$type": "dimension",
+            "$description": "8px: 基準ミニマージン・ギャップ"
+          },
+          "3": {
+            "$value": "0.75rem",
+            "$type": "dimension",
+            "$description": "12px: リッチな内部パディング"
+          },
+          "4": {
+            "$value": "1rem",
+            "$type": "dimension",
+            "$description": "16px: 王道コンポーネント余白"
+          },
+          "5": {
+            "$value": "1.25rem",
+            "$type": "dimension",
+            "$description": "20px: 豊かな余白"
+          },
+          "6": {
+            "$value": "1.5rem",
+            "$type": "dimension",
+            "$description": "24px: 大きなコンポーネント区切り"
+          },
+          "8": {
+            "$value": "2rem",
+            "$type": "dimension",
+            "$description": "32px: モジュールやセクションの区切り"
+          },
+          "10": {
+            "$value": "2.5rem",
+            "$type": "dimension",
+            "$description": "40px: 重大ブロックの境界"
+          },
+          "12": {
+            "$value": "3rem",
+            "$type": "dimension",
+            "$description": "48px: スキマ感溢れる開放マージン"
+          },
+          "16": {
+            "$value": "4rem",
+            "$type": "dimension",
+            "$description": "64px: ラージセクション区切り"
+          },
+          "20": {
+            "$value": "5rem",
+            "$type": "dimension",
+            "$description": "80px: トップレベル余白"
+          },
+          "24": {
+            "$value": "6rem",
+            "$type": "dimension",
+            "$description": "96px: ヒーロー前後エリア用"
+          },
+          "32": {
+            "$value": "8rem",
+            "$type": "dimension",
+            "$description": "128px: 広大ヴィジョン余白"
+          },
+          "px": {
+            "$value": "0.0625rem",
+            "$type": "dimension",
+            "$description": "1px: 錯視・ストローク・極小オフセット補正用"
+          },
+          "2px": {
+            "$value": "0.125rem",
+            "$type": "dimension",
+            "$description": "2px: 錯視・アイコン隣の微粒子補正用"
+          },
+          "3px": {
+            "$value": "0.1875rem",
+            "$type": "dimension",
+            "$description": "3px: 錯視・中央軸・ミニバッジ調整用"
+          }
+        },
+        "em": {
+          "2xs": {
+            "$value": "0.25em",
+            "$type": "dimension",
+            "$description": "フォント同期: アイコンとテキスト間の締まった気高いギャップ"
+          },
+          "xs": {
+            "$value": "0.5em",
+            "$type": "dimension",
+            "$description": "フォント同期: 半文字分の心地の良いリズム・軽やかなインライン分離"
+          },
+          "sm": {
+            "$value": "0.75em",
+            "$type": "dimension",
+            "$description": "フォント同期: 見出しやリスト間におけるスマートな間引き"
+          },
+          "base": {
+            "$value": "1em",
+            "$type": "dimension",
+            "$description": "フォント同期: ジャスト1文字分・確実で自然な段落・ブロック隔たり"
+          },
+          "lg": {
+            "$value": "1.5em",
+            "$type": "dimension",
+            "$description": "フォント同期: 見出し手前など、グループ構成をドラマチックに分割"
+          },
+          "xl": {
+            "$value": "2em",
+            "$type": "dimension",
+            "$description": "フォント同期: 2文字分の深いブランクエリア・明示的な切り離し"
+          }
+        },
+        "fluid": {
+          "xs": {
+            "$value": "clamp(0.5rem, 0.4rem + 0.5vw, 0.75rem)",
+            "$type": "dimension",
+            "$description": "流動スケール: 8px ~ 12px (小さな可変隙間)"
+          },
+          "sm": {
+            "$value": "clamp(0.75rem, 0.65rem + 0.4vw, 1rem)",
+            "$type": "dimension",
+            "$description": "流動スケール: 12px ~ 16px (気軽なモジュール間隔)"
+          },
+          "base": {
+            "$value": "clamp(1rem, 0.8rem + 0.8vw, 1.5rem)",
+            "$type": "dimension",
+            "$description": "流動スケール: 16px ~ 24px (標準・カード同士の可変距離感)"
+          },
+          "lg": {
+            "$value": "clamp(1.5rem, 1.1rem + 1.6vw, 2.5rem)",
+            "$type": "dimension",
+            "$description": "流動スケール: 24px ~ 40px (ブロックや主要要素の仕切り)"
+          },
+          "xl": {
+            "$value": "clamp(2rem, 1.4rem + 2.5vw, 3.5rem)",
+            "$type": "dimension",
+            "$description": "流動スケール: 32px ~ 56px (セクション間の優雅な間取り)"
+          },
+          "2xl": {
+            "$value": "clamp(2.5rem, 1.5rem + 4.0vw, 5rem)",
+            "$type": "dimension",
+            "$description": "流動スケール: 40px ~ 80px (広域セクション間取り・至極の開放感)"
+          }
+        },
+        "auto": {
+          "$value": "auto",
+          "$type": "string",
+          "$description": "余白充填・中央寄せ。アプリ変換時はSpacer()/Modifier.weight(1f)等に解釈"
+        }
+      },
+      "font": {
+        "family": {
+          "sans": {
+            "$value": "'Outfit', 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', sans-serif",
+            "$type": "fontFamily",
+            "$description": "近未来的な幾何学性とカフェの親しみやすさが最高に溶け合う王道のモダンフォント"
+          },
+          "mono": {
+            "$value": "'Fira Code', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace",
+            "$type": "fontFamily",
+            "$description": "コードやシステム変数のための等幅フォント"
+          }
+        },
+        "size": {
+          "xs": {
+            "$value": "0.75rem",
+            "$type": "dimension",
+            "$description": "12px: バッジ・注釈・補足用"
+          },
+          "sm": {
+            "$value": "0.875rem",
+            "$type": "dimension",
+            "$description": "14px: セカンダリ・サブ情報用"
+          },
+          "base": {
+            "$value": "1rem",
+            "$type": "dimension",
+            "$description": "16px: 本文・基準サイズ"
+          },
+          "lg": {
+            "$value": "1.125rem",
+            "$type": "dimension",
+            "$description": "18px: リード文・小見出し用"
+          },
+          "xl": {
+            "$value": "1.25rem",
+            "$type": "dimension",
+            "$description": "20px: セクションタイトル用"
+          },
+          "2xl": {
+            "$value": "1.5rem",
+            "$type": "dimension",
+            "$description": "24px: 中見出し用"
+          },
+          "3xl": {
+            "$value": "1.875rem",
+            "$type": "dimension",
+            "$description": "30px: ページ見出し用"
+          },
+          "4xl": {
+            "$value": "2.25rem",
+            "$type": "dimension",
+            "$description": "36px: ヒーロー・大見出し用"
+          },
+          "fluid-xs": {
+            "$value": "clamp(0.75rem, 0.7rem + 0.23vw, 0.875rem)",
+            "$type": "dimension",
+            "$description": "Fluidバッジ・注釈 (12px ~ 14px)"
+          },
+          "fluid-sm": {
+            "$value": "clamp(0.875rem, 0.825rem + 0.23vw, 1rem)",
+            "$type": "dimension",
+            "$description": "Fluidセカンダリ (14px ~ 16px)"
+          },
+          "fluid-base": {
+            "$value": "clamp(1rem, 0.9rem + 0.44vw, 1.25rem)",
+            "$type": "dimension",
+            "$description": "Fluid本文 (16px ~ 20px / スクリーン拡大に応じて可視性を高める自動可変)"
+          },
+          "fluid-lg": {
+            "$value": "clamp(1.125rem, 1.02rem + 0.44vw, 1.375rem)",
+            "$type": "dimension",
+            "$description": "Fluidリード文 (18px ~ 22px / 上品にスケールアップする少し大きめの文章・補足用)"
+          },
+          "fluid-xl": {
+            "$value": "clamp(1.25rem, 0.975rem + 1.36vw, 2rem)",
+            "$type": "dimension",
+            "$description": "Fluidセクション見出し (20px ~ 32px / スマホでの折れを防ぎ、PCで輝く力強い見出し)"
+          },
+          "fluid-2xl": {
+            "$value": "clamp(1.5rem, 0.95rem + 2.73vw, 3rem)",
+            "$type": "dimension",
+            "$description": "Fluidトップヒーロー見出し (24px ~ 48px / 画面を過剰に占有することなく品格を保ち抜く大見出し)"
+          },
+          "fluid-col15": {
+            "$value": "clamp(1.25rem, 5.33vw, 1.75rem)",
+            "$type": "dimension",
+            "$description": "1行約15文字収容保証・80vw描画エリア基準 (20px ~ 28px / ショートキャッチコピー・タイトルカード用)"
+          },
+          "fluid-col20": {
+            "$value": "clamp(1rem, 4.0vw, 1.375rem)",
+            "$type": "dimension",
+            "$description": "1行約20文字収容保証・80vw描画エリア基準 (16px ~ 22px / 美しく整理された読みやすいグリッド感の保証)"
+          },
+          "fluid-col30": {
+            "$value": "clamp(0.875rem, 2.67vw, 1.125rem)",
+            "$type": "dimension",
+            "$description": "1行約30文字収容保証・80vw描画エリア基準 (14px ~ 18px / 説明文や長文パラグラフに最適な可読密度)"
+          }
+        },
+        "weight": {
+          "regular": {
+            "$value": 400,
+            "$type": "fontWeight",
+            "$description": "標準・本文"
+          },
+          "medium": {
+            "$value": 500,
+            "$type": "fontWeight",
+            "$description": "中太・ボタンやアクティブタブ用"
+          },
+          "semibold": {
+            "$value": 600,
+            "$type": "fontWeight",
+            "$description": "やや太・見出しや強調用"
+          },
+          "bold": {
+            "$value": 700,
+            "$type": "fontWeight",
+            "$description": "極太・大見出し・目立つラベル用"
+          }
+        },
+        "lineHeight": {
+          "tight": {
+            "$value": 1.25,
+            "$type": "lineHeight",
+            "$description": "見出し向け・タイトな行間"
+          },
+          "normal": {
+            "$value": 1.5,
+            "$type": "lineHeight",
+            "$description": "標準UI・短文向けの均整の取れた行間"
+          },
+          "relaxed": {
+            "$value": 1.75,
+            "$type": "lineHeight",
+            "$description": "長文ドキュメント・記事向けのゆったりした可読性行間"
+          },
+          "loose": {
+            "$value": 2,
+            "$type": "lineHeight",
+            "$description": "さらに行間の広い開放的・詩的な長文および広大スペース向けの行間"
+          }
+        }
+      }
+    },
+    "semanticLight": {
+      "color": {
+        "bg": {
+          "base": {
+            "$value": "{color.base.latte.100}",
+            "$type": "color",
+            "$description": "画面メイン背景"
+          },
+          "surface": {
+            "$value": "{color.base.latte.50}",
+            "$type": "color",
+            "$description": "カード・サイドバーなどの手前レイヤー"
+          },
+          "muted": {
+            "$value": "{color.base.latte.300}",
+            "$type": "color",
+            "$description": "控えめな操作やコンテナの背景(Latte 300)"
+          },
+          "glass": {
+            "$value": "{color.base.latte.glass}",
+            "$type": "color",
+            "$description": "すりガラス背景"
+          },
+          "primary": {
+            "$value": "{color.base.sky.600}",
+            "$type": "color",
+            "$description": "プライマリ・アクション背景"
+          },
+          "success": {
+            "$value": "{color.base.herb.600}",
+            "$type": "color",
+            "$description": "成功・完了ステータス背景"
+          },
+          "success-muted": {
+            "$value": "{color.base.herb.50}",
+            "$type": "color",
+            "$description": "成功・完了のミュート背景(バッジや通知用)"
+          },
+          "warning": {
+            "$value": "{color.base.patisserie.500}",
+            "$type": "color",
+            "$description": "注意・警告ステータス背景"
+          },
+          "warning-muted": {
+            "$value": "{color.base.patisserie.50}",
+            "$type": "color",
+            "$description": "注意・警告のミュート背景"
+          },
+          "danger": {
+            "$value": "{color.base.berry.600}",
+            "$type": "color",
+            "$description": "危険・エラーステータス背景"
+          },
+          "danger-muted": {
+            "$value": "{color.base.berry.50}",
+            "$type": "color",
+            "$description": "危険・エラーのミュート背景"
+          },
+          "accent": {
+            "$value": "{color.base.lavender.600}",
+            "$type": "color",
+            "$description": "アクセント・AI・特別フィーチャー背景"
+          },
+          "accent-muted": {
+            "$value": "{color.base.lavender.50}",
+            "$type": "color",
+            "$description": "アクセントのミュート背景"
+          }
+        },
+        "text": {
+          "base": {
+            "$value": "{color.base.espresso.900}",
+            "$type": "color",
+            "$description": "基本テキスト(Espresso 900)"
+          },
+          "inverse": {
+            "$value": "{color.base.latte.50}",
+            "$type": "color",
+            "$description": "反転テキスト(暗い背景の上用)"
+          },
+          "muted": {
+            "$value": "{color.base.espresso.700}",
+            "$type": "color",
+            "$description": "補助・ミュートテキスト(Espresso 700)"
+          },
+          "disabled": {
+            "$value": "{color.base.milk.500}",
+            "$type": "color",
+            "$description": "無効・退行状態テキスト(クールなMilk 500)"
+          },
+          "primary": {
+            "$value": "{color.base.sky.700}",
+            "$type": "color",
+            "$description": "プライマリテキスト・リンク"
+          },
+          "success": {
+            "$value": "{color.base.herb.700}",
+            "$type": "color",
+            "$description": "成功・健康・安全を表すテキスト"
+          },
+          "warning": {
+            "$value": "{color.base.patisserie.800}",
+            "$type": "color",
+            "$description": "警告・注意を促すテキスト"
+          },
+          "danger": {
+            "$value": "{color.base.berry.700}",
+            "$type": "color",
+            "$description": "エラー・危険を表すテキスト"
+          },
+          "accent": {
+            "$value": "{color.base.lavender.700}",
+            "$type": "color",
+            "$description": "装飾・特別機能を彩るテキスト"
+          },
+          "on-primary": {
+            "$value": "{color.base.latte.50}",
+            "$type": "color",
+            "$description": "bg.primary 上の文字色"
+          },
+          "on-success": {
+            "$value": "{color.base.latte.50}",
+            "$type": "color",
+            "$description": "bg.success 上の文字色"
+          },
+          "on-success-muted": {
+            "$value": "{color.base.herb.800}",
+            "$type": "color",
+            "$description": "bg.success-muted 上の文字色"
+          },
+          "on-warning": {
+            "$value": "{color.base.espresso.900}",
+            "$type": "color",
+            "$description": "bg.warning 上の文字色 (視認性担保のため黒系)"
+          },
+          "on-warning-muted": {
+            "$value": "{color.base.patisserie.900}",
+            "$type": "color",
+            "$description": "bg.warning-muted 上の文字色"
+          },
+          "on-danger": {
+            "$value": "{color.base.latte.50}",
+            "$type": "color",
+            "$description": "bg.danger 上の文字色"
+          },
+          "on-danger-muted": {
+            "$value": "{color.base.berry.800}",
+            "$type": "color",
+            "$description": "bg.danger-muted 上の文字色"
+          },
+          "on-accent": {
+            "$value": "{color.base.latte.50}",
+            "$type": "color",
+            "$description": "bg.accent 上の文字色"
+          },
+          "on-accent-muted": {
+            "$value": "{color.base.lavender.800}",
+            "$type": "color",
+            "$description": "bg.accent-muted 上の文字色"
+          }
+        },
+        "border": {
+          "base": {
+            "$value": "{color.base.latte.300}",
+            "$type": "color",
+            "$description": "標準的な区切り線・コンポーネント枠(Latte 300)"
+          },
+          "muted": {
+            "$value": "{color.base.latte.200}",
+            "$type": "color",
+            "$description": "さらに控えめなミュート区切り線(Latte 200)"
+          },
+          "focus": {
+            "$value": "{color.base.sky.500}",
+            "$type": "color",
+            "$description": "キーボードフォーカス・選択時のアウトライン"
+          },
+          "primary": {
+            "$value": "{color.base.sky.500}",
+            "$type": "color",
+            "$description": "プライマリアクション・選択中タブ等の強調枠"
+          },
+          "success": {
+            "$value": "{color.base.herb.500}",
+            "$type": "color",
+            "$description": "成功・安全・完了ステータスの枠線"
+          },
+          "success-muted": {
+            "$value": "{color.base.herb.200}",
+            "$type": "color",
+            "$description": "成功バッジ・通知用の控えめな枠線"
+          },
+          "warning": {
+            "$value": "{color.base.patisserie.400}",
+            "$type": "color",
+            "$description": "注意・警告を表す明瞭なゴールド枠線"
+          },
+          "warning-muted": {
+            "$value": "{color.base.patisserie.200}",
+            "$type": "color",
+            "$description": "注意・警告バッジ用ミュート枠線"
+          },
+          "danger": {
+            "$value": "{color.base.berry.500}",
+            "$type": "color",
+            "$description": "エラー・バリデーション失敗時の枠線"
+          },
+          "danger-muted": {
+            "$value": "{color.base.berry.200}",
+            "$type": "color",
+            "$description": "危険・エラー用バッジやソフトアラート枠"
+          },
+          "accent": {
+            "$value": "{color.base.lavender.500}",
+            "$type": "color",
+            "$description": "AI機能や特別装飾を際立てるアクセント枠"
+          },
+          "accent-muted": {
+            "$value": "{color.base.lavender.200}",
+            "$type": "color",
+            "$description": "アクセント用の優しいミュート枠線"
+          }
+        },
+        "state": {
+          "hover": {
+            "$value": "rgba(43, 32, 23, 0.06)",
+            "$type": "color",
+            "$description": "ホバー時に被せる Espresso-900 ベースの優しく温かい半透明シャドウベール"
+          },
+          "active": {
+            "$value": "rgba(43, 32, 23, 0.12)",
+            "$type": "color",
+            "$description": "アクティブ・クリック時に被せる Espresso-900 ベースの半透明シャドウベール"
+          }
+        }
+      },
+      "radius": {
+        "element": {
+          "$value": "{borderRadius.base.md}",
+          "$type": "dimension",
+          "$description": "標準要素の丸み"
+        },
+        "container": {
+          "$value": "{borderRadius.base.lg}",
+          "$type": "dimension",
+          "$description": "カード・コンテナの丸み"
+        },
+        "pill": {
+          "$value": "{borderRadius.base.full}",
+          "$type": "dimension",
+          "$description": "カプセル形状"
+        },
+        "sharp": {
+          "$value": "{borderRadius.base.0}",
+          "$type": "dimension",
+          "$description": "完全な直角"
+        }
+      },
+      "elevation": {
+        "level-1": {
+          "$value": "{shadow.base.sm}",
+          "$type": "shadow",
+          "$description": "下層の浮き上がり（カード等）"
+        },
+        "level-2": {
+          "$value": "{shadow.base.md}",
+          "$type": "shadow",
+          "$description": "中層の浮き上がり（ドロップダウン等）"
+        },
+        "level-3": {
+          "$value": "{shadow.base.xl}",
+          "$type": "shadow",
+          "$description": "上層の最上位階層（モーダル等）"
+        },
+        "glass": {
+          "$value": "{shadow.base.sm}",
+          "$type": "shadow",
+          "$description": "すりガラス層（backdrop-filter: blur(md)と併用）"
+        }
+      }
+    },
+    "semanticDark": {
+      "color": {
+        "bg": {
+          "base": {
+            "$value": "{color.base.espresso.900}",
+            "$type": "color",
+            "$description": "画面メイン背景"
+          },
+          "surface": {
+            "$value": "{color.base.espresso.950}",
+            "$type": "color",
+            "$description": "カード・サイドバーなどの手前レイヤー"
+          },
+          "muted": {
+            "$value": "{color.base.espresso.800}",
+            "$type": "color",
+            "$description": "控えめな操作やコンテナの背景(Espresso 800)"
+          },
+          "glass": {
+            "$value": "{color.base.espresso.glass}",
+            "$type": "color",
+            "$description": "すりガラス背景"
+          },
+          "primary": {
+            "$value": "{color.base.sky.600}",
+            "$type": "color",
+            "$description": "プライマリ・アクション背景"
+          },
+          "success": {
+            "$value": "{color.base.herb.600}",
+            "$type": "color",
+            "$description": "成功・完了ステータス背景"
+          },
+          "success-muted": {
+            "$value": "{color.base.herb.950}",
+            "$type": "color",
+            "$description": "成功・完了の極深ミュート背景(バッジや通知用)"
+          },
+          "warning": {
+            "$value": "{color.base.patisserie.500}",
+            "$type": "color",
+            "$description": "注意・警告ステータス背景"
+          },
+          "warning-muted": {
+            "$value": "{color.base.patisserie.950}",
+            "$type": "color",
+            "$description": "注意・警告の極深ミュート背景"
+          },
+          "danger": {
+            "$value": "{color.base.berry.600}",
+            "$type": "color",
+            "$description": "危険・エラーステータス背景"
+          },
+          "danger-muted": {
+            "$value": "{color.base.berry.950}",
+            "$type": "color",
+            "$description": "危険・エラーの極深ミュート背景"
+          },
+          "accent": {
+            "$value": "{color.base.lavender.600}",
+            "$type": "color",
+            "$description": "アクセント・AI・特別フィーチャー背景"
+          },
+          "accent-muted": {
+            "$value": "{color.base.lavender.950}",
+            "$type": "color",
+            "$description": "アクセントの極深ミュート背景"
+          }
+        },
+        "text": {
+          "base": {
+            "$value": "{color.base.latte.200}",
+            "$type": "color",
+            "$description": "基本テキスト(Latte 200)"
+          },
+          "inverse": {
+            "$value": "{color.base.espresso.900}",
+            "$type": "color",
+            "$description": "反転テキスト(明るい背景の上用)"
+          },
+          "muted": {
+            "$value": "{color.base.latte.400}",
+            "$type": "color",
+            "$description": "補助・ミュートテキスト(Latte 400)"
+          },
+          "disabled": {
+            "$value": "{color.base.milk.700}",
+            "$type": "color",
+            "$description": "無効・退行状態テキスト(クールな Milk 700)"
+          },
+          "primary": {
+            "$value": "{color.base.sky.300}",
+            "$type": "color",
+            "$description": "プライマリテキスト・リンク"
+          },
+          "success": {
+            "$value": "{color.base.herb.300}",
+            "$type": "color",
+            "$description": "成功・健康・安全を表すテキスト"
+          },
+          "warning": {
+            "$value": "{color.base.patisserie.300}",
+            "$type": "color",
+            "$description": "警告・注意を促すテキスト"
+          },
+          "danger": {
+            "$value": "{color.base.berry.300}",
+            "$type": "color",
+            "$description": "エラー・危険を表すテキスト"
+          },
+          "accent": {
+            "$value": "{color.base.lavender.300}",
+            "$type": "color",
+            "$description": "装飾・特別機能を彩るテキスト"
+          },
+          "on-primary": {
+            "$value": "{color.base.latte.50}",
+            "$type": "color",
+            "$description": "bg.primary 上の文字色"
+          },
+          "on-success": {
+            "$value": "{color.base.latte.50}",
+            "$type": "color",
+            "$description": "bg.success 上の文字色"
+          },
+          "on-success-muted": {
+            "$value": "{color.base.herb.300}",
+            "$type": "color",
+            "$description": "bg.success-muted 上の文字色"
+          },
+          "on-warning": {
+            "$value": "{color.base.espresso.900}",
+            "$type": "color",
+            "$description": "bg.warning 上の文字色 (視認性担保のため黒系)"
+          },
+          "on-warning-muted": {
+            "$value": "{color.base.patisserie.300}",
+            "$type": "color",
+            "$description": "bg.warning-muted 上の文字色"
+          },
+          "on-danger": {
+            "$value": "{color.base.latte.50}",
+            "$type": "color",
+            "$description": "bg.danger 上の文字色"
+          },
+          "on-danger-muted": {
+            "$value": "{color.base.berry.300}",
+            "$type": "color",
+            "$description": "bg.danger-muted 上の文字色"
+          },
+          "on-accent": {
+            "$value": "{color.base.latte.50}",
+            "$type": "color",
+            "$description": "bg.accent 上の文字色"
+          },
+          "on-accent-muted": {
+            "$value": "{color.base.lavender.300}",
+            "$type": "color",
+            "$description": "bg.accent-muted 上の文字色"
+          }
+        },
+        "border": {
+          "base": {
+            "$value": "{color.base.espresso.700}",
+            "$type": "color",
+            "$description": "標準的な区切り線・コンポーネント枠(Espresso 700)"
+          },
+          "muted": {
+            "$value": "{color.base.espresso.800}",
+            "$type": "color",
+            "$description": "さらに控えめな極深ミュート区切り線(Espresso 800)"
+          },
+          "focus": {
+            "$value": "{color.base.sky.400}",
+            "$type": "color",
+            "$description": "キーボードフォーカス・選択時のアウトライン"
+          },
+          "primary": {
+            "$value": "{color.base.sky.400}",
+            "$type": "color",
+            "$description": "プライマリアクション・選択中タブ等の強調グロウ枠"
+          },
+          "success": {
+            "$value": "{color.base.herb.400}",
+            "$type": "color",
+            "$description": "成功・安全・完了ステータスの枠線"
+          },
+          "success-muted": {
+            "$value": "{color.base.herb.800}",
+            "$type": "color",
+            "$description": "成功バッジ・通知用の深いミュート枠線"
+          },
+          "warning": {
+            "$value": "{color.base.patisserie.400}",
+            "$type": "color",
+            "$description": "注意・警告を表す明瞭なゴールド枠線"
+          },
+          "warning-muted": {
+            "$value": "{color.base.patisserie.800}",
+            "$type": "color",
+            "$description": "注意・警告バッジ用深いミュート枠線"
+          },
+          "danger": {
+            "$value": "{color.base.berry.400}",
+            "$type": "color",
+            "$description": "エラー・バリデーション失敗時の明快な赤枠線"
+          },
+          "danger-muted": {
+            "$value": "{color.base.berry.800}",
+            "$type": "color",
+            "$description": "危険・エラー用バッジの深いミュート枠"
+          },
+          "accent": {
+            "$value": "{color.base.lavender.400}",
+            "$type": "color",
+            "$description": "AI機能や特別装飾を際立てるアクセント枠"
+          },
+          "accent-muted": {
+            "$value": "{color.base.lavender.800}",
+            "$type": "color",
+            "$description": "アクセント用の深いミュート枠線"
+          }
+        },
+        "state": {
+          "hover": {
+            "$value": "rgba(255, 255, 255, 0.12)",
+            "$type": "color",
+            "$description": "ホバー時に被せる月色のような半透明グロウベール"
+          },
+          "active": {
+            "$value": "rgba(255, 255, 255, 0.18)",
+            "$type": "color",
+            "$description": "アクティブ・クリック時に明瞭に灯る半透明グロウベール"
+          }
+        }
+      },
+      "radius": {
+        "element": {
+          "$value": "{borderRadius.base.md}",
+          "$type": "dimension",
+          "$description": "標準要素の丸み"
+        },
+        "container": {
+          "$value": "{borderRadius.base.lg}",
+          "$type": "dimension",
+          "$description": "カード・コンテナの丸み"
+        },
+        "pill": {
+          "$value": "{borderRadius.base.full}",
+          "$type": "dimension",
+          "$description": "カプセル形状"
+        },
+        "sharp": {
+          "$value": "{borderRadius.base.0}",
+          "$type": "dimension",
+          "$description": "完全な直角"
+        }
+      },
+      "elevation": {
+        "level-1": {
+          "$value": "{shadow.base.sm}",
+          "$type": "shadow",
+          "$description": "下層の浮き上がり（カード等）"
+        },
+        "level-2": {
+          "$value": "{shadow.base.md}",
+          "$type": "shadow",
+          "$description": "中層の浮き上がり（ドロップダウン等）"
+        },
+        "level-3": {
+          "$value": "{shadow.base.xl}",
+          "$type": "shadow",
+          "$description": "上層の最上位階層（モーダル等）"
+        },
+        "glass": {
+          "$value": "{shadow.base.sm}",
+          "$type": "shadow",
+          "$description": "すりガラス層（backdrop-filter: blur(md)と併用）"
+        }
+      }
+    },
+    "semanticTypography": {
+      "typography": {
+        "display": {
+          "xs": {
+            "fontSize": {
+              "$value": "{font.size.fluid-xs}",
+              "$type": "dimension"
+            },
+            "fontWeight": {
+              "$value": "{font.weight.bold}",
+              "$type": "fontWeight"
+            },
+            "lineHeight": {
+              "$value": "{font.lineHeight.tight}",
+              "$type": "lineHeight"
+            }
+          },
+          "sm": {
+            "fontSize": {
+              "$value": "{font.size.fluid-sm}",
+              "$type": "dimension"
+            },
+            "fontWeight": {
+              "$value": "{font.weight.bold}",
+              "$type": "fontWeight"
+            },
+            "lineHeight": {
+              "$value": "{font.lineHeight.tight}",
+              "$type": "lineHeight"
+            }
+          },
+          "base": {
+            "fontSize": {
+              "$value": "{font.size.fluid-base}",
+              "$type": "dimension"
+            },
+            "fontWeight": {
+              "$value": "{font.weight.bold}",
+              "$type": "fontWeight"
+            },
+            "lineHeight": {
+              "$value": "{font.lineHeight.tight}",
+              "$type": "lineHeight"
+            }
+          },
+          "lg": {
+            "fontSize": {
+              "$value": "{font.size.fluid-lg}",
+              "$type": "dimension"
+            },
+            "fontWeight": {
+              "$value": "{font.weight.bold}",
+              "$type": "fontWeight"
+            },
+            "lineHeight": {
+              "$value": "{font.lineHeight.tight}",
+              "$type": "lineHeight"
+            }
+          },
+          "xl": {
+            "fontSize": {
+              "$value": "{font.size.fluid-xl}",
+              "$type": "dimension"
+            },
+            "fontWeight": {
+              "$value": "{font.weight.bold}",
+              "$type": "fontWeight"
+            },
+            "lineHeight": {
+              "$value": "{font.lineHeight.tight}",
+              "$type": "lineHeight"
+            }
+          },
+          "2xl": {
+            "fontSize": {
+              "$value": "{font.size.fluid-2xl}",
+              "$type": "dimension"
+            },
+            "fontWeight": {
+              "$value": "{font.weight.bold}",
+              "$type": "fontWeight"
+            },
+            "lineHeight": {
+              "$value": "{font.lineHeight.tight}",
+              "$type": "lineHeight"
+            }
+          }
+        },
+        "body": {
+          "xs": {
+            "fontSize": {
+              "$value": "{font.size.xs}",
+              "$type": "dimension"
+            },
+            "fontWeight": {
+              "$value": "{font.weight.regular}",
+              "$type": "fontWeight"
+            },
+            "lineHeight": {
+              "$value": "{font.lineHeight.relaxed}",
+              "$type": "lineHeight"
+            }
+          },
+          "sm": {
+            "fontSize": {
+              "$value": "{font.size.sm}",
+              "$type": "dimension"
+            },
+            "fontWeight": {
+              "$value": "{font.weight.regular}",
+              "$type": "fontWeight"
+            },
+            "lineHeight": {
+              "$value": "{font.lineHeight.relaxed}",
+              "$type": "lineHeight"
+            }
+          },
+          "base": {
+            "fontSize": {
+              "$value": "{font.size.base}",
+              "$type": "dimension"
+            },
+            "fontWeight": {
+              "$value": "{font.weight.regular}",
+              "$type": "fontWeight"
+            },
+            "lineHeight": {
+              "$value": "{font.lineHeight.relaxed}",
+              "$type": "lineHeight"
+            }
+          },
+          "lg": {
+            "fontSize": {
+              "$value": "{font.size.lg}",
+              "$type": "dimension"
+            },
+            "fontWeight": {
+              "$value": "{font.weight.regular}",
+              "$type": "fontWeight"
+            },
+            "lineHeight": {
+              "$value": "{font.lineHeight.relaxed}",
+              "$type": "lineHeight"
+            }
+          },
+          "xl": {
+            "fontSize": {
+              "$value": "{font.size.xl}",
+              "$type": "dimension"
+            },
+            "fontWeight": {
+              "$value": "{font.weight.regular}",
+              "$type": "fontWeight"
+            },
+            "lineHeight": {
+              "$value": "{font.lineHeight.normal}",
+              "$type": "lineHeight"
+            }
+          },
+          "2xl": {
+            "fontSize": {
+              "$value": "{font.size.2xl}",
+              "$type": "dimension"
+            },
+            "fontWeight": {
+              "$value": "{font.weight.regular}",
+              "$type": "fontWeight"
+            },
+            "lineHeight": {
+              "$value": "{font.lineHeight.tight}",
+              "$type": "lineHeight"
+            }
+          }
+        },
+        "caption": {
+          "xs": {
+            "fontSize": {
+              "$value": "{font.size.xs}",
+              "$type": "dimension"
+            },
+            "fontWeight": {
+              "$value": "{font.weight.medium}",
+              "$type": "fontWeight"
+            },
+            "lineHeight": {
+              "$value": "{font.lineHeight.normal}",
+              "$type": "lineHeight"
+            }
+          },
+          "sm": {
+            "fontSize": {
+              "$value": "{font.size.sm}",
+              "$type": "dimension"
+            },
+            "fontWeight": {
+              "$value": "{font.weight.medium}",
+              "$type": "fontWeight"
+            },
+            "lineHeight": {
+              "$value": "{font.lineHeight.normal}",
+              "$type": "lineHeight"
+            }
+          },
+          "base": {
+            "fontSize": {
+              "$value": "{font.size.base}",
+              "$type": "dimension"
+            },
+            "fontWeight": {
+              "$value": "{font.weight.medium}",
+              "$type": "fontWeight"
+            },
+            "lineHeight": {
+              "$value": "{font.lineHeight.normal}",
+              "$type": "lineHeight"
+            }
+          },
+          "lg": {
+            "fontSize": {
+              "$value": "{font.size.lg}",
+              "$type": "dimension"
+            },
+            "fontWeight": {
+              "$value": "{font.weight.medium}",
+              "$type": "fontWeight"
+            },
+            "lineHeight": {
+              "$value": "{font.lineHeight.normal}",
+              "$type": "lineHeight"
+            }
+          },
+          "xl": {
+            "fontSize": {
+              "$value": "{font.size.xl}",
+              "$type": "dimension"
+            },
+            "fontWeight": {
+              "$value": "{font.weight.medium}",
+              "$type": "fontWeight"
+            },
+            "lineHeight": {
+              "$value": "{font.lineHeight.normal}",
+              "$type": "lineHeight"
+            }
+          },
+          "2xl": {
+            "fontSize": {
+              "$value": "{font.size.2xl}",
+              "$type": "dimension"
+            },
+            "fontWeight": {
+              "$value": "{font.weight.medium}",
+              "$type": "fontWeight"
+            },
+            "lineHeight": {
+              "$value": "{font.lineHeight.normal}",
+              "$type": "lineHeight"
+            }
+          }
+        },
+        "code": {
+          "sm": {
+            "fontFamily": {
+              "$value": "{font.family.mono}",
+              "$type": "fontFamily"
+            },
+            "fontSize": {
+              "$value": "{font.size.sm}",
+              "$type": "dimension"
+            },
+            "fontWeight": {
+              "$value": "{font.weight.regular}",
+              "$type": "fontWeight"
+            },
+            "lineHeight": {
+              "$value": "{font.lineHeight.normal}",
+              "$type": "lineHeight"
+            }
+          },
+          "base": {
+            "fontFamily": {
+              "$value": "{font.family.mono}",
+              "$type": "fontFamily"
+            },
+            "fontSize": {
+              "$value": "{font.size.base}",
+              "$type": "dimension"
+            },
+            "fontWeight": {
+              "$value": "{font.weight.regular}",
+              "$type": "fontWeight"
+            },
+            "lineHeight": {
+              "$value": "{font.lineHeight.normal}",
+              "$type": "lineHeight"
+            }
+          }
+        }
+      }
+    },
+    "semanticMaterial": {
+      "$schema": "https://design-tokens.github.io/dtcg/1.0/schema.json",
+      "material": {
+        "glass": {
+          "milk": {
+            "$type": "mixin",
+            "$value": {
+              "backgroundColor": {
+                "$value": "{color.bg.glass}"
+              },
+              "backdropFilter": {
+                "$value": "{blur.base.md}"
+              },
+              "borderColor": {
+                "$value": "{color.base.milk.glass-border}"
+              }
+            },
+            "$description": "標準的なすりガラス質感（前面・カード用）"
+          }
+        }
+      }
+    },
+    "semanticLayout": {
+      "$schema": "https://design-tokens.github.io/dtcg/1.0/schema.json",
+      "layout": {
+        "column": {
+          "dense": {
+            "$value": "180px",
+            "$type": "dimension",
+            "$description": "グリッド等の狭いカラム最小幅"
+          },
+          "base": {
+            "$value": "280px",
+            "$type": "dimension",
+            "$description": "グリッド等の標準カラム最小幅"
+          },
+          "wide": {
+            "$value": "360px",
+            "$type": "dimension",
+            "$description": "グリッド等の広いカラム最小幅"
+          }
+        },
+        "proportion": {
+          "half": {
+            "$value": "50%",
+            "$type": "dimension"
+          },
+          "full": {
+            "$value": "100%",
+            "$type": "dimension"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "badge": {
+      "name": "Badge",
+      "description": "ステータスや属性を示すための小さなラベルコンポーネント",
+      "slots": [
+        "container",
+        "icon",
+        "label"
+      ],
+      "base": {
+        "container": {
+          "--badge-base-bg": {
+            "$value": "{color.bg.muted}",
+            "$type": "color"
+          },
+          "--badge-base-text": {
+            "$value": "{color.text.base}",
+            "$type": "color"
+          },
+          "--badge-base-border": {
+            "$value": "transparent",
+            "$type": "color"
+          },
+          "--badge-muted-bg": {
+            "$value": "{color.bg.surface}",
+            "$type": "color"
+          },
+          "--badge-muted-text": {
+            "$value": "{color.text.muted}",
+            "$type": "color"
+          },
+          "--badge-muted-border": {
+            "$value": "{color.border.muted}",
+            "$type": "color"
+          },
+          "--badge-bg-color": {
+            "$value": "var(--badge-base-bg)",
+            "$type": "color"
+          },
+          "--badge-text-color": {
+            "$value": "var(--badge-base-text)",
+            "$type": "color"
+          },
+          "--badge-border-color": {
+            "$value": "var(--badge-base-border)",
+            "$type": "color"
+          },
+          "layout": {
+            "$value": {
+              "direction": "horizontal",
+              "alignment": "center",
+              "justify": "center",
+              "inline": true
+            },
+            "$type": "layout"
+          },
+          "gap": {
+            "$value": "{spacing.base.1}",
+            "$type": "dimension"
+          },
+          "padding": {
+            "$value": {
+              "paddingY": "{spacing.base.1}",
+              "paddingX": "{spacing.base.2}"
+            },
+            "$type": "dimension"
+          },
+          "background": {
+            "$value": "var(--badge-bg-color)",
+            "$type": "color"
+          },
+          "color": {
+            "$value": "var(--badge-text-color)",
+            "$type": "color"
+          },
+          "border": {
+            "$value": {
+              "width": "{spacing.base.px}",
+              "style": "solid",
+              "color": "var(--badge-border-color)"
+            },
+            "$type": "border"
+          },
+          "borderRadius": {
+            "$value": "{radius.pill}",
+            "$type": "dimension"
+          }
+        },
+        "label": {
+          "$mixin": "{typography.caption-base}"
+        },
+        "icon": {
+          "layout": {
+            "$value": {
+              "direction": "horizontal"
+            },
+            "$type": "layout"
+          },
+          "fontSize": {
+            "$value": "{spacing.em.base}",
+            "$type": "dimension"
+          }
+        }
+      },
+      "variants": {
+        "soft": {
+          "container": {
+            "--badge-bg-color": {
+              "$value": "var(--badge-muted-bg)",
+              "$type": "color"
+            },
+            "--badge-text-color": {
+              "$value": "var(--badge-muted-text)",
+              "$type": "color"
+            },
+            "--badge-border-color": {
+              "$value": "var(--badge-muted-border)",
+              "$type": "color"
+            }
+          }
+        },
+        "outline": {
+          "container": {
+            "--badge-bg-color": {
+              "$value": "transparent",
+              "$type": "color"
+            },
+            "--badge-border-color": {
+              "$value": "currentColor",
+              "$type": "color"
+            }
+          }
+        }
+      },
+      "modifiers": {
+        "primary": {
+          "container": {
+            "--badge-base-bg": {
+              "$value": "{color.bg.primary}",
+              "$type": "color"
+            },
+            "--badge-base-text": {
+              "$value": "{color.text.on-primary}",
+              "$type": "color"
+            },
+            "--badge-muted-bg": {
+              "$value": "{color.bg.primary-muted}",
+              "$type": "color"
+            },
+            "--badge-muted-text": {
+              "$value": "{color.text.primary}",
+              "$type": "color"
+            },
+            "--badge-muted-border": {
+              "$value": "{color.border.primary-muted}",
+              "$type": "color"
+            }
+          }
+        },
+        "success": {
+          "container": {
+            "--badge-base-bg": {
+              "$value": "{color.bg.success}",
+              "$type": "color"
+            },
+            "--badge-base-text": {
+              "$value": "{color.text.on-success}",
+              "$type": "color"
+            },
+            "--badge-muted-bg": {
+              "$value": "{color.bg.success-muted}",
+              "$type": "color"
+            },
+            "--badge-muted-text": {
+              "$value": "{color.text.on-success-muted}",
+              "$type": "color"
+            },
+            "--badge-muted-border": {
+              "$value": "{color.border.success-muted}",
+              "$type": "color"
+            }
+          }
+        },
+        "warning": {
+          "container": {
+            "--badge-base-bg": {
+              "$value": "{color.bg.warning}",
+              "$type": "color"
+            },
+            "--badge-base-text": {
+              "$value": "{color.text.on-warning}",
+              "$type": "color"
+            },
+            "--badge-muted-bg": {
+              "$value": "{color.bg.warning-muted}",
+              "$type": "color"
+            },
+            "--badge-muted-text": {
+              "$value": "{color.text.on-warning-muted}",
+              "$type": "color"
+            },
+            "--badge-muted-border": {
+              "$value": "{color.border.warning-muted}",
+              "$type": "color"
+            }
+          }
+        },
+        "danger": {
+          "container": {
+            "--badge-base-bg": {
+              "$value": "{color.bg.danger}",
+              "$type": "color"
+            },
+            "--badge-base-text": {
+              "$value": "{color.text.on-danger}",
+              "$type": "color"
+            },
+            "--badge-muted-bg": {
+              "$value": "{color.bg.danger-muted}",
+              "$type": "color"
+            },
+            "--badge-muted-text": {
+              "$value": "{color.text.on-danger-muted}",
+              "$type": "color"
+            },
+            "--badge-muted-border": {
+              "$value": "{color.border.danger-muted}",
+              "$type": "color"
+            }
+          }
+        }
+      }
+    },
+    "button": {
+      "name": "Button",
+      "description": "システム全体で共通使用されるボタンコンポーネント",
+      "allowedStates": [
+        "default",
+        "hover",
+        "active",
+        "focus-visible",
+        "disabled",
+        "loading"
+      ],
+      "slots": [
+        "container"
+      ],
+      "base": {
+        "container": {
+          "borderRadius": {
+            "$value": "{radius.pill}",
+            "$type": "dimension"
+          },
+          "padding": {
+            "$value": {
+              "paddingY": "{spacing.em.xs}",
+              "paddingX": "{spacing.em.base}"
+            },
+            "$type": "dimension"
+          },
+          "fontWeight": {
+            "$value": "600",
+            "$type": "fontWeight"
+          },
+          "border": {
+            "$value": {
+              "width": "0",
+              "style": "none",
+              "color": "transparent"
+            },
+            "$type": "border"
+          }
+        }
+      },
+      "variants": {
+        "primary": {
+          "container": {
+            "background": {
+              "$value": "{color.bg.primary}",
+              "$type": "color"
+            },
+            "color": {
+              "$value": "{color.text.inverse}",
+              "$type": "color"
+            }
+          }
+        },
+        "success": {
+          "container": {
+            "background": {
+              "$value": "{color.bg.success}",
+              "$type": "color"
+            },
+            "color": {
+              "$value": "{color.text.inverse}",
+              "$type": "color"
+            }
+          }
+        },
+        "danger": {
+          "container": {
+            "background": {
+              "$value": "{color.bg.danger}",
+              "$type": "color"
+            },
+            "color": {
+              "$value": "{color.text.inverse}",
+              "$type": "color"
+            }
+          }
+        },
+        "accent": {
+          "container": {
+            "background": {
+              "$value": "{color.bg.accent}",
+              "$type": "color"
+            },
+            "color": {
+              "$value": "{color.text.inverse}",
+              "$type": "color"
+            }
+          }
+        },
+        "muted": {
+          "container": {
+            "background": {
+              "$value": "{color.bg.muted}",
+              "$type": "color"
+            },
+            "color": {
+              "$value": "{color.text.base}",
+              "$type": "color"
+            }
+          }
+        }
+      }
+    },
+    "card": {
+      "name": "Card",
+      "description": "情報や要素をグルーピングして表示するコンテナコンポーネント",
+      "slots": [
+        "container",
+        "header",
+        "title",
+        "content",
+        "footer"
+      ],
+      "allowedStates": [
+        "interactive-hover"
+      ],
+      "base": {
+        "container": {
+          "--card-bg-color": {
+            "$value": "{color.bg.surface}",
+            "$type": "color"
+          },
+          "--card-text-color": {
+            "$value": "{color.text.base}",
+            "$type": "color"
+          },
+          "--card-border-color": {
+            "$value": "transparent",
+            "$type": "color"
+          },
+          "--card-radius": {
+            "$value": "{radius.container}",
+            "$type": "dimension"
+          },
+          "--card-shadow": {
+            "$value": "{elevation.level-1}",
+            "$type": "shadow"
+          },
+          "backgroundColor": {
+            "$value": "var(--card-bg-color)",
+            "$type": "color"
+          },
+          "color": {
+            "$value": "var(--card-text-color)",
+            "$type": "color"
+          },
+          "border": {
+            "$value": {
+              "width": "{spacing.base.px}",
+              "style": "solid",
+              "color": "var(--card-border-color)"
+            },
+            "$type": "border"
+          },
+          "borderRadius": {
+            "$value": "var(--card-radius)",
+            "$type": "dimension"
+          },
+          "boxShadow": {
+            "$value": "var(--card-shadow)",
+            "$type": "shadow"
+          }
+        },
+        "header": {
+          "padding": {
+            "default": {
+              "$value": "{spacing.base.8}",
+              "$type": "dimension"
+            },
+            "mobile": {
+              "$value": "{spacing.base.4}",
+              "$type": "dimension"
+            }
+          },
+          "borderBottom": {
+            "$value": {
+              "width": "{spacing.base.px}",
+              "style": "solid",
+              "color": "{color.border.muted}"
+            },
+            "$type": "border"
+          }
+        },
+        "title": {
+          "$mixin": "{typography.display-sm}"
+        },
+        "content": {
+          "$mixin": "{typography.body-base}",
+          "padding": {
+            "default": {
+              "$value": "{spacing.base.8}",
+              "$type": "dimension"
+            },
+            "mobile": {
+              "$value": "{spacing.base.4}",
+              "$type": "dimension"
+            }
+          }
+        },
+        "footer": {
+          "padding": {
+            "default": {
+              "$value": "{spacing.base.8}",
+              "$type": "dimension"
+            },
+            "mobile": {
+              "$value": "{spacing.base.4}",
+              "$type": "dimension"
+            }
+          },
+          "borderTop": {
+            "$value": {
+              "width": "{spacing.base.px}",
+              "style": "solid",
+              "color": "{color.border.muted}"
+            },
+            "$type": "border"
+          }
+        }
+      },
+      "variants": {
+        "outline": {
+          "container": {
+            "--card-bg-color": {
+              "$value": "transparent",
+              "$type": "color"
+            },
+            "--card-border-color": {
+              "$value": "{color.border.base}",
+              "$type": "color"
+            },
+            "--card-shadow": {
+              "$value": "none",
+              "$type": "shadow"
+            }
+          }
+        },
+        "glass": {
+          "container": {
+            "$mixin": "{material.glass.milk}",
+            "--card-shadow": {
+              "$value": "{elevation.glass}",
+              "$type": "shadow"
+            }
+          }
+        }
+      },
+      "modifiers": {
+        "primary": {
+          "container": {
+            "--card-bg-color": {
+              "$value": "{color.bg.primary}",
+              "$type": "color"
+            },
+            "--card-text-color": {
+              "$value": "{color.text.on-primary}",
+              "$type": "color"
+            },
+            "--card-border-color": {
+              "$value": "transparent",
+              "$type": "color"
+            }
+          },
+          "header": {
+            "borderBottom": {
+              "$value": {
+                "width": "{spacing.base.px}",
+                "style": "solid",
+                "color": "{color.base.milk.glass-highlight}"
+              },
+              "$type": "border"
+            }
+          },
+          "footer": {
+            "borderTop": {
+              "$value": {
+                "width": "{spacing.base.px}",
+                "style": "solid",
+                "color": "{color.base.milk.glass-highlight}"
+              },
+              "$type": "border"
+            }
+          }
+        }
+      },
+      "contexts": {
+        "nested": {
+          "container": {
+            "--card-shadow": {
+              "$value": "none",
+              "$type": "shadow"
+            },
+            "--card-bg-color": {
+              "$value": "{color.bg.muted}",
+              "$type": "color"
+            }
+          }
+        }
+      },
+      "states": {
+        "interactive-hover": {
+          "container": {
+            "--card-shadow": {
+              "$value": "{elevation.level-2}",
+              "$type": "shadow"
+            }
+          }
+        }
+      }
+    },
+    "grid": {
+      "name": "Grid",
+      "description": "カードなどの要素をタイル状に並べるレイアウトコンテナ",
+      "slots": [
+        "container"
+      ],
+      "base": {
+        "container": {
+          "gap": {
+            "$value": "{spacing.base.4}",
+            "$type": "dimension"
+          },
+          "layout": {
+            "$value": {
+              "strategy": "auto-fill",
+              "minWidth": "{layout.column.base}"
+            },
+            "$type": "layout"
+          }
+        }
+      },
+      "modifiers": {
+        "gap-sm": {
+          "container": {
+            "gap": {
+              "$value": "{spacing.base.2}",
+              "$type": "dimension"
+            }
+          }
+        },
+        "gap-lg": {
+          "container": {
+            "gap": {
+              "$value": "{spacing.base.8}",
+              "$type": "dimension"
+            }
+          }
+        },
+        "cols-dense": {
+          "container": {
+            "layout": {
+              "$value": {
+                "strategy": "auto-fill",
+                "minWidth": "{layout.column.dense}"
+              },
+              "$type": "layout"
+            }
+          }
+        },
+        "cols-wide": {
+          "container": {
+            "layout": {
+              "$value": {
+                "strategy": "auto-fill",
+                "minWidth": "{layout.column.wide}"
+              },
+              "$type": "layout"
+            }
+          }
+        }
+      }
+    },
+    "input": {
+      "name": "Input",
+      "description": "テキスト入力やセレクトボックスなどのフォーム要素",
+      "slots": [
+        "container",
+        "label",
+        "field",
+        "hint"
+      ],
+      "allowedStates": [
+        "invalid",
+        "focus",
+        "disabled"
+      ],
+      "base": {
+        "container": {
+          "layout": {
+            "$value": {
+              "direction": "vertical"
+            },
+            "$type": "layout"
+          },
+          "gap": {
+            "$value": "{spacing.base.1}",
+            "$type": "dimension"
+          }
+        },
+        "label": {
+          "$mixin": "{typography.caption-base}",
+          "color": {
+            "$value": "{color.text.base}",
+            "$type": "color"
+          }
+        },
+        "field": {
+          "--input-bg-color": {
+            "$value": "{color.bg.surface}",
+            "$type": "color"
+          },
+          "--input-border-color": {
+            "$value": "{color.border.base}",
+            "$type": "color"
+          },
+          "--input-text-color": {
+            "$value": "{color.text.base}",
+            "$type": "color"
+          },
+          "$mixin": "{typography.body-base}",
+          "backgroundColor": {
+            "$value": "var(--input-bg-color)",
+            "$type": "color"
+          },
+          "border": {
+            "$value": {
+              "width": "{spacing.base.px}",
+              "style": "solid",
+              "color": "var(--input-border-color)"
+            },
+            "$type": "border"
+          },
+          "borderRadius": {
+            "$value": "{radius.element}",
+            "$type": "dimension"
+          },
+          "color": {
+            "$value": "var(--input-text-color)",
+            "$type": "color"
+          },
+          "padding": {
+            "$value": {
+              "paddingY": "{spacing.base.2}",
+              "paddingX": "{spacing.base.3}"
+            },
+            "$type": "dimension"
+          },
+          "outline": {
+            "$value": "none"
+          },
+          "transition": {
+            "$value": "border-color 0.2s",
+            "$type": "string"
+          }
+        },
+        "hint": {
+          "$mixin": "{typography.caption-sm}",
+          "color": {
+            "$value": "{color.text.muted}",
+            "$type": "color"
+          },
+          "marginTop": {
+            "$value": "{spacing.px}",
+            "$type": "dimension"
+          }
+        }
+      },
+      "states": {
+        "focus": {
+          "field": {
+            "--input-border-color": {
+              "$value": "{color.border.focus}",
+              "$type": "color"
+            },
+            "outline": {
+              "$value": {
+                "width": "{spacing.base.px}",
+                "style": "solid",
+                "color": "{color.border.focus}"
+              },
+              "$type": "border"
+            }
+          }
+        },
+        "invalid": {
+          "field": {
+            "--input-border-color": {
+              "$value": "{color.border.danger-muted}",
+              "$type": "color"
+            },
+            "outline": {
+              "$value": {
+                "width": "{spacing.base.px}",
+                "style": "solid",
+                "color": "{color.border.danger-muted}"
+              },
+              "$type": "border"
+            }
+          },
+          "hint": {
+            "color": {
+              "$value": "{color.text.danger}",
+              "$type": "color"
+            }
+          }
+        },
+        "disabled": {
+          "container": {
+            "opacity": {
+              "$value": "0.5"
+            },
+            "pointerEvents": {
+              "$value": "none"
+            }
+          }
+        }
+      }
+    },
+    "stack": {
+      "name": "Stack",
+      "description": "要素を一次元（縦または横）に並べるレイアウトコンテナ",
+      "slots": [
+        "container"
+      ],
+      "base": {
+        "container": {
+          "layout": {
+            "$value": {
+              "direction": "vertical"
+            },
+            "$type": "layout"
+          },
+          "gap": {
+            "$value": "{spacing.base.4}",
+            "$type": "dimension"
+          }
+        }
+      },
+      "variants": {
+        "horizontal": {
+          "container": {
+            "layout": {
+              "$value": {
+                "direction": "horizontal",
+                "alignment": "center",
+                "wrap": true
+              },
+              "$type": "layout"
+            }
+          }
+        }
+      },
+      "modifiers": {
+        "gap-sm": {
+          "container": {
+            "gap": {
+              "$value": "{spacing.base.2}",
+              "$type": "dimension"
+            }
+          }
+        },
+        "gap-lg": {
+          "container": {
+            "gap": {
+              "$value": "{spacing.base.8}",
+              "$type": "dimension"
+            }
+          }
+        },
+        "gap-xl": {
+          "container": {
+            "gap": {
+              "$value": "{spacing.base.12}",
+              "$type": "dimension"
+            }
+          }
+        },
+        "gap-0": {
+          "container": {
+            "gap": {
+              "$value": "0",
+              "$type": "dimension"
+            }
+          }
+        }
+      }
+    }
+  }
+}

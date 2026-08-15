@@ -2,7 +2,7 @@
   "name": "Card",
   "description": "情報や要素をグルーピングして表示するコンテナコンポーネント",
   "slots": ["container", "header", "title", "content", "footer"],
-  "allowedStates": ["[data-interactive=\"true\"]:hover"],
+  "allowedStates": ["interactive-hover"],
   "base": {
     "container": {
       "--card-bg-color": { "$value": "{color.bg.surface}", "$type": "color" },
@@ -13,7 +13,7 @@
       
       "backgroundColor": { "$value": "var(--card-bg-color)", "$type": "color" },
       "color": { "$value": "var(--card-text-color)", "$type": "color" },
-      "border": { "$value": "{spacing.base.px} solid var(--card-border-color)", "$type": "color" },
+      "border": { "$value": { "width": "{spacing.base.px}", "style": "solid", "color": "var(--card-border-color)" }, "$type": "border" },
       "borderRadius": { "$value": "var(--card-radius)", "$type": "dimension" },
       "boxShadow": { "$value": "var(--card-shadow)", "$type": "shadow" }
     },
@@ -22,7 +22,7 @@
         "default": { "$value": "{spacing.base.8}", "$type": "dimension" },
         "mobile": { "$value": "{spacing.base.4}", "$type": "dimension" }
       },
-      "borderBottom": { "$value": "{spacing.base.px} solid {color.border.muted}", "$type": "color" }
+      "borderBottom": { "$value": { "width": "{spacing.base.px}", "style": "solid", "color": "{color.border.muted}" }, "$type": "border" }
     },
     "title": {
       "$mixin": "{typography.display-sm}"
@@ -39,7 +39,7 @@
         "default": { "$value": "{spacing.base.8}", "$type": "dimension" },
         "mobile": { "$value": "{spacing.base.4}", "$type": "dimension" }
       },
-      "borderTop": { "$value": "{spacing.base.px} solid {color.border.muted}", "$type": "color" }
+      "borderTop": { "$value": { "width": "{spacing.base.px}", "style": "solid", "color": "{color.border.muted}" }, "$type": "border" }
     }
   },
   "variants": {
@@ -65,10 +65,10 @@
         "--card-border-color": { "$value": "transparent", "$type": "color" }
       },
       "header": {
-        "borderBottom": { "$value": "{spacing.base.px} solid {color.base.milk.glass-highlight}", "$type": "color" }
+        "borderBottom": { "$value": { "width": "{spacing.base.px}", "style": "solid", "color": "{color.base.milk.glass-highlight}" }, "$type": "border" }
       },
       "footer": {
-        "borderTop": { "$value": "{spacing.base.px} solid {color.base.milk.glass-highlight}", "$type": "color" }
+        "borderTop": { "$value": { "width": "{spacing.base.px}", "style": "solid", "color": "{color.base.milk.glass-highlight}" }, "$type": "border" }
       }
     }
   },
@@ -81,7 +81,7 @@
     }
   },
   "states": {
-    "[data-interactive=\"true\"]:hover": {
+    "interactive-hover": {
       "container": {
         "--card-shadow": { "$value": "{elevation.level-2}", "$type": "shadow" }
       }

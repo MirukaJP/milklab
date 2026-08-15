@@ -13,10 +13,9 @@
   "base": {
     "container": {
       "borderRadius": { "$value": "{radius.pill}", "$type": "dimension" },
-      "padding": { "$value": "{spacing.em.xs} {spacing.em.base}", "$type": "string" },
+      "padding": { "$value": { "paddingY": "{spacing.em.xs}", "paddingX": "{spacing.em.base}" }, "$type": "dimension" },
       "fontWeight": { "$value": "600", "$type": "fontWeight" },
-      "cursor": { "$value": "pointer", "$type": "string" },
-      "border": { "$value": "none", "$type": "string" }
+      "border": { "$value": { "width": "0", "style": "none", "color": "transparent" }, "$type": "border" }
     }
   },
   "variants": {

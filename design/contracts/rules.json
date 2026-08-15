@@ -8,7 +8,13 @@
     "margin-left",
     "margin-right",
     "float",
-    "clear"
+    "clear",
+    "display",
+    "flexDirection",
+    "flexWrap",
+    "alignItems",
+    "justifyContent",
+    "cursor"
   ],
   "allowedUnits": {
     "spacing": ["rem", "em", "vw", "px", "auto"],

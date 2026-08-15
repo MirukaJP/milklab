@@ -4,17 +4,14 @@
   "slots": ["container"],
   "base": {
     "container": {
-      "display": { "$value": "flex", "$type": "string" },
-      "flexDirection": { "$value": "column", "$type": "string" },
+      "layout": { "$value": { "direction": "vertical" }, "$type": "layout" },
       "gap": { "$value": "{spacing.base.4}", "$type": "dimension" }
     }
   },
   "variants": {
     "horizontal": {
       "container": {
-        "flexDirection": { "$value": "row", "$type": "string" },
-        "alignItems": { "$value": "center", "$type": "string" },
-        "flexWrap": { "$value": "wrap", "$type": "string" }
+        "layout": { "$value": { "direction": "horizontal", "alignment": "center", "wrap": true }, "$type": "layout" }
       }
     }
   },
