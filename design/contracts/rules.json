@@ -17,7 +17,7 @@
     "cursor"
   ],
   "allowedUnits": {
-    "spacing": ["rem", "em", "vw", "px", "auto"],
+    "spacing": ["rem", "em", "vw", "px", "auto", "ch", "lh", "%"],
     "fontSize": ["rem", "em", "vw", "px"],
     "border": ["px"]
   },

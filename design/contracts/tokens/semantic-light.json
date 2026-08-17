@@ -1,10 +1,10 @@
 {
   "color": {
     "bg": {
-      "base": { "$value": "{color.base.latte.100}", "$type": "color", "$description": "画面メイン背景" },
-      "surface": { "$value": "{color.base.latte.50}", "$type": "color", "$description": "カード・サイドバーなどの手前レイヤー" },
+      "base": { "$value": "{color.base.sky.50}", "$type": "color", "$description": "画面メイン背景（澄んだガラス・朝空の透明感）" },
+      "surface": { "$value": "{color.base.milk.50}", "$type": "color", "$description": "カード・サイドバー等の手前レイヤー（純白のミルク）" },
       "muted": { "$value": "{color.base.latte.300}", "$type": "color", "$description": "控えめな操作やコンテナの背景(Latte 300)" },
-      "glass": { "$value": "{color.base.latte.glass}", "$type": "color", "$description": "すりガラス背景" },
+      "glass": { "$value": "{color.base.milk.glass}", "$type": "color", "$description": "すりガラス背景（ミルクガラス質感）" },
       "primary": { "$value": "{color.base.sky.600}", "$type": "color", "$description": "プライマリ・アクション背景" },
       "success": { "$value": "{color.base.herb.600}", "$type": "color", "$description": "成功・完了ステータス背景" },
       "success-muted": { "$value": "{color.base.herb.50}", "$type": "color", "$description": "成功・完了のミュート背景(バッジや通知用)" },

@@ -10,5 +10,22 @@
       "half": { "$value": "50%", "$type": "dimension" },
       "full": { "$value": "100%", "$type": "dimension" }
     }
+  },
+  "size": {
+    "char": {
+      "5": { "$value": "5ch", "$type": "dimension", "$description": "5文字分の幅（郵便番号、短いコード等）" },
+      "10": { "$value": "10ch", "$type": "dimension", "$description": "10文字分の幅（日付、短い名前等）" },
+      "15": { "$value": "15ch", "$type": "dimension", "$description": "15文字分の幅（標準コントロール等）" },
+      "20": { "$value": "20ch", "$type": "dimension", "$description": "20文字分の幅（標準テキスト入力等）" },
+      "40": { "$value": "40ch", "$type": "dimension", "$description": "40文字分の幅（長文入力、メールアドレス等）" }
+    },
+    "lines": {
+      "1": { "$value": "1lh", "$type": "dimension", "$description": "1行分の高さ" },
+      "3": { "$value": "3lh", "$type": "dimension", "$description": "3行分の高さ" },
+      "5": { "$value": "5lh", "$type": "dimension", "$description": "5行分の高さ" }
+    },
+    "proportion": {
+      "full": { "$value": "100%", "$type": "dimension", "$description": "親要素に対する最大幅" }
+    }
   }
 }
