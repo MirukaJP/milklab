@@ -75,6 +75,25 @@ document.addEventListener('DOMContentLoaded', async () => {
     return `--${clean.replace(/\./g, '-')}`;
   }
 
+  // Helper: Safely format token value (handles string, number, and composite objects)
+  function formatTokenValue(val) {
+    if (val === null || val === undefined) return '';
+    if (typeof val === 'string' || typeof val === 'number') return String(val);
+    if (typeof val === 'object') {
+      if ('color' in val && 'alpha' in val) {
+        return `color-mix(in srgb, ${val.color} ${Math.round(val.alpha * 100)}%, transparent)`;
+      }
+      if ('width' in val && 'style' in val && 'color' in val) {
+        return `${val.width} ${val.style} ${val.color}`;
+      }
+      if ('offsetX' in val && 'offsetY' in val) {
+        return `${val.offsetX} ${val.offsetY} ${val.blur || '0'} ${val.spread || '0'} ${val.color}`;
+      }
+      return JSON.stringify(val);
+    }
+    return String(val);
+  }
+
   // =========================================================
   // 3. Primitives: Color Palette の描画 (単一色 & スケール対応)
   // =========================================================
@@ -142,7 +161,7 @@ document.addEventListener('DOMContentLoaded', async () => {
           <div class="stack stack--gap-xs" style="font-size: var(--font-size-xs);">
             <div style="height: 48px; border-radius: var(--radius-sm); background-color: var(${varName}); border: 1px solid rgba(128,128,128,0.2);"></div>
             <div style="font-weight: 600;">${step}</div>
-            <div class="font-mono" style="color: var(--color-text-muted); font-size: 10px;">${hex}</div>
+            <div class="font-mono" style="color: var(--color-text-muted); font-size: 10px;">${formatTokenValue(hex)}</div>
           </div>
         `;
       }
@@ -282,7 +301,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             <div style="width: 48px; height: 48px; min-width: 48px; border-radius: var(--radius-base); background-color: var(${varName}); border: 1px solid rgba(128,128,128,0.2);"></div>
             <div class="stack stack--gap-xs">
               <div style="font-weight: 600; font-size: var(--font-size-sm);">${varName}</div>
-              <div style="color: var(--color-text-muted); font-size: var(--font-size-xs);">${item.val}</div>
+              <div style="color: var(--color-text-muted); font-size: var(--font-size-xs);">${formatTokenValue(item.val)}</div>
             </div>
           </div>
         </div>
@@ -518,20 +537,24 @@ document.addEventListener('DOMContentLoaded', async () => {
       if (compName === 'stack') {
         compsHtml += `
           <div class="grid grid--cols-wide grid--gap-lg">
-            <div class="card" style="padding: 1rem;">
-              <div style="font-weight: 600; margin-bottom: 0.5rem; font-size: var(--font-size-sm);">Default (Vertical)</div>
-              <div class="stack stack--gap-sm" style="background: var(--color-bg-muted); padding: 1rem; border-radius: var(--radius-sm);">
-                <div class="card" style="padding: 0.5rem; text-align: center;">Item 1</div>
-                <div class="card" style="padding: 0.5rem; text-align: center;">Item 2</div>
-                <div class="card" style="padding: 0.5rem; text-align: center;">Item 3</div>
+            <div class="card card--outline">
+              <div class="card__header"><div class="card__title typography-title-sm">Vertical (Default)</div></div>
+              <div class="card__content">
+                <div class="stack stack--gap-sm bg-muted p-2 rounded-sm">
+                  <div class="card p-2 text-center">Item 1</div>
+                  <div class="card p-2 text-center">Item 2</div>
+                  <div class="card p-2 text-center">Item 3</div>
+                </div>
               </div>
             </div>
-            <div class="card" style="padding: 1rem;">
-              <div style="font-weight: 600; margin-bottom: 0.5rem; font-size: var(--font-size-sm);">Horizontal Variant (.stack--horizontal)</div>
-              <div class="stack stack--horizontal stack--gap-sm" style="background: var(--color-bg-muted); padding: 1rem; border-radius: var(--radius-sm);">
-                <div class="card" style="padding: 0.5rem 1rem;">Item A</div>
-                <div class="card" style="padding: 0.5rem 1rem;">Item B</div>
-                <div class="card" style="padding: 0.5rem 1rem;">Item C</div>
+            <div class="card card--outline">
+              <div class="card__header"><div class="card__title typography-title-sm">Horizontal (.stack--horizontal)</div></div>
+              <div class="card__content">
+                <div class="stack stack--horizontal stack--gap-sm bg-muted p-2 rounded-sm">
+                  <div class="card p-2">Item A</div>
+                  <div class="card p-2">Item B</div>
+                  <div class="card p-2">Item C</div>
+                </div>
               </div>
             </div>
           </div>
@@ -539,35 +562,35 @@ document.addEventListener('DOMContentLoaded', async () => {
       } else if (compName === 'grid') {
         compsHtml += `
           <div class="stack stack--gap-md">
-            <div style="font-weight: 600; font-size: var(--font-size-sm);">Auto-fill Responsive Grid (.grid)</div>
+            <div class="typography-title-sm">Auto-fill Responsive Grid (.grid)</div>
             <div class="grid grid--gap-md grid--cols-wide">
-              <div class="card" style="padding: 1rem; text-align: center;">Grid Column 1</div>
-              <div class="card" style="padding: 1rem; text-align: center;">Grid Column 2</div>
-              <div class="card" style="padding: 1rem; text-align: center;">Grid Column 3</div>
+              <div class="card card--outline p-4 text-center">Grid Column 1</div>
+              <div class="card card--outline p-4 text-center">Grid Column 2</div>
+              <div class="card card--outline p-4 text-center">Grid Column 3</div>
             </div>
           </div>
         `;
       } else if (compName === 'button') {
         compsHtml += `
-          <div class="stack stack--horizontal stack--gap-md" style="flex-wrap: wrap; align-items: center;">
-            <button class="button button--primary" style="padding: 0.5rem 1.25rem; border-radius: var(--radius-pill); font-weight: 600; border: none; background: var(--color-bg-primary); color: var(--color-text-inverse);">Primary Button</button>
-            <button class="button button--success" style="padding: 0.5rem 1.25rem; border-radius: var(--radius-pill); font-weight: 600; border: none; background: var(--color-bg-success); color: var(--color-text-inverse);">Success Button</button>
-            <button class="button button--danger" style="padding: 0.5rem 1.25rem; border-radius: var(--radius-pill); font-weight: 600; border: none; background: var(--color-bg-danger); color: var(--color-text-inverse);">Danger Button</button>
-            <button class="button button--accent" style="padding: 0.5rem 1.25rem; border-radius: var(--radius-pill); font-weight: 600; border: none; background: var(--color-bg-accent); color: var(--color-text-inverse);">Accent Button</button>
-            <button class="button button--muted" style="padding: 0.5rem 1.25rem; border-radius: var(--radius-pill); font-weight: 600; border: none; background: var(--color-bg-muted); color: var(--color-text-base);">Muted Button</button>
+          <div class="stack stack--horizontal stack--gap-md">
+            <button class="button button--primary">Primary Button</button>
+            <button class="button button--success">Success Button</button>
+            <button class="button button--danger">Danger Button</button>
+            <button class="button button--accent">Accent Button</button>
+            <button class="button button--muted">Muted Button</button>
           </div>
         `;
       } else if (compName === 'badge') {
         compsHtml += `
           <div class="stack stack--gap-md">
-            <div class="stack stack--horizontal stack--gap-sm" style="flex-wrap: wrap;">
+            <div class="stack stack--horizontal stack--gap-sm">
               <span class="badge badge--soft"><span class="badge__label">Default Soft</span></span>
               <span class="badge badge--soft _primary"><span class="badge__label">Primary Soft</span></span>
               <span class="badge badge--soft _success"><span class="badge__label">Success Soft</span></span>
               <span class="badge badge--soft _warning"><span class="badge__label">Warning Soft</span></span>
               <span class="badge badge--soft _danger"><span class="badge__label">Danger Soft</span></span>
             </div>
-            <div class="stack stack--horizontal stack--gap-sm" style="flex-wrap: wrap;">
+            <div class="stack stack--horizontal stack--gap-sm">
               <span class="badge badge--outline _primary"><span class="badge__label">Primary Outline</span></span>
               <span class="badge badge--outline _success"><span class="badge__label">Success Outline</span></span>
               <span class="badge badge--outline _warning"><span class="badge__label">Warning Outline</span></span>
@@ -581,41 +604,64 @@ document.addEventListener('DOMContentLoaded', async () => {
             <div class="card" data-interactive="true">
               <div class="card__header"><div class="card__title">Interactive Filled Card</div></div>
               <div class="card__content">ホバー時に浮き上がる標準的なカードです。</div>
-              <div class="card__footer" style="font-size: var(--font-size-xs); color: var(--color-text-muted);">Action</div>
+              <div class="card__footer typography-caption-sm text-muted">Action</div>
             </div>
             <div class="card card--outline">
               <div class="card__header"><div class="card__title">Outline Card</div></div>
               <div class="card__content">境界線のみで構成されたカード。</div>
             </div>
             <div class="card _primary">
-              <div class="card__header"><div class="card__title" style="color: inherit;">Primary Card</div></div>
-              <div class="card__content" style="color: rgba(255,255,255,0.9);">Primary背景のモディファイアカード。</div>
+              <div class="card__header"><div class="card__title">Primary Card</div></div>
+              <div class="card__content">Primary背景のモディファイアカード。</div>
             </div>
           </div>
         `;
       } else if (compName === 'input') {
         compsHtml += `
           <div class="grid grid--cols-wide grid--gap-md">
-            <div class="input">
+            <div class="input width-full">
               <label class="input__label">Standard Input</label>
               <input type="text" class="input__field" placeholder="Enter text...">
               <span class="input__hint">This is a helper text.</span>
             </div>
-            <div class="input" data-invalid="true">
+            <div class="input width-full" data-invalid="true">
               <label class="input__label">Invalid State</label>
               <input type="text" class="input__field" value="invalid@entry">
               <span class="input__hint">Please enter a valid format.</span>
             </div>
-            <div class="input" disabled>
+            <div class="input width-full" disabled>
               <label class="input__label">Disabled State</label>
               <input type="text" class="input__field" value="Disabled value" disabled>
             </div>
           </div>
         `;
+      } else if (compName === 'heading') {
+        compsHtml += `
+          <div class="stack stack--gap-lg">
+            <div class="heading heading--underlined">
+              <div class="heading__title typography-title-lg">Underlined Section Heading</div>
+              <div class="heading__description typography-body-sm">見出しとサブテキスト、下線境界線を持つコンポーネントです。</div>
+            </div>
+            <div class="heading">
+              <div class="heading__title typography-title-md">Standard Heading</div>
+              <div class="heading__description typography-body-sm">装飾線のないシンプルな見出しです。</div>
+            </div>
+          </div>
+        `;
+      } else if (compName === 'divider') {
+        compsHtml += `
+          <div class="stack stack--gap-md">
+            <div class="typography-body-sm">コンテンツ上部</div>
+            <div class="divider"></div>
+            <div class="typography-body-sm">コンテンツ中間</div>
+            <div class="divider _muted"></div>
+            <div class="typography-body-sm">コンテンツ下部</div>
+          </div>
+        `;
       } else {
         compsHtml += `
-          <div class="card" style="padding: 1rem;">
-            <div class="font-mono" style="font-size: var(--font-size-sm); color: var(--color-text-muted);">
+          <div class="card card--outline p-4">
+            <div class="font-mono text-muted typography-caption-sm">
               Preview for component .${compName}
             </div>
           </div>

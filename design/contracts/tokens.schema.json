@@ -62,7 +62,12 @@
                 "marginRight": { "type": "string" },
                 "width": { "type": "string" },
                 "style": { "type": "string" },
-                "color": { "type": "string" }
+                "color": { "type": "string" },
+                "alpha": { "type": "number" },
+                "offsetX": { "type": "string" },
+                "offsetY": { "type": "string" },
+                "blur": { "type": "string" },
+                "spread": { "type": "string" }
               }
             }
           ],

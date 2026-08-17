@@ -77,6 +77,8 @@ function flattenTokens(obj: any, prefix = ''): Record<string, string> {
         let finalValue = val.$value;
         if (val.$type === 'shadow' && typeof finalValue === 'object') {
           finalValue = `${finalValue.offsetX} ${finalValue.offsetY} ${finalValue.blur} ${finalValue.spread} ${finalValue.color}`;
+        } else if (val.$type === 'color' && typeof finalValue === 'object' && 'color' in finalValue && 'alpha' in finalValue) {
+          finalValue = `color-mix(in srgb, ${finalValue.color} ${Math.round(finalValue.alpha * 100)}%, transparent)`;
         }
         result[newKey] = finalValue;
       } else if (val && typeof val === 'object') {
@@ -126,14 +128,13 @@ const mixins = { ...flattenMixins(semanticTypography), ...flattenMixins(semantic
 // 2. エイリアスの解決
 function resolveAlias(value: any, dictionary: Record<string, any>): string {
   if (typeof value !== 'string') return String(value);
-  const match = value.match(/^\{(.+)\}$/);
-  if (match) {
-    const aliasKey = match[1].replace(/\./g, '-');
+  return value.replace(/\{([^}]+)\}/g, (match, p1) => {
+    const aliasKey = p1.replace(/\./g, '-');
     if (dictionary[aliasKey] !== undefined) {
       return resolveAlias(dictionary[aliasKey], dictionary);
     }
-  }
-  return value;
+    return `var(--${aliasKey})`;
+  });
 }
 
 function resolveDictionary(source: Record<string, string>, contextDict: Record<string, string>): Record<string, string> {
@@ -254,11 +255,22 @@ function processStyleMap(styleMap: any) {
         }
         return props;
       }
-      if (cssProp === 'border') {
+      if (cssProp === 'border' || cssProp.startsWith('border-') || cssProp === 'outline') {
          const obj = token.$value;
          if (obj.width && obj.style && obj.color) {
-            props['border'] = `${resolveAliasForClass(obj.width)} ${obj.style} ${resolveAliasForClass(obj.color)}`;
+            props[cssProp] = `${resolveAliasForClass(obj.width)} ${obj.style} ${resolveAliasForClass(obj.color)}`;
+            return props;
          }
+      }
+      if (token.$type === 'shadow' || cssProp === 'box-shadow' || cssProp === 'shadow') {
+         const obj = token.$value;
+         if (obj.offsetX !== undefined && obj.offsetY !== undefined) {
+            props[cssProp] = `${resolveAliasForClass(obj.offsetX)} ${resolveAliasForClass(obj.offsetY)} ${resolveAliasForClass(obj.blur || '0')} ${resolveAliasForClass(obj.spread || '0')} ${resolveAliasForClass(obj.color)}`;
+            return props;
+         }
+      }
+      if (token.$type === 'color' && 'color' in token.$value && 'alpha' in token.$value) {
+         props[cssProp] = `color-mix(in srgb, ${resolveAliasForClass(token.$value.color)} ${Math.round(token.$value.alpha * 100)}%, transparent)`;
          return props;
       }
     }
@@ -354,10 +366,11 @@ for (const [name, data] of Object.entries(components)) {
     }
   }
 
-  // --- Modifiers (._modifier) ---
+  // --- Modifiers (BEM & Utility) ---
   if (data.modifiers) {
     componentClassesCss += `/* ${data.name || name} Modifiers */\n`;
     for (const [modifier, slotMap] of Object.entries(data.modifiers)) {
+      componentClassesCss += processSlotMap(slotMap, `.${componentName}--${modifier.toLowerCase()}`);
       componentClassesCss += processSlotMap(slotMap, `._${modifier.toLowerCase()}`);
     }
   }
@@ -394,8 +407,8 @@ for (const [name, data] of Object.entries(components)) {
 
 finalCss += componentClassesCss;
 
-// 4.5. ユーティリティクラスの生成 (Foundation Utilities)
-function generateUtilityClasses(primitiveDict: Record<string, string>, semanticDict: Record<string, string>) {
+// 4.5. ユーティリティクラスの生成 (Foundation & Sizing & Typography Utilities)
+function generateUtilityClasses(primitiveDict: Record<string, string>, semanticDict: Record<string, string>, mixinDict: Record<string, any>) {
   let css = `/* Foundation Utility Classes */\n\n`;
   const addedClasses = new Set<string>();
 
@@ -405,13 +418,45 @@ function generateUtilityClasses(primitiveDict: Record<string, string>, semanticD
     addedClasses.add(className);
   };
 
+  // Typography Mixins (.typography-display-sm, .typography-body-sm, etc.)
+  for (const [mixinName, mixinStyles] of Object.entries(mixinDict)) {
+    if (mixinName.startsWith('typography-')) {
+      const className = mixinName;
+      let ruleBody = '';
+      for (const [prop, val] of Object.entries(mixinStyles)) {
+        const cssProp = toKebabCase(prop);
+        const resolvedVal = resolveAliasForClass((val as any)?.$value || val);
+        ruleBody += `  ${cssProp}: ${resolvedVal};\n`;
+      }
+      if (ruleBody) {
+        css += `.${className} {\n${ruleBody}}\n`;
+      }
+    }
+  }
+
   const allKeys = [...Object.keys(primitiveDict), ...Object.keys(semanticDict)];
 
   for (const key of allKeys) {
     const varValue = `var(--${key})`;
     
+    // Sizing Utilities
+    if (key.startsWith('size-char-')) {
+      const charCount = key.replace('size-char-', '');
+      addClass(`width-${charCount}ch`, 'width', varValue);
+    }
+    else if (key.startsWith('size-lines-')) {
+      const lineCount = key.replace('size-lines-', '');
+      addClass(`height-${lineCount}lh`, 'height', varValue);
+    }
+    else if (key === 'size-proportion-full') {
+      addClass('width-full', 'width', varValue);
+    }
+    else if (key === 'size-proportion-half') {
+      addClass('width-half', 'width', varValue);
+    }
+
     // Semantic Colors (color-bg-base -> .bg-base)
-    if (key.startsWith('color-bg-')) {
+    else if (key.startsWith('color-bg-')) {
       addClass(key.replace('color-', ''), 'background-color', varValue);
     }
     else if (key.startsWith('color-text-')) {
@@ -472,7 +517,13 @@ function generateUtilityClasses(primitiveDict: Record<string, string>, semanticD
   return css;
 }
 
-finalCss += generateUtilityClasses(flatPrimitive, resolvedSemanticLight);
+finalCss += generateUtilityClasses(flatPrimitive, resolvedSemanticLight, mixins);
+
+// 4.9. アサーションチェック（[object Object] の混入防止）
+if (finalCss.includes('[object Object]')) {
+  console.error('❌ [Build Error] Generated CSS contains unresolved "[object Object]". Check component tokens and transpile logic.');
+  process.exit(1);
+}
 
 // 5. CSS出力
 fs.writeFileSync(OUTPUT_CSS_FILE, finalCss, 'utf8');
@@ -497,7 +548,12 @@ const catalogData = {
   },
   components
 };
-fs.writeFileSync(CATALOG_JSON_FILE, JSON.stringify(catalogData, null, 2), 'utf8');
+const catalogJsonStr = JSON.stringify(catalogData, null, 2);
+if (catalogJsonStr.includes('[object Object]')) {
+  console.error('❌ [Build Error] Generated catalog.json contains unresolved "[object Object]".');
+  process.exit(1);
+}
+fs.writeFileSync(CATALOG_JSON_FILE, catalogJsonStr, 'utf8');
 console.log(`✅ Catalog JSON generated at: ${CATALOG_JSON_FILE}`);
 
 // 7. index.html のスタイルシート読み込みリンクを自動同期

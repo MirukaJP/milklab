@@ -3,7 +3,7 @@
     "bg": {
       "base": { "$value": "{color.base.sky.50}", "$type": "color", "$description": "画面メイン背景（澄んだガラス・朝空の透明感）" },
       "surface": { "$value": "{color.base.milk.50}", "$type": "color", "$description": "カード・サイドバー等の手前レイヤー（純白のミルク）" },
-      "muted": { "$value": "{color.base.latte.300}", "$type": "color", "$description": "控えめな操作やコンテナの背景(Latte 300)" },
+      "muted": { "$value": "{color.base.sky.100}", "$type": "color", "$description": "控えめな操作やコンテナの背景（淡いスカイミュート）" },
       "glass": { "$value": "{color.base.milk.glass}", "$type": "color", "$description": "すりガラス背景（ミルクガラス質感）" },
       "primary": { "$value": "{color.base.sky.600}", "$type": "color", "$description": "プライマリ・アクション背景" },
       "success": { "$value": "{color.base.herb.600}", "$type": "color", "$description": "成功・完了ステータス背景" },
@@ -18,7 +18,14 @@
     "text": {
       "base": { "$value": "{color.base.espresso.900}", "$type": "color", "$description": "基本テキスト(Espresso 900)" },
       "inverse": { "$value": "{color.base.latte.50}", "$type": "color", "$description": "反転テキスト(暗い背景の上用)" },
-      "muted": { "$value": "{color.base.espresso.700}", "$type": "color", "$description": "補助・ミュートテキスト(Espresso 700)" },
+      "muted": {
+        "$type": "color",
+        "$value": {
+          "color": "{color.text.base}",
+          "alpha": 0.6
+        },
+        "$description": "補助テキスト (text.base の 60% 不透明度)"
+      },
       "disabled": { "$value": "{color.base.milk.500}", "$type": "color", "$description": "無効・退行状態テキスト(クールなMilk 500)" },
       "primary": { "$value": "{color.base.sky.700}", "$type": "color", "$description": "プライマリテキスト・リンク" },
       "success": { "$value": "{color.base.herb.700}", "$type": "color", "$description": "成功・健康・安全を表すテキスト" },
@@ -36,8 +43,8 @@
       "on-accent-muted": { "$value": "{color.base.lavender.800}", "$type": "color", "$description": "bg.accent-muted 上の文字色" }
     },
     "border": {
-      "base": { "$value": "{color.base.latte.300}", "$type": "color", "$description": "標準的な区切り線・コンポーネント枠(Latte 300)" },
-      "muted": { "$value": "{color.base.latte.200}", "$type": "color", "$description": "さらに控えめなミュート区切り線(Latte 200)" },
+      "base": { "$value": "{color.base.sky.200}", "$type": "color", "$description": "標準的な区切り線・コンポーネント枠(Sky 200)" },
+      "muted": { "$value": "{color.base.sky.100}", "$type": "color", "$description": "さらに控えめなミュート区切り線(Sky 100)" },
       "focus": { "$value": "{color.base.sky.500}", "$type": "color", "$description": "キーボードフォーカス・選択時のアウトライン" },
       "primary": { "$value": "{color.base.sky.500}", "$type": "color", "$description": "プライマリアクション・選択中タブ等の強調枠" },
       "success": { "$value": "{color.base.herb.500}", "$type": "color", "$description": "成功・安全・完了ステータスの枠線" },
