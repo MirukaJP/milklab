@@ -15,19 +15,19 @@
   --color-base-milk-glass: rgba(255, 255, 255, 0.75);
   --color-base-milk-glass-border: rgba(255, 255, 255, 0.1);
   --color-base-milk-glass-highlight: rgba(255, 255, 255, 0.2);
-  --color-base-latte-50: #fffcf9;
-  --color-base-latte-100: #fcf8f3;
-  --color-base-latte-200: #f9f3ea;
-  --color-base-latte-300: #f4ede4;
-  --color-base-latte-400: #e2d5c8;
-  --color-base-latte-500: #beab98;
-  --color-base-latte-600: #998471;
-  --color-base-latte-glass: rgba(252, 248, 243, 0.75);
-  --color-base-espresso-700: #735f4c;
-  --color-base-espresso-800: #4d3c2e;
-  --color-base-espresso-900: #2b2017;
-  --color-base-espresso-950: #140e0b;
-  --color-base-espresso-glass: rgba(29, 22, 17, 0.75);
+  --color-base-cafe-50: #fffcf9;
+  --color-base-cafe-100: #fcf8f3;
+  --color-base-cafe-200: #f9f3ea;
+  --color-base-cafe-300: #f4ede4;
+  --color-base-cafe-400: #e2d5c8;
+  --color-base-cafe-500: #beab98;
+  --color-base-cafe-600: #998471;
+  --color-base-cafe-700: #735f4c;
+  --color-base-cafe-800: #4d3c2e;
+  --color-base-cafe-900: #2b2017;
+  --color-base-cafe-950: #140e0b;
+  --color-base-cafe-glass-light: rgba(252, 248, 243, 0.75);
+  --color-base-cafe-glass-dark: rgba(29, 22, 17, 0.75);
   --color-base-sky-50: #f2f7fc;
   --color-base-sky-100: #e1eef8;
   --color-base-sky-200: #cae0f3;
@@ -163,6 +163,20 @@
   --font-lineHeight-normal: 1.5;
   --font-lineHeight-relaxed: 1.75;
   --font-lineHeight-loose: 2;
+  --alpha-transparent: 0;
+  --alpha-lowest: 0.04;
+  --alpha-lower: 0.08;
+  --alpha-low: 0.16;
+  --alpha-soft: 0.3;
+  --alpha-mid: 0.5;
+  --alpha-firm: 0.6;
+  --alpha-high: 0.75;
+  --alpha-higher: 0.88;
+  --alpha-highest: 0.95;
+  --alpha-solid: 1;
+  --opacity-invisible: 0;
+  --opacity-disabled: 0.5;
+  --opacity-solid: 1;
   --layout-column-dense: 180px;
   --layout-column-base: 280px;
   --layout-column-wide: 360px;
@@ -183,7 +197,7 @@
   --color-bg-base: #f2f7fc;
   --color-bg-surface: #ffffff;
   --color-bg-muted: #e1eef8;
-  --color-bg-glass: rgba(255, 255, 255, 0.75);
+  --color-bg-glass: color-mix(in srgb, #ffffff 75%, transparent);
   --color-bg-primary: #3b74bc;
   --color-bg-success: #308267;
   --color-bg-success-muted: #f2f9f6;
@@ -223,8 +237,8 @@
   --color-border-danger-muted: #f6cdd7;
   --color-border-accent: #926bba;
   --color-border-accent-muted: #ded2ed;
-  --color-state-hover: rgba(43, 32, 23, 0.06);
-  --color-state-active: rgba(43, 32, 23, 0.12);
+  --color-state-hover: color-mix(in srgb, #2b2017 8%, transparent);
+  --color-state-active: color-mix(in srgb, #2b2017 16%, transparent);
   --radius-element: 8px;
   --radius-container: 12px;
   --radius-pill: 9999px;
@@ -239,7 +253,7 @@
   --color-bg-base: #2b2017;
   --color-bg-surface: #140e0b;
   --color-bg-muted: #4d3c2e;
-  --color-bg-glass: rgba(29, 22, 17, 0.75);
+  --color-bg-glass: color-mix(in srgb, #2b2017 75%, transparent);
   --color-bg-primary: #3b74bc;
   --color-bg-success: #308267;
   --color-bg-success-muted: #0f2821;
@@ -251,7 +265,7 @@
   --color-bg-accent-muted: #2c1a3e;
   --color-text-base: #f9f3ea;
   --color-text-inverse: #2b2017;
-  --color-text-muted: #e2d5c8;
+  --color-text-muted: color-mix(in srgb, #f9f3ea 60%, transparent);
   --color-text-disabled: #aab0b3;
   --color-text-primary: #a4caea;
   --color-text-success: #98d4bc;
@@ -279,8 +293,8 @@
   --color-border-danger-muted: #871b3a;
   --color-border-accent: #ad8ecf;
   --color-border-accent-muted: #553770;
-  --color-state-hover: rgba(255, 255, 255, 0.12);
-  --color-state-active: rgba(255, 255, 255, 0.18);
+  --color-state-hover: color-mix(in srgb, #ffffff 16%, transparent);
+  --color-state-active: color-mix(in srgb, #ffffff 30%, transparent);
   --radius-element: 8px;
   --radius-container: 12px;
   --radius-pill: 9999px;
@@ -840,32 +854,32 @@
 .text-base-milk-glass-border { color: var(--color-base-milk-glass-border); }
 .bg-base-milk-glass-highlight { background-color: var(--color-base-milk-glass-highlight); }
 .text-base-milk-glass-highlight { color: var(--color-base-milk-glass-highlight); }
-.bg-base-latte-50 { background-color: var(--color-base-latte-50); }
-.text-base-latte-50 { color: var(--color-base-latte-50); }
-.bg-base-latte-100 { background-color: var(--color-base-latte-100); }
-.text-base-latte-100 { color: var(--color-base-latte-100); }
-.bg-base-latte-200 { background-color: var(--color-base-latte-200); }
-.text-base-latte-200 { color: var(--color-base-latte-200); }
-.bg-base-latte-300 { background-color: var(--color-base-latte-300); }
-.text-base-latte-300 { color: var(--color-base-latte-300); }
-.bg-base-latte-400 { background-color: var(--color-base-latte-400); }
-.text-base-latte-400 { color: var(--color-base-latte-400); }
-.bg-base-latte-500 { background-color: var(--color-base-latte-500); }
-.text-base-latte-500 { color: var(--color-base-latte-500); }
-.bg-base-latte-600 { background-color: var(--color-base-latte-600); }
-.text-base-latte-600 { color: var(--color-base-latte-600); }
-.bg-base-latte-glass { background-color: var(--color-base-latte-glass); }
-.text-base-latte-glass { color: var(--color-base-latte-glass); }
-.bg-base-espresso-700 { background-color: var(--color-base-espresso-700); }
-.text-base-espresso-700 { color: var(--color-base-espresso-700); }
-.bg-base-espresso-800 { background-color: var(--color-base-espresso-800); }
-.text-base-espresso-800 { color: var(--color-base-espresso-800); }
-.bg-base-espresso-900 { background-color: var(--color-base-espresso-900); }
-.text-base-espresso-900 { color: var(--color-base-espresso-900); }
-.bg-base-espresso-950 { background-color: var(--color-base-espresso-950); }
-.text-base-espresso-950 { color: var(--color-base-espresso-950); }
-.bg-base-espresso-glass { background-color: var(--color-base-espresso-glass); }
-.text-base-espresso-glass { color: var(--color-base-espresso-glass); }
+.bg-base-cafe-50 { background-color: var(--color-base-cafe-50); }
+.text-base-cafe-50 { color: var(--color-base-cafe-50); }
+.bg-base-cafe-100 { background-color: var(--color-base-cafe-100); }
+.text-base-cafe-100 { color: var(--color-base-cafe-100); }
+.bg-base-cafe-200 { background-color: var(--color-base-cafe-200); }
+.text-base-cafe-200 { color: var(--color-base-cafe-200); }
+.bg-base-cafe-300 { background-color: var(--color-base-cafe-300); }
+.text-base-cafe-300 { color: var(--color-base-cafe-300); }
+.bg-base-cafe-400 { background-color: var(--color-base-cafe-400); }
+.text-base-cafe-400 { color: var(--color-base-cafe-400); }
+.bg-base-cafe-500 { background-color: var(--color-base-cafe-500); }
+.text-base-cafe-500 { color: var(--color-base-cafe-500); }
+.bg-base-cafe-600 { background-color: var(--color-base-cafe-600); }
+.text-base-cafe-600 { color: var(--color-base-cafe-600); }
+.bg-base-cafe-700 { background-color: var(--color-base-cafe-700); }
+.text-base-cafe-700 { color: var(--color-base-cafe-700); }
+.bg-base-cafe-800 { background-color: var(--color-base-cafe-800); }
+.text-base-cafe-800 { color: var(--color-base-cafe-800); }
+.bg-base-cafe-900 { background-color: var(--color-base-cafe-900); }
+.text-base-cafe-900 { color: var(--color-base-cafe-900); }
+.bg-base-cafe-950 { background-color: var(--color-base-cafe-950); }
+.text-base-cafe-950 { color: var(--color-base-cafe-950); }
+.bg-base-cafe-glass-light { background-color: var(--color-base-cafe-glass-light); }
+.text-base-cafe-glass-light { color: var(--color-base-cafe-glass-light); }
+.bg-base-cafe-glass-dark { background-color: var(--color-base-cafe-glass-dark); }
+.text-base-cafe-glass-dark { color: var(--color-base-cafe-glass-dark); }
 .bg-base-sky-50 { background-color: var(--color-base-sky-50); }
 .text-base-sky-50 { color: var(--color-base-sky-50); }
 .bg-base-sky-100 { background-color: var(--color-base-sky-100); }

@@ -63,7 +63,7 @@
                 "width": { "type": "string" },
                 "style": { "type": "string" },
                 "color": { "type": "string" },
-                "alpha": { "type": "number" },
+                "alpha": { "type": ["number", "string"] },
                 "offsetX": { "type": "string" },
                 "offsetY": { "type": "string" },
                 "blur": { "type": "string" },
@@ -75,7 +75,7 @@
         },
         "$type": {
           "type": "string",
-          "enum": ["color", "dimension", "fontSize", "fontFamily", "fontWeight", "lineHeight", "duration", "cubicBezier", "shadow", "string", "keyword", "number", "mixin", "layout"],
+          "enum": ["color", "dimension", "fontSize", "fontFamily", "fontWeight", "lineHeight", "duration", "cubicBezier", "shadow", "string", "keyword", "number", "mixin", "layout", "alpha", "opacity"],
           "description": "トークンの型"
         },
         "$description": {

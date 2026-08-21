@@ -1,10 +1,17 @@
 {
   "color": {
     "bg": {
-      "base": { "$value": "{color.base.espresso.900}", "$type": "color", "$description": "画面メイン背景" },
-      "surface": { "$value": "{color.base.espresso.950}", "$type": "color", "$description": "カード・サイドバーなどの手前レイヤー" },
-      "muted": { "$value": "{color.base.espresso.800}", "$type": "color", "$description": "控えめな操作やコンテナの背景(Espresso 800)" },
-      "glass": { "$value": "{color.base.espresso.glass}", "$type": "color", "$description": "すりガラス背景" },
+      "base": { "$value": "{color.base.cafe.900}", "$type": "color", "$description": "画面メイン背景(Cafe 900)" },
+      "surface": { "$value": "{color.base.cafe.950}", "$type": "color", "$description": "カード・サイドバーなどの手前レイヤー" },
+      "muted": { "$value": "{color.base.cafe.800}", "$type": "color", "$description": "控えめな操作やコンテナの背景(Cafe 800)" },
+      "glass": {
+        "$type": "color",
+        "$value": {
+          "color": "{color.base.cafe.900}",
+          "alpha": "{alpha.high}"
+        },
+        "$description": "すりガラス背景（Cafe Glass質感）"
+      },
       "primary": { "$value": "{color.base.sky.600}", "$type": "color", "$description": "プライマリ・アクション背景" },
       "success": { "$value": "{color.base.herb.600}", "$type": "color", "$description": "成功・完了ステータス背景" },
       "success-muted": { "$value": "{color.base.herb.950}", "$type": "color", "$description": "成功・完了の極深ミュート背景(バッジや通知用)" },
@@ -16,28 +23,35 @@
       "accent-muted": { "$value": "{color.base.lavender.950}", "$type": "color", "$description": "アクセントの極深ミュート背景" }
     },
     "text": {
-      "base": { "$value": "{color.base.latte.200}", "$type": "color", "$description": "基本テキスト(Latte 200)" },
-      "inverse": { "$value": "{color.base.espresso.900}", "$type": "color", "$description": "反転テキスト(明るい背景の上用)" },
-      "muted": { "$value": "{color.base.latte.400}", "$type": "color", "$description": "補助・ミュートテキスト(Latte 400)" },
+      "base": { "$value": "{color.base.cafe.200}", "$type": "color", "$description": "基本テキスト(Cafe 200)" },
+      "inverse": { "$value": "{color.base.cafe.900}", "$type": "color", "$description": "反転テキスト(明るい背景の上用)" },
+      "muted": {
+        "$type": "color",
+        "$value": {
+          "color": "{color.text.base}",
+          "alpha": "{alpha.firm}"
+        },
+        "$description": "補助・ミュートテキスト(text.base + alpha.firm)"
+      },
       "disabled": { "$value": "{color.base.milk.700}", "$type": "color", "$description": "無効・退行状態テキスト(クールな Milk 700)" },
       "primary": { "$value": "{color.base.sky.300}", "$type": "color", "$description": "プライマリテキスト・リンク" },
       "success": { "$value": "{color.base.herb.300}", "$type": "color", "$description": "成功・健康・安全を表すテキスト" },
       "warning": { "$value": "{color.base.patisserie.300}", "$type": "color", "$description": "警告・注意を促すテキスト" },
       "danger": { "$value": "{color.base.berry.300}", "$type": "color", "$description": "エラー・危険を表すテキスト" },
       "accent": { "$value": "{color.base.lavender.300}", "$type": "color", "$description": "装飾・特別機能を彩るテキスト" },
-      "on-primary": { "$value": "{color.base.latte.50}", "$type": "color", "$description": "bg.primary 上の文字色" },
-      "on-success": { "$value": "{color.base.latte.50}", "$type": "color", "$description": "bg.success 上の文字色" },
+      "on-primary": { "$value": "{color.base.cafe.50}", "$type": "color", "$description": "bg.primary 上の文字色" },
+      "on-success": { "$value": "{color.base.cafe.50}", "$type": "color", "$description": "bg.success 上の文字色" },
       "on-success-muted": { "$value": "{color.base.herb.300}", "$type": "color", "$description": "bg.success-muted 上の文字色" },
-      "on-warning": { "$value": "{color.base.espresso.900}", "$type": "color", "$description": "bg.warning 上の文字色 (視認性担保のため黒系)" },
+      "on-warning": { "$value": "{color.base.cafe.900}", "$type": "color", "$description": "bg.warning 上の文字色 (視認性担保のため黒系)" },
       "on-warning-muted": { "$value": "{color.base.patisserie.300}", "$type": "color", "$description": "bg.warning-muted 上の文字色" },
-      "on-danger": { "$value": "{color.base.latte.50}", "$type": "color", "$description": "bg.danger 上の文字色" },
+      "on-danger": { "$value": "{color.base.cafe.50}", "$type": "color", "$description": "bg.danger 上の文字色" },
       "on-danger-muted": { "$value": "{color.base.berry.300}", "$type": "color", "$description": "bg.danger-muted 上の文字色" },
-      "on-accent": { "$value": "{color.base.latte.50}", "$type": "color", "$description": "bg.accent 上の文字色" },
+      "on-accent": { "$value": "{color.base.cafe.50}", "$type": "color", "$description": "bg.accent 上の文字色" },
       "on-accent-muted": { "$value": "{color.base.lavender.300}", "$type": "color", "$description": "bg.accent-muted 上の文字色" }
     },
     "border": {
-      "base": { "$value": "{color.base.espresso.700}", "$type": "color", "$description": "標準的な区切り線・コンポーネント枠(Espresso 700)" },
-      "muted": { "$value": "{color.base.espresso.800}", "$type": "color", "$description": "さらに控えめな極深ミュート区切り線(Espresso 800)" },
+      "base": { "$value": "{color.base.cafe.700}", "$type": "color", "$description": "標準的な区切り線・コンポーネント枠(Cafe 700)" },
+      "muted": { "$value": "{color.base.cafe.800}", "$type": "color", "$description": "さらに控えめな極深ミュート区切り線(Cafe 800)" },
       "focus": { "$value": "{color.base.sky.400}", "$type": "color", "$description": "キーボードフォーカス・選択時のアウトライン" },
       "primary": { "$value": "{color.base.sky.400}", "$type": "color", "$description": "プライマリアクション・選択中タブ等の強調グロウ枠" },
       "success": { "$value": "{color.base.herb.400}", "$type": "color", "$description": "成功・安全・完了ステータスの枠線" },
@@ -50,8 +64,22 @@
       "accent-muted": { "$value": "{color.base.lavender.800}", "$type": "color", "$description": "アクセント用の深いミュート枠線" }
     },
     "state": {
-      "hover": { "$value": "rgba(255, 255, 255, 0.12)", "$type": "color", "$description": "ホバー時に被せる月色のような半透明グロウベール" },
-      "active": { "$value": "rgba(255, 255, 255, 0.18)", "$type": "color", "$description": "アクティブ・クリック時に明瞭に灯る半透明グロウベール" }
+      "hover": {
+        "$type": "color",
+        "$value": {
+          "color": "{color.base.milk.50}",
+          "alpha": "{alpha.low}"
+        },
+        "$description": "ホバー時に被せる月色のような半透明グロウベール (16%)"
+      },
+      "active": {
+        "$type": "color",
+        "$value": {
+          "color": "{color.base.milk.50}",
+          "alpha": "{alpha.soft}"
+        },
+        "$description": "アクティブ・クリック時に明瞭に灯る半透明グロウベール (30%)"
+      }
     }
   },
   "radius": {

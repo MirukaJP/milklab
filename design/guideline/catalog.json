@@ -66,7 +66,7 @@
               "$type": "color"
             }
           },
-          "latte": {
+          "cafe": {
             "50": {
               "$value": "#fffcf9",
               "$type": "color"
@@ -95,12 +95,6 @@
               "$value": "#998471",
               "$type": "color"
             },
-            "glass": {
-              "$value": "rgba(252, 248, 243, 0.75)",
-              "$type": "color"
-            }
-          },
-          "espresso": {
             "700": {
               "$value": "#735f4c",
               "$type": "color"
@@ -117,7 +111,11 @@
               "$value": "#140e0b",
               "$type": "color"
             },
-            "glass": {
+            "glass-light": {
+              "$value": "rgba(252, 248, 243, 0.75)",
+              "$type": "color"
+            },
+            "glass-dark": {
               "$value": "rgba(29, 22, 17, 0.75)",
               "$type": "color"
             }
@@ -809,6 +807,80 @@
             "$description": "さらに行間の広い開放的・詩的な長文および広大スペース向けの行間"
           }
         }
+      },
+      "alpha": {
+        "transparent": {
+          "$value": 0,
+          "$type": "alpha",
+          "$description": "完全透明 (0%)"
+        },
+        "lowest": {
+          "$value": 0.04,
+          "$type": "alpha",
+          "$description": "極微細なベール・最小透過度 (4%)"
+        },
+        "lower": {
+          "$value": 0.08,
+          "$type": "alpha",
+          "$description": "ホバー等の微細ベール (8%)"
+        },
+        "low": {
+          "$value": 0.16,
+          "$type": "alpha",
+          "$description": "アクティブ・枠線等の弱透過 (16%)"
+        },
+        "soft": {
+          "$value": 0.3,
+          "$type": "alpha",
+          "$description": "装飾面・インジケーター等のソフト透過 (30%)"
+        },
+        "mid": {
+          "$value": 0.5,
+          "$type": "alpha",
+          "$description": "ちょうど中間の半透明 (50%)"
+        },
+        "firm": {
+          "$value": 0.6,
+          "$type": "alpha",
+          "$description": "補助テキスト等のしっかりした透過 (60%)"
+        },
+        "high": {
+          "$value": 0.75,
+          "$type": "alpha",
+          "$description": "すりガラス・Milky Glass標準透過 (75%)"
+        },
+        "higher": {
+          "$value": 0.88,
+          "$type": "alpha",
+          "$description": "強い遮蔽オーバーレイ (88%)"
+        },
+        "highest": {
+          "$value": 0.95,
+          "$type": "alpha",
+          "$description": "ほぼ不透明・微細な透け感 (95%)"
+        },
+        "solid": {
+          "$value": 1,
+          "$type": "alpha",
+          "$description": "完全不透明 (100%)"
+        }
+      },
+      "opacity": {
+        "invisible": {
+          "$value": 0,
+          "$type": "opacity",
+          "$description": "要素の完全透明化"
+        },
+        "disabled": {
+          "$value": 0.5,
+          "$type": "opacity",
+          "$description": "要素の非活性・無効化状態"
+        },
+        "solid": {
+          "$value": 1,
+          "$type": "opacity",
+          "$description": "要素の通常不透明状態"
+        }
       }
     },
     "semanticLight": {
@@ -830,8 +902,11 @@
             "$description": "控えめな操作やコンテナの背景（淡いスカイミュート）"
           },
           "glass": {
-            "$value": "{color.base.milk.glass}",
             "$type": "color",
+            "$value": {
+              "color": "{color.base.milk.50}",
+              "alpha": "{alpha.high}"
+            },
             "$description": "すりガラス背景（ミルクガラス質感）"
           },
           "primary": {
@@ -882,12 +957,12 @@
         },
         "text": {
           "base": {
-            "$value": "{color.base.espresso.900}",
+            "$value": "{color.base.cafe.900}",
             "$type": "color",
-            "$description": "基本テキスト(Espresso 900)"
+            "$description": "基本テキスト(Cafe 900)"
           },
           "inverse": {
-            "$value": "{color.base.latte.50}",
+            "$value": "{color.base.cafe.50}",
             "$type": "color",
             "$description": "反転テキスト(暗い背景の上用)"
           },
@@ -895,9 +970,9 @@
             "$type": "color",
             "$value": {
               "color": "{color.text.base}",
-              "alpha": 0.6
+              "alpha": "{alpha.firm}"
             },
-            "$description": "補助テキスト (text.base の 60% 不透明度)"
+            "$description": "補助テキスト (text.base + alpha.firm)"
           },
           "disabled": {
             "$value": "{color.base.milk.500}",
@@ -930,12 +1005,12 @@
             "$description": "装飾・特別機能を彩るテキスト"
           },
           "on-primary": {
-            "$value": "{color.base.latte.50}",
+            "$value": "{color.base.cafe.50}",
             "$type": "color",
             "$description": "bg.primary 上の文字色"
           },
           "on-success": {
-            "$value": "{color.base.latte.50}",
+            "$value": "{color.base.cafe.50}",
             "$type": "color",
             "$description": "bg.success 上の文字色"
           },
@@ -945,7 +1020,7 @@
             "$description": "bg.success-muted 上の文字色"
           },
           "on-warning": {
-            "$value": "{color.base.espresso.900}",
+            "$value": "{color.base.cafe.900}",
             "$type": "color",
             "$description": "bg.warning 上の文字色 (視認性担保のため黒系)"
           },
@@ -955,7 +1030,7 @@
             "$description": "bg.warning-muted 上の文字色"
           },
           "on-danger": {
-            "$value": "{color.base.latte.50}",
+            "$value": "{color.base.cafe.50}",
             "$type": "color",
             "$description": "bg.danger 上の文字色"
           },
@@ -965,7 +1040,7 @@
             "$description": "bg.danger-muted 上の文字色"
           },
           "on-accent": {
-            "$value": "{color.base.latte.50}",
+            "$value": "{color.base.cafe.50}",
             "$type": "color",
             "$description": "bg.accent 上の文字色"
           },
@@ -1039,14 +1114,20 @@
         },
         "state": {
           "hover": {
-            "$value": "rgba(43, 32, 23, 0.06)",
             "$type": "color",
-            "$description": "ホバー時に被せる Espresso-900 ベースの優しく温かい半透明シャドウベール"
+            "$value": {
+              "color": "{color.base.cafe.900}",
+              "alpha": "{alpha.lower}"
+            },
+            "$description": "ホバー時に被せる Cafe-900 ベースの半透明シャドウベール (8%)"
           },
           "active": {
-            "$value": "rgba(43, 32, 23, 0.12)",
             "$type": "color",
-            "$description": "アクティブ・クリック時に被せる Espresso-900 ベースの半透明シャドウベール"
+            "$value": {
+              "color": "{color.base.cafe.900}",
+              "alpha": "{alpha.low}"
+            },
+            "$description": "アクティブ・クリック時に被せる Cafe-900 ベースの半透明シャドウベール (16%)"
           }
         }
       },
@@ -1099,24 +1180,27 @@
       "color": {
         "bg": {
           "base": {
-            "$value": "{color.base.espresso.900}",
+            "$value": "{color.base.cafe.900}",
             "$type": "color",
-            "$description": "画面メイン背景"
+            "$description": "画面メイン背景(Cafe 900)"
           },
           "surface": {
-            "$value": "{color.base.espresso.950}",
+            "$value": "{color.base.cafe.950}",
             "$type": "color",
             "$description": "カード・サイドバーなどの手前レイヤー"
           },
           "muted": {
-            "$value": "{color.base.espresso.800}",
+            "$value": "{color.base.cafe.800}",
             "$type": "color",
-            "$description": "控えめな操作やコンテナの背景(Espresso 800)"
+            "$description": "控えめな操作やコンテナの背景(Cafe 800)"
           },
           "glass": {
-            "$value": "{color.base.espresso.glass}",
             "$type": "color",
-            "$description": "すりガラス背景"
+            "$value": {
+              "color": "{color.base.cafe.900}",
+              "alpha": "{alpha.high}"
+            },
+            "$description": "すりガラス背景（Cafe Glass質感）"
           },
           "primary": {
             "$value": "{color.base.sky.600}",
@@ -1166,19 +1250,22 @@
         },
         "text": {
           "base": {
-            "$value": "{color.base.latte.200}",
+            "$value": "{color.base.cafe.200}",
             "$type": "color",
-            "$description": "基本テキスト(Latte 200)"
+            "$description": "基本テキスト(Cafe 200)"
           },
           "inverse": {
-            "$value": "{color.base.espresso.900}",
+            "$value": "{color.base.cafe.900}",
             "$type": "color",
             "$description": "反転テキスト(明るい背景の上用)"
           },
           "muted": {
-            "$value": "{color.base.latte.400}",
             "$type": "color",
-            "$description": "補助・ミュートテキスト(Latte 400)"
+            "$value": {
+              "color": "{color.text.base}",
+              "alpha": "{alpha.firm}"
+            },
+            "$description": "補助・ミュートテキスト(text.base + alpha.firm)"
           },
           "disabled": {
             "$value": "{color.base.milk.700}",
@@ -1211,12 +1298,12 @@
             "$description": "装飾・特別機能を彩るテキスト"
           },
           "on-primary": {
-            "$value": "{color.base.latte.50}",
+            "$value": "{color.base.cafe.50}",
             "$type": "color",
             "$description": "bg.primary 上の文字色"
           },
           "on-success": {
-            "$value": "{color.base.latte.50}",
+            "$value": "{color.base.cafe.50}",
             "$type": "color",
             "$description": "bg.success 上の文字色"
           },
@@ -1226,7 +1313,7 @@
             "$description": "bg.success-muted 上の文字色"
           },
           "on-warning": {
-            "$value": "{color.base.espresso.900}",
+            "$value": "{color.base.cafe.900}",
             "$type": "color",
             "$description": "bg.warning 上の文字色 (視認性担保のため黒系)"
           },
@@ -1236,7 +1323,7 @@
             "$description": "bg.warning-muted 上の文字色"
           },
           "on-danger": {
-            "$value": "{color.base.latte.50}",
+            "$value": "{color.base.cafe.50}",
             "$type": "color",
             "$description": "bg.danger 上の文字色"
           },
@@ -1246,7 +1333,7 @@
             "$description": "bg.danger-muted 上の文字色"
           },
           "on-accent": {
-            "$value": "{color.base.latte.50}",
+            "$value": "{color.base.cafe.50}",
             "$type": "color",
             "$description": "bg.accent 上の文字色"
           },
@@ -1258,14 +1345,14 @@
         },
         "border": {
           "base": {
-            "$value": "{color.base.espresso.700}",
+            "$value": "{color.base.cafe.700}",
             "$type": "color",
-            "$description": "標準的な区切り線・コンポーネント枠(Espresso 700)"
+            "$description": "標準的な区切り線・コンポーネント枠(Cafe 700)"
           },
           "muted": {
-            "$value": "{color.base.espresso.800}",
+            "$value": "{color.base.cafe.800}",
             "$type": "color",
-            "$description": "さらに控えめな極深ミュート区切り線(Espresso 800)"
+            "$description": "さらに控えめな極深ミュート区切り線(Cafe 800)"
           },
           "focus": {
             "$value": "{color.base.sky.400}",
@@ -1320,14 +1407,20 @@
         },
         "state": {
           "hover": {
-            "$value": "rgba(255, 255, 255, 0.12)",
             "$type": "color",
-            "$description": "ホバー時に被せる月色のような半透明グロウベール"
+            "$value": {
+              "color": "{color.base.milk.50}",
+              "alpha": "{alpha.low}"
+            },
+            "$description": "ホバー時に被せる月色のような半透明グロウベール (16%)"
           },
           "active": {
-            "$value": "rgba(255, 255, 255, 0.18)",
             "$type": "color",
-            "$description": "アクティブ・クリック時に明瞭に灯る半透明グロウベール"
+            "$value": {
+              "color": "{color.base.milk.50}",
+              "alpha": "{alpha.soft}"
+            },
+            "$description": "アクティブ・クリック時に明瞭に灯る半透明グロウベール (30%)"
           }
         }
       },

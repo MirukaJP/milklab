@@ -17,7 +17,7 @@
         "glass-border": { "$value": "rgba(255, 255, 255, 0.1)", "$type": "color" },
         "glass-highlight": { "$value": "rgba(255, 255, 255, 0.2)", "$type": "color" }
       },
-      "latte": {
+      "cafe": {
         "50":  { "$value": "#fffcf9", "$type": "color" },
         "100": { "$value": "#fcf8f3", "$type": "color" },
         "200": { "$value": "#f9f3ea", "$type": "color" },
@@ -25,14 +25,12 @@
         "400": { "$value": "#e2d5c8", "$type": "color" },
         "500": { "$value": "#beab98", "$type": "color" },
         "600": { "$value": "#998471", "$type": "color" },
-        "glass": { "$value": "rgba(252, 248, 243, 0.75)", "$type": "color" }
-      },
-      "espresso": {
         "700": { "$value": "#735f4c", "$type": "color" },
         "800": { "$value": "#4d3c2e", "$type": "color" },
         "900": { "$value": "#2b2017", "$type": "color" },
         "950": { "$value": "#140e0b", "$type": "color" },
-        "glass": { "$value": "rgba(29, 22, 17, 0.75)", "$type": "color" }
+        "glass-light": { "$value": "rgba(252, 248, 243, 0.75)", "$type": "color" },
+        "glass-dark": { "$value": "rgba(29, 22, 17, 0.75)", "$type": "color" }
       },
       "sky": {
         "50":  { "$value": "#f2f7fc", "$type": "color" },
@@ -214,5 +212,23 @@
       "relaxed": { "$value": 1.75, "$type": "lineHeight", "$description": "長文ドキュメント・記事向けのゆったりした可読性行間" },
       "loose": { "$value": 2, "$type": "lineHeight", "$description": "さらに行間の広い開放的・詩的な長文および広大スペース向けの行間" }
     }
+  },
+  "alpha": {
+    "transparent": { "$value": 0, "$type": "alpha", "$description": "完全透明 (0%)" },
+    "lowest":      { "$value": 0.04, "$type": "alpha", "$description": "極微細なベール・最小透過度 (4%)" },
+    "lower":       { "$value": 0.08, "$type": "alpha", "$description": "ホバー等の微細ベール (8%)" },
+    "low":         { "$value": 0.16, "$type": "alpha", "$description": "アクティブ・枠線等の弱透過 (16%)" },
+    "soft":        { "$value": 0.30, "$type": "alpha", "$description": "装飾面・インジケーター等のソフト透過 (30%)" },
+    "mid":         { "$value": 0.50, "$type": "alpha", "$description": "ちょうど中間の半透明 (50%)" },
+    "firm":        { "$value": 0.60, "$type": "alpha", "$description": "補助テキスト等のしっかりした透過 (60%)" },
+    "high":        { "$value": 0.75, "$type": "alpha", "$description": "すりガラス・Milky Glass標準透過 (75%)" },
+    "higher":      { "$value": 0.88, "$type": "alpha", "$description": "強い遮蔽オーバーレイ (88%)" },
+    "highest":     { "$value": 0.95, "$type": "alpha", "$description": "ほぼ不透明・微細な透け感 (95%)" },
+    "solid":       { "$value": 1, "$type": "alpha", "$description": "完全不透明 (100%)" }
+  },
+  "opacity": {
+    "invisible": { "$value": 0, "$type": "opacity", "$description": "要素の完全透明化" },
+    "disabled":  { "$value": 0.5, "$type": "opacity", "$description": "要素の非活性・無効化状態" },
+    "solid":     { "$value": 1, "$type": "opacity", "$description": "要素の通常不透明状態" }
   }
 }

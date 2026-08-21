@@ -28,7 +28,11 @@ function validateMode(modeName: string, semanticObj: any) {
         const val = obj[key];
         const newKey = prefix ? `${prefix}.${key}` : key;
         if (val && typeof val === 'object' && '$value' in val) {
-          tokenMap[newKey] = val.$value;
+          if (typeof val.$value === 'object' && val.$value !== null && 'color' in val.$value) {
+            tokenMap[newKey] = val.$value.color;
+          } else {
+            tokenMap[newKey] = val.$value;
+          }
         } else if (val && typeof val === 'object') {
           flatten(val, newKey);
         }

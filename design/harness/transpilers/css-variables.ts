@@ -66,6 +66,27 @@ for (const file of componentFiles) {
   components[componentName] = JSON.parse(fs.readFileSync(path.join(componentsDir, file), 'utf8'));
 }
 
+function getAlphaPercent(alphaVal: any): string {
+  if (typeof alphaVal === 'number') {
+    return `${Math.round(alphaVal * 100)}%`;
+  }
+  if (typeof alphaVal === 'string') {
+    const match = alphaVal.match(/^\{(.+)\}$/);
+    if (match) {
+      const parts = match[1].split('.');
+      if (parts[0] === 'alpha' && primitive.alpha && primitive.alpha[parts[1]]) {
+        const num = primitive.alpha[parts[1]].$value;
+        if (typeof num === 'number') return `${Math.round(num * 100)}%`;
+      }
+      const aliasKey = match[1].replace(/\./g, '-');
+      return `calc(var(--${aliasKey}) * 100%)`;
+    }
+    const num = parseFloat(alphaVal);
+    if (!isNaN(num)) return `${Math.round(num * 100)}%`;
+  }
+  return '100%';
+}
+
 // 1. 各レイヤーのフラット化
 function flattenTokens(obj: any, prefix = ''): Record<string, string> {
   const result: Record<string, string> = {};
@@ -78,7 +99,7 @@ function flattenTokens(obj: any, prefix = ''): Record<string, string> {
         if (val.$type === 'shadow' && typeof finalValue === 'object') {
           finalValue = `${finalValue.offsetX} ${finalValue.offsetY} ${finalValue.blur} ${finalValue.spread} ${finalValue.color}`;
         } else if (val.$type === 'color' && typeof finalValue === 'object' && 'color' in finalValue && 'alpha' in finalValue) {
-          finalValue = `color-mix(in srgb, ${finalValue.color} ${Math.round(finalValue.alpha * 100)}%, transparent)`;
+          finalValue = `color-mix(in srgb, ${finalValue.color} ${getAlphaPercent(finalValue.alpha)}, transparent)`;
         }
         result[newKey] = finalValue;
       } else if (val && typeof val === 'object') {
@@ -270,7 +291,7 @@ function processStyleMap(styleMap: any) {
          }
       }
       if (token.$type === 'color' && 'color' in token.$value && 'alpha' in token.$value) {
-         props[cssProp] = `color-mix(in srgb, ${resolveAliasForClass(token.$value.color)} ${Math.round(token.$value.alpha * 100)}%, transparent)`;
+         props[cssProp] = `color-mix(in srgb, ${resolveAliasForClass(token.$value.color)} ${getAlphaPercent(token.$value.alpha)}, transparent)`;
          return props;
       }
     }
