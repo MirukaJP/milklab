@@ -1888,42 +1888,6 @@
       ],
       "base": {
         "container": {
-          "--badge-base-bg": {
-            "$value": "{color.bg.muted}",
-            "$type": "color"
-          },
-          "--badge-base-text": {
-            "$value": "{color.text.base}",
-            "$type": "color"
-          },
-          "--badge-base-border": {
-            "$value": "transparent",
-            "$type": "color"
-          },
-          "--badge-muted-bg": {
-            "$value": "{color.bg.surface}",
-            "$type": "color"
-          },
-          "--badge-muted-text": {
-            "$value": "{color.text.muted}",
-            "$type": "color"
-          },
-          "--badge-muted-border": {
-            "$value": "{color.border.muted}",
-            "$type": "color"
-          },
-          "--badge-bg-color": {
-            "$value": "var(--badge-base-bg)",
-            "$type": "color"
-          },
-          "--badge-text-color": {
-            "$value": "var(--badge-base-text)",
-            "$type": "color"
-          },
-          "--badge-border-color": {
-            "$value": "var(--badge-base-border)",
-            "$type": "color"
-          },
           "layout": {
             "$value": {
               "direction": "horizontal",
@@ -1945,18 +1909,18 @@
             "$type": "dimension"
           },
           "background": {
-            "$value": "var(--badge-bg-color)",
+            "$value": "{color.bg.muted}",
             "$type": "color"
           },
           "color": {
-            "$value": "var(--badge-text-color)",
+            "$value": "{color.text.base}",
             "$type": "color"
           },
           "border": {
             "$value": {
               "width": "{spacing.base.px}",
               "style": "solid",
-              "color": "var(--badge-border-color)"
+              "color": "transparent"
             },
             "$type": "border"
           },
@@ -1984,29 +1948,37 @@
       "variants": {
         "soft": {
           "container": {
-            "--badge-bg-color": {
-              "$value": "var(--badge-muted-bg)",
+            "background": {
+              "$value": "{color.bg.surface}",
               "$type": "color"
             },
-            "--badge-text-color": {
-              "$value": "var(--badge-muted-text)",
+            "color": {
+              "$value": "{color.text.muted}",
               "$type": "color"
             },
-            "--badge-border-color": {
-              "$value": "var(--badge-muted-border)",
-              "$type": "color"
+            "border": {
+              "$value": {
+                "width": "{spacing.base.px}",
+                "style": "solid",
+                "color": "{color.border.muted}"
+              },
+              "$type": "border"
             }
           }
         },
         "outline": {
           "container": {
-            "--badge-bg-color": {
+            "background": {
               "$value": "transparent",
               "$type": "color"
             },
-            "--badge-border-color": {
-              "$value": "currentColor",
-              "$type": "color"
+            "border": {
+              "$value": {
+                "width": "{spacing.base.px}",
+                "style": "solid",
+                "color": "currentColor"
+              },
+              "$type": "border"
             }
           }
         }
@@ -2014,97 +1986,81 @@
       "modifiers": {
         "primary": {
           "container": {
-            "--badge-base-bg": {
+            "background": {
               "$value": "{color.bg.primary}",
               "$type": "color"
             },
-            "--badge-base-text": {
+            "color": {
               "$value": "{color.text.on-primary}",
               "$type": "color"
             },
-            "--badge-muted-bg": {
-              "$value": "{color.bg.primary-muted}",
-              "$type": "color"
-            },
-            "--badge-muted-text": {
-              "$value": "{color.text.primary}",
-              "$type": "color"
-            },
-            "--badge-muted-border": {
-              "$value": "{color.border.primary-muted}",
-              "$type": "color"
+            "border": {
+              "$value": {
+                "width": "{spacing.base.px}",
+                "style": "solid",
+                "color": "transparent"
+              },
+              "$type": "border"
             }
           }
         },
         "success": {
           "container": {
-            "--badge-base-bg": {
+            "background": {
               "$value": "{color.bg.success}",
               "$type": "color"
             },
-            "--badge-base-text": {
+            "color": {
               "$value": "{color.text.on-success}",
               "$type": "color"
             },
-            "--badge-muted-bg": {
-              "$value": "{color.bg.success-muted}",
-              "$type": "color"
-            },
-            "--badge-muted-text": {
-              "$value": "{color.text.on-success-muted}",
-              "$type": "color"
-            },
-            "--badge-muted-border": {
-              "$value": "{color.border.success-muted}",
-              "$type": "color"
+            "border": {
+              "$value": {
+                "width": "{spacing.base.px}",
+                "style": "solid",
+                "color": "transparent"
+              },
+              "$type": "border"
             }
           }
         },
         "warning": {
           "container": {
-            "--badge-base-bg": {
+            "background": {
               "$value": "{color.bg.warning}",
               "$type": "color"
             },
-            "--badge-base-text": {
+            "color": {
               "$value": "{color.text.on-warning}",
               "$type": "color"
             },
-            "--badge-muted-bg": {
-              "$value": "{color.bg.warning-muted}",
-              "$type": "color"
-            },
-            "--badge-muted-text": {
-              "$value": "{color.text.on-warning-muted}",
-              "$type": "color"
-            },
-            "--badge-muted-border": {
-              "$value": "{color.border.warning-muted}",
-              "$type": "color"
+            "border": {
+              "$value": {
+                "width": "{spacing.base.px}",
+                "style": "solid",
+                "color": "transparent"
+              },
+              "$type": "border"
             }
           }
         },
         "danger": {
           "container": {
-            "--badge-base-bg": {
+            "background": {
               "$value": "{color.bg.danger}",
               "$type": "color"
             },
-            "--badge-base-text": {
+            "color": {
               "$value": "{color.text.on-danger}",
               "$type": "color"
             },
-            "--badge-muted-bg": {
-              "$value": "{color.bg.danger-muted}",
-              "$type": "color"
-            },
-            "--badge-muted-text": {
-              "$value": "{color.text.on-danger-muted}",
-              "$type": "color"
-            },
-            "--badge-muted-border": {
-              "$value": "{color.border.danger-muted}",
-              "$type": "color"
+            "border": {
+              "$value": {
+                "width": "{spacing.base.px}",
+                "style": "solid",
+                "color": "transparent"
+              },
+              "$type": "border"
             }
           }
         }
@@ -2229,48 +2185,28 @@
       ],
       "base": {
         "container": {
-          "--card-bg-color": {
+          "backgroundColor": {
             "$value": "{color.bg.surface}",
             "$type": "color"
           },
-          "--card-text-color": {
-            "$value": "{color.text.base}",
-            "$type": "color"
-          },
-          "--card-border-color": {
-            "$value": "transparent",
-            "$type": "color"
-          },
-          "--card-radius": {
-            "$value": "{radius.container}",
-            "$type": "dimension"
-          },
-          "--card-shadow": {
-            "$value": "{elevation.level-1}",
-            "$type": "shadow"
-          },
-          "backgroundColor": {
-            "$value": "var(--card-bg-color)",
-            "$type": "color"
-          },
           "color": {
-            "$value": "var(--card-text-color)",
+            "$value": "{color.text.base}",
             "$type": "color"
           },
           "border": {
             "$value": {
               "width": "{spacing.base.px}",
               "style": "solid",
-              "color": "var(--card-border-color)"
+              "color": "transparent"
             },
             "$type": "border"
           },
           "borderRadius": {
-            "$value": "var(--card-radius)",
+            "$value": "{radius.container}",
             "$type": "dimension"
           },
           "boxShadow": {
-            "$value": "var(--card-shadow)",
+            "$value": "{elevation.level-1}",
             "$type": "shadow"
           }
         },
@@ -2334,15 +2270,19 @@
       "variants": {
         "outline": {
           "container": {
-            "--card-bg-color": {
+            "backgroundColor": {
               "$value": "transparent",
               "$type": "color"
             },
-            "--card-border-color": {
-              "$value": "{color.border.base}",
-              "$type": "color"
+            "border": {
+              "$value": {
+                "width": "{spacing.base.px}",
+                "style": "solid",
+                "color": "{color.border.base}"
+              },
+              "$type": "border"
             },
-            "--card-shadow": {
+            "boxShadow": {
               "$value": "none",
               "$type": "shadow"
             }
@@ -2351,7 +2291,7 @@
         "glass": {
           "container": {
             "$mixin": "{material.glass.milk}",
-            "--card-shadow": {
+            "boxShadow": {
               "$value": "{elevation.glass}",
               "$type": "shadow"
             }
@@ -2361,17 +2301,21 @@
       "modifiers": {
         "primary": {
           "container": {
-            "--card-bg-color": {
+            "backgroundColor": {
               "$value": "{color.bg.primary}",
               "$type": "color"
             },
-            "--card-text-color": {
+            "color": {
               "$value": "{color.text.on-primary}",
               "$type": "color"
             },
-            "--card-border-color": {
-              "$value": "transparent",
-              "$type": "color"
+            "border": {
+              "$value": {
+                "width": "{spacing.base.px}",
+                "style": "solid",
+                "color": "transparent"
+              },
+              "$type": "border"
             }
           },
           "header": {
@@ -2399,11 +2343,11 @@
       "contexts": {
         "nested": {
           "container": {
-            "--card-shadow": {
+            "boxShadow": {
               "$value": "none",
               "$type": "shadow"
             },
-            "--card-bg-color": {
+            "backgroundColor": {
               "$value": "{color.bg.muted}",
               "$type": "color"
             }
@@ -2413,7 +2357,7 @@
       "states": {
         "interactive-hover": {
           "container": {
-            "--card-shadow": {
+            "boxShadow": {
               "$value": "{elevation.level-2}",
               "$type": "shadow"
             }
@@ -2642,28 +2586,16 @@
           }
         },
         "field": {
-          "--input-bg-color": {
-            "$value": "{color.bg.surface}",
-            "$type": "color"
-          },
-          "--input-border-color": {
-            "$value": "{color.border.base}",
-            "$type": "color"
-          },
-          "--input-text-color": {
-            "$value": "{color.text.base}",
-            "$type": "color"
-          },
           "$mixin": "{typography.body-base}",
           "backgroundColor": {
-            "$value": "var(--input-bg-color)",
+            "$value": "{color.bg.surface}",
             "$type": "color"
           },
           "border": {
             "$value": {
               "width": "{spacing.base.px}",
               "style": "solid",
-              "color": "var(--input-border-color)"
+              "color": "{color.border.base}"
             },
             "$type": "border"
           },
@@ -2672,7 +2604,7 @@
             "$type": "dimension"
           },
           "color": {
-            "$value": "var(--input-text-color)",
+            "$value": "{color.text.base}",
             "$type": "color"
           },
           "padding": {
@@ -2705,9 +2637,13 @@
       "states": {
         "focus": {
           "field": {
-            "--input-border-color": {
-              "$value": "{color.border.focus}",
-              "$type": "color"
+            "border": {
+              "$value": {
+                "width": "{spacing.base.px}",
+                "style": "solid",
+                "color": "{color.border.focus}"
+              },
+              "$type": "border"
             },
             "outline": {
               "$value": {
@@ -2721,9 +2657,13 @@
         },
         "invalid": {
           "field": {
-            "--input-border-color": {
-              "$value": "{color.border.danger-muted}",
-              "$type": "color"
+            "border": {
+              "$value": {
+                "width": "{spacing.base.px}",
+                "style": "solid",
+                "color": "{color.border.danger-muted}"
+              },
+              "$type": "border"
             },
             "outline": {
               "$value": {

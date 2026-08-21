@@ -13,15 +13,11 @@
       "color": { "$value": "{color.text.base}", "$type": "color" }
     },
     "field": {
-      "--input-bg-color": { "$value": "{color.bg.surface}", "$type": "color" },
-      "--input-border-color": { "$value": "{color.border.base}", "$type": "color" },
-      "--input-text-color": { "$value": "{color.text.base}", "$type": "color" },
-      
       "$mixin": "{typography.body-base}",
-      "backgroundColor": { "$value": "var(--input-bg-color)", "$type": "color" },
-      "border": { "$value": { "width": "{spacing.base.px}", "style": "solid", "color": "var(--input-border-color)" }, "$type": "border" },
+      "backgroundColor": { "$value": "{color.bg.surface}", "$type": "color" },
+      "border": { "$value": { "width": "{spacing.base.px}", "style": "solid", "color": "{color.border.base}" }, "$type": "border" },
       "borderRadius": { "$value": "{radius.element}", "$type": "dimension" },
-      "color": { "$value": "var(--input-text-color)", "$type": "color" },
+      "color": { "$value": "{color.text.base}", "$type": "color" },
       "padding": { "$value": { "paddingY": "{spacing.base.2}", "paddingX": "{spacing.base.3}" }, "$type": "dimension" },
       "outline": { "$value": "none" },
       "transition": { "$value": "border-color 0.2s", "$type": "string" }
@@ -35,13 +31,13 @@
   "states": {
     "focus": {
       "field": {
-        "--input-border-color": { "$value": "{color.border.focus}", "$type": "color" },
+        "border": { "$value": { "width": "{spacing.base.px}", "style": "solid", "color": "{color.border.focus}" }, "$type": "border" },
         "outline": { "$value": { "width": "{spacing.base.px}", "style": "solid", "color": "{color.border.focus}" }, "$type": "border" }
       }
     },
     "invalid": {
       "field": {
-        "--input-border-color": { "$value": "{color.border.danger-muted}", "$type": "color" },
+        "border": { "$value": { "width": "{spacing.base.px}", "style": "solid", "color": "{color.border.danger-muted}" }, "$type": "border" },
         "outline": { "$value": { "width": "{spacing.base.px}", "style": "solid", "color": "{color.border.danger-muted}" }, "$type": "border" }
       },
       "hint": {
