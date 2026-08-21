@@ -2504,7 +2504,7 @@
           }
         },
         "title": {
-          "$mixin": "{typography.title-lg}",
+          "$mixin": "{typography.display-sm}",
           "color": {
             "$value": "{color.text.base}",
             "$type": "color"
@@ -2521,7 +2521,7 @@
       "variants": {
         "underlined": {
           "container": {
-            "border": {
+            "borderBottom": {
               "$value": {
                 "width": "{spacing.base.px}",
                 "style": "solid",
@@ -2541,12 +2541,12 @@
       "modifiers": {
         "hero": {
           "title": {
-            "$mixin": "{typography.display-sm}"
+            "$mixin": "{typography.display-lg}"
           }
         },
         "section": {
           "title": {
-            "$mixin": "{typography.title-lg}"
+            "$mixin": "{typography.display-sm}"
           }
         }
       }
@@ -2629,7 +2629,7 @@
             "$type": "color"
           },
           "marginTop": {
-            "$value": "{spacing.px}",
+            "$value": "{spacing.base.px}",
             "$type": "dimension"
           }
         }

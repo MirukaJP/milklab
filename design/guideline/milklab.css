@@ -563,6 +563,9 @@
   gap: var(--spacing-base-1);
 }
 .heading__title {
+  font-size: var(--font-size-fluid-sm);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--font-lineHeight-tight);
   color: var(--color-text-base);
 }
 .heading__description {
@@ -573,15 +576,25 @@
 }
 /* Heading Variants */
 .heading--underlined {
-  border: var(--spacing-base-px) solid var(--color-border-base);
+  border-bottom: var(--spacing-base-px) solid var(--color-border-base);
 }
 /* Heading Modifiers */
 .heading--hero__title {
-  font-size: var(--font-size-fluid-sm);
+  font-size: var(--font-size-fluid-lg);
   font-weight: var(--font-weight-bold);
   line-height: var(--font-lineHeight-tight);
 }
 ._hero__title {
+  font-size: var(--font-size-fluid-lg);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--font-lineHeight-tight);
+}
+.heading--section__title {
+  font-size: var(--font-size-fluid-sm);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--font-lineHeight-tight);
+}
+._section__title {
   font-size: var(--font-size-fluid-sm);
   font-weight: var(--font-weight-bold);
   line-height: var(--font-lineHeight-tight);
@@ -619,7 +632,7 @@
   font-weight: var(--font-weight-medium);
   line-height: var(--font-lineHeight-normal);
   color: var(--color-text-muted);
-  margin-top: var(--spacing-px);
+  margin-top: var(--spacing-base-px);
 }
 /* Input States */
 .input__field:focus-within {

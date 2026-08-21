@@ -36,6 +36,91 @@ const forbiddenStyles = rules.forbiddenStyles || [];
 const gridBasePx = rules.spacingRules?.gridBasePx || 4;
 const allowedMicroOffsets = rules.spacingRules?.allowedMicroOffsets || [];
 
+// 1.6 Collect All Defined Token Keys and Mixins for Reference Integrity Check
+const definedTokenKeys = new Set<string>();
+
+function collectTokenKeys(node: any, prefix = '') {
+  if (typeof node !== 'object' || node === null) return;
+  
+  // Composite token / mixin detection
+  const isTypographyComposite = 'fontSize' in node || 'fontWeight' in node || 'lineHeight' in node;
+  const isExplicitMixin = node.$type === 'mixin';
+  if (isTypographyComposite || isExplicitMixin) {
+    if (prefix) {
+      definedTokenKeys.add(prefix);
+      definedTokenKeys.add(prefix.replace(/\./g, '-'));
+    }
+  }
+
+  for (const key in node) {
+    if (key.startsWith('$')) continue;
+    const fullKey = prefix ? `${prefix}.${key}` : key;
+    const child = node[key];
+    if (child && typeof child === 'object') {
+      if ('$value' in child || '$type' in child) {
+        definedTokenKeys.add(fullKey);
+        definedTokenKeys.add(fullKey.replace(/\./g, '-'));
+      }
+      collectTokenKeys(child, fullKey);
+    }
+  }
+}
+
+function buildTokenDictionary(dir: string) {
+  if (!fs.existsSync(dir)) return;
+  const files = fs.readdirSync(dir, { withFileTypes: true });
+  for (const file of files) {
+    const fullPath = path.join(dir, file.name);
+    if (file.isDirectory()) {
+      buildTokenDictionary(fullPath);
+    } else if (file.name.endsWith('.json')) {
+      try {
+        const content = fs.readFileSync(fullPath, 'utf8');
+        const data = JSON.parse(content);
+        collectTokenKeys(data);
+      } catch (e) {}
+    }
+  }
+}
+
+buildTokenDictionary(tokensDir);
+
+function validateReferences(node: any, pathStr: string, filePath: string) {
+  if (typeof node !== 'object' || node === null) return;
+
+  for (const key in node) {
+    const fullPath = pathStr ? `${pathStr}.${key}` : key;
+    const child = node[key];
+
+    if (key === '$mixin' && typeof child === 'string') {
+      const match = child.match(/^\{(.+)\}$/);
+      if (match) {
+        const ref = match[1];
+        const normalizedDot = ref;
+        const normalizedHyphen = ref.replace(/\./g, '-');
+        if (!definedTokenKeys.has(normalizedDot) && !definedTokenKeys.has(normalizedHyphen)) {
+          console.error(`❌ [Reference Error] ${filePath} at "${fullPath}": Undefined mixin reference "${child}". Target "${ref}" does not exist in design tokens.`);
+          hasError = true;
+        }
+      }
+    } else if (typeof child === 'string') {
+      const regex = /\{([^}]+)\}/g;
+      let m;
+      while ((m = regex.exec(child)) !== null) {
+        const ref = m[1];
+        const normalizedDot = ref;
+        const normalizedHyphen = ref.replace(/\./g, '-');
+        if (!definedTokenKeys.has(normalizedDot) && !definedTokenKeys.has(normalizedHyphen)) {
+          console.error(`❌ [Reference Error] ${filePath} at "${fullPath}": Undefined token reference "{${ref}}". Target does not exist in design tokens.`);
+          hasError = true;
+        }
+      }
+    } else if (typeof child === 'object' && child !== null) {
+      validateReferences(child, fullPath, filePath);
+    }
+  }
+}
+
 function semanticLint(node: any, pathStr: string, filePath: string) {
   if (typeof node !== 'object' || node === null) return;
   
@@ -99,8 +184,9 @@ function validateJsonFilesInDir(dir: string) {
           console.error(ajv.errorsText(validateTokens.errors, { separator: '\n' }));
           hasError = true;
         } else {
-          // Run Semantic Linting
+          // Run Semantic Linting and Reference Integrity Check
           semanticLint(data, '', relPath);
+          validateReferences(data, '', relPath);
           console.log(`✅ [Pass] ${relPath} complies with schema and semantic rules.`);
         }
       } catch (err: any) {
@@ -223,6 +309,9 @@ function validateComponentFilesInDir(dir: string) {
           validateHardcodedValues(data.modifiers, 'modifiers');
           validateHardcodedValues(data.contexts, 'contexts');
           validateHardcodedValues(data.states, 'states');
+
+          // Run Reference Integrity Check
+          validateReferences(data, '', relPath);
         }
         
         if (isValid) {

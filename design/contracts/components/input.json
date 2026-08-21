@@ -25,7 +25,7 @@
     "hint": {
       "$mixin": "{typography.caption-sm}",
       "color": { "$value": "{color.text.muted}", "$type": "color" },
-      "marginTop": { "$value": "{spacing.px}", "$type": "dimension" }
+      "marginTop": { "$value": "{spacing.base.px}", "$type": "dimension" }
     }
   },
   "states": {
