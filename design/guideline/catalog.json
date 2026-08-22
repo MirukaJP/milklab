@@ -627,32 +627,62 @@
         },
         "fluid": {
           "xs": {
-            "$value": "clamp(0.5rem, 0.4rem + 0.5vw, 0.75rem)",
+            "$value": {
+              "min": "0.5rem",
+              "base": "0.4rem",
+              "rate": "0.5vw",
+              "max": "0.75rem"
+            },
             "$type": "dimension",
             "$description": "流動スケール: 8px ~ 12px (小さな可変隙間)"
           },
           "sm": {
-            "$value": "clamp(0.75rem, 0.65rem + 0.4vw, 1rem)",
+            "$value": {
+              "min": "0.75rem",
+              "base": "0.65rem",
+              "rate": "0.4vw",
+              "max": "1rem"
+            },
             "$type": "dimension",
             "$description": "流動スケール: 12px ~ 16px (気軽なモジュール間隔)"
           },
           "base": {
-            "$value": "clamp(1rem, 0.8rem + 0.8vw, 1.5rem)",
+            "$value": {
+              "min": "1rem",
+              "base": "0.8rem",
+              "rate": "0.8vw",
+              "max": "1.5rem"
+            },
             "$type": "dimension",
             "$description": "流動スケール: 16px ~ 24px (標準・カード同士の可変距離感)"
           },
           "lg": {
-            "$value": "clamp(1.5rem, 1.1rem + 1.6vw, 2.5rem)",
+            "$value": {
+              "min": "1.5rem",
+              "base": "1.1rem",
+              "rate": "1.6vw",
+              "max": "2.5rem"
+            },
             "$type": "dimension",
             "$description": "流動スケール: 24px ~ 40px (ブロックや主要要素の仕切り)"
           },
           "xl": {
-            "$value": "clamp(2rem, 1.4rem + 2.5vw, 3.5rem)",
+            "$value": {
+              "min": "2rem",
+              "base": "1.4rem",
+              "rate": "2.5vw",
+              "max": "3.5rem"
+            },
             "$type": "dimension",
             "$description": "流動スケール: 32px ~ 56px (セクション間の優雅な間取り)"
           },
           "2xl": {
-            "$value": "clamp(2.5rem, 1.5rem + 4.0vw, 5rem)",
+            "$value": {
+              "min": "2.5rem",
+              "base": "1.5rem",
+              "rate": "4.0vw",
+              "max": "5rem"
+            },
             "$type": "dimension",
             "$description": "流動スケール: 40px ~ 80px (広域セクション間取り・至極の開放感)"
           }
@@ -718,47 +748,89 @@
             "$description": "36px: ヒーロー・大見出し用"
           },
           "fluid-xs": {
-            "$value": "clamp(0.75rem, 0.7rem + 0.23vw, 0.875rem)",
+            "$value": {
+              "min": "0.75rem",
+              "base": "0.7rem",
+              "rate": "0.23vw",
+              "max": "0.875rem"
+            },
             "$type": "dimension",
             "$description": "Fluidバッジ・注釈 (12px ~ 14px)"
           },
           "fluid-sm": {
-            "$value": "clamp(0.875rem, 0.825rem + 0.23vw, 1rem)",
+            "$value": {
+              "min": "0.875rem",
+              "base": "0.825rem",
+              "rate": "0.23vw",
+              "max": "1rem"
+            },
             "$type": "dimension",
             "$description": "Fluidセカンダリ (14px ~ 16px)"
           },
           "fluid-base": {
-            "$value": "clamp(1rem, 0.9rem + 0.44vw, 1.25rem)",
+            "$value": {
+              "min": "1rem",
+              "base": "0.9rem",
+              "rate": "0.44vw",
+              "max": "1.25rem"
+            },
             "$type": "dimension",
             "$description": "Fluid本文 (16px ~ 20px / スクリーン拡大に応じて可視性を高める自動可変)"
           },
           "fluid-lg": {
-            "$value": "clamp(1.125rem, 1.02rem + 0.44vw, 1.375rem)",
+            "$value": {
+              "min": "1.125rem",
+              "base": "1.02rem",
+              "rate": "0.44vw",
+              "max": "1.375rem"
+            },
             "$type": "dimension",
             "$description": "Fluidリード文 (18px ~ 22px / 上品にスケールアップする少し大きめの文章・補足用)"
           },
           "fluid-xl": {
-            "$value": "clamp(1.25rem, 0.975rem + 1.36vw, 2rem)",
+            "$value": {
+              "min": "1.25rem",
+              "base": "0.975rem",
+              "rate": "1.36vw",
+              "max": "2rem"
+            },
             "$type": "dimension",
             "$description": "Fluidセクション見出し (20px ~ 32px / スマホでの折れを防ぎ、PCで輝く力強い見出し)"
           },
           "fluid-2xl": {
-            "$value": "clamp(1.5rem, 0.95rem + 2.73vw, 3rem)",
+            "$value": {
+              "min": "1.5rem",
+              "base": "0.95rem",
+              "rate": "2.73vw",
+              "max": "3rem"
+            },
             "$type": "dimension",
             "$description": "Fluidトップヒーロー見出し (24px ~ 48px / 画面を過剰に占有することなく品格を保ち抜く大見出し)"
           },
           "fluid-col15": {
-            "$value": "clamp(1.25rem, 5.33vw, 1.75rem)",
+            "$value": {
+              "min": "1.25rem",
+              "rate": "5.33vw",
+              "max": "1.75rem"
+            },
             "$type": "dimension",
             "$description": "1行約15文字収容保証・80vw描画エリア基準 (20px ~ 28px / ショートキャッチコピー・タイトルカード用)"
           },
           "fluid-col20": {
-            "$value": "clamp(1rem, 4.0vw, 1.375rem)",
+            "$value": {
+              "min": "1rem",
+              "rate": "4.0vw",
+              "max": "1.375rem"
+            },
             "$type": "dimension",
             "$description": "1行約20文字収容保証・80vw描画エリア基準 (16px ~ 22px / 美しく整理された読みやすいグリッド感の保証)"
           },
           "fluid-col30": {
-            "$value": "clamp(0.875rem, 2.67vw, 1.125rem)",
+            "$value": {
+              "min": "0.875rem",
+              "rate": "2.67vw",
+              "max": "1.125rem"
+            },
             "$type": "dimension",
             "$description": "1行約30文字収容保証・80vw描画エリア基準 (14px ~ 18px / 説明文や長文パラグラフに最適な可読密度)"
           }
@@ -2760,7 +2832,7 @@
           }
         },
         "title": {
-          "$mixin": "{typography.display-sm}",
+          "$mixin": "{typography.display-lg}",
           "color": {
             "$value": "{color.text.base}",
             "$type": "color"
@@ -2797,12 +2869,32 @@
       "modifiers": {
         "hero": {
           "title": {
+            "$mixin": "{typography.display-2xl}"
+          }
+        },
+        "document": {
+          "title": {
+            "$mixin": "{typography.display-xl}"
+          }
+        },
+        "chapter": {
+          "title": {
             "$mixin": "{typography.display-lg}"
           }
         },
         "section": {
           "title": {
+            "$mixin": "{typography.display-base}"
+          }
+        },
+        "group": {
+          "title": {
             "$mixin": "{typography.display-sm}"
+          }
+        },
+        "small": {
+          "title": {
+            "$mixin": "{typography.display-xs}"
           }
         }
       }

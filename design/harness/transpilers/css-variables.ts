@@ -87,6 +87,16 @@ function getAlphaPercent(alphaVal: any): string {
   return '100%';
 }
 
+function formatFluidValue(val: any): string {
+  if (typeof val === 'object' && val !== null && val.min && val.max && val.rate) {
+    if (val.base) {
+      return `clamp(${val.min}, calc(${val.base} + ${val.rate}), ${val.max})`;
+    }
+    return `clamp(${val.min}, ${val.rate}, ${val.max})`;
+  }
+  return '';
+}
+
 // 1. 各レイヤーのフラット化
 function flattenTokens(obj: any, prefix = ''): Record<string, string> {
   const result: Record<string, string> = {};
@@ -100,6 +110,8 @@ function flattenTokens(obj: any, prefix = ''): Record<string, string> {
           finalValue = `${finalValue.offsetX} ${finalValue.offsetY} ${finalValue.blur} ${finalValue.spread} ${finalValue.color}`;
         } else if (val.$type === 'color' && typeof finalValue === 'object' && 'color' in finalValue && 'alpha' in finalValue) {
           finalValue = `color-mix(in srgb, ${finalValue.color} ${getAlphaPercent(finalValue.alpha)}, transparent)`;
+        } else if (typeof finalValue === 'object' && finalValue.min && finalValue.max && finalValue.rate) {
+          finalValue = formatFluidValue(finalValue);
         }
         result[newKey] = finalValue;
       } else if (val && typeof val === 'object') {
@@ -311,6 +323,10 @@ function processStyleMap(styleMap: any): { default: Record<string, string>; resp
          props[cssProp] = `color-mix(in srgb, ${resolveAliasForClass(token.$value.color)} ${getAlphaPercent(token.$value.alpha)}, transparent)`;
          return props;
       }
+      if (typeof token.$value === 'object' && token.$value !== null && token.$value.min && token.$value.max && token.$value.rate) {
+         props[cssProp] = formatFluidValue(token.$value);
+         return props;
+      }
     }
 
     props[cssProp] = resolveAliasForClass(token.$value);
@@ -400,8 +416,13 @@ for (const [key, data] of Object.entries(components)) {
   }
 
   function getSlotSelector(baseClass: string, slot: string, pseudo = '') {
-    const slotPart = slot === rootSlot ? '' : `__${slot}`;
-    return `${baseClass}${slotPart}${pseudo}`;
+    if (slot === rootSlot) {
+      return `${baseClass}${pseudo}`;
+    }
+    if (baseClass === `.${componentName}`) {
+      return `.${componentName}__${slot}${pseudo}`;
+    }
+    return `${baseClass} .${componentName}__${slot}${pseudo}`;
   }
 
   function processSlotMapWithInversion(slotMap: any, baseClass: string, isRootBase = false, pseudo = '') {

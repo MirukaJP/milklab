@@ -41,6 +41,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       <div class="nav-group">
         <div class="nav-group-title">Foundations</div>
         <a href="#foundations-color">Color (Semantic)</a>
+        <a href="#foundations-alpha">Alpha (Opacity)</a>
         <a href="#foundations-typography">Typography (Composite)</a>
         <a href="#foundations-spacing">Spacing</a>
         <a href="#foundations-shape">Shape</a>
@@ -88,6 +89,9 @@ document.addEventListener('DOMContentLoaded', async () => {
       }
       if ('offsetX' in val && 'offsetY' in val) {
         return `${val.offsetX} ${val.offsetY} ${val.blur || '0'} ${val.spread || '0'} ${val.color}`;
+      }
+      if ('min' in val && 'max' in val && 'rate' in val) {
+        return val.base ? `clamp(${val.min}, calc(${val.base} + ${val.rate}), ${val.max})` : `clamp(${val.min}, ${val.rate}, ${val.max})`;
       }
       return JSON.stringify(val);
     }
@@ -312,6 +316,36 @@ document.addEventListener('DOMContentLoaded', async () => {
   }
 
   // =========================================================
+  // 5.5. Foundations: Alpha (Opacity & Translucency) の描画
+  // =========================================================
+  const alphaShowcase = document.getElementById('alpha-showcase');
+  if (alphaShowcase && tokens?.primitive?.alpha) {
+    let alphaHtml = '';
+    for (const [k, v] of Object.entries(tokens.primitive.alpha)) {
+      const val = v?.$value ?? v;
+      const desc = v?.$description || '';
+      const percent = Math.round(Number(val) * 100);
+      alphaHtml += `
+        <div class="card card--outline" style="overflow: hidden;">
+          <div style="height: 72px; position: relative; background: linear-gradient(135deg, var(--color-base-sky-500), var(--color-base-lavender-600)); display: flex; align-items: center; justify-content: center;">
+            <div style="width: 70%; height: 60%; border-radius: var(--radius-sm); background-color: rgba(255, 255, 255, ${val}); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: var(--font-size-sm); color: #2b2017; box-shadow: var(--elevation-level-1);">
+              ${percent}%
+            </div>
+          </div>
+          <div class="card__content stack stack--gap-xs" style="padding: 0.75rem;">
+            <div class="stack stack--horizontal stack--gap-xs" style="justify-content: space-between; align-items: baseline;">
+              <span style="font-weight: 600; font-size: var(--font-size-sm);">alpha.${k}</span>
+              <span class="font-mono" style="font-size: var(--font-size-xs); color: var(--color-text-muted);">${val}</span>
+            </div>
+            ${desc ? `<div style="font-size: var(--font-size-xs); color: var(--color-text-muted);">${desc}</div>` : ''}
+          </div>
+        </div>
+      `;
+    }
+    alphaShowcase.innerHTML = alphaHtml;
+  }
+
+  // =========================================================
   // 6. Foundations: Composite Typography (ネスト完全走査)
   // =========================================================
   const compTypoShowcase = document.getElementById('composite-typography-showcase');
@@ -507,6 +541,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     for (const [rawCompName, compData] of Object.entries(components)) {
       const compName = rawCompName.toLowerCase();
+      const className = (compData.className || compData.name || rawCompName).toLowerCase();
       const displayName = compData.name || rawCompName;
       const desc = compData.description || '';
       const slots = compData.slots || [];
@@ -519,7 +554,7 @@ document.addEventListener('DOMContentLoaded', async () => {
           <div>
             <div class="stack stack--horizontal stack--gap-sm" style="align-items: baseline;">
               <h3 style="margin:0; font-size: var(--font-size-2xl);">${displayName}</h3>
-              <span class="font-mono" style="color: var(--color-text-muted); font-size: var(--font-size-sm);">.${compName}</span>
+              <span class="font-mono" style="color: var(--color-text-muted); font-size: var(--font-size-sm);">.${className}</span>
             </div>
             <p style="color: var(--color-text-muted); margin-top: 0.5rem;">${desc}</p>
             <div class="stack stack--horizontal stack--gap-xs" style="margin-top: 0.5rem; flex-wrap: wrap;">
@@ -536,24 +571,36 @@ document.addEventListener('DOMContentLoaded', async () => {
       // 各コンポーネント専用プレビュー
       if (compName === 'stack') {
         compsHtml += `
-          <div class="grid grid--cols-wide grid--gap-lg">
-            <div class="card card--outline">
-              <div class="card__header"><div class="card__title typography-title-sm">Vertical (Default)</div></div>
-              <div class="card__content">
-                <div class="stack stack--gap-sm bg-muted p-2 rounded-sm">
-                  <div class="card p-2 text-center">Item 1</div>
-                  <div class="card p-2 text-center">Item 2</div>
-                  <div class="card p-2 text-center">Item 3</div>
+          <div class="stack stack--gap-lg">
+            <div class="grid grid--cols-wide grid--gap-lg">
+              <div class="card card--outline">
+                <div class="card__header"><div class="card__title typography-title-sm">Vertical (Default, gap-sm)</div></div>
+                <div class="card__content">
+                  <div class="stack stack--gap-sm bg-muted p-2 rounded-sm">
+                    <div class="card p-2 text-center">Item 1</div>
+                    <div class="card p-2 text-center">Item 2</div>
+                    <div class="card p-2 text-center">Item 3</div>
+                  </div>
+                </div>
+              </div>
+              <div class="card card--outline">
+                <div class="card__header"><div class="card__title typography-title-sm">Horizontal (.stack--horizontal, gap-md)</div></div>
+                <div class="card__content">
+                  <div class="stack stack--horizontal stack--gap-md bg-muted p-2 rounded-sm">
+                    <div class="card p-2">Item A</div>
+                    <div class="card p-2">Item B</div>
+                    <div class="card p-2">Item C</div>
+                  </div>
                 </div>
               </div>
             </div>
             <div class="card card--outline">
-              <div class="card__header"><div class="card__title typography-title-sm">Horizontal (.stack--horizontal)</div></div>
+              <div class="card__header"><div class="card__title typography-title-sm">Justify Between (.stack--justify-between) & Wrap</div></div>
               <div class="card__content">
-                <div class="stack stack--horizontal stack--gap-sm bg-muted p-2 rounded-sm">
-                  <div class="card p-2">Item A</div>
-                  <div class="card p-2">Item B</div>
-                  <div class="card p-2">Item C</div>
+                <div class="stack stack--horizontal stack--justify-between stack--wrap bg-muted p-3 rounded-sm">
+                  <span class="badge badge--soft"><span class="badge__label">Left Item</span></span>
+                  <span class="badge badge--soft badge--primary"><span class="badge__label">Center Item</span></span>
+                  <span class="badge badge--soft badge--success"><span class="badge__label">Right Item</span></span>
                 </div>
               </div>
             </div>
@@ -572,27 +619,48 @@ document.addEventListener('DOMContentLoaded', async () => {
         `;
       } else if (compName === 'button') {
         compsHtml += `
-          <div class="stack stack--horizontal stack--gap-md">
-            <button class="btn btn--primary">Primary Button</button>
-            <button class="btn btn--success">Success Button</button>
-            <button class="btn btn--danger">Danger Button</button>
-            <button class="btn btn--accent">Accent Button</button>
-            <button class="btn btn--muted">Muted Button</button>
-            <button class="btn btn--outline btn--primary">Outline Primary</button>
-            <button class="btn btn--primary btn--sm">Small Button</button>
+          <div class="stack stack--gap-lg">
+            <div>
+              <div class="typography-title-sm" style="margin-bottom: 0.5rem;">Variants & Colors (Solid, Outline, Ghost)</div>
+              <div class="stack stack--horizontal stack--gap-md stack--wrap">
+                <button class="btn btn--primary">Primary Solid</button>
+                <button class="btn btn--outline btn--primary">Primary Outline</button>
+                <button class="btn btn--ghost btn--primary">Primary Ghost</button>
+                <button class="btn btn--success">Success</button>
+                <button class="btn btn--danger">Danger</button>
+                <button class="btn btn--accent">Accent</button>
+                <button class="btn btn--muted">Muted</button>
+              </div>
+            </div>
+            <div>
+              <div class="typography-title-sm" style="margin-bottom: 0.5rem;">Sizes (.btn--sm, .btn--lg)</div>
+              <div class="stack stack--horizontal stack--gap-md stack--wrap" style="align-items: center;">
+                <button class="btn btn--primary btn--sm">Small Button (.btn--sm)</button>
+                <button class="btn btn--primary">Default Button</button>
+                <button class="btn btn--primary btn--lg">Large Button (.btn--lg)</button>
+              </div>
+            </div>
+            <div>
+              <div class="typography-title-sm" style="margin-bottom: 0.5rem;">States (Disabled & Loading)</div>
+              <div class="stack stack--horizontal stack--gap-md stack--wrap">
+                <button class="btn btn--primary" disabled>Disabled</button>
+                <button class="btn btn--primary" aria-disabled="true">Aria Disabled</button>
+                <button class="btn btn--accent" data-loading="true">Loading State</button>
+              </div>
+            </div>
           </div>
         `;
       } else if (compName === 'badge') {
         compsHtml += `
           <div class="stack stack--gap-md">
-            <div class="stack stack--horizontal stack--gap-sm">
+            <div class="stack stack--horizontal stack--gap-sm stack--wrap">
               <span class="badge badge--soft"><span class="badge__label">Default Soft</span></span>
               <span class="badge badge--soft badge--primary"><span class="badge__label">Primary Soft</span></span>
               <span class="badge badge--soft badge--success"><span class="badge__label">Success Soft</span></span>
               <span class="badge badge--soft badge--warning"><span class="badge__label">Warning Soft</span></span>
               <span class="badge badge--soft badge--danger"><span class="badge__label">Danger Soft</span></span>
             </div>
-            <div class="stack stack--horizontal stack--gap-sm">
+            <div class="stack stack--horizontal stack--gap-sm stack--wrap">
               <span class="badge badge--outline badge--primary"><span class="badge__label">Primary Outline</span></span>
               <span class="badge badge--outline badge--success"><span class="badge__label">Success Outline</span></span>
               <span class="badge badge--outline badge--warning"><span class="badge__label">Warning Outline</span></span>
@@ -602,19 +670,35 @@ document.addEventListener('DOMContentLoaded', async () => {
         `;
       } else if (compName === 'card') {
         compsHtml += `
-          <div class="grid grid--gap-md grid--cols-wide">
+          <div class="grid grid--gap-lg grid--cols-wide">
             <div class="card" data-interactive="true">
               <div class="card__header"><div class="card__title">Interactive Filled Card</div></div>
               <div class="card__content">ホバー時に浮き上がる標準的なカードです。</div>
-              <div class="card__footer typography-caption-sm text-muted">Action</div>
+              <div class="card__footer typography-caption-sm text-muted">Action Area</div>
             </div>
             <div class="card card--outline">
-              <div class="card__header"><div class="card__title">Outline Card</div></div>
-              <div class="card__content">境界線のみで構成されたカード。</div>
+              <div class="card__header"><div class="card__title">Outline Card (.card--outline)</div></div>
+              <div class="card__content">境界線のみで構成されたクリーンなカード。</div>
+              <div class="card__footer typography-caption-sm text-muted">Action Area</div>
+            </div>
+            <div class="card card--glass">
+              <div class="card__header"><div class="card__title">Glass Card (.card--glass)</div></div>
+              <div class="card__content">すりガラス質感（Backdrop Blur）のカードです。</div>
+              <div class="card__footer typography-caption-sm text-muted">Glass Effect</div>
             </div>
             <div class="card card--primary">
-              <div class="card__header"><div class="card__title">Primary Card</div></div>
-              <div class="card__content">Primary背景のモディファイアカード。</div>
+              <div class="card__header"><div class="card__title">Primary Card (.card--primary)</div></div>
+              <div class="card__content">Primaryアクセント背景のモディファイアカード。</div>
+              <div class="card__footer typography-caption-sm">Primary Footer</div>
+            </div>
+            <div class="card">
+              <div class="card__header"><div class="card__title">Nested Context (.card .card)</div></div>
+              <div class="card__content stack stack--gap-sm">
+                <div>親カードのコンテンツ領域</div>
+                <div class="card p-3">
+                  <div class="typography-caption-base">入れ子カード（背景が自動でミュートに変化）</div>
+                </div>
+              </div>
             </div>
           </div>
         `;
@@ -634,30 +718,66 @@ document.addEventListener('DOMContentLoaded', async () => {
             <div class="input width-full" disabled>
               <label class="input__label">Disabled State</label>
               <input type="text" class="input__field" value="Disabled value" disabled>
+              <span class="input__hint">This field is disabled.</span>
             </div>
           </div>
         `;
       } else if (compName === 'heading') {
         compsHtml += `
-          <div class="stack stack--gap-lg">
-            <div class="heading heading--underlined">
-              <div class="heading__title typography-title-lg">Underlined Section Heading</div>
-              <div class="heading__description typography-body-sm">見出しとサブテキスト、下線境界線を持つコンポーネントです。</div>
+          <div class="stack stack--gap-xl">
+            <div class="heading heading--hero">
+              <div class="heading__title">Hero Heading (.heading--hero, display-2xl)</div>
+              <div class="heading__description">最上位のヒーローセクション見出しです。</div>
+            </div>
+            <div class="heading heading--document">
+              <div class="heading__title">Document Heading (.heading--document, display-xl)</div>
+              <div class="heading__description">ドキュメントや主要ページのメインタイトルです。</div>
+            </div>
+            <div class="heading heading--chapter heading--underlined">
+              <div class="heading__title">Chapter Heading Underlined (.heading--chapter, display-lg)</div>
+              <div class="heading__description">章や主要セクションを区切る下線付きの見出しです。</div>
+            </div>
+            <div class="heading heading--section">
+              <div class="heading__title">Section Heading (.heading--section, display-base)</div>
+              <div class="heading__description">各セクション内のコンテンツ見出しです。</div>
+            </div>
+            <div class="heading heading--group">
+              <div class="heading__title">Group Heading (.heading--group, display-sm)</div>
+              <div class="heading__description">フォームやカード内のグループ見出しです。</div>
+            </div>
+            <div class="heading heading--small">
+              <div class="heading__title">Small Heading (.heading--small, display-xs)</div>
+              <div class="heading__description">補助的な極小見出しです。</div>
             </div>
             <div class="heading">
-              <div class="heading__title typography-title-md">Standard Heading</div>
-              <div class="heading__description typography-body-sm">装飾線のないシンプルな見出しです。</div>
+              <div class="heading__title">Standard Base Heading (.heading, display-lg default)</div>
+              <div class="heading__description">モディファイアを付与しない標準の見出しです。</div>
             </div>
           </div>
         `;
       } else if (compName === 'divider') {
         compsHtml += `
-          <div class="stack stack--gap-md">
-            <div class="typography-body-sm">コンテンツ上部</div>
-            <div class="divider"></div>
-            <div class="typography-body-sm">コンテンツ中間</div>
-            <div class="divider divider--muted"></div>
-            <div class="typography-body-sm">コンテンツ下部</div>
+          <div class="stack stack--gap-lg">
+            <div>
+              <div class="typography-title-sm" style="margin-bottom: 0.5rem;">Horizontal Dividers</div>
+              <div class="stack stack--gap-md">
+                <div class="typography-body-sm">コンテンツ上部</div>
+                <div class="divider"></div>
+                <div class="typography-body-sm">コンテンツ中間（Muted Divider）</div>
+                <div class="divider divider--muted"></div>
+                <div class="typography-body-sm">コンテンツ下部</div>
+              </div>
+            </div>
+            <div>
+              <div class="typography-title-sm" style="margin-bottom: 0.5rem;">Vertical Divider (.divider--vertical)</div>
+              <div class="stack stack--horizontal stack--gap-md" style="height: 48px; align-items: center;">
+                <div class="typography-body-sm">左側セクション</div>
+                <div class="divider divider--vertical"></div>
+                <div class="typography-body-sm">中央セクション</div>
+                <div class="divider divider--vertical divider--muted"></div>
+                <div class="typography-body-sm">右側セクション</div>
+              </div>
+            </div>
           </div>
         `;
       } else {

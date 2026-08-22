@@ -8,7 +8,7 @@
       "gap": { "$value": "{spacing.base.1}", "$type": "dimension" }
     },
     "title": {
-      "$mixin": "{typography.display-sm}",
+      "$mixin": "{typography.display-lg}",
       "color": { "$value": "{color.text.base}", "$type": "color" }
     },
     "description": {
@@ -27,12 +27,32 @@
   "modifiers": {
     "hero": {
       "title": {
+        "$mixin": "{typography.display-2xl}"
+      }
+    },
+    "document": {
+      "title": {
+        "$mixin": "{typography.display-xl}"
+      }
+    },
+    "chapter": {
+      "title": {
         "$mixin": "{typography.display-lg}"
       }
     },
     "section": {
       "title": {
+        "$mixin": "{typography.display-base}"
+      }
+    },
+    "group": {
+      "title": {
         "$mixin": "{typography.display-sm}"
+      }
+    },
+    "small": {
+      "title": {
+        "$mixin": "{typography.display-xs}"
       }
     }
   }
