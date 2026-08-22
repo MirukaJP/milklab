@@ -6,7 +6,11 @@
   "properties": {
     "name": {
       "type": "string",
-      "description": "コンポーネント名（例: Card）"
+      "description": "コンポーネント名（例: Button）"
+    },
+    "className": {
+      "type": "string",
+      "description": "出力されるルートCSSクラス名（省略時は name をケバブケース化、例: btn）"
     },
     "description": {
       "type": "string"

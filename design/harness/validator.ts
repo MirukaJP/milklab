@@ -274,26 +274,27 @@ function validateComponentFilesInDir(dir: string) {
 
                 if ('$value' in child && typeof child.$value === 'string') {
                   const val = child.$value;
+                  const rawVal = val.replace(/\{[^}]+\}/g, '');
                   // Rule 0: No space-separated shorthand values
-                  if (child.$type !== 'fontFamily' && child.$type !== 'string' && val.includes(' ')) {
+                  if (child.$type !== 'fontFamily' && child.$type !== 'string' && child.$type !== 'transition' && rawVal.includes(' ')) {
                     console.error(`❌ [Cross-Platform Violation] ${relPath} at "${fullPath}": Value "${val}" contains space-separated shorthands. Deconstruct into object properties or semantic tokens.`);
                     isValid = false;
                     hasError = true;
                   }
                   // Rule 1: No hex colors or color functions
-                  if (/(^|\s|:)(#[0-9a-fA-F]{3,8}|rgba?\(|hsla?\()/.test(val)) {
+                  if (/(^|\s|:)(#[0-9a-fA-F]{3,8}|rgba?\(|hsla?\()/.test(rawVal)) {
                     console.error(`❌ [Design Rule Violation] ${relPath} at "${fullPath}": Hardcoded color "${val}" found. Use {color...} tokens instead.`);
                     isValid = false;
                     hasError = true;
                   }
                   // Rule 2: No raw units like px, em, rem
-                  if (/\b\d+(\.\d+)?(px|em|rem|vh|vw)\b/.test(val)) {
+                  if (/\b\d+(\.\d+)?(px|em|rem|vh|vw)\b/.test(rawVal)) {
                     console.error(`❌ [Design Rule Violation] ${relPath} at "${fullPath}": Hardcoded dimension "${val}" found. Use {spacing...} or {radius...} tokens instead.`);
                     isValid = false;
                     hasError = true;
                   }
                   // Rule 3: No CSS-specific layout functions
-                  if (/\b(repeat|minmax|calc)\(/.test(val)) {
+                  if (/\b(repeat|minmax|calc)\(/.test(rawVal)) {
                     console.error(`❌ [Design Rule Violation] ${relPath} at "${fullPath}": Platform-specific CSS function "${val}" found. Abstract layout logic into semantic tokens or object structures.`);
                     isValid = false;
                     hasError = true;

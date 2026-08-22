@@ -573,11 +573,13 @@ document.addEventListener('DOMContentLoaded', async () => {
       } else if (compName === 'button') {
         compsHtml += `
           <div class="stack stack--horizontal stack--gap-md">
-            <button class="button button--primary">Primary Button</button>
-            <button class="button button--success">Success Button</button>
-            <button class="button button--danger">Danger Button</button>
-            <button class="button button--accent">Accent Button</button>
-            <button class="button button--muted">Muted Button</button>
+            <button class="btn btn--primary">Primary Button</button>
+            <button class="btn btn--success">Success Button</button>
+            <button class="btn btn--danger">Danger Button</button>
+            <button class="btn btn--accent">Accent Button</button>
+            <button class="btn btn--muted">Muted Button</button>
+            <button class="btn btn--outline btn--primary">Outline Primary</button>
+            <button class="btn btn--primary btn--sm">Small Button</button>
           </div>
         `;
       } else if (compName === 'badge') {
@@ -585,16 +587,16 @@ document.addEventListener('DOMContentLoaded', async () => {
           <div class="stack stack--gap-md">
             <div class="stack stack--horizontal stack--gap-sm">
               <span class="badge badge--soft"><span class="badge__label">Default Soft</span></span>
-              <span class="badge badge--soft _primary"><span class="badge__label">Primary Soft</span></span>
-              <span class="badge badge--soft _success"><span class="badge__label">Success Soft</span></span>
-              <span class="badge badge--soft _warning"><span class="badge__label">Warning Soft</span></span>
-              <span class="badge badge--soft _danger"><span class="badge__label">Danger Soft</span></span>
+              <span class="badge badge--soft badge--primary"><span class="badge__label">Primary Soft</span></span>
+              <span class="badge badge--soft badge--success"><span class="badge__label">Success Soft</span></span>
+              <span class="badge badge--soft badge--warning"><span class="badge__label">Warning Soft</span></span>
+              <span class="badge badge--soft badge--danger"><span class="badge__label">Danger Soft</span></span>
             </div>
             <div class="stack stack--horizontal stack--gap-sm">
-              <span class="badge badge--outline _primary"><span class="badge__label">Primary Outline</span></span>
-              <span class="badge badge--outline _success"><span class="badge__label">Success Outline</span></span>
-              <span class="badge badge--outline _warning"><span class="badge__label">Warning Outline</span></span>
-              <span class="badge badge--outline _danger"><span class="badge__label">Danger Outline</span></span>
+              <span class="badge badge--outline badge--primary"><span class="badge__label">Primary Outline</span></span>
+              <span class="badge badge--outline badge--success"><span class="badge__label">Success Outline</span></span>
+              <span class="badge badge--outline badge--warning"><span class="badge__label">Warning Outline</span></span>
+              <span class="badge badge--outline badge--danger"><span class="badge__label">Danger Outline</span></span>
             </div>
           </div>
         `;
@@ -610,7 +612,7 @@ document.addEventListener('DOMContentLoaded', async () => {
               <div class="card__header"><div class="card__title">Outline Card</div></div>
               <div class="card__content">境界線のみで構成されたカード。</div>
             </div>
-            <div class="card _primary">
+            <div class="card card--primary">
               <div class="card__header"><div class="card__title">Primary Card</div></div>
               <div class="card__content">Primary背景のモディファイアカード。</div>
             </div>
@@ -654,7 +656,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             <div class="typography-body-sm">コンテンツ上部</div>
             <div class="divider"></div>
             <div class="typography-body-sm">コンテンツ中間</div>
-            <div class="divider _muted"></div>
+            <div class="divider divider--muted"></div>
             <div class="typography-body-sm">コンテンツ下部</div>
           </div>
         `;

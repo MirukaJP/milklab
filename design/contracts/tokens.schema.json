@@ -75,7 +75,7 @@
         },
         "$type": {
           "type": "string",
-          "enum": ["color", "dimension", "fontSize", "fontFamily", "fontWeight", "lineHeight", "duration", "cubicBezier", "shadow", "string", "keyword", "number", "mixin", "layout", "alpha", "opacity"],
+          "enum": ["color", "dimension", "fontSize", "fontFamily", "fontWeight", "lineHeight", "duration", "cubicBezier", "transition", "shadow", "string", "keyword", "number", "mixin", "layout", "alpha", "opacity"],
           "description": "トークンの型"
         },
         "$description": {

@@ -20,7 +20,7 @@
       "color": { "$value": "{color.text.base}", "$type": "color" },
       "padding": { "$value": { "paddingY": "{spacing.base.2}", "paddingX": "{spacing.base.3}" }, "$type": "dimension" },
       "outline": { "$value": "none" },
-      "transition": { "$value": "border-color 0.2s", "$type": "string" }
+      "transition": { "$value": "{transition.colors}", "$type": "transition" }
     },
     "hint": {
       "$mixin": "{typography.caption-sm}",
@@ -37,8 +37,8 @@
     },
     "invalid": {
       "field": {
-        "border": { "$value": { "width": "{spacing.base.px}", "style": "solid", "color": "{color.border.danger-muted}" }, "$type": "border" },
-        "outline": { "$value": { "width": "{spacing.base.px}", "style": "solid", "color": "{color.border.danger-muted}" }, "$type": "border" }
+        "border": { "$value": { "width": "{spacing.base.px}", "style": "solid", "color": "{color.border.danger}" }, "$type": "border" },
+        "outline": { "$value": { "width": "{spacing.base.px}", "style": "solid", "color": "{color.border.danger}" }, "$type": "border" }
       },
       "hint": {
         "color": { "$value": "{color.text.danger}", "$type": "color" }
@@ -46,7 +46,7 @@
     },
     "disabled": {
       "container": {
-        "opacity": { "$value": "0.5" },
+        "opacity": { "$value": "{opacity.disabled}", "$type": "opacity" },
         "pointerEvents": { "$value": "none" }
       }
     }
