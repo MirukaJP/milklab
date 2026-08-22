@@ -224,7 +224,7 @@ document.addEventListener('DOMContentLoaded', async () => {
           <div class="stack stack--horizontal stack--gap-md" style="align-items: baseline; border-bottom: 1px solid var(--color-border-muted); padding-bottom: 0.5rem;">
             <div style="min-width: 140px;" class="stack stack--gap-xs">
               <div style="font-weight: 600;">size.${k}</div>
-              <div class="font-mono" style="font-size: var(--font-size-xs); color: var(--color-text-muted);">${val}</div>
+              <div class="font-mono" style="font-size: var(--font-size-xs); color: var(--color-text-muted);">${formatTokenValue(val)}</div>
             </div>
             <div style="font-size: var(--font-size-${k}); line-height: 1.2; flex-grow: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
               Milky Glass Modern Typography
@@ -404,9 +404,9 @@ document.addEventListener('DOMContentLoaded', async () => {
         const val = v?.$value || v;
         spHtml += `
           <div class="stack stack--gap-xs" style="font-size: var(--font-size-xs);">
-            <div style="height: 8px; width: ${val}; max-width: 100%; background: var(--color-bg-primary); border-radius: var(--radius-xs);"></div>
+            <div style="height: 8px; width: ${formatTokenValue(val)}; max-width: 100%; background: var(--color-bg-primary); border-radius: var(--radius-xs);"></div>
             <div style="font-weight: 600;">base.${k}</div>
-            <div class="font-mono" style="color: var(--color-text-muted);">${val}</div>
+            <div class="font-mono" style="color: var(--color-text-muted);">${formatTokenValue(val)}</div>
           </div>
         `;
       }
@@ -425,7 +425,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         spHtml += `
           <div class="stack stack--gap-xs" style="font-size: var(--font-size-xs);">
             <div style="font-weight: 600;">em.${k}</div>
-            <div class="font-mono" style="color: var(--color-text-muted);">${val}</div>
+            <div class="font-mono" style="color: var(--color-text-muted);">${formatTokenValue(val)}</div>
           </div>
         `;
       }
@@ -444,7 +444,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         spHtml += `
           <div class="stack stack--gap-xs" style="font-size: var(--font-size-xs);">
             <div style="font-weight: 600;">fluid.${k}</div>
-            <div class="font-mono" style="color: var(--color-text-muted); font-size: 11px;">${val}</div>
+            <div class="font-mono" style="color: var(--color-text-muted); font-size: 11px;">${formatTokenValue(val)}</div>
           </div>
         `;
       }
@@ -467,7 +467,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         <div class="card card--outline" style="text-align: center; padding: 1.5rem;">
           <div style="width: 60px; height: 60px; margin: 0 auto 1rem; border: 2px solid var(--color-border-primary); border-radius: var(--borderRadius-base-${k}); background: var(--color-bg-surface);"></div>
           <div style="font-weight:600; font-size: var(--font-size-sm);">${k}</div>
-          <div class="font-mono" style="color: var(--color-text-muted); font-size: var(--font-size-xs);">${val}</div>
+          <div class="font-mono" style="color: var(--color-text-muted); font-size: var(--font-size-xs);">${formatTokenValue(val)}</div>
         </div>
       `;
     }
@@ -499,7 +499,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         <div class="card card--outline" style="text-align: center; overflow: hidden; position: relative;">
           <div style="height: 100px; background: linear-gradient(135deg, var(--color-bg-primary), var(--color-bg-accent)); display: flex; align-items: center; justify-content: center;">
             <div style="width: 80%; height: 60%; background: rgba(255, 255, 255, 0.25); border: 1px solid rgba(255, 255, 255, 0.4); border-radius: var(--radius-sm); backdrop-filter: blur(var(--blur-base-${k})); -webkit-backdrop-filter: blur(var(--blur-base-${k})); display: flex; align-items: center; justify-content: center; font-weight: 600; color: white;">
-              ${k} (${val})
+              ${k} (${formatTokenValue(val)})
             </div>
           </div>
           <div style="padding: 0.75rem; font-weight:600; font-size: var(--font-size-sm);">${k}</div>
