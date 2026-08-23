@@ -54,6 +54,11 @@
       "title": {
         "$mixin": "{typography.display-xs}"
       }
+    },
+    "sm": {
+      "title": {
+        "$mixin": "{typography.display-sm}"
+      }
     }
   }
 }

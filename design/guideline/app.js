@@ -93,6 +93,9 @@ document.addEventListener('DOMContentLoaded', async () => {
       if ('min' in val && 'max' in val && 'rate' in val) {
         return val.base ? `clamp(${val.min}, calc(${val.base} + ${val.rate}), ${val.max})` : `clamp(${val.min}, ${val.rate}, ${val.max})`;
       }
+      if ('gradientType' in val && 'from' in val && 'to' in val) {
+        return val.gradientType === 'radial' ? `radial-gradient(circle, ${val.from}, ${val.to})` : `linear-gradient(${val.from}, ${val.to})`;
+      }
       return JSON.stringify(val);
     }
     return String(val);
@@ -619,34 +622,89 @@ document.addEventListener('DOMContentLoaded', async () => {
         `;
       } else if (compName === 'button') {
         compsHtml += `
-          <div class="stack stack--gap-lg">
-            <div>
-              <div class="typography-title-sm" style="margin-bottom: 0.5rem;">Variants & Colors (Solid, Outline, Ghost)</div>
-              <div class="stack stack--horizontal stack--gap-md stack--wrap">
-                <button class="btn btn--primary">Primary Solid</button>
-                <button class="btn btn--outline btn--primary">Primary Outline</button>
-                <button class="btn btn--ghost btn--primary">Primary Ghost</button>
-                <button class="btn btn--success">Success</button>
-                <button class="btn btn--danger">Danger</button>
-                <button class="btn btn--accent">Accent</button>
-                <button class="btn btn--muted">Muted</button>
+          <div class="stack stack--gap-xl">
+            <!-- 1. Variants × Colors Matrix -->
+            <div class="stack stack--gap-md">
+              <div>
+                <div class="typography-title-sm" style="margin-bottom: 0.5rem;">1. Plain Variants (No background default)</div>
+                <div class="stack stack--horizontal stack--gap-md stack--wrap" style="align-items: center;">
+                  <button class="btn">Default</button>
+                  <button class="btn btn--primary">Primary</button>
+                  <button class="btn btn--accent">Accent</button>
+                  <button class="btn btn--success">Success</button>
+                  <button class="btn btn--warning">Warning</button>
+                  <button class="btn btn--danger">Danger</button>
+                </div>
+              </div>
+
+              <div>
+                <div class="typography-title-sm" style="margin-bottom: 0.5rem;">2. Tinted Variants (.btn--tinted: Soft muted background)</div>
+                <div class="stack stack--horizontal stack--gap-md stack--wrap" style="align-items: center;">
+                  <button class="btn btn--tinted">Default</button>
+                  <button class="btn btn--tinted btn--primary">Primary</button>
+                  <button class="btn btn--tinted btn--accent">Accent</button>
+                  <button class="btn btn--tinted btn--success">Success</button>
+                  <button class="btn btn--tinted btn--warning">Warning</button>
+                  <button class="btn btn--tinted btn--danger">Danger</button>
+                </div>
+              </div>
+
+              <div>
+                <div class="typography-title-sm" style="margin-bottom: 0.5rem;">3. Outlined Variants (.btn--outlined: Border only)</div>
+                <div class="stack stack--horizontal stack--gap-md stack--wrap" style="align-items: center;">
+                  <button class="btn btn--outlined">Default</button>
+                  <button class="btn btn--outlined btn--primary">Primary</button>
+                  <button class="btn btn--outlined btn--accent">Accent</button>
+                  <button class="btn btn--outlined btn--success">Success</button>
+                  <button class="btn btn--outlined btn--warning">Warning</button>
+                  <button class="btn btn--outlined btn--danger">Danger</button>
+                </div>
+              </div>
+
+              <div>
+                <div class="typography-title-sm" style="margin-bottom: 0.5rem;">4. Filled Variants (.btn--filled: Optical Radial Gradient &amp; High Contrast Text)</div>
+                <div class="stack stack--horizontal stack--gap-md stack--wrap" style="align-items: center;">
+                  <button class="btn btn--filled">Default</button>
+                  <button class="btn btn--filled btn--primary">Primary</button>
+                  <button class="btn btn--filled btn--accent">Accent</button>
+                </div>
+                <div class="typography-caption-xs text-muted" style="margin-top: 0.25rem;">※ステート系（Success / Warning / Danger）は主要アクションの視覚優先度を保護するため Filled を許可していません。</div>
               </div>
             </div>
+
+            <!-- 2. Sizes (5 Levels: xs, sm, base, lg, xl) -->
             <div>
-              <div class="typography-title-sm" style="margin-bottom: 0.5rem;">Sizes (.btn--sm, .btn--lg)</div>
+              <div class="typography-title-sm" style="margin-bottom: 0.75rem;">Sizes (5 Levels Scale)</div>
               <div class="stack stack--horizontal stack--gap-md stack--wrap" style="align-items: center;">
-                <button class="btn btn--primary btn--sm">Small Button (.btn--sm)</button>
-                <button class="btn btn--primary">Default Button</button>
-                <button class="btn btn--primary btn--lg">Large Button (.btn--lg)</button>
+                <button class="btn btn--filled btn--primary btn--xs">Extra Small</button>
+                <button class="btn btn--filled btn--primary btn--sm">Small</button>
+                <button class="btn btn--filled btn--primary">Base Medium</button>
+                <button class="btn btn--filled btn--primary btn--lg">Large</button>
+                <button class="btn btn--filled btn--primary btn--xl">Extra Large</button>
               </div>
             </div>
+
+            <!-- 3. States -->
             <div>
-              <div class="typography-title-sm" style="margin-bottom: 0.5rem;">States (Disabled & Loading)</div>
-              <div class="stack stack--horizontal stack--gap-md stack--wrap">
-                <button class="btn btn--primary" disabled>Disabled</button>
-                <button class="btn btn--primary" aria-disabled="true">Aria Disabled</button>
-                <button class="btn btn--accent" data-loading="true">Loading State</button>
+              <div class="typography-title-sm" style="margin-bottom: 0.75rem;">States</div>
+              <div class="stack stack--horizontal stack--gap-md stack--wrap" style="align-items: center;">
+                <button class="btn btn--filled btn--primary">Normal State</button>
+                <button class="btn btn--filled btn--primary" disabled>Disabled State</button>
+                <button class="btn btn--filled btn--primary" data-loading="true">Loading State</button>
+                <button class="btn btn--outlined btn--primary" disabled>Disabled Outlined</button>
               </div>
+            </div>
+
+            <!-- 4. Link Buttons (Anchor <a>) -->
+            <div>
+              <div class="typography-title-sm" style="margin-bottom: 0.75rem;">Link Buttons (Anchor &lt;a&gt;)</div>
+              <div class="stack stack--horizontal stack--gap-md stack--wrap" style="align-items: center;">
+                <a href="#overview" class="btn btn--filled btn--primary">Filled Link</a>
+                <a href="#components" class="btn btn--outlined btn--primary">Outlined Link</a>
+                <a href="#components" class="btn btn--tinted btn--primary">Tinted Link</a>
+                <a href="#overview" class="btn btn--primary">Plain Link</a>
+              </div>
+              <div class="typography-caption-xs text-muted" style="margin-top: 0.25rem;">※アンカー要素に適用した際も、不要な下線（text-decoration）は排除されボタンとして振る舞います。</div>
             </div>
           </div>
         `;

@@ -901,6 +901,11 @@
           "$type": "alpha",
           "$description": "アクティブ・枠線等の弱透過 (16%)"
         },
+        "light": {
+          "$value": 0.2,
+          "$type": "alpha",
+          "$description": "ボタンシャドウ等の軽やかな透過 (20%)"
+        },
         "soft": {
           "$value": 0.3,
           "$type": "alpha",
@@ -1083,6 +1088,56 @@
             "$description": "アクセントのミュート背景"
           }
         },
+        "tint": {
+          "neutral": {
+            "$type": "color",
+            "$value": {
+              "color": "{color.base.cafe.400}",
+              "alpha": "{alpha.firm}"
+            },
+            "$description": "Neutral Tinted背景 (cafe.400 + alpha.firm 60%)"
+          },
+          "primary": {
+            "$type": "color",
+            "$value": {
+              "color": "{color.base.sky.200}",
+              "alpha": "{alpha.firm}"
+            },
+            "$description": "Primary Tinted背景 (sky.200 + alpha.firm 60%)"
+          },
+          "accent": {
+            "$type": "color",
+            "$value": {
+              "color": "{color.base.lavender.200}",
+              "alpha": "{alpha.firm}"
+            },
+            "$description": "Accent Tinted背景 (lavender.200 + alpha.firm 60%)"
+          },
+          "success": {
+            "$type": "color",
+            "$value": {
+              "color": "{color.base.herb.200}",
+              "alpha": "{alpha.firm}"
+            },
+            "$description": "Success Tinted背景 (herb.200 + alpha.firm 60%)"
+          },
+          "warning": {
+            "$type": "color",
+            "$value": {
+              "color": "{color.base.patisserie.200}",
+              "alpha": "{alpha.firm}"
+            },
+            "$description": "Warning Tinted背景 (patisserie.200 + alpha.firm 60%)"
+          },
+          "danger": {
+            "$type": "color",
+            "$value": {
+              "color": "{color.base.berry.200}",
+              "alpha": "{alpha.firm}"
+            },
+            "$description": "Danger Tinted背景 (berry.200 + alpha.firm 60%)"
+          }
+        },
         "text": {
           "base": {
             "$value": "{color.base.cafe.900}",
@@ -1184,6 +1239,11 @@
             "$type": "color",
             "$description": "標準的な区切り線・コンポーネント枠(Sky 200)"
           },
+          "neutral": {
+            "$value": "{color.base.cafe.800}",
+            "$type": "color",
+            "$description": "デフォルトのアウトライン枠線(Cafe 800)"
+          },
           "muted": {
             "$value": "{color.base.sky.100}",
             "$type": "color",
@@ -1195,14 +1255,14 @@
             "$description": "キーボードフォーカス・選択時のアウトライン"
           },
           "primary": {
-            "$value": "{color.base.sky.500}",
+            "$value": "{color.base.sky.600}",
             "$type": "color",
-            "$description": "プライマリアクション・選択中タブ等の強調枠"
+            "$description": "プライマリアクション枠線(Sky 600)"
           },
           "success": {
-            "$value": "{color.base.herb.500}",
+            "$value": "{color.base.herb.600}",
             "$type": "color",
-            "$description": "成功・安全・完了ステータスの枠線"
+            "$description": "成功ステータス枠線(Herb 600)"
           },
           "success-muted": {
             "$value": "{color.base.herb.200}",
@@ -1210,9 +1270,9 @@
             "$description": "成功バッジ・通知用の控えめな枠線"
           },
           "warning": {
-            "$value": "{color.base.patisserie.400}",
+            "$value": "{color.base.patisserie.600}",
             "$type": "color",
-            "$description": "注意・警告を表す明瞭なゴールド枠線"
+            "$description": "警告ステータス枠線(Patisserie 600)"
           },
           "warning-muted": {
             "$value": "{color.base.patisserie.200}",
@@ -1220,9 +1280,9 @@
             "$description": "注意・警告バッジ用ミュート枠線"
           },
           "danger": {
-            "$value": "{color.base.berry.500}",
+            "$value": "{color.base.berry.600}",
             "$type": "color",
-            "$description": "エラー・バリデーション失敗時の枠線"
+            "$description": "危険ステータス枠線(Berry 600)"
           },
           "danger-muted": {
             "$value": "{color.base.berry.200}",
@@ -1232,7 +1292,7 @@
           "accent": {
             "$value": "{color.base.lavender.500}",
             "$type": "color",
-            "$description": "AI機能や特別装飾を際立てるアクセント枠"
+            "$description": "アクセント枠線(Lavender 500)"
           },
           "accent-muted": {
             "$value": "{color.base.lavender.200}",
@@ -1319,6 +1379,81 @@
           "$type": "color",
           "$description": "フォーカスリングの色"
         }
+      },
+      "gradient": {
+        "neutral": {
+          "$type": "gradient",
+          "$value": {
+            "gradientType": "radial",
+            "from": "{color.base.cafe.900}",
+            "to": "{color.base.cafe.800}"
+          },
+          "$description": "Neutral 放射グラデーション (内側: cafe.900 -> 外側: cafe.800)"
+        },
+        "primary": {
+          "$type": "gradient",
+          "$value": {
+            "gradientType": "radial",
+            "from": "{color.base.sky.600}",
+            "to": "{color.base.sky.500}"
+          },
+          "$description": "Primary 放射グラデーション (内側: sky.600 -> 外側: sky.500)"
+        },
+        "accent": {
+          "$type": "gradient",
+          "$value": {
+            "gradientType": "radial",
+            "from": "{color.base.lavender.600}",
+            "to": "{color.base.lavender.500}"
+          },
+          "$description": "Accent 放射グラデーション (内側: lavender.600 -> 外側: lavender.500)"
+        }
+      },
+      "shadow": {
+        "button": {
+          "neutral": {
+            "$type": "shadow",
+            "$value": {
+              "offsetX": "0px",
+              "offsetY": "2px",
+              "blur": "4px",
+              "spread": "0px",
+              "color": {
+                "color": "{color.base.cafe.900}",
+                "alpha": "{alpha.light}"
+              }
+            },
+            "$description": "Default Filled ボタンの薄いシャドウ (cafe.900 + 20%)"
+          },
+          "primary": {
+            "$type": "shadow",
+            "$value": {
+              "offsetX": "0px",
+              "offsetY": "2px",
+              "blur": "4px",
+              "spread": "0px",
+              "color": {
+                "color": "{color.base.sky.800}",
+                "alpha": "{alpha.light}"
+              }
+            },
+            "$description": "Primary Filled ボタンの薄いシャドウ (sky.800 + 20%)"
+          },
+          "accent": {
+            "$type": "shadow",
+            "$value": {
+              "offsetX": "0px",
+              "offsetY": "2px",
+              "blur": "4px",
+              "spread": "0px",
+              "color": {
+                "color": "{color.base.lavender.800}",
+                "alpha": "{alpha.light}"
+              }
+            },
+            "$description": "Accent Filled ボタンの薄いシャドウ (lavender.800 + 20%)"
+          }
+        }
       }
     },
     "semanticDark": {
@@ -1391,6 +1526,56 @@
             "$value": "{color.base.lavender.950}",
             "$type": "color",
             "$description": "アクセントの極深ミュート背景"
+          }
+        },
+        "tint": {
+          "neutral": {
+            "$type": "color",
+            "$value": {
+              "color": "{color.base.cafe.400}",
+              "alpha": "{alpha.firm}"
+            },
+            "$description": "Neutral Tinted背景 (cafe.400 + alpha.firm 60%)"
+          },
+          "primary": {
+            "$type": "color",
+            "$value": {
+              "color": "{color.base.sky.200}",
+              "alpha": "{alpha.firm}"
+            },
+            "$description": "Primary Tinted背景 (sky.200 + alpha.firm 60%)"
+          },
+          "accent": {
+            "$type": "color",
+            "$value": {
+              "color": "{color.base.lavender.200}",
+              "alpha": "{alpha.firm}"
+            },
+            "$description": "Accent Tinted背景 (lavender.200 + alpha.firm 60%)"
+          },
+          "success": {
+            "$type": "color",
+            "$value": {
+              "color": "{color.base.herb.200}",
+              "alpha": "{alpha.firm}"
+            },
+            "$description": "Success Tinted背景 (herb.200 + alpha.firm 60%)"
+          },
+          "warning": {
+            "$type": "color",
+            "$value": {
+              "color": "{color.base.patisserie.200}",
+              "alpha": "{alpha.firm}"
+            },
+            "$description": "Warning Tinted背景 (patisserie.200 + alpha.firm 60%)"
+          },
+          "danger": {
+            "$type": "color",
+            "$value": {
+              "color": "{color.base.berry.200}",
+              "alpha": "{alpha.firm}"
+            },
+            "$description": "Danger Tinted背景 (berry.200 + alpha.firm 60%)"
           }
         },
         "text": {
@@ -1490,64 +1675,69 @@
         },
         "border": {
           "base": {
-            "$value": "{color.base.cafe.700}",
+            "$value": "{color.base.sky.200}",
             "$type": "color",
-            "$description": "標準的な区切り線・コンポーネント枠(Cafe 700)"
+            "$description": "標準的な区切り線・コンポーネント枠(Sky 200)"
           },
-          "muted": {
+          "neutral": {
             "$value": "{color.base.cafe.800}",
             "$type": "color",
-            "$description": "さらに控えめな極深ミュート区切り線(Cafe 800)"
+            "$description": "デフォルトのアウトライン枠線(Cafe 800)"
+          },
+          "muted": {
+            "$value": "{color.base.sky.100}",
+            "$type": "color",
+            "$description": "さらに控えめなミュート区切り線(Sky 100)"
           },
           "focus": {
-            "$value": "{color.base.sky.400}",
+            "$value": "{color.base.sky.500}",
             "$type": "color",
             "$description": "キーボードフォーカス・選択時のアウトライン"
           },
           "primary": {
-            "$value": "{color.base.sky.400}",
+            "$value": "{color.base.sky.600}",
             "$type": "color",
-            "$description": "プライマリアクション・選択中タブ等の強調グロウ枠"
+            "$description": "プライマリアクション枠線(Sky 600)"
           },
           "success": {
-            "$value": "{color.base.herb.400}",
+            "$value": "{color.base.herb.600}",
             "$type": "color",
-            "$description": "成功・安全・完了ステータスの枠線"
+            "$description": "成功ステータス枠線(Herb 600)"
           },
           "success-muted": {
-            "$value": "{color.base.herb.800}",
+            "$value": "{color.base.herb.200}",
             "$type": "color",
-            "$description": "成功バッジ・通知用の深いミュート枠線"
+            "$description": "成功バッジ・通知用の控えめな枠線"
           },
           "warning": {
-            "$value": "{color.base.patisserie.400}",
+            "$value": "{color.base.patisserie.600}",
             "$type": "color",
-            "$description": "注意・警告を表す明瞭なゴールド枠線"
+            "$description": "警告ステータス枠線(Patisserie 600)"
           },
           "warning-muted": {
-            "$value": "{color.base.patisserie.800}",
+            "$value": "{color.base.patisserie.200}",
             "$type": "color",
-            "$description": "注意・警告バッジ用深いミュート枠線"
+            "$description": "注意・警告バッジ用ミュート枠線"
           },
           "danger": {
-            "$value": "{color.base.berry.400}",
+            "$value": "{color.base.berry.600}",
             "$type": "color",
-            "$description": "エラー・バリデーション失敗時の明快な赤枠線"
+            "$description": "危険ステータス枠線(Berry 600)"
           },
           "danger-muted": {
-            "$value": "{color.base.berry.800}",
+            "$value": "{color.base.berry.200}",
             "$type": "color",
-            "$description": "危険・エラー用バッジの深いミュート枠"
+            "$description": "危険・エラー用バッジやソフトアラート枠"
           },
           "accent": {
-            "$value": "{color.base.lavender.400}",
+            "$value": "{color.base.lavender.500}",
             "$type": "color",
-            "$description": "AI機能や特別装飾を際立てるアクセント枠"
+            "$description": "アクセント枠線(Lavender 500)"
           },
           "accent-muted": {
-            "$value": "{color.base.lavender.800}",
+            "$value": "{color.base.lavender.200}",
             "$type": "color",
-            "$description": "アクセント用の深いミュート枠線"
+            "$description": "アクセント用の優しいミュート枠線"
           }
         },
         "state": {
@@ -1628,6 +1818,81 @@
           "$value": "{color.border.focus}",
           "$type": "color",
           "$description": "フォーカスリングの色"
+        }
+      },
+      "gradient": {
+        "neutral": {
+          "$type": "gradient",
+          "$value": {
+            "gradientType": "radial",
+            "from": "{color.base.cafe.900}",
+            "to": "{color.base.cafe.800}"
+          },
+          "$description": "Neutral 放射グラデーション (内側: cafe.900 -> 外側: cafe.800)"
+        },
+        "primary": {
+          "$type": "gradient",
+          "$value": {
+            "gradientType": "radial",
+            "from": "{color.base.sky.600}",
+            "to": "{color.base.sky.500}"
+          },
+          "$description": "Primary 放射グラデーション (内側: sky.600 -> 外側: sky.500)"
+        },
+        "accent": {
+          "$type": "gradient",
+          "$value": {
+            "gradientType": "radial",
+            "from": "{color.base.lavender.600}",
+            "to": "{color.base.lavender.500}"
+          },
+          "$description": "Accent 放射グラデーション (内側: lavender.600 -> 外側: lavender.500)"
+        }
+      },
+      "shadow": {
+        "button": {
+          "neutral": {
+            "$type": "shadow",
+            "$value": {
+              "offsetX": "0px",
+              "offsetY": "2px",
+              "blur": "4px",
+              "spread": "0px",
+              "color": {
+                "color": "{color.base.cafe.900}",
+                "alpha": "{alpha.light}"
+              }
+            },
+            "$description": "Default Filled ボタンの薄いシャドウ (cafe.900 + 20%)"
+          },
+          "primary": {
+            "$type": "shadow",
+            "$value": {
+              "offsetX": "0px",
+              "offsetY": "2px",
+              "blur": "4px",
+              "spread": "0px",
+              "color": {
+                "color": "{color.base.sky.800}",
+                "alpha": "{alpha.light}"
+              }
+            },
+            "$description": "Primary Filled ボタンの薄いシャドウ (sky.800 + 20%)"
+          },
+          "accent": {
+            "$type": "shadow",
+            "$value": {
+              "offsetX": "0px",
+              "offsetY": "2px",
+              "blur": "4px",
+              "spread": "0px",
+              "color": {
+                "color": "{color.base.lavender.800}",
+                "alpha": "{alpha.light}"
+              }
+            },
+            "$description": "Accent Filled ボタンの薄いシャドウ (lavender.800 + 20%)"
+          }
         }
       }
     },
@@ -2261,8 +2526,8 @@
           },
           "padding": {
             "$value": {
-              "paddingY": "{spacing.em.xs}",
-              "paddingX": "{spacing.em.base}"
+              "paddingY": "{spacing.base.3}",
+              "paddingX": "{spacing.base.6}"
             },
             "$type": "dimension"
           },
@@ -2287,12 +2552,16 @@
             "$type": "border"
           },
           "background": {
-            "$value": "{color.bg.muted}",
+            "$value": "transparent",
             "$type": "color"
           },
           "color": {
             "$value": "{color.text.base}",
             "$type": "color"
+          },
+          "textDecoration": {
+            "$value": "none",
+            "$type": "string"
           },
           "transition": {
             "$value": "{transition.colors}",
@@ -2319,10 +2588,31 @@
         }
       },
       "variants": {
-        "solid": {
-          "container": {}
+        "filled": {
+          "container": {
+            "background": {
+              "$value": "{gradient.neutral}",
+              "$type": "gradient"
+            },
+            "color": {
+              "$value": "{color.text.inverse}",
+              "$type": "color"
+            },
+            "border": {
+              "$value": {
+                "width": "{spacing.base.px}",
+                "style": "solid",
+                "color": "transparent"
+              },
+              "$type": "border"
+            },
+            "shadow": {
+              "$value": "{shadow.button.neutral}",
+              "$type": "shadow"
+            }
+          }
         },
-        "outline": {
+        "outlined": {
           "container": {
             "background": {
               "$value": "transparent",
@@ -2332,16 +2622,16 @@
               "$value": {
                 "width": "{spacing.base.px}",
                 "style": "solid",
-                "color": "currentColor"
+                "color": "{color.border.neutral}"
               },
               "$type": "border"
             }
           }
         },
-        "ghost": {
+        "tinted": {
           "container": {
             "background": {
-              "$value": "transparent",
+              "$value": "{color.tint.neutral}",
               "$type": "color"
             },
             "border": {
@@ -2359,60 +2649,107 @@
         "primary": {
           "container": {
             "background": {
-              "$value": "{color.bg.primary}",
-              "$type": "color"
+              "$value": "{gradient.primary}",
+              "$type": "gradient"
             },
             "color": {
-              "$value": "{color.text.on-primary}",
-              "$type": "color"
-            }
-          }
-        },
-        "success": {
-          "container": {
-            "background": {
-              "$value": "{color.bg.success}",
+              "$value": "{color.text.primary}",
               "$type": "color"
             },
-            "color": {
-              "$value": "{color.text.on-success}",
-              "$type": "color"
-            }
-          }
-        },
-        "danger": {
-          "container": {
-            "background": {
-              "$value": "{color.bg.danger}",
-              "$type": "color"
-            },
-            "color": {
-              "$value": "{color.text.on-danger}",
-              "$type": "color"
+            "border": {
+              "$value": {
+                "width": "{spacing.base.px}",
+                "style": "solid",
+                "color": "{color.border.primary}"
+              },
+              "$type": "border"
             }
           }
         },
         "accent": {
           "container": {
             "background": {
-              "$value": "{color.bg.accent}",
-              "$type": "color"
+              "$value": "{gradient.accent}",
+              "$type": "gradient"
             },
             "color": {
-              "$value": "{color.text.on-accent}",
+              "$value": "{color.text.accent}",
               "$type": "color"
+            },
+            "border": {
+              "$value": {
+                "width": "{spacing.base.px}",
+                "style": "solid",
+                "color": "{color.border.accent}"
+              },
+              "$type": "border"
             }
           }
         },
-        "muted": {
+        "success": {
           "container": {
-            "background": {
-              "$value": "{color.bg.muted}",
+            "color": {
+              "$value": "{color.text.success}",
               "$type": "color"
             },
+            "border": {
+              "$value": {
+                "width": "{spacing.base.px}",
+                "style": "solid",
+                "color": "{color.border.success}"
+              },
+              "$type": "border"
+            }
+          }
+        },
+        "warning": {
+          "container": {
             "color": {
-              "$value": "{color.text.base}",
+              "$value": "{color.text.warning}",
               "$type": "color"
+            },
+            "border": {
+              "$value": {
+                "width": "{spacing.base.px}",
+                "style": "solid",
+                "color": "{color.border.warning}"
+              },
+              "$type": "border"
+            }
+          }
+        },
+        "danger": {
+          "container": {
+            "color": {
+              "$value": "{color.text.danger}",
+              "$type": "color"
+            },
+            "border": {
+              "$value": {
+                "width": "{spacing.base.px}",
+                "style": "solid",
+                "color": "{color.border.danger}"
+              },
+              "$type": "border"
+            }
+          }
+        },
+        "xs": {
+          "container": {
+            "padding": {
+              "$value": {
+                "paddingY": "{spacing.base.2px}",
+                "paddingX": "{spacing.base.2}"
+              },
+              "$type": "dimension"
+            },
+            "fontSize": {
+              "$value": "{font.size.xs}",
+              "$type": "dimension"
+            },
+            "gap": {
+              "$value": "{spacing.base.1}",
+              "$type": "dimension"
             }
           }
         },
@@ -2420,13 +2757,17 @@
           "container": {
             "padding": {
               "$value": {
-                "paddingY": "{spacing.base.1}",
-                "paddingX": "{spacing.base.2}"
+                "paddingY": "{spacing.base.2}",
+                "paddingX": "{spacing.base.4}"
               },
               "$type": "dimension"
             },
             "fontSize": {
               "$value": "{font.size.sm}",
+              "$type": "dimension"
+            },
+            "gap": {
+              "$value": "{spacing.base.1}",
               "$type": "dimension"
             }
           }
@@ -2435,13 +2776,36 @@
           "container": {
             "padding": {
               "$value": {
-                "paddingY": "{spacing.base.3}",
-                "paddingX": "{spacing.base.6}"
+                "paddingY": "{spacing.base.4}",
+                "paddingX": "{spacing.base.8}"
               },
               "$type": "dimension"
             },
             "fontSize": {
               "$value": "{font.size.lg}",
+              "$type": "dimension"
+            },
+            "gap": {
+              "$value": "{spacing.base.2}",
+              "$type": "dimension"
+            }
+          }
+        },
+        "xl": {
+          "container": {
+            "padding": {
+              "$value": {
+                "paddingY": "{spacing.base.5}",
+                "paddingX": "{spacing.base.10}"
+              },
+              "$type": "dimension"
+            },
+            "fontSize": {
+              "$value": "{font.size.xl}",
+              "$type": "dimension"
+            },
+            "gap": {
+              "$value": "{spacing.base.3}",
               "$type": "dimension"
             }
           }
@@ -2457,8 +2821,8 @@
         },
         "active": {
           "container": {
-            "filter": {
-              "$value": "brightness(0.90)"
+            "transform": {
+              "$value": "scale(0.98)"
             }
           }
         },
@@ -2484,6 +2848,13 @@
               "$value": "{opacity.disabled}",
               "$type": "opacity"
             },
+            "filter": {
+              "$type": "filter",
+              "$value": {
+                "grayscale": 0.7,
+                "brightness": 0.85
+              }
+            },
             "pointerEvents": {
               "$value": "none"
             }
@@ -2492,7 +2863,11 @@
         "loading": {
           "container": {
             "opacity": {
-              "$value": "0.8"
+              "$value": "{opacity.disabled}",
+              "$type": "opacity"
+            },
+            "pointerEvents": {
+              "$value": "none"
             }
           }
         }
@@ -2895,6 +3270,11 @@
         "small": {
           "title": {
             "$mixin": "{typography.display-xs}"
+          }
+        },
+        "sm": {
+          "title": {
+            "$mixin": "{typography.display-sm}"
           }
         }
       }

@@ -62,7 +62,19 @@
                 "marginRight": { "type": "string" },
                 "width": { "type": "string" },
                 "style": { "type": "string" },
-                "color": { "type": "string" },
+                "color": {
+                  "anyOf": [
+                    { "type": "string" },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "color": { "type": "string" },
+                        "alpha": { "type": ["number", "string"] }
+                      },
+                      "required": ["color", "alpha"]
+                    }
+                  ]
+                },
                 "alpha": { "type": ["number", "string"] },
                 "min": { "type": "string" },
                 "max": { "type": "string" },
@@ -71,7 +83,15 @@
                 "offsetX": { "type": "string" },
                 "offsetY": { "type": "string" },
                 "blur": { "type": "string" },
-                "spread": { "type": "string" }
+                "spread": { "type": "string" },
+                "gradientType": { "type": "string" },
+                "from": { "type": "string" },
+                "to": { "type": "string" },
+                "stops": { "type": "array" },
+                "grayscale": { "type": "number" },
+                "brightness": { "type": "number" },
+                "contrast": { "type": "number" },
+                "saturate": { "type": "number" }
               }
             }
           ],
@@ -79,7 +99,7 @@
         },
         "$type": {
           "type": "string",
-          "enum": ["color", "dimension", "fontSize", "fontFamily", "fontWeight", "lineHeight", "duration", "cubicBezier", "transition", "shadow", "string", "keyword", "number", "mixin", "layout", "alpha", "opacity"],
+          "enum": ["color", "dimension", "fontSize", "fontFamily", "fontWeight", "lineHeight", "duration", "cubicBezier", "transition", "shadow", "string", "keyword", "number", "mixin", "layout", "alpha", "opacity", "gradient", "filter"],
           "description": "トークンの型"
         },
         "$description": {

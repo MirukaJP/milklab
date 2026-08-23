@@ -218,6 +218,7 @@
     "lowest":      { "$value": 0.04, "$type": "alpha", "$description": "極微細なベール・最小透過度 (4%)" },
     "lower":       { "$value": 0.08, "$type": "alpha", "$description": "ホバー等の微細ベール (8%)" },
     "low":         { "$value": 0.16, "$type": "alpha", "$description": "アクティブ・枠線等の弱透過 (16%)" },
+    "light":       { "$value": 0.20, "$type": "alpha", "$description": "ボタンシャドウ等の軽やかな透過 (20%)" },
     "soft":        { "$value": 0.30, "$type": "alpha", "$description": "装飾面・インジケーター等のソフト透過 (30%)" },
     "mid":         { "$value": 0.50, "$type": "alpha", "$description": "ちょうど中間の半透明 (50%)" },
     "firm":        { "$value": 0.60, "$type": "alpha", "$description": "補助テキスト等のしっかりした透過 (60%)" },

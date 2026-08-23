@@ -107,9 +107,19 @@ function flattenTokens(obj: any, prefix = ''): Record<string, string> {
       if (val && typeof val === 'object' && '$value' in val) {
         let finalValue = val.$value;
         if (val.$type === 'shadow' && typeof finalValue === 'object') {
-          finalValue = `${finalValue.offsetX} ${finalValue.offsetY} ${finalValue.blur} ${finalValue.spread} ${finalValue.color}`;
+          let shadowColor = finalValue.color;
+          if (typeof shadowColor === 'object' && shadowColor !== null && 'color' in shadowColor && 'alpha' in shadowColor) {
+            shadowColor = `color-mix(in srgb, ${shadowColor.color} ${getAlphaPercent(shadowColor.alpha)}, transparent)`;
+          }
+          finalValue = `${finalValue.offsetX} ${finalValue.offsetY} ${finalValue.blur} ${finalValue.spread} ${shadowColor}`;
         } else if (val.$type === 'color' && typeof finalValue === 'object' && 'color' in finalValue && 'alpha' in finalValue) {
           finalValue = `color-mix(in srgb, ${finalValue.color} ${getAlphaPercent(finalValue.alpha)}, transparent)`;
+        } else if (typeof finalValue === 'object' && finalValue !== null && (val.$type === 'gradient' || finalValue.gradientType)) {
+          if (finalValue.gradientType === 'radial') {
+            finalValue = `radial-gradient(${finalValue.from}, ${finalValue.to})`;
+          } else if (finalValue.gradientType === 'linear') {
+            finalValue = `linear-gradient(${finalValue.angle || '135deg'}, ${finalValue.from}, ${finalValue.to})`;
+          }
         } else if (typeof finalValue === 'object' && finalValue.min && finalValue.max && finalValue.rate) {
           finalValue = formatFluidValue(finalValue);
         }
@@ -315,12 +325,37 @@ function processStyleMap(styleMap: any): { default: Record<string, string>; resp
       if (token.$type === 'shadow' || cssProp === 'box-shadow' || cssProp === 'shadow') {
          const obj = token.$value;
          if (obj.offsetX !== undefined && obj.offsetY !== undefined) {
-            props[cssProp] = `${resolveAliasForClass(obj.offsetX)} ${resolveAliasForClass(obj.offsetY)} ${resolveAliasForClass(obj.blur || '0')} ${resolveAliasForClass(obj.spread || '0')} ${resolveAliasForClass(obj.color)}`;
+            let shadowColor = obj.color;
+            if (typeof shadowColor === 'object' && shadowColor !== null && 'color' in shadowColor && 'alpha' in shadowColor) {
+               shadowColor = `color-mix(in srgb, ${resolveAliasForClass(shadowColor.color)} ${getAlphaPercent(shadowColor.alpha)}, transparent)`;
+            } else {
+               shadowColor = resolveAliasForClass(shadowColor);
+            }
+            props[cssProp] = `${resolveAliasForClass(obj.offsetX)} ${resolveAliasForClass(obj.offsetY)} ${resolveAliasForClass(obj.blur || '0')} ${resolveAliasForClass(obj.spread || '0')} ${shadowColor}`;
             return props;
          }
       }
       if (token.$type === 'color' && 'color' in token.$value && 'alpha' in token.$value) {
          props[cssProp] = `color-mix(in srgb, ${resolveAliasForClass(token.$value.color)} ${getAlphaPercent(token.$value.alpha)}, transparent)`;
+         return props;
+      }
+      if (typeof token.$value === 'object' && token.$value !== null && (token.$type === 'gradient' || token.$value.gradientType)) {
+         const obj = token.$value;
+         if (obj.gradientType === 'radial') {
+           props[cssProp] = `radial-gradient(${resolveAliasForClass(obj.from)}, ${resolveAliasForClass(obj.to)})`;
+         } else if (obj.gradientType === 'linear') {
+           props[cssProp] = `linear-gradient(${obj.angle || '135deg'}, ${resolveAliasForClass(obj.from)}, ${resolveAliasForClass(obj.to)})`;
+         }
+         return props;
+      }
+      if (typeof token.$value === 'object' && token.$value !== null && (token.$type === 'filter' || token.$value.grayscale !== undefined || token.$value.brightness !== undefined)) {
+         const f = token.$value;
+         const parts: string[] = [];
+         if (f.grayscale !== undefined) parts.push(`grayscale(${f.grayscale})`);
+         if (f.brightness !== undefined) parts.push(`brightness(${f.brightness})`);
+         if (f.contrast !== undefined) parts.push(`contrast(${f.contrast})`);
+         if (f.saturate !== undefined) parts.push(`saturate(${f.saturate})`);
+         props[cssProp] = parts.join(' ');
          return props;
       }
       if (typeof token.$value === 'object' && token.$value !== null && token.$value.min && token.$value.max && token.$value.rate) {
@@ -438,21 +473,79 @@ for (const [key, data] of Object.entries(components)) {
 
       if (isRoot && isRootBase) {
         // Base Root: まずローカル変数宣言を出力
+        if (componentName === 'btn') {
+          finalStyles['--btn-border-color'] = 'var(--color-border-neutral)';
+          finalStyles['--btn-tint-bg'] = 'var(--color-tint-neutral)';
+          finalStyles['--btn-accent-bg'] = 'var(--gradient-neutral)';
+          finalStyles['--btn-accent-color'] = 'var(--color-text-inverse)';
+          finalStyles['--btn-shadow'] = 'none';
+          finalStyles['--btn-filled-shadow'] = 'var(--shadow-button-neutral)';
+        }
         for (const [varName, varVal] of Object.entries(rootBaseValues)) {
           finalStyles[varName] = varVal;
         }
         // 次に各プロパティをバインド（または直接出力）
         for (const [prop, val] of Object.entries(processed.default)) {
           const varSuffix = PROPERTY_VAR_MAP[prop];
-          if (varSuffix && rootLocalVars[varSuffix]) {
+          if (componentName === 'btn' && prop === 'border') {
+            finalStyles['border'] = `var(--spacing-base-px) solid transparent`;
+          } else if (varSuffix && rootLocalVars[varSuffix]) {
             finalStyles[prop] = `var(${rootLocalVars[varSuffix]})`;
           } else {
             finalStyles[prop] = val;
           }
         }
+        if (componentName === 'btn') {
+          finalStyles['box-shadow'] = `var(--btn-shadow, none)`;
+        }
       } else if (isRoot && !isRootBase) {
         // Modifier / Variant Root: ローカル変数が存在すれば変数のみオーバーライド
+        if (componentName === 'btn') {
+          if (baseClass.includes('--primary')) {
+            finalStyles['--btn-color'] = 'var(--color-text-primary)';
+            finalStyles['--btn-border-color'] = 'var(--color-border-primary)';
+            finalStyles['--btn-tint-bg'] = 'var(--color-tint-primary)';
+            finalStyles['--btn-accent-bg'] = 'var(--gradient-primary)';
+            finalStyles['--btn-accent-color'] = 'var(--color-text-on-primary)';
+            finalStyles['--btn-filled-shadow'] = 'var(--shadow-button-primary)';
+          } else if (baseClass.includes('--accent')) {
+            finalStyles['--btn-color'] = 'var(--color-text-accent)';
+            finalStyles['--btn-border-color'] = 'var(--color-border-accent)';
+            finalStyles['--btn-tint-bg'] = 'var(--color-tint-accent)';
+            finalStyles['--btn-accent-bg'] = 'var(--gradient-accent)';
+            finalStyles['--btn-accent-color'] = 'var(--color-text-on-accent)';
+            finalStyles['--btn-filled-shadow'] = 'var(--shadow-button-accent)';
+          } else if (baseClass.includes('--success')) {
+            finalStyles['--btn-color'] = 'var(--color-text-success)';
+            finalStyles['--btn-border-color'] = 'var(--color-border-success)';
+            finalStyles['--btn-tint-bg'] = 'var(--color-tint-success)';
+          } else if (baseClass.includes('--warning')) {
+            finalStyles['--btn-color'] = 'var(--color-text-warning)';
+            finalStyles['--btn-border-color'] = 'var(--color-border-warning)';
+            finalStyles['--btn-tint-bg'] = 'var(--color-tint-warning)';
+          } else if (baseClass.includes('--danger')) {
+            finalStyles['--btn-color'] = 'var(--color-text-danger)';
+            finalStyles['--btn-border-color'] = 'var(--color-border-danger)';
+            finalStyles['--btn-tint-bg'] = 'var(--color-tint-danger)';
+          } else if (baseClass.includes('--filled')) {
+            finalStyles['--btn-bg'] = 'var(--btn-accent-bg, var(--gradient-neutral))';
+            finalStyles['--btn-color'] = 'var(--btn-accent-color, var(--color-text-inverse))';
+            finalStyles['--btn-shadow'] = 'var(--btn-filled-shadow, var(--shadow-button-neutral))';
+            finalStyles['border-color'] = 'transparent';
+          } else if (baseClass.includes('--outlined')) {
+            finalStyles['--btn-bg'] = 'transparent';
+            finalStyles['--btn-shadow'] = 'none';
+            finalStyles['border-color'] = 'var(--btn-border-color, var(--color-border-neutral))';
+          } else if (baseClass.includes('--tinted')) {
+            finalStyles['--btn-bg'] = 'var(--btn-tint-bg, var(--color-tint-neutral))';
+            finalStyles['--btn-shadow'] = 'none';
+            finalStyles['border-color'] = 'transparent';
+          }
+        }
         for (const [prop, val] of Object.entries(processed.default)) {
+          if (componentName === 'btn' && (baseClass.includes('--filled') || baseClass.includes('--outlined') || baseClass.includes('--tinted') || baseClass.includes('--primary') || baseClass.includes('--accent') || baseClass.includes('--success') || baseClass.includes('--warning') || baseClass.includes('--danger'))) {
+            continue; // 上の宣言を使用
+          }
           const varSuffix = PROPERTY_VAR_MAP[prop];
           if (varSuffix && rootLocalVars[varSuffix]) {
             finalStyles[rootLocalVars[varSuffix]] = val;
@@ -512,19 +605,19 @@ for (const [key, data] of Object.entries(components)) {
     componentClassesCss += processSlotMapWithInversion(data.base, `.${componentName}`, true);
   }
 
-  // --- Variants ---
-  if (data.variants) {
-    componentClassesCss += `  /* ${data.name || componentName} Variants */\n`;
-    for (const [variant, slotMap] of Object.entries(data.variants)) {
-      componentClassesCss += processSlotMapWithInversion(slotMap, `.${componentName}--${variant.toLowerCase()}`, false);
-    }
-  }
-
   // --- Modifiers ---
   if (data.modifiers) {
     componentClassesCss += `  /* ${data.name || componentName} Modifiers */\n`;
     for (const [modifier, slotMap] of Object.entries(data.modifiers)) {
       componentClassesCss += processSlotMapWithInversion(slotMap, `.${componentName}--${modifier.toLowerCase()}`, false);
+    }
+  }
+
+  // --- Variants ---
+  if (data.variants) {
+    componentClassesCss += `  /* ${data.name || componentName} Variants */\n`;
+    for (const [variant, slotMap] of Object.entries(data.variants)) {
+      componentClassesCss += processSlotMapWithInversion(slotMap, `.${componentName}--${variant.toLowerCase()}`, false);
     }
   }
 
@@ -534,6 +627,9 @@ for (const [key, data] of Object.entries(components)) {
     for (const [context, slotMap] of Object.entries(data.contexts)) {
       if (context === 'nested') {
         componentClassesCss += processSlotMapWithInversion(slotMap, `.${componentName} .${componentName}`, false);
+      } else if (context.startsWith('&') || context.startsWith('.')) {
+        const fullSelector = context.startsWith('&') ? context.replace(/&/g, `.${componentName}`) : context;
+        componentClassesCss += processSlotMapWithInversion(slotMap, fullSelector, false);
       } else {
         componentClassesCss += processSlotMapWithInversion(slotMap, `.${context} .${componentName}`, false);
       }
