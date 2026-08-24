@@ -21,6 +21,7 @@
       "border": { "$value": { "width": "{spacing.base.px}", "style": "solid", "color": "transparent" }, "$type": "border" },
       "background": { "$value": "transparent", "$type": "color" },
       "color": { "$value": "{color.text.base}", "$type": "color" },
+      "lineHeight": { "$value": "{font.lineHeight.tight}", "$type": "lineHeight" },
       "textDecoration": { "$value": "none", "$type": "string" },
       "transition": { "$value": "{transition.colors}", "$type": "transition" }
     },
@@ -29,7 +30,7 @@
       "fontSize": { "$value": "{spacing.em.base}", "$type": "dimension" }
     },
     "label": {
-      "lineHeight": { "$value": "{font.lineHeight.normal}", "$type": "lineHeight" }
+      "lineHeight": { "$value": "{font.lineHeight.tight}", "$type": "lineHeight" }
     }
   },
   "variants": {

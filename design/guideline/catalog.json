@@ -2559,6 +2559,10 @@
             "$value": "{color.text.base}",
             "$type": "color"
           },
+          "lineHeight": {
+            "$value": "{font.lineHeight.tight}",
+            "$type": "lineHeight"
+          },
           "textDecoration": {
             "$value": "none",
             "$type": "string"
@@ -2582,7 +2586,7 @@
         },
         "label": {
           "lineHeight": {
-            "$value": "{font.lineHeight.normal}",
+            "$value": "{font.lineHeight.tight}",
             "$type": "lineHeight"
           }
         }

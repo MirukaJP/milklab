@@ -442,6 +442,7 @@
     --btn-radius: var(--radius-pill);
     --btn-bg: transparent;
     --btn-color: var(--color-text-base);
+    --btn-line-height: var(--font-lineHeight-tight);
     --btn-transition: var(--transition-colors);
     display: inline-flex;
     flex-direction: row;
@@ -458,6 +459,7 @@
     border: var(--spacing-base-px) solid transparent;
     background: var(--btn-bg);
     color: var(--btn-color);
+    line-height: var(--btn-line-height);
     text-decoration: none;
     transition: var(--btn-transition);
     box-shadow: var(--btn-shadow, none);
@@ -468,7 +470,7 @@
     font-size: var(--spacing-em-base);
   }
   .btn__label {
-    line-height: var(--font-lineHeight-normal);
+    line-height: var(--font-lineHeight-tight);
   }
   /* Button Modifiers */
   .btn--primary {
