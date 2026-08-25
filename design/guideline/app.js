@@ -567,8 +567,7 @@ document.addEventListener('DOMContentLoaded', async () => {
               ${states.map(st => createBadge(`state: ${st}`, '_success')).join(' ')}
             </div>
           </div>
-          <div class="card card--outline">
-            <div class="card__content">
+          <div class="component-stage">
       `;
 
       // 各コンポーネント専用プレビュー
@@ -710,51 +709,223 @@ document.addEventListener('DOMContentLoaded', async () => {
         `;
       } else if (compName === 'badge') {
         compsHtml += `
-          <div class="stack stack--gap-md">
-            <div class="stack stack--horizontal stack--gap-sm stack--wrap">
-              <span class="badge badge--soft"><span class="badge__label">Default Soft</span></span>
-              <span class="badge badge--soft badge--primary"><span class="badge__label">Primary Soft</span></span>
-              <span class="badge badge--soft badge--success"><span class="badge__label">Success Soft</span></span>
-              <span class="badge badge--soft badge--warning"><span class="badge__label">Warning Soft</span></span>
-              <span class="badge badge--soft badge--danger"><span class="badge__label">Danger Soft</span></span>
+          <div class="stack stack--gap-lg">
+            <!-- 1. Tinted Variants -->
+            <div>
+              <div class="typography-title-sm" style="margin-bottom: 0.5rem;">1. Tinted Variants (.badge--tinted)</div>
+              <div class="stack stack--horizontal stack--gap-sm stack--wrap" style="align-items: center;">
+                <span class="badge badge--tinted"><span class="badge__label">Default</span></span>
+                <span class="badge badge--tinted badge--primary"><span class="badge__label">Primary</span></span>
+                <span class="badge badge--tinted badge--accent"><span class="badge__label">Accent</span></span>
+                <span class="badge badge--tinted badge--success"><span class="badge__label">Success</span></span>
+                <span class="badge badge--tinted badge--warning"><span class="badge__label">Warning</span></span>
+                <span class="badge badge--tinted badge--danger"><span class="badge__label">Danger</span></span>
+              </div>
             </div>
-            <div class="stack stack--horizontal stack--gap-sm stack--wrap">
-              <span class="badge badge--outline badge--primary"><span class="badge__label">Primary Outline</span></span>
-              <span class="badge badge--outline badge--success"><span class="badge__label">Success Outline</span></span>
-              <span class="badge badge--outline badge--warning"><span class="badge__label">Warning Outline</span></span>
-              <span class="badge badge--outline badge--danger"><span class="badge__label">Danger Outline</span></span>
+
+            <!-- 2. Outlined Variants -->
+            <div>
+              <div class="typography-title-sm" style="margin-bottom: 0.5rem;">2. Outlined Variants (.badge--outlined)</div>
+              <div class="stack stack--horizontal stack--gap-sm stack--wrap" style="align-items: center;">
+                <span class="badge badge--outlined"><span class="badge__label">Default</span></span>
+                <span class="badge badge--outlined badge--primary"><span class="badge__label">Primary</span></span>
+                <span class="badge badge--outlined badge--accent"><span class="badge__label">Accent</span></span>
+                <span class="badge badge--outlined badge--success"><span class="badge__label">Success</span></span>
+                <span class="badge badge--outlined badge--warning"><span class="badge__label">Warning</span></span>
+                <span class="badge badge--outlined badge--danger"><span class="badge__label">Danger</span></span>
+              </div>
+            </div>
+
+            <!-- 3. Filled Variants -->
+            <div>
+              <div class="typography-title-sm" style="margin-bottom: 0.5rem;">3. Filled Variants (.badge--filled)</div>
+              <div class="stack stack--horizontal stack--gap-sm stack--wrap" style="align-items: center;">
+                <span class="badge badge--filled badge--primary"><span class="badge__label">Primary</span></span>
+                <span class="badge badge--filled badge--accent"><span class="badge__label">Accent</span></span>
+                <span class="badge badge--filled badge--success"><span class="badge__label">Success</span></span>
+                <span class="badge badge--filled badge--warning"><span class="badge__label">Warning</span></span>
+                <span class="badge badge--filled badge--danger"><span class="badge__label">Danger</span></span>
+              </div>
             </div>
           </div>
         `;
       } else if (compName === 'card') {
         compsHtml += `
-          <div class="grid grid--gap-lg grid--cols-wide">
-            <div class="card" data-interactive="true">
-              <div class="card__header"><div class="card__title">Interactive Filled Card</div></div>
-              <div class="card__content">ホバー時に浮き上がる標準的なカードです。</div>
-              <div class="card__footer typography-caption-sm text-muted">Action Area</div>
+          <div class="stack stack--gap-xl">
+            <!-- 1. デフォルト (Filled) -->
+            <div>
+              <div class="typography-title-sm" style="margin-bottom: 0.75rem;">1. デフォルト (Filled)</div>
+              <div class="grid grid--gap-lg grid--cols-wide">
+                <div class="card">
+                  <div class="card__header"><div class="card__title">Header + Body + Footer</div></div>
+                  <div class="card__content">ヘッダー・本文・フッターの全要素を備えた標準の面塗りカードです。</div>
+                  <div class="card__footer typography-caption-sm text-muted">Card Footer</div>
+                </div>
+                <div class="card">
+                  <div class="card__header"><div class="card__title">Header + Body</div></div>
+                  <div class="card__content">フッターなしのシンプルなカード構成です。</div>
+                </div>
+                <div class="card">
+                  <div class="card__content">ヘッダーなしで本文とアクションフッターを備えたカードです。</div>
+                  <div class="card__footer typography-caption-sm text-muted">Card Footer</div>
+                </div>
+                <div class="card">
+                  <div class="card__content">本文（Body）のみで構成されたミニマルなカードです。</div>
+                </div>
+              </div>
             </div>
-            <div class="card card--outline">
-              <div class="card__header"><div class="card__title">Outline Card (.card--outline)</div></div>
-              <div class="card__content">境界線のみで構成されたクリーンなカード。</div>
-              <div class="card__footer typography-caption-sm text-muted">Action Area</div>
+
+            <!-- 2. Bordered -->
+            <div>
+              <div class="typography-title-sm" style="margin-bottom: 0.75rem;">2. Bordered (.card--bordered: border.base)</div>
+              <div class="grid grid--gap-lg grid--cols-wide">
+                <div class="card card--bordered">
+                  <div class="card__header"><div class="card__title">Header + Body + Footer</div></div>
+                  <div class="card__content">面塗り背景を保持し、外枠と仕切り線に border.base（sky.200）を適用したカードです。</div>
+                  <div class="card__footer typography-caption-sm text-muted">Card Footer</div>
+                </div>
+                <div class="card card--bordered">
+                  <div class="card__header"><div class="card__title">Header + Body</div></div>
+                  <div class="card__content">フッターなしのボーダー付きカードです。</div>
+                </div>
+                <div class="card card--bordered">
+                  <div class="card__content">ヘッダーなしのボーダー付きカードです。</div>
+                  <div class="card__footer typography-caption-sm text-muted">Card Footer</div>
+                </div>
+                <div class="card card--bordered">
+                  <div class="card__content">Body のみのボーダー付きカードです。</div>
+                </div>
+              </div>
             </div>
-            <div class="card card--glass">
-              <div class="card__header"><div class="card__title">Glass Card (.card--glass)</div></div>
-              <div class="card__content">すりガラス質感（Backdrop Blur）のカードです。</div>
-              <div class="card__footer typography-caption-sm text-muted">Glass Effect</div>
+
+            <!-- 3. Glass -->
+            <div>
+              <div class="typography-title-sm" style="margin-bottom: 0.75rem;">3. Glass (.card--glass)</div>
+              <div class="grid grid--gap-lg grid--cols-wide">
+                <div class="card card--glass">
+                  <div class="card__header"><div class="card__title">Header + Body + Footer</div></div>
+                  <div class="card__content">すりガラス質感（Backdrop Blur ＋ 半透明 ＋ ハイライト枠）のカードです。</div>
+                  <div class="card__footer typography-caption-sm text-muted">Glass Footer</div>
+                </div>
+                <div class="card card--glass">
+                  <div class="card__header"><div class="card__title">Header + Body</div></div>
+                  <div class="card__content">フッターなしのすりガラスカードです。</div>
+                </div>
+                <div class="card card--glass">
+                  <div class="card__content">ヘッダーなしのすりガラスカードです。</div>
+                  <div class="card__footer typography-caption-sm text-muted">Glass Footer</div>
+                </div>
+                <div class="card card--glass">
+                  <div class="card__content">Body のみのすりガラスカードです。</div>
+                </div>
+              </div>
             </div>
-            <div class="card card--primary">
-              <div class="card__header"><div class="card__title">Primary Card (.card--primary)</div></div>
-              <div class="card__content">Primaryアクセント背景のモディファイアカード。</div>
-              <div class="card__footer typography-caption-sm">Primary Footer</div>
+
+            <!-- 4. Shadow -->
+            <div>
+              <div class="typography-title-sm" style="margin-bottom: 0.75rem;">4. Shadow (.card--shadow-*)</div>
+              <div class="grid grid--gap-lg grid--cols-wide">
+                <div class="card card--shadow-sm">
+                  <div class="card__header"><div class="card__title">Shadow Small (.card--shadow-sm)</div></div>
+                  <div class="card__content">薄い静的な影（shadow.sm）。標準的なカード配置に最適。</div>
+                  <div class="card__footer typography-caption-sm text-muted">Shadow Sm</div>
+                </div>
+                <div class="card card--shadow-md">
+                  <div class="card__header"><div class="card__title">Shadow Medium (.card--shadow-md)</div></div>
+                  <div class="card__content">中程度の浮遊感（shadow.md）。注目させたいモジュール用。</div>
+                  <div class="card__footer typography-caption-sm text-muted">Shadow Md</div>
+                </div>
+                <div class="card card--shadow-lg">
+                  <div class="card__header"><div class="card__title">Shadow Large (.card--shadow-lg)</div></div>
+                  <div class="card__content">強い浮遊感（shadow.lg）。ポップアップや重要なカード用。</div>
+                  <div class="card__footer typography-caption-sm text-muted">Shadow Lg</div>
+                </div>
+                <div class="card card--shadow-xl">
+                  <div class="card__header"><div class="card__title">Shadow Extra Large (.card--shadow-xl)</div></div>
+                  <div class="card__content">最前面の影（shadow.xl）。モーダル風の最上位レイヤー用。</div>
+                  <div class="card__footer typography-caption-sm text-muted">Shadow Xl</div>
+                </div>
+              </div>
             </div>
-            <div class="card">
-              <div class="card__header"><div class="card__title">Nested Context (.card .card)</div></div>
-              <div class="card__content stack stack--gap-sm">
-                <div>親カードのコンテンツ領域</div>
-                <div class="card p-3">
-                  <div class="typography-caption-base">入れ子カード（背景が自動でミュートに変化）</div>
+
+            <!-- 5. Modifiers -->
+            <div>
+              <div class="typography-title-sm" style="margin-bottom: 0.75rem;">5. Modifiers (Filled &amp; Bordered Color Variations)</div>
+              <div class="stack stack--gap-lg">
+                <div>
+                  <div class="typography-caption-xs text-muted" style="margin-bottom: 0.5rem;">Filled Modifiers</div>
+                  <div class="grid grid--gap-lg grid--cols-wide">
+                    <div class="card card--muted">
+                      <div class="card__header"><div class="card__title">Muted (.card--muted)</div></div>
+                      <div class="card__content">淡いスカイミュート背景（color.bg.muted）のカードです。</div>
+                      <div class="card__footer typography-caption-sm text-muted">Muted Footer</div>
+                    </div>
+                    <div class="card card--cafe">
+                      <div class="card__header"><div class="card__title">Cafe (.card--cafe)</div></div>
+                      <div class="card__content">深みのあるカフェ背景（color.base.cafe.900）＋反転白文字のカードです。</div>
+                      <div class="card__footer typography-caption-sm">Cafe Footer</div>
+                    </div>
+                    <div class="card card--accent">
+                      <div class="card__header"><div class="card__title">Accent (.card--accent)</div></div>
+                      <div class="card__content">上品なラベンダー背景（color.bg.accent）＋反転白文字のカードです。</div>
+                      <div class="card__footer typography-caption-sm">Accent Footer</div>
+                    </div>
+                    <div class="card card--primary">
+                      <div class="card__header"><div class="card__title">Primary (.card--primary)</div></div>
+                      <div class="card__content">澄んだスカイブルー背景（color.bg.primary）＋反転白文字のカードです。</div>
+                      <div class="card__footer typography-caption-sm">Primary Footer</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div>
+                  <div class="typography-caption-xs text-muted" style="margin-bottom: 0.5rem;">Bordered Modifiers (Surface Background + Colored Borders)</div>
+                  <div class="grid grid--gap-lg grid--cols-wide">
+                    <div class="card card--bordered card--cafe">
+                      <div class="card__header"><div class="card__title">Bordered Cafe (.card--bordered.card--cafe)</div></div>
+                      <div class="card__content">面塗り白背景（surface）に、カフェ枠線・仕切り線（color.base.cafe.500）を適用したカードです。</div>
+                      <div class="card__footer typography-caption-sm text-muted">Bordered Cafe Footer</div>
+                    </div>
+                    <div class="card card--bordered card--accent">
+                      <div class="card__header"><div class="card__title">Bordered Accent (.card--bordered.card--accent)</div></div>
+                      <div class="card__content">面塗り白背景（surface）に、ラベンダー枠線・仕切り線（color.base.lavender.400）を適用したカードです。</div>
+                      <div class="card__footer typography-caption-sm text-muted">Bordered Accent Footer</div>
+                    </div>
+                    <div class="card card--bordered card--primary">
+                      <div class="card__header"><div class="card__title">Bordered Primary (.card--bordered.card--primary)</div></div>
+                      <div class="card__content">面塗り白背景（surface）に、プライマリ枠線・仕切り線（color.base.sky.500）を適用したカードです。</div>
+                      <div class="card__footer typography-caption-sm text-muted">Bordered Primary Footer</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 6. Contexts -->
+            <div>
+              <div class="typography-title-sm" style="margin-bottom: 0.75rem;">6. Contexts (Nested .card .card)</div>
+              <div class="grid grid--gap-lg grid--cols-wide">
+                <div class="card card--bordered">
+                  <div class="card__content">
+                    <div style="margin-bottom: 1rem;">親カード (card__content: radius.container 24px)</div>
+                    <div class="card card--bordered">
+                      <div class="card__content">
+                        子カード (card__content: radius.nested-container 6px / 親の 24px ÷ 4)
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 7. Interaction -->
+            <div>
+              <div class="typography-title-sm" style="margin-bottom: 0.75rem;">7. Interaction (data-interactive="true")</div>
+              <div class="grid grid--gap-lg grid--cols-wide">
+                <div class="card card--bordered card--shadow-sm" data-interactive="true">
+                  <div class="card__header"><div class="card__title">Interactive Card (data-interactive="true")</div></div>
+                  <div class="card__content">ホバー時に影が深くなり、クリック可能なアフォーダンスを持つカードです。</div>
+                  <div class="card__footer typography-caption-sm text-muted">Action Area</div>
                 </div>
               </div>
             </div>

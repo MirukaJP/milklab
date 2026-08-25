@@ -124,3 +124,12 @@ h1, h2, h3, h4, h5, h6, p {
 .font-mono {
   font-family: var(--font-family-mono, 'Fira Code', monospace);
 }
+
+/* Component Showcase Stage */
+.component-stage {
+  border: var(--spacing-base-px) solid var(--color-border-base);
+  border-radius: var(--radius-container);
+  padding: var(--spacing-base-6);
+  background-color: transparent;
+}
+

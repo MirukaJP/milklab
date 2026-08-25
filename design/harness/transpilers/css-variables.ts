@@ -364,6 +364,14 @@ function processStyleMap(styleMap: any): { default: Record<string, string>; resp
       }
     }
 
+    if (cssProp === 'backdrop-filter') {
+      const valStr = resolveAliasForClass(token.$value);
+      const blurVal = valStr.startsWith('blur(') ? valStr : `blur(${valStr})`;
+      props['backdrop-filter'] = blurVal;
+      props['-webkit-backdrop-filter'] = blurVal;
+      return props;
+    }
+
     props[cssProp] = resolveAliasForClass(token.$value);
     return props;
   }
@@ -480,14 +488,31 @@ for (const [key, data] of Object.entries(components)) {
           finalStyles['--btn-accent-color'] = 'var(--color-text-inverse)';
           finalStyles['--btn-shadow'] = 'none';
           finalStyles['--btn-filled-shadow'] = 'var(--shadow-button-neutral)';
+        } else if (componentName === 'badge') {
+          finalStyles['--badge-border-color'] = 'var(--color-border-neutral)';
+          finalStyles['--badge-tint-bg'] = 'var(--color-tint-neutral)';
+          finalStyles['--badge-filled-bg'] = 'var(--color-bg-surface)';
+          finalStyles['--badge-filled-color'] = 'var(--color-text-base)';
+          finalStyles['--badge-text-color'] = 'var(--color-text-base)';
+        } else if (componentName === 'card') {
+          finalStyles['--card-border-color'] = 'var(--color-border-base)';
+          finalStyles['--card-divider-color'] = 'var(--color-border-muted)';
+          finalStyles['--card-filled-bg'] = 'var(--color-bg-surface)';
+          finalStyles['--card-filled-color'] = 'var(--color-text-base)';
+          finalStyles['--card-shadow'] = 'none';
+          finalStyles['--card-bg'] = 'var(--card-filled-bg)';
+          finalStyles['--card-color'] = 'var(--card-filled-color)';
         }
         for (const [varName, varVal] of Object.entries(rootBaseValues)) {
+          if (componentName === 'card' && (varName === '--card-bg' || varName === '--card-color')) {
+            continue; // 上で宣言した var(--card-filled-bg) / var(--card-filled-color) を優先
+          }
           finalStyles[varName] = varVal;
         }
         // 次に各プロパティをバインド（または直接出力）
         for (const [prop, val] of Object.entries(processed.default)) {
           const varSuffix = PROPERTY_VAR_MAP[prop];
-          if (componentName === 'btn' && prop === 'border') {
+          if ((componentName === 'btn' || componentName === 'badge' || componentName === 'card') && prop === 'border') {
             finalStyles['border'] = `var(--spacing-base-px) solid transparent`;
           } else if (varSuffix && rootLocalVars[varSuffix]) {
             finalStyles[prop] = `var(${rootLocalVars[varSuffix]})`;
@@ -541,9 +566,101 @@ for (const [key, data] of Object.entries(components)) {
             finalStyles['--btn-shadow'] = 'none';
             finalStyles['border-color'] = 'transparent';
           }
+        } else if (componentName === 'badge') {
+          if (baseClass.includes('--primary')) {
+            finalStyles['--badge-text-color'] = 'var(--color-text-primary)';
+            finalStyles['--badge-border-color'] = 'var(--color-border-primary)';
+            finalStyles['--badge-tint-bg'] = 'var(--color-tint-primary)';
+            finalStyles['--badge-filled-bg'] = 'var(--color-bg-primary)';
+            finalStyles['--badge-filled-color'] = 'var(--color-text-on-primary)';
+          } else if (baseClass.includes('--accent')) {
+            finalStyles['--badge-text-color'] = 'var(--color-text-accent)';
+            finalStyles['--badge-border-color'] = 'var(--color-border-accent)';
+            finalStyles['--badge-tint-bg'] = 'var(--color-tint-accent)';
+            finalStyles['--badge-filled-bg'] = 'var(--color-bg-accent)';
+            finalStyles['--badge-filled-color'] = 'var(--color-text-on-accent)';
+          } else if (baseClass.includes('--success')) {
+            finalStyles['--badge-text-color'] = 'var(--color-text-success)';
+            finalStyles['--badge-border-color'] = 'var(--color-border-success)';
+            finalStyles['--badge-tint-bg'] = 'var(--color-tint-success)';
+            finalStyles['--badge-filled-bg'] = 'var(--color-bg-success)';
+            finalStyles['--badge-filled-color'] = 'var(--color-text-on-success)';
+          } else if (baseClass.includes('--warning')) {
+            finalStyles['--badge-text-color'] = 'var(--color-text-warning)';
+            finalStyles['--badge-border-color'] = 'var(--color-border-warning)';
+            finalStyles['--badge-tint-bg'] = 'var(--color-tint-warning)';
+            finalStyles['--badge-filled-bg'] = 'var(--color-bg-warning)';
+            finalStyles['--badge-filled-color'] = 'var(--color-text-on-warning)';
+          } else if (baseClass.includes('--danger')) {
+            finalStyles['--badge-text-color'] = 'var(--color-text-danger)';
+            finalStyles['--badge-border-color'] = 'var(--color-border-danger)';
+            finalStyles['--badge-tint-bg'] = 'var(--color-tint-danger)';
+            finalStyles['--badge-filled-bg'] = 'var(--color-bg-danger)';
+            finalStyles['--badge-filled-color'] = 'var(--color-text-on-danger)';
+          } else if (baseClass.includes('--filled')) {
+            finalStyles['--badge-bg'] = 'var(--badge-filled-bg, var(--color-bg-primary))';
+            finalStyles['--badge-color'] = 'var(--badge-filled-color, var(--color-text-inverse))';
+            finalStyles['border-color'] = 'transparent';
+          } else if (baseClass.includes('--outlined')) {
+            finalStyles['--badge-bg'] = 'transparent';
+            finalStyles['--badge-color'] = 'var(--badge-text-color, var(--color-text-base))';
+            finalStyles['border-color'] = 'var(--badge-border-color, var(--color-border-neutral))';
+          } else if (baseClass.includes('--tinted')) {
+            finalStyles['--badge-bg'] = 'var(--badge-tint-bg, var(--color-tint-neutral))';
+            finalStyles['--badge-color'] = 'var(--badge-text-color, var(--color-text-base))';
+            finalStyles['border-color'] = 'transparent';
+          }
+        } else if (componentName === 'card') {
+          if (baseClass.includes('--primary')) {
+            finalStyles['--card-filled-bg'] = 'var(--color-bg-primary)';
+            finalStyles['--card-filled-color'] = 'var(--color-text-on-primary)';
+            finalStyles['--card-border-color'] = 'var(--color-base-sky-500)';
+            finalStyles['--card-divider-color'] = 'var(--card-border-color)';
+          } else if (baseClass.includes('--accent') || baseClass.includes('--lavender')) {
+            finalStyles['--card-filled-bg'] = 'var(--color-bg-accent)';
+            finalStyles['--card-filled-color'] = 'var(--color-text-on-accent)';
+            finalStyles['--card-border-color'] = 'var(--color-base-lavender-400)';
+            finalStyles['--card-divider-color'] = 'var(--card-border-color)';
+          } else if (baseClass.includes('--cafe')) {
+            finalStyles['--card-filled-bg'] = 'var(--color-base-cafe-900)';
+            finalStyles['--card-filled-color'] = 'var(--color-text-inverse)';
+            finalStyles['--card-border-color'] = 'var(--color-base-cafe-500)';
+            finalStyles['--card-divider-color'] = 'var(--card-border-color)';
+          } else if (baseClass.includes('--muted')) {
+            finalStyles['--card-filled-bg'] = 'var(--color-bg-muted)';
+            finalStyles['--card-filled-color'] = 'var(--color-text-base)';
+            finalStyles['--card-border-color'] = 'var(--color-border-base)';
+            finalStyles['--card-divider-color'] = 'var(--card-border-color)';
+          } else if (baseClass.includes('--shadow-sm')) {
+            finalStyles['--card-shadow'] = 'var(--shadow-base-sm)';
+          } else if (baseClass.includes('--shadow-md')) {
+            finalStyles['--card-shadow'] = 'var(--shadow-base-md)';
+          } else if (baseClass.includes('--shadow-lg')) {
+            finalStyles['--card-shadow'] = 'var(--shadow-base-lg)';
+          } else if (baseClass.includes('--shadow-xl')) {
+            finalStyles['--card-shadow'] = 'var(--shadow-base-xl)';
+          } else if (baseClass.includes('--shadow-none')) {
+            finalStyles['--card-shadow'] = 'none';
+          } else if (baseClass.includes('--filled')) {
+            finalStyles['--card-bg'] = 'var(--card-filled-bg, var(--color-bg-surface))';
+            finalStyles['--card-color'] = 'var(--card-filled-color, var(--color-text-base))';
+            finalStyles['border-color'] = 'transparent';
+          } else if (baseClass.includes('--bordered')) {
+            finalStyles['--card-bg'] = 'var(--color-bg-surface)';
+            finalStyles['--card-color'] = 'var(--color-text-base)';
+            finalStyles['border-color'] = 'var(--card-border-color)';
+            finalStyles['--card-divider-color'] = 'var(--card-border-color)';
+          } else if (baseClass.includes('--glass')) {
+            finalStyles['--card-bg'] = 'var(--color-bg-glass)';
+            finalStyles['--card-color'] = 'var(--color-text-base)';
+            finalStyles['backdrop-filter'] = 'blur(var(--blur-base-md))';
+            finalStyles['-webkit-backdrop-filter'] = 'blur(var(--blur-base-md))';
+            finalStyles['border-color'] = 'var(--color-base-milk-glass-border)';
+            finalStyles['--card-divider-color'] = 'var(--color-base-milk-glass-border)';
+          }
         }
         for (const [prop, val] of Object.entries(processed.default)) {
-          if (componentName === 'btn' && (baseClass.includes('--filled') || baseClass.includes('--outlined') || baseClass.includes('--tinted') || baseClass.includes('--primary') || baseClass.includes('--accent') || baseClass.includes('--success') || baseClass.includes('--warning') || baseClass.includes('--danger'))) {
+          if ((componentName === 'btn' || componentName === 'badge' || componentName === 'card') && (baseClass.includes('--filled') || baseClass.includes('--bordered') || baseClass.includes('--outlined') || baseClass.includes('--cafe') || baseClass.includes('--glass') || baseClass.includes('--tinted') || baseClass.includes('--primary') || baseClass.includes('--lavender') || baseClass.includes('--muted') || baseClass.includes('--accent') || baseClass.includes('--success') || baseClass.includes('--warning') || baseClass.includes('--danger') || baseClass.includes('--shadow-'))) {
             continue; // 上の宣言を使用
           }
           const varSuffix = PROPERTY_VAR_MAP[prop];
@@ -555,6 +672,13 @@ for (const [key, data] of Object.entries(components)) {
         }
       } else {
         // Child Slot: 通常通り出力
+        if (componentName === 'card') {
+          if (slot === 'header' && processed.default['border-bottom']) {
+            processed.default['border-bottom'] = `var(--spacing-base-px) solid var(--card-divider-color, var(--color-border-muted))`;
+          } else if (slot === 'footer' && processed.default['border-top']) {
+            processed.default['border-top'] = `var(--spacing-base-px) solid var(--card-divider-color, var(--color-border-muted))`;
+          }
+        }
         Object.assign(finalStyles, processed.default);
       }
 
