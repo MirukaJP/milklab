@@ -118,7 +118,7 @@
   "radius": {
     "element": { "$value": "{borderRadius.base.md}", "$type": "dimension", "$description": "標準要素の丸み" },
     "container": { "$value": "{borderRadius.base.xl}", "$type": "dimension", "$description": "カード・コンテナの丸み (24px)" },
-    "nested-container": { "$value": "{borderRadius.base.6px}", "$type": "dimension", "$description": "入れ子カードの丸み (6px: 親の 24px ÷ 4)" },
+    "nested-container": { "$value": "{borderRadius.base.lg}", "$type": "dimension", "$description": "入れ子カードの丸み (12px: 親の 24px ÷ 2)" },
     "pill": { "$value": "{borderRadius.base.full}", "$type": "dimension", "$description": "カプセル形状" },
     "sharp": { "$value": "{borderRadius.base.0}", "$type": "dimension", "$description": "完全な直角" }
   },

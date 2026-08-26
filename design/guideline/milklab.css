@@ -271,7 +271,7 @@
     --color-state-active: color-mix(in srgb, #2b2017 16%, transparent);
     --radius-element: 8px;
     --radius-container: 24px;
-    --radius-nested-container: 6px;
+    --radius-nested-container: 12px;
     --radius-pill: 9999px;
     --radius-sharp: 0px;
     --elevation-level-1: 0px 2px 4px 0px rgba(0, 0, 0, 0.05);
@@ -344,7 +344,7 @@
     --color-state-active: color-mix(in srgb, #ffffff 30%, transparent);
     --radius-element: 8px;
     --radius-container: 24px;
-    --radius-nested-container: 6px;
+    --radius-nested-container: 12px;
     --radius-pill: 9999px;
     --radius-sharp: 0px;
     --elevation-level-1: 0px 2px 4px 0px rgba(0, 0, 0, 0.05);

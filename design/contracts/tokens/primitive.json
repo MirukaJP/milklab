@@ -106,9 +106,9 @@
       "0": { "$value": "0px", "$type": "dimension", "$description": "直角・シャープな要素・インジケーター用" },
       "xs": { "$value": "2px", "$type": "dimension", "$description": "極小の丸み・チェックボックス等" },
       "sm": { "$value": "4px", "$type": "dimension", "$description": "タグ、極小ボタン用" },
-      "6px": { "$value": "6px", "$type": "dimension", "$description": "入れ子コンテナ用 (24px ÷ 4)" },
+      "6px": { "$value": "6px", "$type": "dimension", "$description": "6pxの丸み" },
       "md": { "$value": "8px", "$type": "dimension", "$description": "標準的なボタン、入力フォーム等の中核要素" },
-      "lg": { "$value": "12px", "$type": "dimension", "$description": "カード、ダイアログ等" },
+      "lg": { "$value": "12px", "$type": "dimension", "$description": "カード、ダイアログ、入れ子コンテナ等 (24px ÷ 2)" },
       "xl": { "$value": "24px", "$type": "dimension", "$description": "モーダル、大きな画像パネル等" },
       "full": { "$value": "9999px", "$type": "dimension", "$description": "完全な円形・カプセル型バッジ用" }
     }

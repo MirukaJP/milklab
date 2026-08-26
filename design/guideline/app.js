@@ -907,10 +907,10 @@ document.addEventListener('DOMContentLoaded', async () => {
               <div class="grid grid--gap-lg grid--cols-wide">
                 <div class="card card--bordered">
                   <div class="card__content">
-                    <div style="margin-bottom: 1rem;">親カード (card__content: radius.container 24px)</div>
+                    <div class="typography-label-md" style="margin-bottom: 1rem;">親カード (.card: radius.container 24px)</div>
                     <div class="card card--bordered">
                       <div class="card__content">
-                        子カード (card__content: radius.nested-container 6px / 親の 24px ÷ 4)
+                        子カード (.card .card: radius.nested-container 12px / 親の 24px ÷ 2)
                       </div>
                     </div>
                   </div>

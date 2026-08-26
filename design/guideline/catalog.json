@@ -380,7 +380,7 @@
           "6px": {
             "$value": "6px",
             "$type": "dimension",
-            "$description": "入れ子コンテナ用 (24px ÷ 4)"
+            "$description": "6pxの丸み"
           },
           "md": {
             "$value": "8px",
@@ -390,7 +390,7 @@
           "lg": {
             "$value": "12px",
             "$type": "dimension",
-            "$description": "カード、ダイアログ等"
+            "$description": "カード、ダイアログ、入れ子コンテナ等 (24px ÷ 2)"
           },
           "xl": {
             "$value": "24px",
@@ -1336,9 +1336,9 @@
           "$description": "カード・コンテナの丸み (24px)"
         },
         "nested-container": {
-          "$value": "{borderRadius.base.6px}",
+          "$value": "{borderRadius.base.lg}",
           "$type": "dimension",
-          "$description": "入れ子カードの丸み (6px: 親の 24px ÷ 4)"
+          "$description": "入れ子カードの丸み (12px: 親の 24px ÷ 2)"
         },
         "pill": {
           "$value": "{borderRadius.base.full}",
@@ -1781,9 +1781,9 @@
           "$description": "カード・コンテナの丸み (24px)"
         },
         "nested-container": {
-          "$value": "{borderRadius.base.6px}",
+          "$value": "{borderRadius.base.lg}",
           "$type": "dimension",
-          "$description": "入れ子カードの丸み (6px: 親の 24px ÷ 4)"
+          "$description": "入れ子カードの丸み (12px: 親の 24px ÷ 2)"
         },
         "pill": {
           "$value": "{borderRadius.base.full}",
