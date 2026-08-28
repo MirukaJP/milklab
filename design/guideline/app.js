@@ -933,21 +933,238 @@ document.addEventListener('DOMContentLoaded', async () => {
         `;
       } else if (compName === 'input') {
         compsHtml += `
-          <div class="grid grid--cols-wide grid--gap-md">
-            <div class="input width-full">
-              <label class="input__label">Standard Input</label>
-              <input type="text" class="input__field" placeholder="Enter text...">
-              <span class="input__hint">This is a helper text.</span>
+          <div class="stack stack--gap-xl">
+            <!-- 1. 基本的な入力タイプ -->
+            <div>
+              <div class="typography-title-sm" style="margin-bottom: 0.75rem;">1. 基本的な入力タイプ</div>
+              <div class="grid grid--cols-wide grid--gap-lg">
+                <div class="input">
+                  <label class="input__label">お名前 (Text)</label>
+                  <div class="input__controls">
+                    <input type="text" class="input__field" placeholder="山田 太郎">
+                  </div>
+                  <span class="input__hint">通常テキストの入力</span>
+                </div>
+                <div class="input">
+                  <label class="input__label">メールアドレス (Email)</label>
+                  <div class="input__controls">
+                    <input type="email" class="input__field" placeholder="milk@example.com">
+                  </div>
+                  <span class="input__hint">連絡可能なメールアドレス</span>
+                </div>
+                <div class="input">
+                  <label class="input__label">Webサイト (URL)</label>
+                  <div class="input__controls">
+                    <input type="url" class="input__field" placeholder="https://example.com">
+                  </div>
+                  <span class="input__hint">https:// から始まるURL</span>
+                </div>
+                <div class="input">
+                  <label class="input__label">電話番号 (Tel)</label>
+                  <div class="input__controls">
+                    <input type="tel" class="input__field" placeholder="090-1234-5678">
+                  </div>
+                  <span class="input__hint">ハイフン区切りで入力</span>
+                </div>
+                <div class="input">
+                  <label class="input__label">数量・人数 (Number)</label>
+                  <div class="input__controls">
+                    <input type="number" class="input__field" value="2" min="1" max="100">
+                  </div>
+                  <span class="input__hint">1〜100の範囲で入力</span>
+                </div>
+              </div>
             </div>
-            <div class="input width-full" data-invalid="true">
-              <label class="input__label">Invalid State</label>
-              <input type="text" class="input__field" value="invalid@entry">
-              <span class="input__hint">Please enter a valid format.</span>
+
+            <!-- 2. パスワード -->
+            <div>
+              <div class="typography-title-sm" style="margin-bottom: 0.75rem;">2. パスワード</div>
+              <div class="grid grid--cols-wide grid--gap-lg">
+                <div class="input">
+                  <label class="input__label">パスワード (Password / 目のアイコン切替)</label>
+                  <div class="input__controls">
+                    <input type="password" class="input__field" value="mySecretPassword123">
+                    <button type="button" class="input__addon btn" data-password-toggle aria-label="パスワードを表示する">
+                      <svg class="icon-eye" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                    </button>
+                  </div>
+                  <span class="input__hint">右側の目のアイコンで表示/非表示を切り替えられます</span>
+                </div>
+                <div class="input">
+                  <label class="input__label">新しいパスワード (新規設定)</label>
+                  <div class="input__controls">
+                    <input type="password" class="input__field" placeholder="8文字以上の半角英数記号">
+                    <button type="button" class="input__addon btn" data-password-toggle aria-label="パスワードを表示する">
+                      <svg class="icon-eye" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                    </button>
+                  </div>
+                  <span class="input__hint">英大文字・小文字・数字・記号を含めてください</span>
+                </div>
+              </div>
             </div>
-            <div class="input width-full" disabled>
-              <label class="input__label">Disabled State</label>
-              <input type="text" class="input__field" value="Disabled value" disabled>
-              <span class="input__hint">This field is disabled.</span>
+
+            <!-- 3. 日時系 -->
+            <div>
+              <div class="typography-title-sm" style="margin-bottom: 0.75rem;">3. 日時系</div>
+              <div class="grid grid--cols-wide grid--gap-lg">
+                <div class="input">
+                  <label class="input__label">予約日 (Date)</label>
+                  <div class="input__controls">
+                    <input type="date" class="input__field" value="2026-09-01">
+                  </div>
+                  <span class="input__hint">ご来店希望日を選択</span>
+                </div>
+                <div class="input">
+                  <label class="input__label">時間帯 (Time)</label>
+                  <div class="input__controls">
+                    <input type="time" class="input__field" value="14:30">
+                  </div>
+                  <span class="input__hint">ご来店時間を選択</span>
+                </div>
+                <div class="input">
+                  <label class="input__label">イベント日時 (Datetime-Local)</label>
+                  <div class="input__controls">
+                    <input type="datetime-local" class="input__field" value="2026-09-01T14:30">
+                  </div>
+                  <span class="input__hint">日時を一度に指定</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 4. 複数行 -->
+            <div>
+              <div class="typography-title-sm" style="margin-bottom: 0.75rem;">4. 複数行</div>
+              <div class="grid grid--cols-wide grid--gap-lg">
+                <div class="input">
+                  <label class="input__label">お問い合わせ内容 (Textarea)</label>
+                  <div class="input__controls">
+                    <textarea class="input__field" rows="4" placeholder="ご質問・ご要望などをご自由にご記入ください..."></textarea>
+                  </div>
+                  <span class="input__hint">最大1000文字まで入力可能</span>
+                </div>
+                <div class="input">
+                  <label class="input__label">備考・特記事項 (Textarea / 短め)</label>
+                  <div class="input__controls">
+                    <textarea class="input__field" rows="2" placeholder="アレルギー情報や配達時のご希望など..."></textarea>
+                  </div>
+                  <span class="input__hint">任意入力項目</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 5. ドロップダウン選択 -->
+            <div>
+              <div class="typography-title-sm" style="margin-bottom: 0.75rem;">5. ドロップダウン選択</div>
+              <div class="grid grid--cols-wide grid--gap-lg">
+                <div class="input">
+                  <label class="input__label">ドリンクメニュー (Select)</label>
+                  <div class="input__controls">
+                    <select class="input__field">
+                      <option value="latte">カフェラテ (Cafe Latte)</option>
+                      <option value="cappuccino">カプチーノ (Cappuccino)</option>
+                      <option value="milk-tea">ロイヤルミルクティー (Royal Milk Tea)</option>
+                      <option value="espresso">エスプレッソ (Espresso)</option>
+                    </select>
+                  </div>
+                  <span class="input__hint">お好みのドリンクを選択してください</span>
+                </div>
+                <div class="input">
+                  <label class="input__label">サイズ選択 (Select)</label>
+                  <div class="input__controls">
+                    <select class="input__field">
+                      <option value="s">Short (240ml)</option>
+                      <option value="m" selected>Tall (350ml)</option>
+                      <option value="l">Grande (470ml)</option>
+                    </select>
+                  </div>
+                  <span class="input__hint">カップサイズを指定</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 6. ラジオボタン・チェックボックス -->
+            <div>
+              <div class="typography-title-sm" style="margin-bottom: 0.75rem;">6. ラジオボタン・チェックボックス</div>
+              <div class="grid grid--cols-wide grid--gap-lg">
+                <!-- Checkboxes -->
+                <div class="input">
+                  <label class="input__label">トッピング選択 (Checkbox)</label>
+                  <div class="input__choice-group">
+                    <label class="input__choice">
+                      <input type="checkbox" checked>
+                      <span>ホイップクリーム追加 (+¥50)</span>
+                    </label>
+                    <label class="input__choice">
+                      <input type="checkbox">
+                      <span>キャラメルソース追加 (+¥30)</span>
+                    </label>
+                    <label class="input__choice">
+                      <input type="checkbox">
+                      <span>エスプレッソショット追加 (+¥55)</span>
+                    </label>
+                  </div>
+                  <span class="input__hint">複数選択可能です</span>
+                </div>
+
+                <!-- Radios -->
+                <div class="input">
+                  <label class="input__label">ミルクの種類 (Radio)</label>
+                  <div class="input__choice-group">
+                    <label class="input__choice">
+                      <input type="radio" name="milk-choice" value="standard" checked>
+                      <span>スタンダードミルク (特濃)</span>
+                    </label>
+                    <label class="input__choice">
+                      <input type="radio" name="milk-choice" value="low-fat">
+                      <span>低脂肪ミルク</span>
+                    </label>
+                    <label class="input__choice">
+                      <input type="radio" name="milk-choice" value="soy">
+                      <span>ソイミルク (調整豆乳)</span>
+                    </label>
+                    <label class="input__choice">
+                      <input type="radio" name="milk-choice" value="oat">
+                      <span>オーツミルク (+¥50)</span>
+                    </label>
+                  </div>
+                  <span class="input__hint">ひとつだけ選択してください</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 7. 状態 -->
+            <div>
+              <div class="typography-title-sm" style="margin-bottom: 0.75rem;">7. 状態</div>
+              <div class="grid grid--cols-wide grid--gap-lg">
+                <div class="input">
+                  <label class="input__label">通常状態 (Normal)</label>
+                  <div class="input__controls">
+                    <input type="text" class="input__field" placeholder="入力してください...">
+                  </div>
+                  <span class="input__hint">標準の入力フィールドです</span>
+                </div>
+                <div class="input" data-invalid="true">
+                  <label class="input__label">エラー状態 (Invalid)</label>
+                  <div class="input__controls">
+                    <input type="text" class="input__field" value="invalid-email@">
+                  </div>
+                  <span class="input__hint">有効なメールアドレス形式で入力してください。</span>
+                </div>
+                <div class="input">
+                  <label class="input__label">読み取り専用 (Readonly)</label>
+                  <div class="input__controls">
+                    <input type="text" class="input__field" value="MILKLAB-ORDER-2026-08" readonly>
+                  </div>
+                  <span class="input__hint">この値は変更できません</span>
+                </div>
+                <div class="input" disabled>
+                  <label class="input__label">無効状態 (Disabled)</label>
+                  <div class="input__controls">
+                    <input type="text" class="input__field" value="利用不可のアカウント" disabled>
+                  </div>
+                  <span class="input__hint">現在この項目は操作できません</span>
+                </div>
+              </div>
             </div>
           </div>
         `;
@@ -1027,5 +1244,25 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
 
     componentsList.innerHTML = compsHtml;
+  }
+});
+
+// パスワード表示・非表示切替イベントリスナー（SVG目のアイコン対応）
+const EYE_ICON_SVG = `<svg class="icon-eye" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>`;
+const EYE_OFF_ICON_SVG = `<svg class="icon-eye-off" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" x2="22" y1="2" y2="22"/></svg>`;
+
+document.addEventListener('click', (e) => {
+  const toggleBtn = e.target.closest('[data-password-toggle]');
+  if (toggleBtn) {
+    const controls = toggleBtn.closest('.input__controls');
+    if (controls) {
+      const field = controls.querySelector('input');
+      if (field) {
+        const isPassword = field.type === 'password';
+        field.type = isPassword ? 'text' : 'password';
+        toggleBtn.innerHTML = isPassword ? EYE_OFF_ICON_SVG : EYE_ICON_SVG;
+        toggleBtn.setAttribute('aria-label', isPassword ? 'パスワードを隠す' : 'パスワードを表示する');
+      }
+    }
   }
 });

@@ -789,6 +789,23 @@ for (const [key, data] of Object.entries(components)) {
     }
   }
 
+  if (componentName === 'input') {
+    componentClassesCss += `  /* Input Controls & Focus-within */\n`;
+    componentClassesCss += `  .input__controls {\n    display: flex;\n    align-items: stretch;\n    width: 100%;\n    border-radius: var(--radius-element);\n    background-color: var(--color-bg-surface);\n    border: var(--spacing-base-px) solid var(--color-border-base);\n    transition: var(--transition-colors);\n    overflow: hidden;\n  }\n`;
+    componentClassesCss += `  .input__controls:focus-within {\n    border-color: var(--color-border-focus);\n    outline: var(--spacing-base-2px) solid var(--color-border-focus);\n    outline-offset: var(--spacing-base-px);\n  }\n`;
+    componentClassesCss += `  .input__field {\n    border: none;\n    background: transparent;\n    outline: none;\n    flex: 1 1 auto;\n    min-width: 0;\n    width: 100%;\n    font-family: inherit;\n    color: var(--color-text-base);\n    box-sizing: border-box;\n  }\n`;
+    componentClassesCss += `  .input__addon.btn,\n  .input__addon {\n    display: inline-flex;\n    align-items: center;\n    justify-content: center;\n    border: none;\n    background: transparent;\n    box-shadow: none;\n    padding: 0 var(--spacing-base-3);\n    color: var(--color-text-muted);\n    height: auto;\n    min-height: 100%;\n    cursor: pointer;\n    transition: var(--transition-colors);\n    border-radius: 0;\n  }\n`;
+    componentClassesCss += `  .input__addon.btn:hover,\n  .input__addon:hover {\n    color: var(--color-text-base);\n    background: transparent;\n  }\n`;
+    componentClassesCss += `  .input__addon.btn:focus-visible {\n    outline: none;\n  }\n`;
+    componentClassesCss += `  .input[data-invalid="true"] .input__controls {\n    border-color: var(--color-border-danger);\n    outline: var(--spacing-base-2px) solid var(--color-border-danger);\n    outline-offset: var(--spacing-base-px);\n  }\n`;
+    componentClassesCss += `  .input:has(.input__field:read-only) .input__controls {\n    background-color: var(--color-bg-muted);\n  }\n`;
+    componentClassesCss += `  /* Input Choice (Checkbox & Radio) */\n`;
+    componentClassesCss += `  .input__choice-group {\n    display: flex;\n    flex-direction: column;\n    gap: var(--spacing-base-2);\n  }\n`;
+    componentClassesCss += `  .input__choice-group--inline {\n    flex-direction: row;\n    flex-wrap: wrap;\n    gap: var(--spacing-base-4);\n  }\n`;
+    componentClassesCss += `  .input__choice {\n    display: inline-flex;\n    align-items: center;\n    gap: var(--spacing-base-2);\n    cursor: pointer;\n    font-size: var(--font-size-base);\n    color: var(--color-text-base);\n    user-select: none;\n  }\n`;
+    componentClassesCss += `  .input__choice input[type="checkbox"],\n  .input__choice input[type="radio"] {\n    width: 1.125rem;\n    height: 1.125rem;\n    accent-color: var(--color-bg-primary);\n    cursor: pointer;\n    margin: 0;\n  }\n`;
+  }
+
   componentClassesCss += `\n`;
 }
 

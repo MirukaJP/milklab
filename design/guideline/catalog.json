@@ -3553,13 +3553,16 @@
       "slots": [
         "container",
         "label",
+        "controls",
         "field",
+        "addon",
         "hint"
       ],
       "allowedStates": [
         "invalid",
         "focus",
-        "disabled"
+        "disabled",
+        "readonly"
       ],
       "base": {
         "container": {
@@ -3581,8 +3584,14 @@
             "$type": "color"
           }
         },
-        "field": {
-          "$mixin": "{typography.body-base}",
+        "controls": {
+          "layout": {
+            "$value": {
+              "direction": "horizontal",
+              "alignment": "center"
+            },
+            "$type": "layout"
+          },
           "backgroundColor": {
             "$value": "{color.bg.surface}",
             "$type": "color"
@@ -3599,23 +3608,55 @@
             "$value": "{radius.element}",
             "$type": "dimension"
           },
+          "transition": {
+            "$value": "{transition.colors}",
+            "$type": "transition"
+          }
+        },
+        "field": {
+          "$mixin": "{typography.body-base}",
           "color": {
             "$value": "{color.text.base}",
             "$type": "color"
           },
           "padding": {
             "$value": {
-              "paddingY": "{spacing.base.2}",
-              "paddingX": "{spacing.base.3}"
+              "paddingY": "{spacing.base.3}",
+              "paddingX": "{spacing.base.4}"
             },
             "$type": "dimension"
           },
+          "fontSize": {
+            "$value": "{font.size.base}",
+            "$type": "dimension"
+          },
+          "lineHeight": {
+            "$value": "{font.lineHeight.tight}",
+            "$type": "lineHeight"
+          },
+          "border": {
+            "$value": {
+              "width": "{spacing.base.0}",
+              "style": "none",
+              "color": "transparent"
+            },
+            "$type": "border"
+          },
           "outline": {
             "$value": "none"
+          }
+        },
+        "addon": {
+          "color": {
+            "$value": "{color.text.muted}",
+            "$type": "color"
           },
-          "transition": {
-            "$value": "{transition.colors}",
-            "$type": "transition"
+          "padding": {
+            "$value": {
+              "paddingY": "{spacing.base.0}",
+              "paddingX": "{spacing.base.3}"
+            },
+            "$type": "dimension"
           }
         },
         "hint": {
@@ -3630,9 +3671,79 @@
           }
         }
       },
+      "modifiers": {
+        "sm": {
+          "field": {
+            "padding": {
+              "$value": {
+                "paddingY": "{spacing.base.2}",
+                "paddingX": "{spacing.base.3}"
+              },
+              "$type": "dimension"
+            },
+            "fontSize": {
+              "$value": "{font.size.sm}",
+              "$type": "dimension"
+            },
+            "lineHeight": {
+              "$value": "{font.lineHeight.tight}",
+              "$type": "lineHeight"
+            }
+          },
+          "label": {
+            "fontSize": {
+              "$value": "{font.size.xs}",
+              "$type": "dimension"
+            }
+          },
+          "addon": {
+            "padding": {
+              "$value": {
+                "paddingY": "{spacing.base.0}",
+                "paddingX": "{spacing.base.2}"
+              },
+              "$type": "dimension"
+            }
+          }
+        },
+        "lg": {
+          "field": {
+            "padding": {
+              "$value": {
+                "paddingY": "{spacing.base.4}",
+                "paddingX": "{spacing.base.5}"
+              },
+              "$type": "dimension"
+            },
+            "fontSize": {
+              "$value": "{font.size.lg}",
+              "$type": "dimension"
+            },
+            "lineHeight": {
+              "$value": "{font.lineHeight.tight}",
+              "$type": "lineHeight"
+            }
+          },
+          "label": {
+            "fontSize": {
+              "$value": "{font.size.sm}",
+              "$type": "dimension"
+            }
+          },
+          "addon": {
+            "padding": {
+              "$value": {
+                "paddingY": "{spacing.base.0}",
+                "paddingX": "{spacing.base.4}"
+              },
+              "$type": "dimension"
+            }
+          }
+        }
+      },
       "states": {
         "focus": {
-          "field": {
+          "controls": {
             "border": {
               "$value": {
                 "width": "{spacing.base.px}",
@@ -3643,16 +3754,20 @@
             },
             "outline": {
               "$value": {
-                "width": "{spacing.base.px}",
+                "width": "{spacing.base.2px}",
                 "style": "solid",
                 "color": "{color.border.focus}"
               },
               "$type": "border"
+            },
+            "outlineOffset": {
+              "$value": "{spacing.base.px}",
+              "$type": "dimension"
             }
           }
         },
         "invalid": {
-          "field": {
+          "controls": {
             "border": {
               "$value": {
                 "width": "{spacing.base.px}",
@@ -3663,11 +3778,15 @@
             },
             "outline": {
               "$value": {
-                "width": "{spacing.base.px}",
+                "width": "{spacing.base.2px}",
                 "style": "solid",
                 "color": "{color.border.danger}"
               },
               "$type": "border"
+            },
+            "outlineOffset": {
+              "$value": "{spacing.base.px}",
+              "$type": "dimension"
             }
           },
           "hint": {
@@ -3685,6 +3804,14 @@
             },
             "pointerEvents": {
               "$value": "none"
+            }
+          }
+        },
+        "readonly": {
+          "controls": {
+            "backgroundColor": {
+              "$value": "{color.bg.muted}",
+              "$type": "color"
             }
           }
         }
