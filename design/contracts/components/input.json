@@ -87,6 +87,12 @@
     "disabled": {
       "container": {
         "opacity": { "$value": "{opacity.disabled}", "$type": "opacity" },
+        "filter": {
+          "$type": "filter",
+          "$value": {
+            "grayscale": 0.8
+          }
+        },
         "pointerEvents": { "$value": "none" }
       }
     },

@@ -775,6 +775,7 @@ for (const [key, data] of Object.entries(components)) {
           componentClassesCss += processSlotMapWithInversion(slotMap, `.${componentName}`, false, ':focus-visible');
         } else if (state === 'disabled') {
           componentClassesCss += processSlotMapWithInversion(slotMap, `.${componentName}`, false, ':disabled');
+          componentClassesCss += processSlotMapWithInversion(slotMap, `.${componentName}`, false, '[disabled]');
           componentClassesCss += processSlotMapWithInversion(slotMap, `.${componentName}`, false, '[aria-disabled="true"]');
         } else if (state === 'loading') {
           componentClassesCss += processSlotMapWithInversion(slotMap, `.${componentName}`, false, '[data-loading="true"]');
@@ -793,17 +794,27 @@ for (const [key, data] of Object.entries(components)) {
     componentClassesCss += `  /* Input Controls & Focus-within */\n`;
     componentClassesCss += `  .input__controls {\n    display: flex;\n    align-items: stretch;\n    width: 100%;\n    border-radius: var(--radius-element);\n    background-color: var(--color-bg-surface);\n    border: var(--spacing-base-px) solid var(--color-border-base);\n    transition: var(--transition-colors);\n    overflow: hidden;\n  }\n`;
     componentClassesCss += `  .input__controls:focus-within {\n    border-color: var(--color-border-focus);\n    outline: var(--spacing-base-2px) solid var(--color-border-focus);\n    outline-offset: var(--spacing-base-px);\n  }\n`;
+    componentClassesCss += `  .input__controls:has(.input__field:disabled) {\n    opacity: var(--opacity-disabled);\n    filter: grayscale(0.8);\n    pointer-events: none;\n  }\n`;
     componentClassesCss += `  .input__field {\n    border: none;\n    background: transparent;\n    outline: none;\n    flex: 1 1 auto;\n    min-width: 0;\n    width: 100%;\n    font-family: inherit;\n    color: var(--color-text-base);\n    box-sizing: border-box;\n  }\n`;
     componentClassesCss += `  .input__addon.btn,\n  .input__addon {\n    display: inline-flex;\n    align-items: center;\n    justify-content: center;\n    border: none;\n    background: transparent;\n    box-shadow: none;\n    padding: 0 var(--spacing-base-3);\n    color: var(--color-text-muted);\n    height: auto;\n    min-height: 100%;\n    cursor: pointer;\n    transition: var(--transition-colors);\n    border-radius: 0;\n  }\n`;
     componentClassesCss += `  .input__addon.btn:hover,\n  .input__addon:hover {\n    color: var(--color-text-base);\n    background: transparent;\n  }\n`;
     componentClassesCss += `  .input__addon.btn:focus-visible {\n    outline: none;\n  }\n`;
     componentClassesCss += `  .input[data-invalid="true"] .input__controls {\n    border-color: var(--color-border-danger);\n    outline: var(--spacing-base-2px) solid var(--color-border-danger);\n    outline-offset: var(--spacing-base-px);\n  }\n`;
-    componentClassesCss += `  .input:has(.input__field:read-only) .input__controls {\n    background-color: var(--color-bg-muted);\n  }\n`;
+    componentClassesCss += `  .input:has(input.input__field[readonly], textarea.input__field[readonly]) .input__controls {\n    background-color: var(--color-bg-muted);\n  }\n`;
+    componentClassesCss += `  select.input__field {\n    appearance: none;\n    -webkit-appearance: none;\n    -moz-appearance: none;\n    cursor: pointer;\n  }\n`;
     componentClassesCss += `  /* Input Choice (Checkbox & Radio) */\n`;
     componentClassesCss += `  .input__choice-group {\n    display: flex;\n    flex-direction: column;\n    gap: var(--spacing-base-2);\n  }\n`;
     componentClassesCss += `  .input__choice-group--inline {\n    flex-direction: row;\n    flex-wrap: wrap;\n    gap: var(--spacing-base-4);\n  }\n`;
     componentClassesCss += `  .input__choice {\n    display: inline-flex;\n    align-items: center;\n    gap: var(--spacing-base-2);\n    cursor: pointer;\n    font-size: var(--font-size-base);\n    color: var(--color-text-base);\n    user-select: none;\n  }\n`;
-    componentClassesCss += `  .input__choice input[type="checkbox"],\n  .input__choice input[type="radio"] {\n    width: 1.125rem;\n    height: 1.125rem;\n    accent-color: var(--color-bg-primary);\n    cursor: pointer;\n    margin: 0;\n  }\n`;
+    componentClassesCss += `  .input__choice:has(:disabled) {\n    cursor: not-allowed;\n    opacity: var(--opacity-disabled);\n    filter: grayscale(0.8);\n    pointer-events: none;\n  }\n`;
+    componentClassesCss += `  .input__choice input[type="checkbox"],\n  .input__choice input[type="radio"] {\n    appearance: none;\n    -webkit-appearance: none;\n    width: 1.25rem;\n    height: 1.25rem;\n    margin: 0;\n    background-color: var(--color-bg-surface);\n    border: var(--spacing-base-px) solid var(--color-border-base);\n    cursor: pointer;\n    display: inline-grid;\n    place-content: center;\n    flex-shrink: 0;\n    transition: background-color var(--duration-fast), border-color var(--duration-fast);\n  }\n`;
+    componentClassesCss += `  .input__choice input[type="checkbox"] {\n    border-radius: var(--radius-xs, 4px);\n  }\n`;
+    componentClassesCss += `  .input__choice input[type="radio"] {\n    border-radius: 50%;\n  }\n`;
+    componentClassesCss += `  .input__choice input[type="checkbox"]:hover:not(:disabled),\n  .input__choice input[type="radio"]:hover:not(:disabled) {\n    border-color: var(--color-border-focus);\n  }\n`;
+    componentClassesCss += `  .input__choice input[type="checkbox"]:focus-visible,\n  .input__choice input[type="radio"]:focus-visible {\n    outline: var(--spacing-base-2px) solid var(--color-border-focus);\n    outline-offset: var(--spacing-base-2px);\n  }\n`;
+    componentClassesCss += `  .input__choice input[type="checkbox"]:checked {\n    background-color: var(--color-bg-primary);\n    border-color: var(--color-bg-primary);\n    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E");\n    background-size: 70% 70%;\n    background-position: center;\n    background-repeat: no-repeat;\n  }\n`;
+    componentClassesCss += `  .input__choice input[type="radio"]:checked {\n    background-color: var(--color-bg-primary);\n    border-color: var(--color-bg-primary);\n    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Ccircle cx='12' cy='12' r='5'/%3E%3C/svg%3E");\n    background-size: 100% 100%;\n    background-position: center;\n    background-repeat: no-repeat;\n  }\n`;
+    componentClassesCss += `  .input__choice input[type="checkbox"]:disabled,\n  .input__choice input[type="radio"]:disabled {\n    opacity: var(--opacity-disabled);\n    filter: grayscale(0.8);\n    cursor: not-allowed;\n    pointer-events: none;\n  }\n`;
   }
 
   componentClassesCss += `\n`;

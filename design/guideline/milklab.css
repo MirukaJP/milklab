@@ -188,7 +188,7 @@
     --alpha-highest: 0.95;
     --alpha-solid: 1;
     --opacity-invisible: 0;
-    --opacity-disabled: 0.5;
+    --opacity-disabled: 0.45;
     --opacity-solid: 1;
     --duration-instant: 50ms;
     --duration-fast: 150ms;
@@ -589,12 +589,17 @@
   }
   .btn:disabled {
     opacity: var(--opacity-disabled);
-    filter: grayscale(0.7) brightness(0.85);
+    filter: grayscale(0.8);
+    pointer-events: none;
+  }
+  .btn[disabled] {
+    opacity: var(--opacity-disabled);
+    filter: grayscale(0.8);
     pointer-events: none;
   }
   .btn[aria-disabled="true"] {
     opacity: var(--opacity-disabled);
-    filter: grayscale(0.7) brightness(0.85);
+    filter: grayscale(0.8);
     pointer-events: none;
   }
   .btn[data-loading="true"] {
@@ -954,10 +959,17 @@
   }
   .input:disabled {
     opacity: var(--opacity-disabled);
+    filter: grayscale(0.8);
+    pointer-events: none;
+  }
+  .input[disabled] {
+    opacity: var(--opacity-disabled);
+    filter: grayscale(0.8);
     pointer-events: none;
   }
   .input[aria-disabled="true"] {
     opacity: var(--opacity-disabled);
+    filter: grayscale(0.8);
     pointer-events: none;
   }
   .input__controls:readonly {
@@ -978,6 +990,11 @@
     border-color: var(--color-border-focus);
     outline: var(--spacing-base-2px) solid var(--color-border-focus);
     outline-offset: var(--spacing-base-px);
+  }
+  .input__controls:has(.input__field:disabled) {
+    opacity: var(--opacity-disabled);
+    filter: grayscale(0.8);
+    pointer-events: none;
   }
   .input__field {
     border: none;
@@ -1019,8 +1036,14 @@
     outline: var(--spacing-base-2px) solid var(--color-border-danger);
     outline-offset: var(--spacing-base-px);
   }
-  .input:has(.input__field:read-only) .input__controls {
+  .input:has(input.input__field[readonly], textarea.input__field[readonly]) .input__controls {
     background-color: var(--color-bg-muted);
+  }
+  select.input__field {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    cursor: pointer;
   }
   /* Input Choice (Checkbox & Radio) */
   .input__choice-group {
@@ -1042,13 +1065,64 @@
     color: var(--color-text-base);
     user-select: none;
   }
+  .input__choice:has(:disabled) {
+    cursor: not-allowed;
+    opacity: var(--opacity-disabled);
+    filter: grayscale(0.8);
+    pointer-events: none;
+  }
   .input__choice input[type="checkbox"],
   .input__choice input[type="radio"] {
-    width: 1.125rem;
-    height: 1.125rem;
-    accent-color: var(--color-bg-primary);
-    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+    width: 1.25rem;
+    height: 1.25rem;
     margin: 0;
+    background-color: var(--color-bg-surface);
+    border: var(--spacing-base-px) solid var(--color-border-base);
+    cursor: pointer;
+    display: inline-grid;
+    place-content: center;
+    flex-shrink: 0;
+    transition: background-color var(--duration-fast), border-color var(--duration-fast);
+  }
+  .input__choice input[type="checkbox"] {
+    border-radius: var(--radius-xs, 4px);
+  }
+  .input__choice input[type="radio"] {
+    border-radius: 50%;
+  }
+  .input__choice input[type="checkbox"]:hover:not(:disabled),
+  .input__choice input[type="radio"]:hover:not(:disabled) {
+    border-color: var(--color-border-focus);
+  }
+  .input__choice input[type="checkbox"]:focus-visible,
+  .input__choice input[type="radio"]:focus-visible {
+    outline: var(--spacing-base-2px) solid var(--color-border-focus);
+    outline-offset: var(--spacing-base-2px);
+  }
+  .input__choice input[type="checkbox"]:checked {
+    background-color: var(--color-bg-primary);
+    border-color: var(--color-bg-primary);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E");
+    background-size: 70% 70%;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+  .input__choice input[type="radio"]:checked {
+    background-color: var(--color-bg-primary);
+    border-color: var(--color-bg-primary);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Ccircle cx='12' cy='12' r='5'/%3E%3C/svg%3E");
+    background-size: 100% 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+  .input__choice input[type="checkbox"]:disabled,
+  .input__choice input[type="radio"]:disabled {
+    opacity: var(--opacity-disabled);
+    filter: grayscale(0.8);
+    cursor: not-allowed;
+    pointer-events: none;
   }
 
   /* Stack Base */

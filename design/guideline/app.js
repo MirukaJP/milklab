@@ -1065,6 +1065,11 @@ document.addEventListener('DOMContentLoaded', async () => {
                       <option value="milk-tea">ロイヤルミルクティー (Royal Milk Tea)</option>
                       <option value="espresso">エスプレッソ (Espresso)</option>
                     </select>
+                    <div class="input__addon" style="pointer-events: none;">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="m6 9 6 6 6-6"/>
+                      </svg>
+                    </div>
                   </div>
                   <span class="input__hint">お好みのドリンクを選択してください</span>
                 </div>
@@ -1076,6 +1081,11 @@ document.addEventListener('DOMContentLoaded', async () => {
                       <option value="m" selected>Tall (350ml)</option>
                       <option value="l">Grande (470ml)</option>
                     </select>
+                    <div class="input__addon" style="pointer-events: none;">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="m6 9 6 6 6-6"/>
+                      </svg>
+                    </div>
                   </div>
                   <span class="input__hint">カップサイズを指定</span>
                 </div>
@@ -1102,6 +1112,10 @@ document.addEventListener('DOMContentLoaded', async () => {
                       <input type="checkbox">
                       <span>エスプレッソショット追加 (+¥55)</span>
                     </label>
+                    <label class="input__choice">
+                      <input type="checkbox" disabled>
+                      <span>季節限定シロップ (準備中・無効)</span>
+                    </label>
                   </div>
                   <span class="input__hint">複数選択可能です</span>
                 </div>
@@ -1123,8 +1137,8 @@ document.addEventListener('DOMContentLoaded', async () => {
                       <span>ソイミルク (調整豆乳)</span>
                     </label>
                     <label class="input__choice">
-                      <input type="radio" name="milk-choice" value="oat">
-                      <span>オーツミルク (+¥50)</span>
+                      <input type="radio" name="milk-choice" value="almond" disabled>
+                      <span>アーモンドミルク (品切れ・無効)</span>
                     </label>
                   </div>
                   <span class="input__hint">ひとつだけ選択してください</span>

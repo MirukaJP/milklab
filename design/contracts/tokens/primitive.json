@@ -230,7 +230,7 @@
   },
   "opacity": {
     "invisible": { "$value": 0, "$type": "opacity", "$description": "要素の完全透明化" },
-    "disabled":  { "$value": 0.5, "$type": "opacity", "$description": "要素の非活性・無効化状態" },
+    "disabled":  { "$value": 0.45, "$type": "opacity", "$description": "要素の非活性・無効化状態 (45%透過)" },
     "solid":     { "$value": 1, "$type": "opacity", "$description": "要素の通常不透明状態" }
   },
   "duration": {

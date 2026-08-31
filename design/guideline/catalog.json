@@ -954,9 +954,9 @@
           "$description": "要素の完全透明化"
         },
         "disabled": {
-          "$value": 0.5,
+          "$value": 0.45,
           "$type": "opacity",
-          "$description": "要素の非活性・無効化状態"
+          "$description": "要素の非活性・無効化状態 (45%透過)"
         },
         "solid": {
           "$value": 1,
@@ -2902,8 +2902,7 @@
             "filter": {
               "$type": "filter",
               "$value": {
-                "grayscale": 0.7,
-                "brightness": 0.85
+                "grayscale": 0.8
               }
             },
             "pointerEvents": {
@@ -3801,6 +3800,12 @@
             "opacity": {
               "$value": "{opacity.disabled}",
               "$type": "opacity"
+            },
+            "filter": {
+              "$type": "filter",
+              "$value": {
+                "grayscale": 0.8
+              }
             },
             "pointerEvents": {
               "$value": "none"

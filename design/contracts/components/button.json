@@ -140,8 +140,7 @@
         "filter": {
           "$type": "filter",
           "$value": {
-            "grayscale": 0.7,
-            "brightness": 0.85
+            "grayscale": 0.8
           }
         },
         "pointerEvents": { "$value": "none" }
