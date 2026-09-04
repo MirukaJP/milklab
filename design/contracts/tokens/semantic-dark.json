@@ -3,7 +3,14 @@
     "bg": {
       "base": { "$value": "{color.base.cafe.900}", "$type": "color", "$description": "画面メイン背景(Cafe 900)" },
       "surface": { "$value": "{color.base.cafe.950}", "$type": "color", "$description": "カード・サイドバーなどの手前レイヤー" },
-      "muted": { "$value": "{color.base.cafe.800}", "$type": "color", "$description": "控えめな操作やコンテナの背景(Cafe 800)" },
+      "muted": {
+        "$type": "color",
+        "$value": {
+          "color": "{color.base.milk.50}",
+          "alpha": "{alpha.lower}"
+        },
+        "$description": "控えめな操作やコンテナの背景(白の8%微細ベール)"
+      },
       "glass": {
         "$type": "color",
         "$value": {
@@ -25,37 +32,37 @@
     "tint": {
       "neutral": {
         "$type": "color",
-        "$value": { "color": "{color.base.cafe.400}", "alpha": "{alpha.firm}" },
-        "$description": "Neutral Tinted背景 (cafe.400 + alpha.firm 60%)"
+        "$value": { "color": "{color.base.cafe.300}", "alpha": "{alpha.light}" },
+        "$description": "Neutral Tinted背景 (cafe.300 + alpha.light 20%)"
       },
       "primary": {
         "$type": "color",
-        "$value": { "color": "{color.base.sky.200}", "alpha": "{alpha.firm}" },
-        "$description": "Primary Tinted背景 (sky.200 + alpha.firm 60%)"
+        "$value": { "color": "{color.base.sky.500}", "alpha": "{alpha.light}" },
+        "$description": "Primary Tinted背景 (sky.500 + alpha.light 20%)"
       },
       "accent": {
         "$type": "color",
-        "$value": { "color": "{color.base.lavender.200}", "alpha": "{alpha.firm}" },
-        "$description": "Accent Tinted背景 (lavender.200 + alpha.firm 60%)"
+        "$value": { "color": "{color.base.lavender.500}", "alpha": "{alpha.light}" },
+        "$description": "Accent Tinted背景 (lavender.500 + alpha.light 20%)"
       },
       "success": {
         "$type": "color",
-        "$value": { "color": "{color.base.herb.200}", "alpha": "{alpha.firm}" },
-        "$description": "Success Tinted背景 (herb.200 + alpha.firm 60%)"
+        "$value": { "color": "{color.base.herb.500}", "alpha": "{alpha.light}" },
+        "$description": "Success Tinted背景 (herb.500 + alpha.light 20%)"
       },
       "warning": {
         "$type": "color",
-        "$value": { "color": "{color.base.patisserie.200}", "alpha": "{alpha.firm}" },
-        "$description": "Warning Tinted背景 (patisserie.200 + alpha.firm 60%)"
+        "$value": { "color": "{color.base.patisserie.500}", "alpha": "{alpha.light}" },
+        "$description": "Warning Tinted背景 (patisserie.500 + alpha.light 20%)"
       },
       "danger": {
         "$type": "color",
-        "$value": { "color": "{color.base.berry.200}", "alpha": "{alpha.firm}" },
-        "$description": "Danger Tinted背景 (berry.200 + alpha.firm 60%)"
+        "$value": { "color": "{color.base.berry.500}", "alpha": "{alpha.light}" },
+        "$description": "Danger Tinted背景 (berry.500 + alpha.light 20%)"
       }
     },
     "text": {
-      "base": { "$value": "{color.base.cafe.200}", "$type": "color", "$description": "基本テキスト(Cafe 200)" },
+      "base": { "$value": "{color.base.cafe.100}", "$type": "color", "$description": "基本テキスト(クリアな Cafe 100)" },
       "inverse": { "$value": "{color.base.cafe.900}", "$type": "color", "$description": "反転テキスト(明るい背景の上用)" },
       "muted": {
         "$type": "color",
@@ -82,9 +89,23 @@
       "on-accent-muted": { "$value": "{color.base.lavender.300}", "$type": "color", "$description": "bg.accent-muted 上の文字色" }
     },
     "border": {
-      "base": { "$value": "{color.base.sky.200}", "$type": "color", "$description": "標準的な区切り線・コンポーネント枠(Sky 200)" },
-      "neutral": { "$value": "{color.base.cafe.800}", "$type": "color", "$description": "デフォルトのアウトライン枠線(Cafe 800)" },
-      "muted": { "$value": "{color.base.sky.100}", "$type": "color", "$description": "さらに控えめなミュート区切り線(Sky 100)" },
+      "base": { "$value": "{color.base.cafe.800}", "$type": "color", "$description": "標準的な区切り線・コンポーネント枠(Cafe 800)" },
+      "neutral": {
+        "$type": "color",
+        "$value": {
+          "color": "{color.base.milk.900}",
+          "alpha": "{alpha.light}"
+        },
+        "$description": "デフォルトのアウトライン枠線(Milk 900 + alpha.light 20%)"
+      },
+      "muted": {
+        "$type": "color",
+        "$value": {
+          "color": "{color.base.cafe.800}",
+          "alpha": "{alpha.low}"
+        },
+        "$description": "控えめなカフェカラーのミュート区切り線(Cafe 800 + alpha.low)"
+      },
       "focus": { "$value": "{color.base.sky.500}", "$type": "color", "$description": "キーボードフォーカス・選択時のアウトライン" },
       "primary": { "$value": "{color.base.sky.600}", "$type": "color", "$description": "プライマリアクション枠線(Sky 600)" },
       "success": { "$value": "{color.base.herb.600}", "$type": "color", "$description": "成功ステータス枠線(Herb 600)" },

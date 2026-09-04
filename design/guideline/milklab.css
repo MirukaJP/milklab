@@ -292,7 +292,7 @@
   [data-theme="dark"] {
     --color-bg-base: #2b2017;
     --color-bg-surface: #140e0b;
-    --color-bg-muted: #4d3c2e;
+    --color-bg-muted: color-mix(in srgb, #ffffff 8%, transparent);
     --color-bg-glass: color-mix(in srgb, #2b2017 75%, transparent);
     --color-bg-primary: #3b74bc;
     --color-bg-success: #308267;
@@ -303,15 +303,15 @@
     --color-bg-danger-muted: #410a1b;
     --color-bg-accent: #7c51a5;
     --color-bg-accent-muted: #2c1a3e;
-    --color-tint-neutral: color-mix(in srgb, #e2d5c8 60%, transparent);
-    --color-tint-primary: color-mix(in srgb, #cae0f3 60%, transparent);
-    --color-tint-accent: color-mix(in srgb, #ded2ed 60%, transparent);
-    --color-tint-success: color-mix(in srgb, #c3e7d6 60%, transparent);
-    --color-tint-warning: color-mix(in srgb, #ffdcaf 60%, transparent);
-    --color-tint-danger: color-mix(in srgb, #f6cdd7 60%, transparent);
-    --color-text-base: #f9f3ea;
+    --color-tint-neutral: color-mix(in srgb, #f4ede4 20%, transparent);
+    --color-tint-primary: color-mix(in srgb, #5290d2 20%, transparent);
+    --color-tint-accent: color-mix(in srgb, #926bba 20%, transparent);
+    --color-tint-success: color-mix(in srgb, #42a182 20%, transparent);
+    --color-tint-warning: color-mix(in srgb, #f58814 20%, transparent);
+    --color-tint-danger: color-mix(in srgb, #d8476a 20%, transparent);
+    --color-text-base: #fcf8f3;
     --color-text-inverse: #2b2017;
-    --color-text-muted: color-mix(in srgb, #f9f3ea 60%, transparent);
+    --color-text-muted: color-mix(in srgb, #fcf8f3 60%, transparent);
     --color-text-disabled: #aab0b3;
     --color-text-primary: #a4caea;
     --color-text-success: #98d4bc;
@@ -327,9 +327,9 @@
     --color-text-on-danger-muted: #f0a8b9;
     --color-text-on-accent: #fffcf9;
     --color-text-on-accent-muted: #c7b3e0;
-    --color-border-base: #cae0f3;
-    --color-border-neutral: #4d3c2e;
-    --color-border-muted: #e1eef8;
+    --color-border-base: #4d3c2e;
+    --color-border-neutral: color-mix(in srgb, #83888b 20%, transparent);
+    --color-border-muted: color-mix(in srgb, #4d3c2e 16%, transparent);
     --color-border-focus: #5290d2;
     --color-border-primary: #3b74bc;
     --color-border-success: #308267;
