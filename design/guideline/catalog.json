@@ -410,45 +410,45 @@
             "$value": {
               "offsetX": "0px",
               "offsetY": "2px",
-              "blur": "4px",
+              "blur": "8px",
               "spread": "0px",
-              "color": "rgba(0, 0, 0, 0.05)"
+              "color": "rgba(25, 42, 70, 0.08)"
             },
             "$type": "shadow",
-            "$description": "カードなどの静的で薄い影"
+            "$description": "カードなどの静的で自然な薄い青み影"
           },
           "md": {
             "$value": {
               "offsetX": "0px",
               "offsetY": "4px",
-              "blur": "8px",
+              "blur": "16px",
               "spread": "-1px",
-              "color": "rgba(0, 0, 0, 0.1)"
+              "color": "rgba(25, 42, 70, 0.12)"
             },
             "$type": "shadow",
-            "$description": "ドロップダウンなどの少し浮いた影"
+            "$description": "ドロップダウンなどの少し浮いた青み影"
           },
           "lg": {
             "$value": {
               "offsetX": "0px",
-              "offsetY": "12px",
+              "offsetY": "8px",
               "blur": "24px",
-              "spread": "-4px",
-              "color": "rgba(0, 0, 0, 0.12)"
+              "spread": "-2px",
+              "color": "rgba(25, 42, 70, 0.16)"
             },
             "$type": "shadow",
-            "$description": "強い浮遊感"
+            "$description": "ホバー時やダイアログの強い浮遊感"
           },
           "xl": {
             "$value": {
               "offsetX": "0px",
-              "offsetY": "24px",
-              "blur": "48px",
-              "spread": "-8px",
-              "color": "rgba(0, 0, 0, 0.15)"
+              "offsetY": "16px",
+              "blur": "36px",
+              "spread": "-4px",
+              "color": "rgba(25, 42, 70, 0.20)"
             },
             "$type": "shadow",
-            "$description": "モーダル等の最前面の影"
+            "$description": "モーダル等の最前面の深いリッチな影"
           }
         }
       },

@@ -573,49 +573,88 @@ document.addEventListener('DOMContentLoaded', async () => {
       // 各コンポーネント専用プレビュー
       if (compName === 'stack') {
         compsHtml += `
-          <div class="stack stack--gap-lg">
-            <div class="grid grid--cols-wide grid--gap-lg">
-              <div class="card card--outline">
-                <div class="card__header"><div class="card__title typography-title-sm">Vertical (Default, gap-sm)</div></div>
-                <div class="card__content">
-                  <div class="stack stack--gap-sm bg-muted p-2 rounded-sm">
-                    <div class="card p-2 text-center">Item 1</div>
-                    <div class="card p-2 text-center">Item 2</div>
-                    <div class="card p-2 text-center">Item 3</div>
-                  </div>
-                </div>
-              </div>
-              <div class="card card--outline">
-                <div class="card__header"><div class="card__title typography-title-sm">Horizontal (.stack--horizontal, gap-md)</div></div>
-                <div class="card__content">
-                  <div class="stack stack--horizontal stack--gap-md bg-muted p-2 rounded-sm">
-                    <div class="card p-2">Item A</div>
-                    <div class="card p-2">Item B</div>
-                    <div class="card p-2">Item C</div>
-                  </div>
-                </div>
+          <div class="stack stack--gap-xl">
+            <!-- 1. Vertical Stack -->
+            <div>
+              <div class="typography-title-sm" style="margin-bottom: 0.75rem;">1. Vertical Stack (Default / 縦並び)</div>
+              <div class="stack stack--gap-md" style="border: 1.5px dashed var(--color-border-base); padding: var(--spacing-base-4); border-radius: var(--radius-element); background: transparent;">
+                <div style="background-color: var(--color-bg-muted); border: 1px solid var(--color-border-muted); padding: var(--spacing-base-3); border-radius: var(--radius-xs); font-size: var(--font-size-sm); text-align: center;">Item 1</div>
+                <div style="background-color: var(--color-bg-muted); border: 1px solid var(--color-border-muted); padding: var(--spacing-base-3); border-radius: var(--radius-xs); font-size: var(--font-size-sm); text-align: center;">Item 2</div>
+                <div style="background-color: var(--color-bg-muted); border: 1px solid var(--color-border-muted); padding: var(--spacing-base-3); border-radius: var(--radius-xs); font-size: var(--font-size-sm); text-align: center;">Item 3</div>
               </div>
             </div>
-            <div class="card card--outline">
-              <div class="card__header"><div class="card__title typography-title-sm">Justify Between (.stack--justify-between) & Wrap</div></div>
-              <div class="card__content">
-                <div class="stack stack--horizontal stack--justify-between stack--wrap bg-muted p-3 rounded-sm">
-                  <span class="badge badge--soft"><span class="badge__label">Left Item</span></span>
-                  <span class="badge badge--soft badge--primary"><span class="badge__label">Center Item</span></span>
-                  <span class="badge badge--soft badge--success"><span class="badge__label">Right Item</span></span>
-                </div>
+
+            <!-- 2. Horizontal Stack -->
+            <div>
+              <div class="typography-title-sm" style="margin-bottom: 0.75rem;">2. Horizontal Stack (.stack--horizontal / 横並び)</div>
+              <div class="stack stack--horizontal stack--gap-md" style="border: 1.5px dashed var(--color-border-base); padding: var(--spacing-base-4); border-radius: var(--radius-element); background: transparent;">
+                <div style="flex: 1; background-color: var(--color-bg-muted); border: 1px solid var(--color-border-muted); padding: var(--spacing-base-3); border-radius: var(--radius-xs); font-size: var(--font-size-sm); text-align: center;">Item A</div>
+                <div style="flex: 1; background-color: var(--color-bg-muted); border: 1px solid var(--color-border-muted); padding: var(--spacing-base-3); border-radius: var(--radius-xs); font-size: var(--font-size-sm); text-align: center;">Item B</div>
+                <div style="flex: 1; background-color: var(--color-bg-muted); border: 1px solid var(--color-border-muted); padding: var(--spacing-base-3); border-radius: var(--radius-xs); font-size: var(--font-size-sm); text-align: center;">Item C</div>
+              </div>
+            </div>
+
+            <!-- 3. Justify Between & Align Center -->
+            <div>
+              <div class="typography-title-sm" style="margin-bottom: 0.75rem;">3. Justify &amp; Align (.stack--justify-between, .stack--align-center)</div>
+              <div class="stack stack--horizontal stack--justify-between stack--align-center" style="border: 1.5px dashed var(--color-border-base); padding: var(--spacing-base-4); border-radius: var(--radius-element); background: transparent; min-height: 72px;">
+                <span class="badge badge--tinted"><span class="badge__label">Left Badge</span></span>
+                <span class="badge badge--tinted badge--primary"><span class="badge__label">Center Primary</span></span>
+                <span class="badge badge--tinted badge--accent"><span class="badge__label">Right Accent</span></span>
+              </div>
+            </div>
+
+            <!-- 4. Flex Wrap -->
+            <div>
+              <div class="typography-title-sm" style="margin-bottom: 0.75rem;">4. Flex Wrap (.stack--wrap)</div>
+              <div class="stack stack--horizontal stack--wrap stack--gap-sm" style="border: 1.5px dashed var(--color-border-base); padding: var(--spacing-base-4); border-radius: var(--radius-element); background: transparent;">
+                <span class="badge badge--tinted"><span class="badge__label">カフェラテ</span></span>
+                <span class="badge badge--tinted badge--primary"><span class="badge__label">ロイヤルミルクティー</span></span>
+                <span class="badge badge--tinted badge--accent"><span class="badge__label">抹茶ラテ</span></span>
+                <span class="badge badge--tinted badge--success"><span class="badge__label">ソイラテ</span></span>
+                <span class="badge badge--tinted badge--warning"><span class="badge__label">キャラメルマキアート</span></span>
+                <span class="badge badge--tinted badge--danger"><span class="badge__label">エスプレッソ</span></span>
+                <span class="badge badge--tinted"><span class="badge__label">カプチーノ</span></span>
+                <span class="badge badge--tinted badge--primary"><span class="badge__label">オーツミルクティー</span></span>
               </div>
             </div>
           </div>
         `;
       } else if (compName === 'grid') {
         compsHtml += `
-          <div class="stack stack--gap-md">
-            <div class="typography-title-sm">Auto-fill Responsive Grid (.grid)</div>
-            <div class="grid grid--gap-md grid--cols-wide">
-              <div class="card card--outline p-4 text-center">Grid Column 1</div>
-              <div class="card card--outline p-4 text-center">Grid Column 2</div>
-              <div class="card card--outline p-4 text-center">Grid Column 3</div>
+          <div class="stack stack--gap-xl">
+            <!-- 1. Standard Responsive Grid -->
+            <div>
+              <div class="typography-title-sm" style="margin-bottom: 0.75rem;">1. Standard Grid (Default / min-width: 240px, gap-md)</div>
+              <div class="grid" style="border: 1.5px dashed var(--color-border-base); padding: var(--spacing-base-4); border-radius: var(--radius-element); background: transparent;">
+                <div style="background-color: var(--color-bg-muted); border: 1px solid var(--color-border-muted); padding: var(--spacing-base-4); border-radius: var(--radius-xs); font-size: var(--font-size-sm); text-align: center;">Grid Item 1</div>
+                <div style="background-color: var(--color-bg-muted); border: 1px solid var(--color-border-muted); padding: var(--spacing-base-4); border-radius: var(--radius-xs); font-size: var(--font-size-sm); text-align: center;">Grid Item 2</div>
+                <div style="background-color: var(--color-bg-muted); border: 1px solid var(--color-border-muted); padding: var(--spacing-base-4); border-radius: var(--radius-xs); font-size: var(--font-size-sm); text-align: center;">Grid Item 3</div>
+                <div style="background-color: var(--color-bg-muted); border: 1px solid var(--color-border-muted); padding: var(--spacing-base-4); border-radius: var(--radius-xs); font-size: var(--font-size-sm); text-align: center;">Grid Item 4</div>
+              </div>
+            </div>
+
+            <!-- 2. Dense Columns Grid -->
+            <div>
+              <div class="typography-title-sm" style="margin-bottom: 0.75rem;">2. Dense Grid (.grid--cols-dense, .grid--gap-sm / min-width: 160px, gap-sm)</div>
+              <div class="grid grid--cols-dense grid--gap-sm" style="border: 1.5px dashed var(--color-border-base); padding: var(--spacing-base-4); border-radius: var(--radius-element); background: transparent;">
+                <div style="background-color: var(--color-bg-muted); border: 1px solid var(--color-border-muted); padding: var(--spacing-base-3); border-radius: var(--radius-xs); font-size: var(--font-size-sm); text-align: center;">Dense 1</div>
+                <div style="background-color: var(--color-bg-muted); border: 1px solid var(--color-border-muted); padding: var(--spacing-base-3); border-radius: var(--radius-xs); font-size: var(--font-size-sm); text-align: center;">Dense 2</div>
+                <div style="background-color: var(--color-bg-muted); border: 1px solid var(--color-border-muted); padding: var(--spacing-base-3); border-radius: var(--radius-xs); font-size: var(--font-size-sm); text-align: center;">Dense 3</div>
+                <div style="background-color: var(--color-bg-muted); border: 1px solid var(--color-border-muted); padding: var(--spacing-base-3); border-radius: var(--radius-xs); font-size: var(--font-size-sm); text-align: center;">Dense 4</div>
+                <div style="background-color: var(--color-bg-muted); border: 1px solid var(--color-border-muted); padding: var(--spacing-base-3); border-radius: var(--radius-xs); font-size: var(--font-size-sm); text-align: center;">Dense 5</div>
+                <div style="background-color: var(--color-bg-muted); border: 1px solid var(--color-border-muted); padding: var(--spacing-base-3); border-radius: var(--radius-xs); font-size: var(--font-size-sm); text-align: center;">Dense 6</div>
+              </div>
+            </div>
+
+            <!-- 3. Wide Columns Grid -->
+            <div>
+              <div class="typography-title-sm" style="margin-bottom: 0.75rem;">3. Wide Grid (.grid--cols-wide, .grid--gap-lg / min-width: 320px, gap-lg)</div>
+              <div class="grid grid--cols-wide grid--gap-lg" style="border: 1.5px dashed var(--color-border-base); padding: var(--spacing-base-4); border-radius: var(--radius-element); background: transparent;">
+                <div style="background-color: var(--color-bg-muted); border: 1px solid var(--color-border-muted); padding: var(--spacing-base-4); border-radius: var(--radius-xs); font-size: var(--font-size-sm); text-align: center;">Wide Column A (min 320px)</div>
+                <div style="background-color: var(--color-bg-muted); border: 1px solid var(--color-border-muted); padding: var(--spacing-base-4); border-radius: var(--radius-xs); font-size: var(--font-size-sm); text-align: center;">Wide Column B (min 320px)</div>
+                <div style="background-color: var(--color-bg-muted); border: 1px solid var(--color-border-muted); padding: var(--spacing-base-4); border-radius: var(--radius-xs); font-size: var(--font-size-sm); text-align: center;">Wide Column C (min 320px)</div>
+              </div>
             </div>
           </div>
         `;
