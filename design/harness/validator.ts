@@ -139,8 +139,8 @@ function semanticLint(node: any, pathStr: string, filePath: string) {
     const child = node[key];
     if (typeof child === 'object' && child !== null) {
       if ('$value' in child && '$type' in child) {
-        // Spacing Math Check (Exclude borderRadius, font, size related dimension tokens)
-        const isExcludedPath = fullPath.includes('borderRadius') || fullPath.includes('font') || fullPath.includes('lineHeight');
+        // Spacing Math Check (Exclude borderRadius, font, size, blur related dimension tokens)
+        const isExcludedPath = fullPath.includes('borderRadius') || fullPath.includes('font') || fullPath.includes('lineHeight') || fullPath.includes('blur');
         if (!isExcludedPath && (child.$type === 'dimension' || child.$type === 'spacing') && typeof child.$value === 'string') {
           if (child.$value.endsWith('px')) {
             const num = parseFloat(child.$value.replace('px', ''));

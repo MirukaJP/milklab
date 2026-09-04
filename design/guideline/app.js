@@ -500,7 +500,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       const val = v?.$value || v;
       blurHtml += `
         <div class="card card--outline" style="text-align: center; overflow: hidden; position: relative;">
-          <div style="height: 100px; background: linear-gradient(135deg, var(--color-bg-primary), var(--color-bg-accent)); display: flex; align-items: center; justify-content: center;">
+          <div style="height: 100px; background: repeating-linear-gradient(45deg, var(--color-bg-primary) 0, var(--color-bg-primary) 12px, var(--color-base-sky-950) 12px, var(--color-base-sky-950) 24px); display: flex; align-items: center; justify-content: center;">
             <div style="width: 80%; height: 60%; background: rgba(255, 255, 255, 0.25); border: 1px solid rgba(255, 255, 255, 0.4); border-radius: var(--radius-sm); backdrop-filter: blur(var(--blur-base-${k})); -webkit-backdrop-filter: blur(var(--blur-base-${k})); display: flex; align-items: center; justify-content: center; font-weight: 600; color: white;">
               ${k} (${formatTokenValue(val)})
             </div>

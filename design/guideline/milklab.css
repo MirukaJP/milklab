@@ -108,10 +108,10 @@
     --shadow-base-md: 0px 4px 16px -1px rgba(25, 42, 70, 0.12);
     --shadow-base-lg: 0px 8px 24px -2px rgba(25, 42, 70, 0.16);
     --shadow-base-xl: 0px 16px 36px -4px rgba(25, 42, 70, 0.20);
-    --blur-base-sm: 4px;
-    --blur-base-md: 8px;
-    --blur-base-lg: 16px;
-    --blur-base-xl: 24px;
+    --blur-base-sm: 2px;
+    --blur-base-md: 4px;
+    --blur-base-lg: 6px;
+    --blur-base-xl: 8px;
     --zIndex-base-base: 0;
     --zIndex-base-content: 10;
     --zIndex-base-navigation: 50;

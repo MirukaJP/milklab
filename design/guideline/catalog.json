@@ -455,24 +455,24 @@
       "blur": {
         "base": {
           "sm": {
+            "$value": "2px",
+            "$type": "dimension",
+            "$description": "すりガラス(極弱)"
+          },
+          "md": {
             "$value": "4px",
             "$type": "dimension",
             "$description": "すりガラス(弱)"
           },
-          "md": {
-            "$value": "8px",
+          "lg": {
+            "$value": "6px",
             "$type": "dimension",
             "$description": "すりガラス(中)"
           },
-          "lg": {
-            "$value": "16px",
+          "xl": {
+            "$value": "8px",
             "$type": "dimension",
             "$description": "すりガラス(強)"
-          },
-          "xl": {
-            "$value": "24px",
-            "$type": "dimension",
-            "$description": "すりガラス(極強)"
           }
         }
       },
