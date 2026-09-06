@@ -27,7 +27,8 @@
       "danger": { "$value": "{color.base.berry.600}", "$type": "color", "$description": "危険・エラーステータス背景" },
       "danger-muted": { "$value": "{color.base.berry.950}", "$type": "color", "$description": "危険・エラーの極深ミュート背景" },
       "accent": { "$value": "{color.base.lavender.600}", "$type": "color", "$description": "アクセント・AI・特別フィーチャー背景" },
-      "accent-muted": { "$value": "{color.base.lavender.950}", "$type": "color", "$description": "アクセントの極深ミュート背景" }
+      "accent-muted": { "$value": "{color.base.lavender.950}", "$type": "color", "$description": "アクセントの極深ミュート背景" },
+      "inverse": { "$value": "{color.base.milk.50}", "$type": "color", "$description": "反転背景 (ミルキーホワイトハイライトコンテナ用 #ffffff)" }
     },
     "tint": {
       "neutral": {
@@ -93,10 +94,10 @@
       "neutral": {
         "$type": "color",
         "$value": {
-          "color": "{color.base.milk.900}",
-          "alpha": "{alpha.light}"
+          "color": "{color.base.milk.200}",
+          "alpha": "{alpha.firm}"
         },
-        "$description": "デフォルトのアウトライン枠線(Milk 900 + alpha.light 20%)"
+        "$description": "デフォルトのアウトライン枠線(Milk 200 + alpha.firm 60%)"
       },
       "muted": {
         "$type": "color",
@@ -159,10 +160,10 @@
       "$type": "gradient",
       "$value": {
         "gradientType": "radial",
-        "from": "{color.base.cafe.900}",
-        "to": "{color.base.cafe.800}"
+        "from": "{color.base.milk.50}",
+        "to": "{color.base.milk.200}"
       },
-      "$description": "Neutral 放射グラデーション (内側: cafe.900 -> 外側: cafe.800)"
+      "$description": "Neutral 放射グラデーション (内側: milk.50 #ffffff -> 外側: milk.200 #f4f5f6)"
     },
     "primary": {
       "$type": "gradient",

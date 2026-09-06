@@ -621,11 +621,11 @@ for (const [key, data] of Object.entries(components)) {
             finalStyles['--card-filled-color'] = 'var(--color-text-on-accent)';
             finalStyles['--card-border-color'] = 'var(--color-base-lavender-400)';
             finalStyles['--card-divider-color'] = 'var(--card-border-color)';
-          } else if (baseClass.includes('--cafe')) {
-            finalStyles['--card-filled-bg'] = 'var(--color-base-cafe-900)';
+          } else if (baseClass.includes('--inverse') || baseClass.includes('--cafe')) {
+            finalStyles['--card-filled-bg'] = 'var(--color-bg-inverse)';
             finalStyles['--card-filled-color'] = 'var(--color-text-inverse)';
-            finalStyles['--card-border-color'] = 'var(--color-base-cafe-500)';
-            finalStyles['--card-divider-color'] = 'var(--card-border-color)';
+            finalStyles['--card-border-color'] = 'transparent';
+            finalStyles['--card-divider-color'] = 'var(--color-border-muted)';
           } else if (baseClass.includes('--muted')) {
             finalStyles['--card-filled-bg'] = 'var(--color-bg-muted)';
             finalStyles['--card-filled-color'] = 'var(--color-text-base)';
@@ -660,7 +660,7 @@ for (const [key, data] of Object.entries(components)) {
           }
         }
         for (const [prop, val] of Object.entries(processed.default)) {
-          if ((componentName === 'btn' || componentName === 'badge' || componentName === 'card') && (baseClass.includes('--filled') || baseClass.includes('--bordered') || baseClass.includes('--outlined') || baseClass.includes('--cafe') || baseClass.includes('--glass') || baseClass.includes('--tinted') || baseClass.includes('--primary') || baseClass.includes('--lavender') || baseClass.includes('--muted') || baseClass.includes('--accent') || baseClass.includes('--success') || baseClass.includes('--warning') || baseClass.includes('--danger') || baseClass.includes('--shadow-'))) {
+          if ((componentName === 'btn' || componentName === 'badge' || componentName === 'card') && (baseClass.includes('--filled') || baseClass.includes('--bordered') || baseClass.includes('--outlined') || baseClass.includes('--inverse') || baseClass.includes('--cafe') || baseClass.includes('--glass') || baseClass.includes('--tinted') || baseClass.includes('--primary') || baseClass.includes('--lavender') || baseClass.includes('--muted') || baseClass.includes('--accent') || baseClass.includes('--success') || baseClass.includes('--warning') || baseClass.includes('--danger') || baseClass.includes('--shadow-'))) {
             continue; // 上の宣言を使用
           }
           const varSuffix = PROPERTY_VAR_MAP[prop];

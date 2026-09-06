@@ -20,7 +20,8 @@
       "danger": { "$value": "{color.base.berry.600}", "$type": "color", "$description": "危険・エラーステータス背景" },
       "danger-muted": { "$value": "{color.base.berry.50}", "$type": "color", "$description": "危険・エラーのミュート背景" },
       "accent": { "$value": "{color.base.lavender.600}", "$type": "color", "$description": "アクセント・AI・特別フィーチャー背景" },
-      "accent-muted": { "$value": "{color.base.lavender.50}", "$type": "color", "$description": "アクセントのミュート背景" }
+      "accent-muted": { "$value": "{color.base.lavender.50}", "$type": "color", "$description": "アクセントのミュート背景" },
+      "inverse": { "$value": "{color.base.cafe.900}", "$type": "color", "$description": "反転背景 (ダーク調コンテナ用 #2b2017)" }
     },
     "tint": {
       "neutral": {

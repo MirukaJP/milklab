@@ -899,10 +899,10 @@ document.addEventListener('DOMContentLoaded', async () => {
                       <div class="card__content">淡いスカイミュート背景（color.bg.muted）のカードです。</div>
                       <div class="card__footer typography-caption-sm text-muted">Muted Footer</div>
                     </div>
-                    <div class="card card--cafe">
-                      <div class="card__header"><div class="card__title">Cafe (.card--cafe)</div></div>
-                      <div class="card__content">深みのあるカフェ背景（color.base.cafe.900）＋反転白文字のカードです。</div>
-                      <div class="card__footer typography-caption-sm">Cafe Footer</div>
+                    <div class="card card--inverse">
+                      <div class="card__header"><div class="card__title">Inverse (.card--inverse)</div></div>
+                      <div class="card__content">反転背景（color.bg.inverse）＋反転文字（color.text.inverse）のカードです。（Light: ダークカフェ / Dark: ミルキーホワイト）</div>
+                      <div class="card__footer typography-caption-sm">Inverse Footer</div>
                     </div>
                     <div class="card card--accent">
                       <div class="card__header"><div class="card__title">Accent (.card--accent)</div></div>
@@ -920,10 +920,10 @@ document.addEventListener('DOMContentLoaded', async () => {
                 <div>
                   <div class="typography-caption-xs text-muted" style="margin-bottom: 0.5rem;">Bordered Modifiers (Surface Background + Colored Borders)</div>
                   <div class="grid grid--gap-lg grid--cols-wide">
-                    <div class="card card--bordered card--cafe">
-                      <div class="card__header"><div class="card__title">Bordered Cafe (.card--bordered.card--cafe)</div></div>
-                      <div class="card__content">面塗り白背景（surface）に、カフェ枠線・仕切り線（color.base.cafe.500）を適用したカードです。</div>
-                      <div class="card__footer typography-caption-sm text-muted">Bordered Cafe Footer</div>
+                    <div class="card card--bordered card--primary">
+                      <div class="card__header"><div class="card__title">Bordered Primary (.card--bordered.card--primary)</div></div>
+                      <div class="card__content">面塗り白背景（surface）に、プライマリ枠線・仕切り線（color.base.sky.500）を適用したカードです。</div>
+                      <div class="card__footer typography-caption-sm text-muted">Bordered Primary Footer</div>
                     </div>
                     <div class="card card--bordered card--accent">
                       <div class="card__header"><div class="card__title">Bordered Accent (.card--bordered.card--accent)</div></div>

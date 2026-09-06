@@ -135,17 +135,17 @@
         "borderTop": { "$value": { "width": "{spacing.base.px}", "style": "solid", "color": "{color.base.lavender.400}" }, "$type": "border" }
       }
     },
-    "cafe": {
+    "inverse": {
       "container": {
-        "backgroundColor": { "$value": "{color.base.cafe.900}", "$type": "color" },
+        "backgroundColor": { "$value": "{color.bg.inverse}", "$type": "color" },
         "color": { "$value": "{color.text.inverse}", "$type": "color" },
-        "border": { "$value": { "width": "{spacing.base.px}", "style": "solid", "color": "{color.base.cafe.500}" }, "$type": "border" }
+        "border": { "$value": { "width": "{spacing.base.px}", "style": "solid", "color": "transparent" }, "$type": "border" }
       },
       "header": {
-        "borderBottom": { "$value": { "width": "{spacing.base.px}", "style": "solid", "color": "{color.base.cafe.500}" }, "$type": "border" }
+        "borderBottom": { "$value": { "width": "{spacing.base.px}", "style": "solid", "color": "{color.border.muted}" }, "$type": "border" }
       },
       "footer": {
-        "borderTop": { "$value": { "width": "{spacing.base.px}", "style": "solid", "color": "{color.base.cafe.500}" }, "$type": "border" }
+        "borderTop": { "$value": { "width": "{spacing.base.px}", "style": "solid", "color": "{color.border.muted}" }, "$type": "border" }
       }
     }
   },

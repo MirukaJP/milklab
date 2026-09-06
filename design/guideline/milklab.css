@@ -230,6 +230,7 @@
     --color-bg-danger-muted: #fdf3f5;
     --color-bg-accent: #7c51a5;
     --color-bg-accent-muted: #f7f5fb;
+    --color-bg-inverse: #2b2017;
     --color-tint-neutral: color-mix(in srgb, #e2d5c8 60%, transparent);
     --color-tint-primary: color-mix(in srgb, #cae0f3 60%, transparent);
     --color-tint-accent: color-mix(in srgb, #ded2ed 60%, transparent);
@@ -303,6 +304,7 @@
     --color-bg-danger-muted: #410a1b;
     --color-bg-accent: #7c51a5;
     --color-bg-accent-muted: #2c1a3e;
+    --color-bg-inverse: #ffffff;
     --color-tint-neutral: color-mix(in srgb, #f4ede4 20%, transparent);
     --color-tint-primary: color-mix(in srgb, #5290d2 20%, transparent);
     --color-tint-accent: color-mix(in srgb, #926bba 20%, transparent);
@@ -328,7 +330,7 @@
     --color-text-on-accent: #fffcf9;
     --color-text-on-accent-muted: #c7b3e0;
     --color-border-base: #4d3c2e;
-    --color-border-neutral: color-mix(in srgb, #83888b 20%, transparent);
+    --color-border-neutral: color-mix(in srgb, #f4f5f6 60%, transparent);
     --color-border-muted: color-mix(in srgb, #4d3c2e 16%, transparent);
     --color-border-focus: #5290d2;
     --color-border-primary: #3b74bc;
@@ -354,7 +356,7 @@
     --focusRing-width: 0.125rem;
     --focusRing-offset: 0.125rem;
     --focusRing-color: #5290d2;
-    --gradient-neutral: radial-gradient(#2b2017, #4d3c2e);
+    --gradient-neutral: radial-gradient(#ffffff, #f4f5f6);
     --gradient-primary: radial-gradient(#3b74bc, #5290d2);
     --gradient-accent: radial-gradient(#7c51a5, #926bba);
     --shadow-button-neutral: 0px 2px 4px 0px color-mix(in srgb, #2b2017 20%, transparent);
@@ -706,16 +708,16 @@
   .card--accent .card__footer {
     border-top: var(--spacing-base-px) solid var(--card-divider-color, var(--color-border-muted));
   }
-  .card--cafe {
-    --card-filled-bg: var(--color-base-cafe-900);
+  .card--inverse {
+    --card-filled-bg: var(--color-bg-inverse);
     --card-filled-color: var(--color-text-inverse);
-    --card-border-color: var(--color-base-cafe-500);
-    --card-divider-color: var(--card-border-color);
+    --card-border-color: transparent;
+    --card-divider-color: var(--color-border-muted);
   }
-  .card--cafe .card__header {
+  .card--inverse .card__header {
     border-bottom: var(--spacing-base-px) solid var(--card-divider-color, var(--color-border-muted));
   }
-  .card--cafe .card__footer {
+  .card--inverse .card__footer {
     border-top: var(--spacing-base-px) solid var(--card-divider-color, var(--color-border-muted));
   }
   /* Card Variants */
@@ -1503,6 +1505,7 @@
   .bg-danger-muted { background-color: var(--color-bg-danger-muted); }
   .bg-accent { background-color: var(--color-bg-accent); }
   .bg-accent-muted { background-color: var(--color-bg-accent-muted); }
+  .bg-inverse { background-color: var(--color-bg-inverse); }
   .bg-tint-neutral { background-color: var(--color-tint-neutral); }
   .text-tint-neutral { color: var(--color-tint-neutral); }
   .bg-tint-primary { background-color: var(--color-tint-primary); }

@@ -1091,6 +1091,11 @@
             "$value": "{color.base.lavender.50}",
             "$type": "color",
             "$description": "アクセントのミュート背景"
+          },
+          "inverse": {
+            "$value": "{color.base.cafe.900}",
+            "$type": "color",
+            "$description": "反転背景 (ダーク調コンテナ用 #2b2017)"
           }
         },
         "tint": {
@@ -1539,6 +1544,11 @@
             "$value": "{color.base.lavender.950}",
             "$type": "color",
             "$description": "アクセントの極深ミュート背景"
+          },
+          "inverse": {
+            "$value": "{color.base.milk.50}",
+            "$type": "color",
+            "$description": "反転背景 (ミルキーホワイトハイライトコンテナ用 #ffffff)"
           }
         },
         "tint": {
@@ -1695,10 +1705,10 @@
           "neutral": {
             "$type": "color",
             "$value": {
-              "color": "{color.base.milk.900}",
-              "alpha": "{alpha.light}"
+              "color": "{color.base.milk.200}",
+              "alpha": "{alpha.firm}"
             },
-            "$description": "デフォルトのアウトライン枠線(Milk 900 + alpha.light 20%)"
+            "$description": "デフォルトのアウトライン枠線(Milk 200 + alpha.firm 60%)"
           },
           "muted": {
             "$type": "color",
@@ -1849,10 +1859,10 @@
           "$type": "gradient",
           "$value": {
             "gradientType": "radial",
-            "from": "{color.base.cafe.900}",
-            "to": "{color.base.cafe.800}"
+            "from": "{color.base.milk.50}",
+            "to": "{color.base.milk.200}"
           },
-          "$description": "Neutral 放射グラデーション (内側: cafe.900 -> 外側: cafe.800)"
+          "$description": "Neutral 放射グラデーション (内側: milk.50 #ffffff -> 外側: milk.200 #f4f5f6)"
         },
         "primary": {
           "$type": "gradient",
@@ -3282,10 +3292,10 @@
             }
           }
         },
-        "cafe": {
+        "inverse": {
           "container": {
             "backgroundColor": {
-              "$value": "{color.base.cafe.900}",
+              "$value": "{color.bg.inverse}",
               "$type": "color"
             },
             "color": {
@@ -3296,7 +3306,7 @@
               "$value": {
                 "width": "{spacing.base.px}",
                 "style": "solid",
-                "color": "{color.base.cafe.500}"
+                "color": "transparent"
               },
               "$type": "border"
             }
@@ -3306,7 +3316,7 @@
               "$value": {
                 "width": "{spacing.base.px}",
                 "style": "solid",
-                "color": "{color.base.cafe.500}"
+                "color": "{color.border.muted}"
               },
               "$type": "border"
             }
@@ -3316,7 +3326,7 @@
               "$value": {
                 "width": "{spacing.base.px}",
                 "style": "solid",
-                "color": "{color.base.cafe.500}"
+                "color": "{color.border.muted}"
               },
               "$type": "border"
             }
