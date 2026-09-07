@@ -60,13 +60,13 @@
     "glass": {
       "container": {
         "$mixin": "{material.glass.milk}",
-        "border": { "$value": { "width": "{spacing.base.px}", "style": "solid", "color": "{color.base.milk.glass-border}" }, "$type": "border" }
+        "border": { "$value": { "width": "{spacing.base.px}", "style": "solid", "color": "{color.border.glass}" }, "$type": "border" }
       },
       "header": {
-        "borderBottom": { "$value": { "width": "{spacing.base.px}", "style": "solid", "color": "{color.base.milk.glass-border}" }, "$type": "border" }
+        "borderBottom": { "$value": { "width": "{spacing.base.px}", "style": "solid", "color": "{color.border.glass}" }, "$type": "border" }
       },
       "footer": {
-        "borderTop": { "$value": { "width": "{spacing.base.px}", "style": "solid", "color": "{color.base.milk.glass-border}" }, "$type": "border" }
+        "borderTop": { "$value": { "width": "{spacing.base.px}", "style": "solid", "color": "{color.border.glass}" }, "$type": "border" }
       }
     }
   },

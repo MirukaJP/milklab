@@ -8,9 +8,9 @@
         "$type": "color",
         "$value": {
           "color": "{color.base.milk.50}",
-          "alpha": "{alpha.high}"
+          "alpha": "{alpha.soft}"
         },
-        "$description": "すりガラス背景（ミルクガラス質感）"
+        "$description": "すりガラス背景（ミルクガラス質感 30%透過）"
       },
       "primary": { "$value": "{color.base.sky.600}", "$type": "color", "$description": "プライマリ・アクション背景" },
       "success": { "$value": "{color.base.herb.600}", "$type": "color", "$description": "成功・完了ステータス背景" },
@@ -95,7 +95,15 @@
       "danger": { "$value": "{color.base.berry.600}", "$type": "color", "$description": "危険ステータス枠線(Berry 600)" },
       "danger-muted": { "$value": "{color.base.berry.200}", "$type": "color", "$description": "危険・エラー用バッジやソフトアラート枠" },
       "accent": { "$value": "{color.base.lavender.500}", "$type": "color", "$description": "アクセント枠線(Lavender 500)" },
-      "accent-muted": { "$value": "{color.base.lavender.200}", "$type": "color", "$description": "アクセント用の優しいミュート枠線" }
+      "accent-muted": { "$value": "{color.base.lavender.200}", "$type": "color", "$description": "アクセント用の優しいミュート枠線" },
+      "glass": {
+        "$type": "color",
+        "$value": {
+          "color": "{color.base.milk.50}",
+          "alpha": "{alpha.solid}"
+        },
+        "$description": "すりガラスの光彩ハイライト枠線 (Milk 50 + alpha.solid 100%)"
+      }
     },
     "state": {
       "hover": {

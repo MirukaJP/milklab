@@ -52,18 +52,6 @@
             "950": {
               "$value": "#7d8285",
               "$type": "color"
-            },
-            "glass": {
-              "$value": "rgba(255, 255, 255, 0.75)",
-              "$type": "color"
-            },
-            "glass-border": {
-              "$value": "rgba(255, 255, 255, 0.1)",
-              "$type": "color"
-            },
-            "glass-highlight": {
-              "$value": "rgba(255, 255, 255, 0.2)",
-              "$type": "color"
             }
           },
           "cafe": {
@@ -109,14 +97,6 @@
             },
             "950": {
               "$value": "#140e0b",
-              "$type": "color"
-            },
-            "glass-light": {
-              "$value": "rgba(252, 248, 243, 0.75)",
-              "$type": "color"
-            },
-            "glass-dark": {
-              "$value": "rgba(29, 22, 17, 0.75)",
               "$type": "color"
             }
           },
@@ -1043,9 +1023,9 @@
             "$type": "color",
             "$value": {
               "color": "{color.base.milk.50}",
-              "alpha": "{alpha.high}"
+              "alpha": "{alpha.soft}"
             },
-            "$description": "すりガラス背景（ミルクガラス質感）"
+            "$description": "すりガラス背景（ミルクガラス質感 30%透過）"
           },
           "primary": {
             "$value": "{color.base.sky.600}",
@@ -1308,6 +1288,14 @@
             "$value": "{color.base.lavender.200}",
             "$type": "color",
             "$description": "アクセント用の優しいミュート枠線"
+          },
+          "glass": {
+            "$type": "color",
+            "$value": {
+              "color": "{color.base.milk.50}",
+              "alpha": "{alpha.solid}"
+            },
+            "$description": "すりガラスの光彩ハイライト枠線 (Milk 50 + alpha.solid 100%)"
           }
         },
         "state": {
@@ -1495,10 +1483,10 @@
           "glass": {
             "$type": "color",
             "$value": {
-              "color": "{color.base.cafe.900}",
-              "alpha": "{alpha.high}"
+              "color": "{color.base.milk.50}",
+              "alpha": "{alpha.low}"
             },
-            "$description": "すりガラス背景（Cafe Glass質感）"
+            "$description": "すりガラス背景（白の16%微細ベール）"
           },
           "primary": {
             "$value": "{color.base.sky.600}",
@@ -1767,6 +1755,14 @@
             "$value": "{color.base.lavender.200}",
             "$type": "color",
             "$description": "アクセント用の優しいミュート枠線"
+          },
+          "glass": {
+            "$type": "color",
+            "$value": {
+              "color": "{color.base.milk.50}",
+              "alpha": "{alpha.low}"
+            },
+            "$description": "すりガラスの光彩ハイライト枠線 (Milk 50 + alpha.low 16%)"
           }
         },
         "state": {
@@ -2244,7 +2240,7 @@
                 "$value": "{blur.base.md}"
               },
               "borderColor": {
-                "$value": "{color.base.milk.glass-border}"
+                "$value": "{color.border.glass}"
               }
             },
             "$description": "標準的なすりガラス質感（前面・カード用）"
@@ -3104,7 +3100,7 @@
               "$value": {
                 "width": "{spacing.base.px}",
                 "style": "solid",
-                "color": "{color.base.milk.glass-border}"
+                "color": "{color.border.glass}"
               },
               "$type": "border"
             }
@@ -3114,7 +3110,7 @@
               "$value": {
                 "width": "{spacing.base.px}",
                 "style": "solid",
-                "color": "{color.base.milk.glass-border}"
+                "color": "{color.border.glass}"
               },
               "$type": "border"
             }
@@ -3124,7 +3120,7 @@
               "$value": {
                 "width": "{spacing.base.px}",
                 "style": "solid",
-                "color": "{color.base.milk.glass-border}"
+                "color": "{color.border.glass}"
               },
               "$type": "border"
             }

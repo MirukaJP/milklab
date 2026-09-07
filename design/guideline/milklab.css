@@ -23,9 +23,6 @@
     --color-base-milk-800: #92979a;
     --color-base-milk-900: #83888b;
     --color-base-milk-950: #7d8285;
-    --color-base-milk-glass: rgba(255, 255, 255, 0.75);
-    --color-base-milk-glass-border: rgba(255, 255, 255, 0.1);
-    --color-base-milk-glass-highlight: rgba(255, 255, 255, 0.2);
     --color-base-cafe-50: #fffcf9;
     --color-base-cafe-100: #fcf8f3;
     --color-base-cafe-200: #f9f3ea;
@@ -37,8 +34,6 @@
     --color-base-cafe-800: #4d3c2e;
     --color-base-cafe-900: #2b2017;
     --color-base-cafe-950: #140e0b;
-    --color-base-cafe-glass-light: rgba(252, 248, 243, 0.75);
-    --color-base-cafe-glass-dark: rgba(29, 22, 17, 0.75);
     --color-base-sky-50: #f2f7fc;
     --color-base-sky-100: #e1eef8;
     --color-base-sky-200: #cae0f3;
@@ -220,7 +215,7 @@
     --color-bg-base: #f2f7fc;
     --color-bg-surface: #ffffff;
     --color-bg-muted: #e1eef8;
-    --color-bg-glass: color-mix(in srgb, #ffffff 75%, transparent);
+    --color-bg-glass: color-mix(in srgb, #ffffff 30%, transparent);
     --color-bg-primary: #3b74bc;
     --color-bg-success: #308267;
     --color-bg-success-muted: #f2f9f6;
@@ -268,6 +263,7 @@
     --color-border-danger-muted: #f6cdd7;
     --color-border-accent: #926bba;
     --color-border-accent-muted: #ded2ed;
+    --color-border-glass: color-mix(in srgb, #ffffff 100%, transparent);
     --color-state-hover: color-mix(in srgb, #2b2017 8%, transparent);
     --color-state-active: color-mix(in srgb, #2b2017 16%, transparent);
     --radius-element: 8px;
@@ -294,7 +290,7 @@
     --color-bg-base: #2b2017;
     --color-bg-surface: #140e0b;
     --color-bg-muted: color-mix(in srgb, #ffffff 8%, transparent);
-    --color-bg-glass: color-mix(in srgb, #2b2017 75%, transparent);
+    --color-bg-glass: color-mix(in srgb, #ffffff 16%, transparent);
     --color-bg-primary: #3b74bc;
     --color-bg-success: #308267;
     --color-bg-success-muted: #0f2821;
@@ -342,6 +338,7 @@
     --color-border-danger-muted: #f6cdd7;
     --color-border-accent: #926bba;
     --color-border-accent-muted: #ded2ed;
+    --color-border-glass: color-mix(in srgb, #ffffff 16%, transparent);
     --color-state-hover: color-mix(in srgb, #ffffff 16%, transparent);
     --color-state-active: color-mix(in srgb, #ffffff 30%, transparent);
     --radius-element: 8px;
@@ -743,8 +740,8 @@
     --card-color: var(--color-text-base);
     backdrop-filter: blur(var(--blur-base-md));
     -webkit-backdrop-filter: blur(var(--blur-base-md));
-    border-color: var(--color-base-milk-glass-border);
-    --card-divider-color: var(--color-base-milk-glass-border);
+    border-color: var(--color-border-glass);
+    --card-divider-color: var(--color-border-glass);
   }
   .card--glass .card__header {
     border-bottom: var(--spacing-base-px) solid var(--card-divider-color, var(--color-border-muted));
@@ -1047,6 +1044,9 @@
     -moz-appearance: none;
     cursor: pointer;
   }
+  .input__controls:has(select.input__field) .input__addon {
+    pointer-events: none;
+  }
   /* Input Choice (Checkbox & Radio) */
   .input__choice-group {
     display: flex;
@@ -1288,12 +1288,6 @@
   .text-base-milk-900 { color: var(--color-base-milk-900); }
   .bg-base-milk-950 { background-color: var(--color-base-milk-950); }
   .text-base-milk-950 { color: var(--color-base-milk-950); }
-  .bg-base-milk-glass { background-color: var(--color-base-milk-glass); }
-  .text-base-milk-glass { color: var(--color-base-milk-glass); }
-  .bg-base-milk-glass-border { background-color: var(--color-base-milk-glass-border); }
-  .text-base-milk-glass-border { color: var(--color-base-milk-glass-border); }
-  .bg-base-milk-glass-highlight { background-color: var(--color-base-milk-glass-highlight); }
-  .text-base-milk-glass-highlight { color: var(--color-base-milk-glass-highlight); }
   .bg-base-cafe-50 { background-color: var(--color-base-cafe-50); }
   .text-base-cafe-50 { color: var(--color-base-cafe-50); }
   .bg-base-cafe-100 { background-color: var(--color-base-cafe-100); }
@@ -1316,10 +1310,6 @@
   .text-base-cafe-900 { color: var(--color-base-cafe-900); }
   .bg-base-cafe-950 { background-color: var(--color-base-cafe-950); }
   .text-base-cafe-950 { color: var(--color-base-cafe-950); }
-  .bg-base-cafe-glass-light { background-color: var(--color-base-cafe-glass-light); }
-  .text-base-cafe-glass-light { color: var(--color-base-cafe-glass-light); }
-  .bg-base-cafe-glass-dark { background-color: var(--color-base-cafe-glass-dark); }
-  .text-base-cafe-glass-dark { color: var(--color-base-cafe-glass-dark); }
   .bg-base-sky-50 { background-color: var(--color-base-sky-50); }
   .text-base-sky-50 { color: var(--color-base-sky-50); }
   .bg-base-sky-100 { background-color: var(--color-base-sky-100); }
@@ -1548,4 +1538,5 @@
   .border-danger-muted { border-color: var(--color-border-danger-muted); }
   .border-accent { border-color: var(--color-border-accent); }
   .border-accent-muted { border-color: var(--color-border-accent-muted); }
+  .border-glass { border-color: var(--color-border-glass); }
 }

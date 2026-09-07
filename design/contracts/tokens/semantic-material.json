@@ -7,7 +7,7 @@
         "$value": {
           "backgroundColor": { "$value": "{color.bg.glass}" },
           "backdropFilter": { "$value": "{blur.base.md}" },
-          "borderColor": { "$value": "{color.base.milk.glass-border}" }
+          "borderColor": { "$value": "{color.border.glass}" }
         },
         "$description": "標準的なすりガラス質感（前面・カード用）"
       }

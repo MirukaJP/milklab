@@ -12,10 +12,7 @@
         "700": { "$value": "#aab0b3", "$type": "color" },
         "800": { "$value": "#92979a", "$type": "color" },
         "900": { "$value": "#83888b", "$type": "color" },
-        "950": { "$value": "#7d8285", "$type": "color" },
-        "glass": { "$value": "rgba(255, 255, 255, 0.75)", "$type": "color" },
-        "glass-border": { "$value": "rgba(255, 255, 255, 0.1)", "$type": "color" },
-        "glass-highlight": { "$value": "rgba(255, 255, 255, 0.2)", "$type": "color" }
+        "950": { "$value": "#7d8285", "$type": "color" }
       },
       "cafe": {
         "50":  { "$value": "#fffcf9", "$type": "color" },
@@ -28,9 +25,7 @@
         "700": { "$value": "#735f4c", "$type": "color" },
         "800": { "$value": "#4d3c2e", "$type": "color" },
         "900": { "$value": "#2b2017", "$type": "color" },
-        "950": { "$value": "#140e0b", "$type": "color" },
-        "glass-light": { "$value": "rgba(252, 248, 243, 0.75)", "$type": "color" },
-        "glass-dark": { "$value": "rgba(29, 22, 17, 0.75)", "$type": "color" }
+        "950": { "$value": "#140e0b", "$type": "color" }
       },
       "sky": {
         "50":  { "$value": "#f2f7fc", "$type": "color" },

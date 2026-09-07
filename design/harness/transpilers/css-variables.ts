@@ -655,8 +655,8 @@ for (const [key, data] of Object.entries(components)) {
             finalStyles['--card-color'] = 'var(--color-text-base)';
             finalStyles['backdrop-filter'] = 'blur(var(--blur-base-md))';
             finalStyles['-webkit-backdrop-filter'] = 'blur(var(--blur-base-md))';
-            finalStyles['border-color'] = 'var(--color-base-milk-glass-border)';
-            finalStyles['--card-divider-color'] = 'var(--color-base-milk-glass-border)';
+            finalStyles['border-color'] = 'var(--color-border-glass)';
+            finalStyles['--card-divider-color'] = 'var(--color-border-glass)';
           }
         }
         for (const [prop, val] of Object.entries(processed.default)) {
@@ -802,6 +802,7 @@ for (const [key, data] of Object.entries(components)) {
     componentClassesCss += `  .input[data-invalid="true"] .input__controls {\n    border-color: var(--color-border-danger);\n    outline: var(--spacing-base-2px) solid var(--color-border-danger);\n    outline-offset: var(--spacing-base-px);\n  }\n`;
     componentClassesCss += `  .input:has(input.input__field[readonly], textarea.input__field[readonly]) .input__controls {\n    background-color: var(--color-bg-muted);\n  }\n`;
     componentClassesCss += `  select.input__field {\n    appearance: none;\n    -webkit-appearance: none;\n    -moz-appearance: none;\n    cursor: pointer;\n  }\n`;
+    componentClassesCss += `  .input__controls:has(select.input__field) .input__addon {\n    pointer-events: none;\n  }\n`;
     componentClassesCss += `  /* Input Choice (Checkbox & Radio) */\n`;
     componentClassesCss += `  .input__choice-group {\n    display: flex;\n    flex-direction: column;\n    gap: var(--spacing-base-2);\n  }\n`;
     componentClassesCss += `  .input__choice-group--inline {\n    flex-direction: row;\n    flex-wrap: wrap;\n    gap: var(--spacing-base-4);\n  }\n`;

@@ -20,6 +20,22 @@
       </div>
       <span class="badge badge--soft"><span class="badge__label">v1.0.0</span></span>
     </div>
+    <div class="sidebar__theme">
+      <div class="input width-full">
+        <label class="input__label" for="theme-select">Theme</label>
+        <div class="input__controls">
+          <select id="theme-select" class="input__field">
+            <option value="light">Light Mode</option>
+            <option value="dark">Dark Mode</option>
+          </select>
+          <div class="input__addon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m6 9 6 6 6-6"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
     <nav id="sidebar-nav">
       <!-- Rendered by JS -->
     </nav>
@@ -36,19 +52,10 @@
         
         <div class="card card--glass">
           <div class="card__content stack stack--gap-xl">
-            <!-- Header Area: Badge & Theme Switcher -->
-            <div class="stack stack--horizontal stack--gap-md stack--justify-between stack--wrap">
-              <div class="stack stack--horizontal stack--gap-xs">
-                <span class="badge badge--soft badge--primary"><span class="badge__label">Milky Glass</span></span>
-                <span class="badge badge--soft"><span class="badge__label">v1.0.0</span></span>
-              </div>
-              <div class="input width-15ch">
-                <label class="input__label" for="theme-select">Theme</label>
-                <select id="theme-select" class="input__field">
-                  <option value="light">Light Mode</option>
-                  <option value="dark">Dark Mode</option>
-                </select>
-              </div>
+            <!-- Header Area: Badges -->
+            <div class="stack stack--horizontal stack--gap-xs">
+              <span class="badge badge--soft badge--primary"><span class="badge__label">Milky Glass</span></span>
+              <span class="badge badge--soft"><span class="badge__label">v1.0.0</span></span>
             </div>
 
             <!-- Content Area: Hero Title & Narrative -->
@@ -61,7 +68,7 @@
             </div>
 
             <!-- Action Area: Standalone Component Button UI Showcase (No Color Classes) -->
-            <div class="stack stack--horizontal stack--gap-md stack--wrap" style="align-items: center;">
+            <div class="stack stack--horizontal stack--gap-md stack--wrap">
               <a href="#foundations" class="btn btn--filled">Filled (.btn--filled)</a>
               <a href="#components" class="btn btn--outlined">Outlined (.btn--outlined)</a>
               <a href="#primitives" class="btn btn--tinted">Tinted (.btn--tinted)</a>
