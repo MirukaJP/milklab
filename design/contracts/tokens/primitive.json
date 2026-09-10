@@ -218,7 +218,7 @@
     "soft":        { "$value": 0.30, "$type": "alpha", "$description": "装飾面・インジケーター等のソフト透過 (30%)" },
     "mid":         { "$value": 0.50, "$type": "alpha", "$description": "ちょうど中間の半透明 (50%)" },
     "firm":        { "$value": 0.60, "$type": "alpha", "$description": "補助テキスト等のしっかりした透過 (60%)" },
-    "high":        { "$value": 0.75, "$type": "alpha", "$description": "すりガラス・Milky Glass標準透過 (75%)" },
+    "high":        { "$value": 0.75, "$type": "alpha", "$description": "すりガラス・Milk & Coffee標準透過 (75%)" },
     "higher":      { "$value": 0.88, "$type": "alpha", "$description": "強い遮蔽オーバーレイ (88%)" },
     "highest":     { "$value": 0.95, "$type": "alpha", "$description": "ほぼ不透明・微細な透け感 (95%)" },
     "solid":       { "$value": 1, "$type": "alpha", "$description": "完全不透明 (100%)" }

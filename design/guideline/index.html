@@ -12,13 +12,36 @@
 </head>
 <body>
   <div class="bg-layer"></div>
+  <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
 
-  <div class="sidebar">
+  <header class="mobile-header">
+    <button id="menu-toggle" class="btn btn--outlined mobile-header__toggle" aria-label="Open Menu">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="3" y1="12" x2="21" y2="12"></line>
+        <line x1="3" y1="6" x2="21" y2="6"></line>
+        <line x1="3" y1="18" x2="21" y2="18"></line>
+      </svg>
+    </button>
+    <div class="heading heading--small">
+      <span class="heading__title">Milk & Coffee</span>
+    </div>
+    <span class="badge badge--soft"><span class="badge__label">v1.0.0</span></span>
+  </header>
+
+  <div class="sidebar" id="sidebar">
     <div class="sidebar__brand">
       <div class="heading heading--sm">
         <h2 id="sidebar-title" class="heading__title">Design System</h2>
       </div>
-      <span class="badge badge--soft"><span class="badge__label">v1.0.0</span></span>
+      <div class="stack stack--horizontal stack--gap-xs">
+        <span class="badge badge--soft"><span class="badge__label">v1.0.0</span></span>
+        <button id="menu-close" class="btn btn--plain sidebar__close" aria-label="Close Menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
     </div>
     <div class="sidebar__theme">
       <div class="input width-full">
@@ -54,25 +77,24 @@
           <div class="card__content stack stack--gap-xl">
             <!-- Header Area: Badges -->
             <div class="stack stack--horizontal stack--gap-xs">
-              <span class="badge badge--soft badge--primary"><span class="badge__label">Milky Glass</span></span>
+              <span class="badge badge--soft badge--primary"><span class="badge__label">Milk & Coffee</span></span>
               <span class="badge badge--soft"><span class="badge__label">v1.0.0</span></span>
             </div>
 
             <!-- Content Area: Hero Title & Narrative -->
             <div class="stack stack--gap-sm">
-              <h1 id="brand-heading" class="typography-display-lg">Milky Glass Guidelines</h1>
+              <h1 id="brand-heading" class="typography-display-lg">Milk & Coffee Guidelines</h1>
               <p id="brand-desc" class="typography-body-base">
-                牛乳のなめらかさと冷えたガラス瓶の透明感を融合させたモダンデザインシステム。
+                牛乳の持つなめらかさと香り豊かなコーヒーのコクを融合させたモダンデザインシステム。
                 「朝の爽やかな陽光」と「夜の静寂なひとり時間」の2つの情景を行き来しながら、温かみと秩序ある心地よいUI体験を紡ぎます。
               </p>
             </div>
 
-            <!-- Action Area: Standalone Component Button UI Showcase (No Color Classes) -->
+            <!-- Action Area: Quick Navigation Links -->
             <div class="stack stack--horizontal stack--gap-md stack--wrap">
-              <a href="#foundations" class="btn btn--filled">Filled (.btn--filled)</a>
-              <a href="#components" class="btn btn--outlined">Outlined (.btn--outlined)</a>
-              <a href="#primitives" class="btn btn--tinted">Tinted (.btn--tinted)</a>
-              <a href="#overview" class="btn">Plain (.btn / Default)</a>
+              <a href="#foundations" class="btn btn--filled">Foundations</a>
+              <a href="#components" class="btn btn--outlined">Components</a>
+              <a href="#primitives" class="btn btn--tinted">Primitives</a>
             </div>
           </div>
         </div>

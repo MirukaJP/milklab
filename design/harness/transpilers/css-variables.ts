@@ -8,7 +8,7 @@ const GUIDELINE_DIR = path.resolve(__dirname, '../../guideline');
 
 // 0. brand.md からブランドメタデータをパース
 function parseBrandMetadata(brandPath: string): { name: string; title: string; version: string } {
-  const defaultMeta = { name: 'milklab', title: 'Milky Glass', version: '1.0.0' };
+  const defaultMeta = { name: 'milklab', title: 'Milk & Coffee', version: '1.0.0' };
   try {
     if (!fs.existsSync(brandPath)) return defaultMeta;
     const content = fs.readFileSync(brandPath, 'utf8');
@@ -272,7 +272,7 @@ function processStyleMap(styleMap: any): { default: Record<string, string>; resp
     if (token.$type === 'layout' && typeof token.$value === 'object') {
       const layoutObj = token.$value;
       if (layoutObj.strategy === 'auto-fill' && layoutObj.minWidth) {
-        props['grid-template-columns'] = `repeat(auto-fill, minmax(${resolveAliasForClass(layoutObj.minWidth)}, 1fr))`;
+        props['grid-template-columns'] = `repeat(auto-fill, minmax(min(100%, ${resolveAliasForClass(layoutObj.minWidth)}), 1fr))`;
         if (!props['display']) props['display'] = 'grid';
       }
       if (layoutObj.direction === 'horizontal') {

@@ -780,7 +780,7 @@
   .grid {
     --grid-gap: var(--spacing-base-4);
     gap: var(--grid-gap);
-    grid-template-columns: repeat(auto-fill, minmax(var(--layout-column-base), 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--layout-column-base)), 1fr));
     display: grid;
   }
   /* Grid Modifiers */
@@ -791,11 +791,11 @@
     --grid-gap: var(--spacing-base-8);
   }
   .grid--cols-dense {
-    grid-template-columns: repeat(auto-fill, minmax(var(--layout-column-dense), 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--layout-column-dense)), 1fr));
     display: grid;
   }
   .grid--cols-wide {
-    grid-template-columns: repeat(auto-fill, minmax(var(--layout-column-wide), 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--layout-column-wide)), 1fr));
     display: grid;
   }
 

@@ -30,6 +30,32 @@ document.addEventListener('DOMContentLoaded', async () => {
     });
   }
 
+  // モバイルドロワーメニュー制御
+  const sidebar = document.getElementById('sidebar');
+  const sidebarBackdrop = document.getElementById('sidebar-backdrop');
+  const menuToggle = document.getElementById('menu-toggle');
+  const menuClose = document.getElementById('menu-close');
+
+  const openDrawer = () => {
+    if (sidebar) sidebar.classList.add('is-open');
+    if (sidebarBackdrop) sidebarBackdrop.classList.add('is-open');
+    document.body.style.overflow = 'hidden';
+  };
+
+  const closeDrawer = () => {
+    if (sidebar) sidebar.classList.remove('is-open');
+    if (sidebarBackdrop) sidebarBackdrop.classList.remove('is-open');
+    document.body.style.overflow = '';
+  };
+
+  if (menuToggle) menuToggle.addEventListener('click', openDrawer);
+  if (menuClose) menuClose.addEventListener('click', closeDrawer);
+  if (sidebarBackdrop) sidebarBackdrop.addEventListener('click', closeDrawer);
+
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeDrawer();
+  });
+
   // 2. サイドバーナビゲーションの動的構築
   const sidebarNav = document.getElementById('sidebar-nav');
   if (sidebarNav) {
@@ -63,6 +89,34 @@ document.addEventListener('DOMContentLoaded', async () => {
       </div>
     `;
     sidebarNav.innerHTML = navHtml;
+    sidebarNav.addEventListener('click', (e) => {
+      if (e.target.tagName === 'A' || e.target.closest('a')) {
+        closeDrawer();
+      }
+    });
+
+    // ScrollSpy: スクロール位置に応じたサイドメニューのアクティブ連動
+    const navLinks = sidebarNav.querySelectorAll('a');
+    const updateActiveNav = () => {
+      const scrollPos = window.scrollY + 120;
+      let currentHref = '';
+      navLinks.forEach(link => {
+        const href = link.getAttribute('href');
+        if (href && href.startsWith('#')) {
+          const target = document.getElementById(href.slice(1));
+          if (target && target.offsetTop <= scrollPos) {
+            currentHref = href;
+          }
+        }
+      });
+      if (currentHref) {
+        navLinks.forEach(link => {
+          link.classList.toggle('active', link.getAttribute('href') === currentHref);
+        });
+      }
+    };
+    window.addEventListener('scroll', updateActiveNav, { passive: true });
+    setTimeout(updateActiveNav, 100);
   }
 
   function createBadge(text, modifier = '') {
@@ -230,7 +284,7 @@ document.addEventListener('DOMContentLoaded', async () => {
               <div class="font-mono" style="font-size: var(--font-size-xs); color: var(--color-text-muted);">${formatTokenValue(val)}</div>
             </div>
             <div style="font-size: var(--font-size-${k}); line-height: 1.2; flex-grow: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
-              Milky Glass Modern Typography
+              Milk & Coffee Modern Typography
             </div>
           </div>
         `;
