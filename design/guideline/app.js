@@ -1273,6 +1273,70 @@ document.addEventListener('DOMContentLoaded', async () => {
                 </div>
               </div>
             </div>
+
+            <!-- 8. サイズ展開 -->
+            <div>
+              <div class="typography-title-sm" style="margin-bottom: 0.75rem;">8. サイズ展開 (sm / base / lg)</div>
+              <div class="grid grid--cols-wide grid--gap-lg">
+                <div class="input input--sm">
+                  <label class="input__label">スモール (.input--sm)</label>
+                  <div class="input__controls">
+                    <input type="text" class="input__field" placeholder="Small input (fontSize: sm, padding: 8px 12px)">
+                  </div>
+                  <span class="input__hint">コンパクトなUIやデータテーブル向け</span>
+                </div>
+                <div class="input">
+                  <label class="input__label">ベース / 標準 (.input)</label>
+                  <div class="input__controls">
+                    <input type="text" class="input__field" placeholder="Base input (fontSize: base, padding: 12px 16px)">
+                  </div>
+                  <span class="input__hint">標準的なフォームフィールド</span>
+                </div>
+                <div class="input input--lg">
+                  <label class="input__label">ラージ (.input--lg)</label>
+                  <div class="input__controls">
+                    <input type="text" class="input__field" placeholder="Large input (fontSize: lg, padding: 16px 20px)">
+                  </div>
+                  <span class="input__hint">検索バーや強調したい入力フォーム向け</span>
+                </div>
+              </div>
+
+              <div class="typography-caption-xs text-muted" style="margin-top: 1rem; margin-bottom: 0.5rem;">ボタンとのインライン連携例 (Inline with Buttons)</div>
+              <div class="stack stack--gap-md">
+                <!-- Small combo -->
+                <div class="stack stack--horizontal stack--gap-sm" style="align-items: flex-end;">
+                  <div class="input input--sm" style="flex: 1; max-width: 320px;">
+                    <label class="input__label">Small Search</label>
+                    <div class="input__controls">
+                      <input type="text" class="input__field" placeholder="キーワード検索...">
+                    </div>
+                  </div>
+                  <button class="btn btn--filled btn--primary btn--sm">検索</button>
+                </div>
+
+                <!-- Base combo -->
+                <div class="stack stack--horizontal stack--gap-sm" style="align-items: flex-end;">
+                  <div class="input" style="flex: 1; max-width: 320px;">
+                    <label class="input__label">Base Search</label>
+                    <div class="input__controls">
+                      <input type="text" class="input__field" placeholder="キーワード検索...">
+                    </div>
+                  </div>
+                  <button class="btn btn--filled btn--primary">検索</button>
+                </div>
+
+                <!-- Large combo -->
+                <div class="stack stack--horizontal stack--gap-sm" style="align-items: flex-end;">
+                  <div class="input input--lg" style="flex: 1; max-width: 320px;">
+                    <label class="input__label">Large Search</label>
+                    <div class="input__controls">
+                      <input type="text" class="input__field" placeholder="キーワード検索...">
+                    </div>
+                  </div>
+                  <button class="btn btn--filled btn--primary btn--lg">検索</button>
+                </div>
+              </div>
+            </div>
           </div>
         `;
       } else if (compName === 'heading') {
