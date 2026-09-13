@@ -28,7 +28,7 @@
       "danger-muted": { "$value": "{color.base.berry.950}", "$type": "color", "$description": "危険・エラーの極深ミュート背景" },
       "accent": { "$value": "{color.base.lavender.600}", "$type": "color", "$description": "アクセント・AI・特別フィーチャー背景" },
       "accent-muted": { "$value": "{color.base.lavender.950}", "$type": "color", "$description": "アクセントの極深ミュート背景" },
-      "inverse": { "$value": "{color.base.milk.50}", "$type": "color", "$description": "反転背景 (ミルキーホワイトハイライトコンテナ用 #ffffff)" }
+      "inverse": { "$value": "{color.base.white}", "$type": "color", "$description": "反転背景 (純白ハイライトコンテナ用 #ffffff)" }
     },
     "tint": {
       "neutral": {
@@ -124,6 +124,30 @@
           "alpha": "{alpha.low}"
         },
         "$description": "すりガラスの光彩ハイライト枠線 (Milk 50 + alpha.low 16%)"
+      },
+      "on-primary": {
+        "$type": "color",
+        "$value": {
+          "color": "{color.base.milk.50}",
+          "alpha": "{alpha.light}"
+        },
+        "$description": "bg.primary 上で使用する半透明の境界線・仕切り線 (Milk 50 + 20% alpha)"
+      },
+      "on-accent": {
+        "$type": "color",
+        "$value": {
+          "color": "{color.base.milk.50}",
+          "alpha": "{alpha.light}"
+        },
+        "$description": "bg.accent 上で使用する半透明の境界線・仕切り線 (Milk 50 + 20% alpha)"
+      },
+      "on-inverse": {
+        "$type": "color",
+        "$value": {
+          "color": "{color.base.milk.50}",
+          "alpha": "{alpha.low}"
+        },
+        "$description": "bg.inverse 上で使用する半透明の境界線・仕切り線 (Milk 50 + 16% alpha)"
       }
     },
     "state": {

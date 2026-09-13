@@ -4,18 +4,25 @@ import * as path from 'path';
 console.log('🔍 Starting Brand Specification (Layer 1) Validation...');
 
 const rootDir = path.resolve(__dirname, '../../');
-const brandMdPath = path.join(rootDir, 'brand.md');
+export function getBrandMdPath(root = rootDir): string {
+  const upper = path.join(root, 'BRAND.md');
+  if (fs.existsSync(upper)) return upper;
+  const lower = path.join(root, 'brand.md');
+  if (fs.existsSync(lower)) return lower;
+  return upper;
+}
+const brandMdPath = getBrandMdPath();
 
 export interface BrandSeeds {
   colors: {
     primary: string;
-    neutral: string;
+    neutral?: string;
     accent?: string;
+    secondary?: string;
+    tertiary?: string;
     success?: string;
     warning?: string;
     danger?: string;
-    surface_light?: string;
-    surface_dark?: string;
     [key: string]: string | undefined;
   };
   typography?: {
@@ -46,16 +53,16 @@ export interface BrandMetadata {
 }
 
 // YAML風 Frontmatter の簡易パーサー（ネスト対応）
-export function parseBrandMd(filePath: string): BrandMetadata {
+export function parseBrandMd(filePath: string = getBrandMdPath()): BrandMetadata {
   if (!fs.existsSync(filePath)) {
-    throw new Error(`Critical: brand.md not found at ${filePath}`);
+    throw new Error(`Critical: BRAND.md not found at ${filePath}`);
   }
 
   const content = fs.readFileSync(filePath, 'utf8');
   const match = content.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n([\s\S]*)$/);
 
   if (!match) {
-    throw new Error('Critical: brand.md missing YAML frontmatter enclosed in ---');
+    throw new Error('Critical: BRAND.md missing YAML frontmatter enclosed in ---');
   }
 
   const frontmatterStr = match[1];
@@ -131,7 +138,7 @@ export function parseBrandMd(filePath: string): BrandMetadata {
     name: result.name || '',
     title: result.title || result.name || 'Untitled Brand',
     version: result.version || '1.0.0',
-    seeds: result.seeds || { colors: { primary: '', neutral: '' } },
+    seeds: result.seeds || { colors: { primary: '' } },
     body
   };
 }
@@ -149,16 +156,24 @@ export function validateAndEnrichBrand(brand: BrandMetadata): { valid: boolean; 
     errors.push('❌ [Critical] "seeds.colors.primary" is required. Specify a valid hex/color code.');
   }
 
-  if (!brand.seeds?.colors?.neutral) {
-    errors.push('❌ [Critical] "seeds.colors.neutral" is required for text, borders, and dark backgrounds.');
+  // 2. Semi-Critical (Derived Defaults)
+  const colors = brand.seeds.colors || (brand.seeds.colors = { primary: '#3b74bc' });
+
+  // Neutral defaults to pure achromatic grayscale (#737373) if omitted
+  if (!colors.neutral) {
+    colors.neutral = '#737373';
+    warnings.push('ℹ️ [Derived] "seeds.colors.neutral" not provided. Default pure neutral grayscale (#737373) applied.');
   }
 
-  // 2. Semi-Critical (Derived Defaults)
-  const colors = brand.seeds.colors || (brand.seeds.colors = { primary: '#3b74bc', neutral: '#735f4c' });
-
+  // Accent / Secondary / Tertiary handling
   if (!colors.accent) {
-    colors.accent = '#7c51a5';
-    warnings.push('ℹ️ [Derived] "seeds.colors.accent" not provided. Auto-derived tone applied.');
+    if (colors.secondary) {
+      colors.accent = colors.secondary;
+      warnings.push('ℹ️ [Derived] "seeds.colors.accent" mapped from "seeds.colors.secondary".');
+    } else {
+      colors.accent = '#7c51a5';
+      warnings.push('ℹ️ [Derived] "seeds.colors.accent" not provided. Auto-derived tone applied.');
+    }
   }
   if (!colors.success) {
     colors.success = '#308267';
@@ -172,16 +187,10 @@ export function validateAndEnrichBrand(brand: BrandMetadata): { valid: boolean; 
     colors.danger = '#c12a52';
     warnings.push('ℹ️ [Derived] "seeds.colors.danger" not provided. Standard crimson tone applied.');
   }
-  if (!colors.surface_light) {
-    colors.surface_light = '#ffffff';
-  }
-  if (!colors.surface_dark) {
-    colors.surface_dark = '#140e0b';
-  }
 
   // 3. Optional (Fallbacks)
   const typography = brand.seeds.typography || (brand.seeds.typography = {});
-  typography.sans = typography.sans || "'Outfit', 'Noto Sans JP', sans-serif";
+  typography.sans = typography.sans || "sans-serif";
   typography.mono = typography.mono || "'Fira Code', monospace";
   typography.base_size_px = typography.base_size_px || 16;
   typography.scale_ratio = typography.scale_ratio || 1.25;
@@ -216,11 +225,11 @@ try {
     for (const e of result.errors) {
       console.error(e);
     }
-    console.error('🚨 Brand Validation Failed! Please resolve required fields in brand.md.');
+    console.error('🚨 Brand Validation Failed! Please resolve required fields in BRAND.md.');
     process.exit(1);
   }
 
-  console.log(`✅ [Pass] brand.md is valid. Brand: "${result.brand.title}" (${result.brand.name} v${result.brand.version})`);
+  console.log(`✅ [Pass] BRAND.md is valid. Brand: "${result.brand.title}" (${result.brand.name} v${result.brand.version})`);
 } catch (err: any) {
   console.error(`❌ [Parse Error] ${err.message}`);
   process.exit(1);

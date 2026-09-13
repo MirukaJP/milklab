@@ -1,6 +1,6 @@
 import * as fs from 'fs';
 import * as path from 'path';
-import { parseBrandMd, validateAndEnrichBrand } from '../brand-validator';
+import { parseBrandMd, validateAndEnrichBrand, getBrandMdPath } from '../brand-validator';
 
 console.log('⚙️ Starting Pure Generic CSS Transpilation (@layer, Token Inversion & Platform Adapters)...');
 
@@ -8,8 +8,8 @@ const ROOT_DIR = path.resolve(__dirname, '../../../');
 const CONTRACTS_DIR = path.resolve(__dirname, '../../contracts');
 const GUIDELINE_DIR = path.resolve(__dirname, '../../guideline');
 
-// 0. Parse Brand Metadata from root brand.md
-const brandMdPath = path.join(ROOT_DIR, 'brand.md');
+// 0. Parse Brand Metadata from root BRAND.md
+const brandMdPath = getBrandMdPath(ROOT_DIR);
 const parsedBrand = parseBrandMd(brandMdPath);
 const enrichedBrand = validateAndEnrichBrand(parsedBrand);
 const brandMeta = enrichedBrand.brand;
@@ -603,12 +603,12 @@ for (const [key, data] of Object.entries(components)) {
               finalStyles['--card-bg'] = 'var(--color-bg-primary)';
               finalStyles['--card-color'] = 'var(--color-text-on-primary)';
               finalStyles['--card-accent-border'] = 'var(--color-border-primary)';
-              finalStyles['--card-divider-color'] = 'var(--color-border-primary)';
+              finalStyles['--card-divider-color'] = 'var(--color-border-on-primary)';
             } else if (classNamePart === 'accent') {
               finalStyles['--card-bg'] = 'var(--color-bg-accent)';
               finalStyles['--card-color'] = 'var(--color-text-on-accent)';
               finalStyles['--card-accent-border'] = 'var(--color-border-accent)';
-              finalStyles['--card-divider-color'] = 'var(--color-border-accent)';
+              finalStyles['--card-divider-color'] = 'var(--color-border-on-accent)';
             } else if (classNamePart === 'muted') {
               finalStyles['--card-bg'] = 'var(--color-bg-muted)';
               finalStyles['--card-color'] = 'var(--color-text-base)';
@@ -618,7 +618,7 @@ for (const [key, data] of Object.entries(components)) {
               finalStyles['--card-bg'] = 'var(--color-bg-inverse)';
               finalStyles['--card-color'] = 'var(--color-text-inverse)';
               finalStyles['--card-accent-border'] = 'transparent';
-              finalStyles['--card-divider-color'] = 'var(--color-border-muted)';
+              finalStyles['--card-divider-color'] = 'var(--color-border-on-inverse)';
             } else if (classNamePart.startsWith('shadow-')) {
               const shadowKey = classNamePart.replace('shadow-', '');
               finalStyles['--card-shadow'] = shadowKey === 'none' ? 'none' : `var(--shadow-base-${shadowKey}, none)`;

@@ -1,8 +1,8 @@
 import * as fs from 'fs';
 import * as path from 'path';
-import { parseBrandMd, validateAndEnrichBrand } from './brand-validator';
+import { parseBrandMd, validateAndEnrichBrand, getBrandMdPath } from './brand-validator';
 
-console.log('🚀 Starting Generation Engine (brand.md -> Contracts Synthesis)...');
+console.log('🚀 Starting Generation Engine (BRAND.md -> Contracts Synthesis)...');
 
 const ROOT_DIR = path.resolve(__dirname, '../../');
 const CONTRACTS_DIR = path.resolve(__dirname, '../contracts');
@@ -10,7 +10,7 @@ const TOKENS_DIR = path.join(CONTRACTS_DIR, 'tokens');
 const COMPONENTS_DIR = path.join(CONTRACTS_DIR, 'components');
 
 // 1. Parse and Validate Brand Specification
-const brandMdPath = path.join(ROOT_DIR, 'brand.md');
+const brandMdPath = getBrandMdPath(ROOT_DIR);
 const parsedBrand = parseBrandMd(brandMdPath);
 const enrichedResult = validateAndEnrichBrand(parsedBrand);
 
@@ -30,7 +30,17 @@ if (!fs.existsSync(TOKENS_DIR)) fs.mkdirSync(TOKENS_DIR, { recursive: true });
 if (!fs.existsSync(COMPONENTS_DIR)) fs.mkdirSync(COMPONENTS_DIR, { recursive: true });
 
 // 2. Synthesize Tokens
-// Helper: Hex color manipulation (tone steps generator)
+// OKLCH Color Space & Perceptual Color Scale Synthesis Engine
+
+function srgbToLinear(c: number): number {
+  const norm = c / 255;
+  return norm <= 0.04045 ? norm / 12.92 : Math.pow((norm + 0.055) / 1.055, 2.4);
+}
+
+function linearToSrgb(c: number): number {
+  return c <= 0.0031308 ? 12.92 * c : 1.055 * Math.pow(Math.max(0, c), 1 / 2.4) - 0.055;
+}
+
 function hexToRgb(hex: string): [number, number, number] {
   const clean = hex.replace('#', '');
   const bigint = parseInt(clean.length === 3 ? clean.split('').map(c => c + c).join('') : clean, 16);
@@ -42,27 +52,140 @@ function rgbToHex(r: number, g: number, b: number): string {
   return '#' + [clamp(r), clamp(g), clamp(b)].map(x => x.toString(16).padStart(2, '0')).join('');
 }
 
-function mixHex(hex1: string, hex2: string, weight: number): string {
-  const [r1, g1, b1] = hexToRgb(hex1);
-  const [r2, g2, b2] = hexToRgb(hex2);
-  const w = weight;
-  return rgbToHex(r1 * (1 - w) + r2 * w, g1 * (1 - w) + g2 * w, b1 * (1 - w) + b2 * w);
+function srgbToOklab(r: number, g: number, b: number): [number, number, number] {
+  const lr = srgbToLinear(r);
+  const lg = srgbToLinear(g);
+  const lb = srgbToLinear(b);
+
+  const l = 0.4122214708 * lr + 0.5363325363 * lg + 0.0514459929 * lb;
+  const m = 0.2119034982 * lr + 0.6806995451 * lg + 0.1073969566 * lb;
+  const s = 0.0883024619 * lr + 0.2817188376 * lg + 0.6299787005 * lb;
+
+  const l_ = Math.cbrt(l);
+  const m_ = Math.cbrt(m);
+  const s_ = Math.cbrt(s);
+
+  return [
+    0.2104542553 * l_ + 0.7936177850 * m_ - 0.0040720468 * s_,
+    1.9779984951 * l_ - 2.4285922050 * m_ + 0.4505937099 * s_,
+    0.0259040371 * l_ + 0.7827717662 * m_ - 0.8086757660 * s_
+  ];
 }
 
-function generateScale(baseHex: string, lightSurface = '#ffffff', darkSurface = '#140e0b') {
-  return {
-    "50":  { "$value": mixHex(baseHex, lightSurface, 0.92), "$type": "color" },
-    "100": { "$value": mixHex(baseHex, lightSurface, 0.82), "$type": "color" },
-    "200": { "$value": mixHex(baseHex, lightSurface, 0.65), "$type": "color" },
-    "300": { "$value": mixHex(baseHex, lightSurface, 0.45), "$type": "color" },
-    "400": { "$value": mixHex(baseHex, lightSurface, 0.22), "$type": "color" },
-    "500": { "$value": baseHex, "$type": "color" },
-    "600": { "$value": mixHex(baseHex, darkSurface, 0.28), "$type": "color" },
-    "700": { "$value": mixHex(baseHex, darkSurface, 0.48), "$type": "color" },
-    "800": { "$value": mixHex(baseHex, darkSurface, 0.68), "$type": "color" },
-    "900": { "$value": mixHex(baseHex, darkSurface, 0.82), "$type": "color" },
-    "950": { "$value": mixHex(baseHex, darkSurface, 0.92), "$type": "color" }
-  };
+function oklabToOklch(L: number, a: number, b: number): [number, number, number] {
+  const C = Math.sqrt(a * a + b * b);
+  let H = (Math.atan2(b, a) * 180) / Math.PI;
+  if (H < 0) H += 360;
+  return [L, C, H];
+}
+
+function oklchToOklab(L: number, C: number, H: number): [number, number, number] {
+  const rad = (H * Math.PI) / 180;
+  return [L, C * Math.cos(rad), C * Math.sin(rad)];
+}
+
+function oklabToLinear(L: number, a: number, b: number): [number, number, number] {
+  const l_ = L + 0.3963377774 * a + 0.2158037573 * b;
+  const m_ = L - 0.1055613458 * a - 0.0638541728 * b;
+  const s_ = L - 0.0894841775 * a - 1.2914855480 * b;
+
+  const l = l_ * l_ * l_;
+  const m = m_ * m_ * m_;
+  const s = s_ * s_ * s_;
+
+  return [
+    +4.0767434787 * l - 3.3077115913 * m + 0.2309699292 * s,
+    -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s,
+    -0.0041960863 * l - 0.7034186147 * m + 1.7076147010 * s
+  ];
+}
+
+function isInsideSrgb(r: number, g: number, b: number): boolean {
+  return r >= 0 && r <= 1 && g >= 0 && g <= 1 && b >= 0 && b <= 1;
+}
+
+function oklchToHex(L: number, C: number, H: number): string {
+  // Clamp L to valid range
+  const clampedL = Math.max(0, Math.min(1, L));
+  let currentC = C;
+
+  // Gamut mapping by reducing Chroma if outside sRGB
+  for (let step = 0; step < 20; step++) {
+    const [labL, a, b] = oklchToOklab(clampedL, currentC, H);
+    const [lr, lg, lb] = oklabToLinear(labL, a, b);
+    if (isInsideSrgb(lr, lg, lb) || currentC <= 0.0001) {
+      const r = Math.round(linearToSrgb(lr) * 255);
+      const g = Math.round(linearToSrgb(lg) * 255);
+      const b_ = Math.round(linearToSrgb(lb) * 255);
+      return rgbToHex(r, g, b_);
+    }
+    currentC *= 0.9;
+  }
+
+  const [labL, a, b] = oklchToOklab(clampedL, 0, H);
+  const [lr, lg, lb] = oklabToLinear(labL, a, b);
+  return rgbToHex(
+    Math.round(linearToSrgb(lr) * 255),
+    Math.round(linearToSrgb(lg) * 255),
+    Math.round(linearToSrgb(lb) * 255)
+  );
+}
+
+// Target perceptual lightness scale across steps (Lightest -> Darkest)
+const TARGET_LIGHTNESS: Record<string, number> = {
+  "50":  0.97,
+  "100": 0.93,
+  "200": 0.86,
+  "300": 0.77,
+  "400": 0.66,
+  "500": 0.55,
+  "600": 0.45,
+  "700": 0.36,
+  "800": 0.27,
+  "900": 0.18,
+  "950": 0.11
+};
+
+function generateScale(baseHex: string, _lightSurface = '#ffffff', _darkSurface = '#140e0b') {
+  const [r, g, b] = hexToRgb(baseHex);
+  const [inL, inA, inB] = srgbToOklab(r, g, b);
+  const [seedL, seedC, seedH] = oklabToOklch(inL, inA, inB);
+
+  // Detect pure white or pure neutral
+  const isPureNeutral = seedC < 0.01;
+
+  // Find closest step for the seed color to preserve exact input if possible
+  let closestStep = "500";
+  let minDiff = 999;
+  for (const [step, targetL] of Object.entries(TARGET_LIGHTNESS)) {
+    const diff = Math.abs(targetL - seedL);
+    if (diff < minDiff) {
+      minDiff = diff;
+      closestStep = step;
+    }
+  }
+
+  const result: Record<string, { $value: string; $type: string }> = {};
+
+  for (const [step, targetL] of Object.entries(TARGET_LIGHTNESS)) {
+    if (minDiff < 0.03 && step === closestStep && !isPureNeutral) {
+      // If the seed color is close to this step, preserve original input hex
+      result[step] = { "$value": baseHex.toLowerCase(), "$type": "color" };
+      continue;
+    }
+
+    if (isPureNeutral) {
+      // For pure neutral (like #ffffff or #000000), generate clean monochrome scale
+      result[step] = { "$value": oklchToHex(targetL, 0, 0), "$type": "color" };
+    } else {
+      // Natural chroma curve: tapers at extreme lightness (0 and 1) to avoid gamut clipping and harshness
+      const chromaEnvelope = Math.sin(targetL * Math.PI);
+      const targetC = seedC * (0.4 + 0.6 * chromaEnvelope);
+      result[step] = { "$value": oklchToHex(targetL, targetC, seedH), "$type": "color" };
+    }
+  }
+
+  return result;
 }
 
 // 2.1 Generate primitive.json if not exists or merge seeds
@@ -76,12 +199,13 @@ if (fs.existsSync(primitivePath)) {
 if (!primitiveJson.color) primitiveJson.color = { base: {} };
 if (!primitiveJson.color.base) primitiveJson.color.base = {};
 
-const surfaceLight = seeds.colors.surface_light || '#ffffff';
-const surfaceDark = seeds.colors.surface_dark || '#140e0b';
+// Clean up previous surface_light/dark keys if they existed
+delete primitiveJson.color.base.surface_light;
+delete primitiveJson.color.base.surface_dark;
 
 for (const [colorKey, hexVal] of Object.entries(seeds.colors)) {
   if (hexVal && typeof hexVal === 'string' && hexVal.startsWith('#')) {
-    primitiveJson.color.base[colorKey] = generateScale(hexVal, surfaceLight, surfaceDark);
+    primitiveJson.color.base[colorKey] = generateScale(hexVal);
   }
 }
 primitiveJson.color.base.white = { "$value": "#ffffff", "$type": "color" };
@@ -117,4 +241,4 @@ if (seeds.shape) {
 fs.writeFileSync(primitivePath, JSON.stringify(primitiveJson, null, 2), 'utf8');
 console.log(`✅ Synthesized tokens at: ${primitivePath}`);
 
-console.log('🎉 Generation Engine successfully synthesized all contracts from brand.md!');
+console.log('🎉 Generation Engine successfully synthesized all contracts from BRAND.md!');

@@ -103,10 +103,10 @@
         "border": { "$value": { "width": "{spacing.base.px}", "style": "solid", "color": "{color.border.primary}" }, "$type": "border" }
       },
       "header": {
-        "borderBottom": { "$value": { "width": "{spacing.base.px}", "style": "solid", "color": "{color.border.primary}" }, "$type": "border" }
+        "borderBottom": { "$value": { "width": "{spacing.base.px}", "style": "solid", "color": "{color.border.on-primary}" }, "$type": "border" }
       },
       "footer": {
-        "borderTop": { "$value": { "width": "{spacing.base.px}", "style": "solid", "color": "{color.border.primary}" }, "$type": "border" }
+        "borderTop": { "$value": { "width": "{spacing.base.px}", "style": "solid", "color": "{color.border.on-primary}" }, "$type": "border" }
       }
     },
     "muted": {
@@ -129,10 +129,10 @@
         "border": { "$value": { "width": "{spacing.base.px}", "style": "solid", "color": "{color.border.accent}" }, "$type": "border" }
       },
       "header": {
-        "borderBottom": { "$value": { "width": "{spacing.base.px}", "style": "solid", "color": "{color.border.accent}" }, "$type": "border" }
+        "borderBottom": { "$value": { "width": "{spacing.base.px}", "style": "solid", "color": "{color.border.on-accent}" }, "$type": "border" }
       },
       "footer": {
-        "borderTop": { "$value": { "width": "{spacing.base.px}", "style": "solid", "color": "{color.border.accent}" }, "$type": "border" }
+        "borderTop": { "$value": { "width": "{spacing.base.px}", "style": "solid", "color": "{color.border.on-accent}" }, "$type": "border" }
       }
     },
     "inverse": {
@@ -142,10 +142,10 @@
         "border": { "$value": { "width": "{spacing.base.px}", "style": "solid", "color": "transparent" }, "$type": "border" }
       },
       "header": {
-        "borderBottom": { "$value": { "width": "{spacing.base.px}", "style": "solid", "color": "{color.border.muted}" }, "$type": "border" }
+        "borderBottom": { "$value": { "width": "{spacing.base.px}", "style": "solid", "color": "{color.border.on-inverse}" }, "$type": "border" }
       },
       "footer": {
-        "borderTop": { "$value": { "width": "{spacing.base.px}", "style": "solid", "color": "{color.border.muted}" }, "$type": "border" }
+        "borderTop": { "$value": { "width": "{spacing.base.px}", "style": "solid", "color": "{color.border.on-inverse}" }, "$type": "border" }
       }
     }
   },

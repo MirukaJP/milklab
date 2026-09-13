@@ -2,7 +2,7 @@
   "color": {
     "bg": {
       "base": { "$value": "{color.base.sky.50}", "$type": "color", "$description": "画面メイン背景（澄んだガラス・朝空の透明感）" },
-      "surface": { "$value": "{color.base.milk.50}", "$type": "color", "$description": "カード・サイドバー等の手前レイヤー（純白のミルク）" },
+      "surface": { "$value": "{color.base.white}", "$type": "color", "$description": "カード・サイドバー等の手前レイヤー（純白のミルクホワイト）" },
       "muted": { "$value": "{color.base.sky.100}", "$type": "color", "$description": "控えめな操作やコンテナの背景（淡いスカイミュート）" },
       "glass": {
         "$type": "color",
@@ -96,6 +96,30 @@
           "alpha": "{alpha.solid}"
         },
         "$description": "すりガラスの光彩ハイライト枠線 (Milk 50 + alpha.solid 100%)"
+      },
+      "on-primary": {
+        "$type": "color",
+        "$value": {
+          "color": "{color.base.milk.50}",
+          "alpha": "{alpha.light}"
+        },
+        "$description": "bg.primary 上で使用する半透明の境界線・仕切り線 (Milk 50 + 20% alpha)"
+      },
+      "on-accent": {
+        "$type": "color",
+        "$value": {
+          "color": "{color.base.milk.50}",
+          "alpha": "{alpha.light}"
+        },
+        "$description": "bg.accent 上で使用する半透明の境界線・仕切り線 (Milk 50 + 20% alpha)"
+      },
+      "on-inverse": {
+        "$type": "color",
+        "$value": {
+          "color": "{color.base.milk.50}",
+          "alpha": "{alpha.low}"
+        },
+        "$description": "bg.inverse 上で使用する半透明の境界線・仕切り線 (Milk 50 + 16% alpha)"
       }
     },
     "state": {
