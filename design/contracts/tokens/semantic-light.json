@@ -58,14 +58,7 @@
     "text": {
       "base": { "$value": "{color.base.cafe.900}", "$type": "color", "$description": "基本テキスト(Cafe 900)" },
       "inverse": { "$value": "{color.base.cafe.50}", "$type": "color", "$description": "反転テキスト(暗い背景の上用)" },
-      "muted": {
-        "$type": "color",
-        "$value": {
-          "color": "{color.text.base}",
-          "alpha": "{alpha.firm}"
-        },
-        "$description": "補助テキスト (text.base + alpha.firm)"
-      },
+      "muted": { "$value": "{color.base.cafe.700}", "$type": "color", "$description": "補助テキスト(Cafe 700 - WCAG 4.5:1準拠)" },
       "disabled": { "$value": "{color.base.milk.500}", "$type": "color", "$description": "無効・退行状態テキスト(クールなMilk 500)" },
       "primary": { "$value": "{color.base.sky.700}", "$type": "color", "$description": "プライマリテキスト・リンク" },
       "success": { "$value": "{color.base.herb.700}", "$type": "color", "$description": "成功・健康・安全を表すテキスト" },

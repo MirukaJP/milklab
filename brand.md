@@ -2,6 +2,41 @@
 name: milklab
 title: Milk & Coffee
 version: 1.0.0
+
+seeds:
+  colors:
+    milk: "#fbfbfc"
+    cafe: "#735f4c"
+    sky: "#5290d2"
+    patisserie: "#f58814"
+    berry: "#d8476a"
+    herb: "#42a182"
+    lavender: "#926bba"
+    primary: "{seeds.colors.sky}"
+    neutral: "{seeds.colors.cafe}"
+    accent: "{seeds.colors.lavender}"
+    success: "{seeds.colors.herb}"
+    warning: "{seeds.colors.patisserie}"
+    danger: "{seeds.colors.berry}"
+    surface_light: "#ffffff"
+    surface_dark: "#140e0b"
+
+  typography:
+    sans: "'Outfit', 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', sans-serif"
+    mono: "'Fira Code', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace"
+    base_size_px: 16
+    scale_ratio: 1.25
+    google_fonts_url: "https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&family=Fira+Code:wght@400;500&display=swap"
+
+  shape:
+    style: "fluid-capsule"
+    base_radius_px: 8
+    container_radius_px: 12
+    capsule_radius_px: 9999
+
+  spacing:
+    grid_px: 4
+    micro_offsets: [1, 2, 3]
 ---
 
 # Brand Concept (Milk & Coffee)

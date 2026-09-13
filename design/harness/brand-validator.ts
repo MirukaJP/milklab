@@ -1,0 +1,227 @@
+import * as fs from 'fs';
+import * as path from 'path';
+
+console.log('🔍 Starting Brand Specification (Layer 1) Validation...');
+
+const rootDir = path.resolve(__dirname, '../../');
+const brandMdPath = path.join(rootDir, 'brand.md');
+
+export interface BrandSeeds {
+  colors: {
+    primary: string;
+    neutral: string;
+    accent?: string;
+    success?: string;
+    warning?: string;
+    danger?: string;
+    surface_light?: string;
+    surface_dark?: string;
+    [key: string]: string | undefined;
+  };
+  typography?: {
+    sans?: string;
+    mono?: string;
+    base_size_px?: number;
+    scale_ratio?: number;
+    google_fonts_url?: string;
+  };
+  shape?: {
+    style?: string;
+    base_radius_px?: number;
+    container_radius_px?: number;
+    capsule_radius_px?: number;
+  };
+  spacing?: {
+    grid_px?: number;
+    micro_offsets?: number[];
+  };
+}
+
+export interface BrandMetadata {
+  name: string;
+  title: string;
+  version: string;
+  seeds: BrandSeeds;
+  body: string;
+}
+
+// YAML風 Frontmatter の簡易パーサー（ネスト対応）
+export function parseBrandMd(filePath: string): BrandMetadata {
+  if (!fs.existsSync(filePath)) {
+    throw new Error(`Critical: brand.md not found at ${filePath}`);
+  }
+
+  const content = fs.readFileSync(filePath, 'utf8');
+  const match = content.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n([\s\S]*)$/);
+
+  if (!match) {
+    throw new Error('Critical: brand.md missing YAML frontmatter enclosed in ---');
+  }
+
+  const frontmatterStr = match[1];
+  const body = match[2];
+
+  const lines = frontmatterStr.split(/\r?\n/);
+  const result: any = {};
+  const stack: { indent: number; obj: any }[] = [{ indent: -1, obj: result }];
+
+  for (const line of lines) {
+    if (!line.trim() || line.trim().startsWith('#')) continue;
+
+    const indent = line.search(/\S/);
+    const trimmed = line.trim();
+
+    while (stack.length > 1 && stack[stack.length - 1].indent >= indent) {
+      stack.pop();
+    }
+
+    const currentObj = stack[stack.length - 1].obj;
+
+    const colonIdx = trimmed.indexOf(':');
+    if (colonIdx !== -1) {
+      const key = trimmed.slice(0, colonIdx).trim();
+      let valStr = trimmed.slice(colonIdx + 1).trim();
+
+      if (valStr === '') {
+        currentObj[key] = {};
+        stack.push({ indent, obj: currentObj[key] });
+      } else {
+        // Parse primitive values
+        let val: any = valStr;
+        if (valStr.startsWith('"') && valStr.endsWith('"')) {
+          val = valStr.slice(1, -1);
+        } else if (valStr.startsWith("'") && valStr.endsWith("'")) {
+          val = valStr.slice(1, -1);
+        } else if (!isNaN(Number(valStr))) {
+          val = Number(valStr);
+        } else if (valStr.startsWith('[') && valStr.endsWith(']')) {
+          try {
+            val = JSON.parse(valStr);
+          } catch {
+            val = valStr.slice(1, -1).split(',').map(s => Number(s.trim()) || s.trim());
+          }
+        }
+        currentObj[key] = val;
+      }
+    }
+  }
+
+  // Resolve alias references inside seeds (e.g. "{seeds.colors.sky}")
+  function resolveSeedsAliases(obj: any, root: any) {
+    for (const k in obj) {
+      if (typeof obj[k] === 'string') {
+        const aliasMatch = obj[k].match(/^\{seeds\.colors\.([a-zA-Z0-9_-]+)\}$/);
+        if (aliasMatch) {
+          const targetKey = aliasMatch[1];
+          if (root.colors && root.colors[targetKey]) {
+            obj[k] = root.colors[targetKey];
+          }
+        }
+      } else if (typeof obj[k] === 'object' && obj[k] !== null) {
+        resolveSeedsAliases(obj[k], root);
+      }
+    }
+  }
+
+  if (result.seeds) {
+    resolveSeedsAliases(result.seeds, result.seeds);
+  }
+
+  return {
+    name: result.name || '',
+    title: result.title || result.name || 'Untitled Brand',
+    version: result.version || '1.0.0',
+    seeds: result.seeds || { colors: { primary: '', neutral: '' } },
+    body
+  };
+}
+
+export function validateAndEnrichBrand(brand: BrandMetadata): { valid: boolean; errors: string[]; warnings: string[]; brand: BrandMetadata } {
+  const errors: string[] = [];
+  const warnings: string[] = [];
+
+  // 1. Critical Validations
+  if (!brand.name || typeof brand.name !== 'string' || !/^[a-z0-9_-]+$/.test(brand.name)) {
+    errors.push('❌ [Critical] "name" is missing or invalid. Must be lowercase alphanumeric with hyphens/underscores (e.g. "milklab").');
+  }
+
+  if (!brand.seeds?.colors?.primary) {
+    errors.push('❌ [Critical] "seeds.colors.primary" is required. Specify a valid hex/color code.');
+  }
+
+  if (!brand.seeds?.colors?.neutral) {
+    errors.push('❌ [Critical] "seeds.colors.neutral" is required for text, borders, and dark backgrounds.');
+  }
+
+  // 2. Semi-Critical (Derived Defaults)
+  const colors = brand.seeds.colors || (brand.seeds.colors = { primary: '#3b74bc', neutral: '#735f4c' });
+
+  if (!colors.accent) {
+    colors.accent = '#7c51a5';
+    warnings.push('ℹ️ [Derived] "seeds.colors.accent" not provided. Auto-derived tone applied.');
+  }
+  if (!colors.success) {
+    colors.success = '#308267';
+    warnings.push('ℹ️ [Derived] "seeds.colors.success" not provided. Standard green tone applied.');
+  }
+  if (!colors.warning) {
+    colors.warning = '#d9660c';
+    warnings.push('ℹ️ [Derived] "seeds.colors.warning" not provided. Standard amber tone applied.');
+  }
+  if (!colors.danger) {
+    colors.danger = '#c12a52';
+    warnings.push('ℹ️ [Derived] "seeds.colors.danger" not provided. Standard crimson tone applied.');
+  }
+  if (!colors.surface_light) {
+    colors.surface_light = '#ffffff';
+  }
+  if (!colors.surface_dark) {
+    colors.surface_dark = '#140e0b';
+  }
+
+  // 3. Optional (Fallbacks)
+  const typography = brand.seeds.typography || (brand.seeds.typography = {});
+  typography.sans = typography.sans || "'Outfit', 'Noto Sans JP', sans-serif";
+  typography.mono = typography.mono || "'Fira Code', monospace";
+  typography.base_size_px = typography.base_size_px || 16;
+  typography.scale_ratio = typography.scale_ratio || 1.25;
+
+  const shape = brand.seeds.shape || (brand.seeds.shape = {});
+  shape.base_radius_px = shape.base_radius_px ?? 8;
+  shape.container_radius_px = shape.container_radius_px ?? 12;
+  shape.capsule_radius_px = shape.capsule_radius_px ?? 9999;
+
+  const spacing = brand.seeds.spacing || (brand.seeds.spacing = {});
+  spacing.grid_px = spacing.grid_px ?? 4;
+  spacing.micro_offsets = spacing.micro_offsets || [1, 2, 3];
+
+  return {
+    valid: errors.length === 0,
+    errors,
+    warnings,
+    brand
+  };
+}
+
+// Standalone execution
+try {
+  const parsed = parseBrandMd(brandMdPath);
+  const result = validateAndEnrichBrand(parsed);
+
+  for (const w of result.warnings) {
+    console.log(w);
+  }
+
+  if (!result.valid) {
+    for (const e of result.errors) {
+      console.error(e);
+    }
+    console.error('🚨 Brand Validation Failed! Please resolve required fields in brand.md.');
+    process.exit(1);
+  }
+
+  console.log(`✅ [Pass] brand.md is valid. Brand: "${result.brand.title}" (${result.brand.name} v${result.brand.version})`);
+} catch (err: any) {
+  console.error(`❌ [Parse Error] ${err.message}`);
+  process.exit(1);
+}

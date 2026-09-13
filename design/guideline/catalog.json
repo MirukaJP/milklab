@@ -2,7 +2,48 @@
   "brand": {
     "name": "milklab",
     "title": "Milk & Coffee",
-    "version": "1.0.0"
+    "version": "1.0.0",
+    "seeds": {
+      "colors": {
+        "milk": "#fbfbfc",
+        "cafe": "#735f4c",
+        "sky": "#5290d2",
+        "patisserie": "#f58814",
+        "berry": "#d8476a",
+        "herb": "#42a182",
+        "lavender": "#926bba",
+        "primary": "#5290d2",
+        "neutral": "#735f4c",
+        "accent": "#926bba",
+        "success": "#42a182",
+        "warning": "#f58814",
+        "danger": "#d8476a",
+        "surface_light": "#ffffff",
+        "surface_dark": "#140e0b"
+      },
+      "typography": {
+        "sans": "'Outfit', 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', sans-serif",
+        "mono": "'Fira Code', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace",
+        "base_size_px": 16,
+        "scale_ratio": 1.25,
+        "google_fonts_url": "https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&family=Fira+Code:wght@400;500&display=swap"
+      },
+      "shape": {
+        "style": "fluid-capsule",
+        "base_radius_px": 8,
+        "container_radius_px": 12,
+        "capsule_radius_px": 9999
+      },
+      "spacing": {
+        "grid_px": 4,
+        "micro_offsets": [
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    "body": "\n# Brand Concept (Milk & Coffee)\n\nこのドキュメントは、本プロジェクト（ブランド）固有のデザインコンセプトや意図を自然言語で定義するものです。\nAIアシスタントやデザイナー・エンジニアは、具体的なデザイントークン（JSON）を設計・修正する前に、必ずこのドキュメントを参照してブランドの意図を汲み取ってください。\n\n---\n\n## 1. 全体コンセプト: \"Milk & Coffee\"\n* **テーマ**: 牛乳の持つ「なめらかさ」「純粋さ」と、香り豊かなコーヒーの「温かみ」「コク」を組み合わせた、透明感と心地よいコントラストが共存するモダンデザイン。\n* **印象**: クリアでフレッシュ、かつ有機的（オーガニック）な親しみやすさ。\n\n## 2. ２つの時間のストーリーと情景\n本ブランドでは、ライトテーマとダークテーマを単なる「白と黒の背景切り替え」として扱いません。２つの明度差を、**1日の特定の心地よい時間と情景**として再構築します。\n\n* **Light Theme: 「気持ちの良い晴れた日の朝食」**\n  * 窓から差し込む暖かな陽光、新鮮な空気、みずみずしい食材。明るくポジティブで解放感があり、爽やかなコントラストで満たされる世界。\n* **Dark Theme: 「すべてが落ち着いた夜のひとり時間（夜食）」**\n  * 照明を控えめにして楽しむ静かな没入タイム。過度な刺激（純粋な原色の眩しさ）を避け、温かみとコクのある低明度・静寂・安心感を提供する世界。\n\n## 3. カラーパレットの意図 (Color Intent)\n各カラーパレットは、**「窓から見える景色」「食卓に並ぶ飲み物や料理」「部屋とテーブルの空間を美しく整え、リラックスした雰囲気作りをもたらす装飾（植物・アロマ）」**という**生活空間の3次元ストーリー**として配置されています。\n\n1. **食卓を支えるベース＆ドリンク (Café & Neutral)**\n   * **`milk`**: 朝を告げる新鮮な牛乳とミルクフォーム。温かみを感じるクリームホワイト。\n   * **`cafe`** (Milk + Coffee): 浅煎りラテから深煎りエスプレッソまでを包括するカフェスケール。従来の無機質なグレーを排し、温かみとコクを持ったグレイスケールとしてすべてのニュートラル（テキスト、枠線、暗色背景）を支える。\n\n2. **窓から見える空と時間経過 (Scenery)**\n   * **`sky`**: 朝食の窓辺（100〜300）の快晴の空から、日中の清潔なロイヤル・サファイアブルー（400〜600/Primary Action）、そしてすべてが静めどまってゆく夜空の星陰（700〜950）までをつなぐ透明なタイムライン。\n\n3. **食卓を彩る食材と美食 (Food & Dessert)**\n   * **`patisserie` (Warning/注目)**: 朝のシリアルやとろけるバターから、香ばしい黄金色の焼き加減、そして夜食に寄り添うタルトなどの焼き菓子までを現すゴールド・アンバー。\n   * **`berry` (Danger/Error)**: 朝の軽やかないちごミルクから、夜食のケーキに添える大人のバーガンディ/フランボワーズまで。暗闇でも心地よい存在感を維持する上品な赤。\n\n4. **空間を飾る安らぎの植物とアロマ (Room & Decoration)**\n   * **`herb` (Success/完了)**: 朝採りハーブや新鮮なサラダから、夜寝る前の温かく沈静するハーブティー・緑茶まで。安心・成功ステータスに寄り添う新鮮な緑。\n   * **`lavender` (Relax & Magic)**: 朝の心地よい涼み・さわやかなハーブの香りから、夜のひとり時間を静かに包み込んで極上の「眠りと安らぎ」を導くリフレッシュ・アロマパープル。心とお部屋を美しくトーンダウンさせ、深い安眠や特別な集中をもたらす装飾色。\n\n## 4. 形状と空間の意図 (Shape & Spacing Philosophy)\n* **丸み (Border Radius)**: 柔らかさと親密さを与えるために主要要素の角には一貫した丸み（`radius-fluid: 9999px` など）を適用する。一方で、規律や計測を示すような境界やインジケーター等の構造的要素には装飾的な丸みを排し（`radius: 0`）、機能に合わせた図形的シャープさを持たせること。\n* **Glassmorphism (すりガラス効果)**: UIの重なり（階層）を表現するために、単純な不透明色の塗り重ねではなく、半透明の `milk.glass` や `espresso.glass` に `backdrop-filter: blur()` を組み合わせ、背面の層を適度に透過させる表現を適切に使用する。可読性を維持するため、モーダルやカードなどの機能的な重なり表現にとどめること。\n* **間取りとハイブリッド・スケール構成 (Spacing Strategy)**:\n  * 過密な詰込みを避けた、ゆとりのあるレイアウトを構築する。この意図を正確に具現化するため、スペーシング・トークンは以下の明確な用途を持った4層（Hybrid Space Scale）で構成する。\n    1. **Static Scale (4px グリッド)**: 構造の数理的秩序を守るため、大枠の余白は4の倍数（0〜128px）を厳格な基準とする。\n    2. **Micro Optical Adjustment (1〜3px)**: アイコンとテキストの隣接時などに生じる「人間的な目の視覚的ズレ」を修正するための例外的な錯視補正としてのみ適用させる単一ピクセル群。\n    3. **Proportional Scale (em)**: ボタンのパディングや段落内部など、テキストのフォントサイズと連動して比例縮尺させるべき箇所には、固定ピクセルではなく比例単位（`em`）を義務付ける。（※キー名は \"property\" との混同を避けるため「proportional / em」と明記する）。\n    4. **Fluid Macro Scale (clamp) & Auto**: 画面幅の変化に順応させたいレイヤー区切りには `clamp()` による可変値を用い、空間の自動補正・無限延伸には `auto` キーワードを用いる。\n\n## 5. タイポグラフィとフォント構成 (Typography & Hierarchy)\n* **フォントファミリーの選定**: 朝・夜いずれのテーマにおいても、モダンで透明感が高く、画面上でのクリアな視認性と優れた汎用性を達成するため、「**Outfit & Noto Sans JP**」を公式フォントファミリーとして固定指定する。\n* **機能重視のスケール統制**: 装飾やアドホックな書体の見かけやすさに頼ることを断絶し、役割ごとに階層化されたサイズと定数による行高・太さの連鎖（トークン仕様）のみによって文字情報を構成する。\n\n## 6. 演出の規律と引き算の美学 (Zero-Noise & Minimalist Directives)\n* **装飾的ノイズの徹底排除**: 一時的な視覚の映えを目的とした「無意義な多色の混在」「グラデーションの乱用」「装飾枠線や意味のない区切り線」を強力に禁止する。\n* **直感的でシンプルなインタラクション**:\n  * 静的に置いてある通常の UI 要素や展示見本（ショーケース）においては、幾何学的な形とその間の『余白』自体の価値を見せるため、不要な色変更・過剰演出を加えないこと。\n  * `hover` などのユーザー操作が発生した際のアクションフィードバックも過剰な動きや光を取り入れず、必要な領域のみを明確な単一色（例：スカイブルー `sky-100` / `#e0f2fe` などの穏やかな面での反応）で塗りつぶし変更するにとどめるなど、機能的で明確な状態提示に専念すること。\n"
   },
   "tokens": {
     "primitive": {
@@ -14,111 +55,111 @@
               "$type": "color"
             },
             "100": {
-              "$value": "#fbfbfc",
+              "$value": "#fefefe",
               "$type": "color"
             },
             "200": {
-              "$value": "#f4f5f6",
+              "$value": "#fefefe",
               "$type": "color"
             },
             "300": {
-              "$value": "#eceeed",
+              "$value": "#fdfdfd",
               "$type": "color"
             },
             "400": {
-              "$value": "#e1e3e4",
+              "$value": "#fcfcfd",
               "$type": "color"
             },
             "500": {
-              "$value": "#d3d5d7",
+              "$value": "#fbfbfc",
               "$type": "color"
             },
             "600": {
-              "$value": "#c1c4c6",
+              "$value": "#bab9b9",
               "$type": "color"
             },
             "700": {
-              "$value": "#aab0b3",
+              "$value": "#8c8988",
               "$type": "color"
             },
             "800": {
-              "$value": "#92979a",
+              "$value": "#5e5a58",
               "$type": "color"
             },
             "900": {
-              "$value": "#83888b",
+              "$value": "#3e3936",
               "$type": "color"
             },
             "950": {
-              "$value": "#7d8285",
+              "$value": "#26211e",
               "$type": "color"
             }
           },
           "cafe": {
             "50": {
-              "$value": "#fffcf9",
+              "$value": "#f4f2f1",
               "$type": "color"
             },
             "100": {
-              "$value": "#fcf8f3",
+              "$value": "#e6e2df",
               "$type": "color"
             },
             "200": {
-              "$value": "#f9f3ea",
+              "$value": "#cec7c0",
               "$type": "color"
             },
             "300": {
-              "$value": "#f4ede4",
+              "$value": "#b2a79d",
               "$type": "color"
             },
             "400": {
-              "$value": "#e2d5c8",
+              "$value": "#928273",
               "$type": "color"
             },
             "500": {
-              "$value": "#beab98",
-              "$type": "color"
-            },
-            "600": {
-              "$value": "#998471",
-              "$type": "color"
-            },
-            "700": {
               "$value": "#735f4c",
               "$type": "color"
             },
+            "600": {
+              "$value": "#58483a",
+              "$type": "color"
+            },
+            "700": {
+              "$value": "#45382d",
+              "$type": "color"
+            },
             "800": {
-              "$value": "#4d3c2e",
+              "$value": "#322820",
               "$type": "color"
             },
             "900": {
-              "$value": "#2b2017",
+              "$value": "#251d17",
               "$type": "color"
             },
             "950": {
-              "$value": "#140e0b",
+              "$value": "#1c1410",
               "$type": "color"
             }
           },
           "sky": {
             "50": {
-              "$value": "#f2f7fc",
+              "$value": "#f1f6fb",
               "$type": "color"
             },
             "100": {
-              "$value": "#e1eef8",
+              "$value": "#e0ebf7",
               "$type": "color"
             },
             "200": {
-              "$value": "#cae0f3",
+              "$value": "#c2d8ef",
               "$type": "color"
             },
             "300": {
-              "$value": "#a4caea",
+              "$value": "#a0c2e6",
               "$type": "color"
             },
             "400": {
-              "$value": "#76aede",
+              "$value": "#78a8dc",
               "$type": "color"
             },
             "500": {
@@ -126,45 +167,45 @@
               "$type": "color"
             },
             "600": {
-              "$value": "#3b74bc",
+              "$value": "#416c9a",
               "$type": "color"
             },
             "700": {
-              "$value": "#315d9a",
+              "$value": "#345272",
               "$type": "color"
             },
             "800": {
-              "$value": "#2a4e7e",
+              "$value": "#28384b",
               "$type": "color"
             },
             "900": {
-              "$value": "#254269",
+              "$value": "#1f252f",
               "$type": "color"
             },
             "950": {
-              "$value": "#192a46",
+              "$value": "#19181b",
               "$type": "color"
             }
           },
           "patisserie": {
             "50": {
-              "$value": "#fff9f2",
+              "$value": "#fef5ec",
               "$type": "color"
             },
             "100": {
-              "$value": "#ffeedb",
+              "$value": "#fdead5",
               "$type": "color"
             },
             "200": {
-              "$value": "#ffdcaf",
+              "$value": "#fcd5ad",
               "$type": "color"
             },
             "300": {
-              "$value": "#ffc57a",
+              "$value": "#fabe7e",
               "$type": "color"
             },
             "400": {
-              "$value": "#ffa542",
+              "$value": "#f7a248",
               "$type": "color"
             },
             "500": {
@@ -172,45 +213,45 @@
               "$type": "color"
             },
             "600": {
-              "$value": "#d9660c",
+              "$value": "#b66611",
               "$type": "color"
             },
             "700": {
-              "$value": "#b4470f",
+              "$value": "#894d10",
               "$type": "color"
             },
             "800": {
-              "$value": "#903612",
+              "$value": "#5c350e",
               "$type": "color"
             },
             "900": {
-              "$value": "#742e13",
+              "$value": "#3d240d",
               "$type": "color"
             },
             "950": {
-              "$value": "#411506",
+              "$value": "#26180c",
               "$type": "color"
             }
           },
           "berry": {
             "50": {
-              "$value": "#fdf3f5",
+              "$value": "#fcf0f3",
               "$type": "color"
             },
             "100": {
-              "$value": "#fae4e9",
+              "$value": "#f8dee4",
               "$type": "color"
             },
             "200": {
-              "$value": "#f6cdd7",
+              "$value": "#f1bfcb",
               "$type": "color"
             },
             "300": {
-              "$value": "#f0a8b9",
+              "$value": "#ea9aad",
               "$type": "color"
             },
             "400": {
-              "$value": "#e77792",
+              "$value": "#e16f8b",
               "$type": "color"
             },
             "500": {
@@ -218,45 +259,45 @@
               "$type": "color"
             },
             "600": {
-              "$value": "#c12a52",
+              "$value": "#a1374f",
               "$type": "color"
             },
             "700": {
-              "$value": "#a21e42",
+              "$value": "#7a2c3c",
               "$type": "color"
             },
             "800": {
-              "$value": "#871b3a",
+              "$value": "#532029",
               "$type": "color"
             },
             "900": {
-              "$value": "#731934",
+              "$value": "#37181c",
               "$type": "color"
             },
             "950": {
-              "$value": "#410a1b",
+              "$value": "#241313",
               "$type": "color"
             }
           },
           "herb": {
             "50": {
-              "$value": "#f2f9f6",
+              "$value": "#f0f7f5",
               "$type": "color"
             },
             "100": {
-              "$value": "#e0f3ea",
+              "$value": "#ddeee9",
               "$type": "color"
             },
             "200": {
-              "$value": "#c3e7d6",
+              "$value": "#bdded3",
               "$type": "color"
             },
             "300": {
-              "$value": "#98d4bc",
+              "$value": "#97cbba",
               "$type": "color"
             },
             "400": {
-              "$value": "#67bc9e",
+              "$value": "#6cb69e",
               "$type": "color"
             },
             "500": {
@@ -264,45 +305,45 @@
               "$type": "color"
             },
             "600": {
-              "$value": "#308267",
+              "$value": "#357861",
               "$type": "color"
             },
             "700": {
-              "$value": "#286954",
+              "$value": "#2c5a49",
               "$type": "color"
             },
             "800": {
-              "$value": "#235445",
+              "$value": "#233d31",
               "$type": "color"
             },
             "900": {
-              "$value": "#1e463a",
+              "$value": "#1c2820",
               "$type": "color"
             },
             "950": {
-              "$value": "#0f2821",
+              "$value": "#181a15",
               "$type": "color"
             }
           },
           "lavender": {
             "50": {
-              "$value": "#f7f5fb",
+              "$value": "#f6f3f9",
               "$type": "color"
             },
             "100": {
-              "$value": "#eee8f6",
+              "$value": "#ebe4f3",
               "$type": "color"
             },
             "200": {
-              "$value": "#ded2ed",
+              "$value": "#d9cbe7",
               "$type": "color"
             },
             "300": {
-              "$value": "#c7b3e0",
+              "$value": "#c3aed9",
               "$type": "color"
             },
             "400": {
-              "$value": "#ad8ecf",
+              "$value": "#aa8cc9",
               "$type": "color"
             },
             "500": {
@@ -310,23 +351,23 @@
               "$type": "color"
             },
             "600": {
-              "$value": "#7c51a5",
+              "$value": "#6f5189",
               "$type": "color"
             },
             "700": {
-              "$value": "#664089",
+              "$value": "#563e66",
               "$type": "color"
             },
             "800": {
-              "$value": "#553770",
+              "$value": "#3c2c43",
               "$type": "color"
             },
             "900": {
-              "$value": "#462e5b",
+              "$value": "#2b1f2b",
               "$type": "color"
             },
             "950": {
-              "$value": "#2c1a3e",
+              "$value": "#1e1519",
               "$type": "color"
             }
           },
@@ -337,6 +378,374 @@
           "black": {
             "$value": "#000000",
             "$type": "color"
+          },
+          "primary": {
+            "50": {
+              "$value": "#f1f6fb",
+              "$type": "color"
+            },
+            "100": {
+              "$value": "#e0ebf7",
+              "$type": "color"
+            },
+            "200": {
+              "$value": "#c2d8ef",
+              "$type": "color"
+            },
+            "300": {
+              "$value": "#a0c2e6",
+              "$type": "color"
+            },
+            "400": {
+              "$value": "#78a8dc",
+              "$type": "color"
+            },
+            "500": {
+              "$value": "#5290d2",
+              "$type": "color"
+            },
+            "600": {
+              "$value": "#416c9a",
+              "$type": "color"
+            },
+            "700": {
+              "$value": "#345272",
+              "$type": "color"
+            },
+            "800": {
+              "$value": "#28384b",
+              "$type": "color"
+            },
+            "900": {
+              "$value": "#1f252f",
+              "$type": "color"
+            },
+            "950": {
+              "$value": "#19181b",
+              "$type": "color"
+            }
+          },
+          "neutral": {
+            "50": {
+              "$value": "#f4f2f1",
+              "$type": "color"
+            },
+            "100": {
+              "$value": "#e6e2df",
+              "$type": "color"
+            },
+            "200": {
+              "$value": "#cec7c0",
+              "$type": "color"
+            },
+            "300": {
+              "$value": "#b2a79d",
+              "$type": "color"
+            },
+            "400": {
+              "$value": "#928273",
+              "$type": "color"
+            },
+            "500": {
+              "$value": "#735f4c",
+              "$type": "color"
+            },
+            "600": {
+              "$value": "#58483a",
+              "$type": "color"
+            },
+            "700": {
+              "$value": "#45382d",
+              "$type": "color"
+            },
+            "800": {
+              "$value": "#322820",
+              "$type": "color"
+            },
+            "900": {
+              "$value": "#251d17",
+              "$type": "color"
+            },
+            "950": {
+              "$value": "#1c1410",
+              "$type": "color"
+            }
+          },
+          "accent": {
+            "50": {
+              "$value": "#f6f3f9",
+              "$type": "color"
+            },
+            "100": {
+              "$value": "#ebe4f3",
+              "$type": "color"
+            },
+            "200": {
+              "$value": "#d9cbe7",
+              "$type": "color"
+            },
+            "300": {
+              "$value": "#c3aed9",
+              "$type": "color"
+            },
+            "400": {
+              "$value": "#aa8cc9",
+              "$type": "color"
+            },
+            "500": {
+              "$value": "#926bba",
+              "$type": "color"
+            },
+            "600": {
+              "$value": "#6f5189",
+              "$type": "color"
+            },
+            "700": {
+              "$value": "#563e66",
+              "$type": "color"
+            },
+            "800": {
+              "$value": "#3c2c43",
+              "$type": "color"
+            },
+            "900": {
+              "$value": "#2b1f2b",
+              "$type": "color"
+            },
+            "950": {
+              "$value": "#1e1519",
+              "$type": "color"
+            }
+          },
+          "success": {
+            "50": {
+              "$value": "#f0f7f5",
+              "$type": "color"
+            },
+            "100": {
+              "$value": "#ddeee9",
+              "$type": "color"
+            },
+            "200": {
+              "$value": "#bdded3",
+              "$type": "color"
+            },
+            "300": {
+              "$value": "#97cbba",
+              "$type": "color"
+            },
+            "400": {
+              "$value": "#6cb69e",
+              "$type": "color"
+            },
+            "500": {
+              "$value": "#42a182",
+              "$type": "color"
+            },
+            "600": {
+              "$value": "#357861",
+              "$type": "color"
+            },
+            "700": {
+              "$value": "#2c5a49",
+              "$type": "color"
+            },
+            "800": {
+              "$value": "#233d31",
+              "$type": "color"
+            },
+            "900": {
+              "$value": "#1c2820",
+              "$type": "color"
+            },
+            "950": {
+              "$value": "#181a15",
+              "$type": "color"
+            }
+          },
+          "warning": {
+            "50": {
+              "$value": "#fef5ec",
+              "$type": "color"
+            },
+            "100": {
+              "$value": "#fdead5",
+              "$type": "color"
+            },
+            "200": {
+              "$value": "#fcd5ad",
+              "$type": "color"
+            },
+            "300": {
+              "$value": "#fabe7e",
+              "$type": "color"
+            },
+            "400": {
+              "$value": "#f7a248",
+              "$type": "color"
+            },
+            "500": {
+              "$value": "#f58814",
+              "$type": "color"
+            },
+            "600": {
+              "$value": "#b66611",
+              "$type": "color"
+            },
+            "700": {
+              "$value": "#894d10",
+              "$type": "color"
+            },
+            "800": {
+              "$value": "#5c350e",
+              "$type": "color"
+            },
+            "900": {
+              "$value": "#3d240d",
+              "$type": "color"
+            },
+            "950": {
+              "$value": "#26180c",
+              "$type": "color"
+            }
+          },
+          "danger": {
+            "50": {
+              "$value": "#fcf0f3",
+              "$type": "color"
+            },
+            "100": {
+              "$value": "#f8dee4",
+              "$type": "color"
+            },
+            "200": {
+              "$value": "#f1bfcb",
+              "$type": "color"
+            },
+            "300": {
+              "$value": "#ea9aad",
+              "$type": "color"
+            },
+            "400": {
+              "$value": "#e16f8b",
+              "$type": "color"
+            },
+            "500": {
+              "$value": "#d8476a",
+              "$type": "color"
+            },
+            "600": {
+              "$value": "#a1374f",
+              "$type": "color"
+            },
+            "700": {
+              "$value": "#7a2c3c",
+              "$type": "color"
+            },
+            "800": {
+              "$value": "#532029",
+              "$type": "color"
+            },
+            "900": {
+              "$value": "#37181c",
+              "$type": "color"
+            },
+            "950": {
+              "$value": "#241313",
+              "$type": "color"
+            }
+          },
+          "surface_light": {
+            "50": {
+              "$value": "#ffffff",
+              "$type": "color"
+            },
+            "100": {
+              "$value": "#ffffff",
+              "$type": "color"
+            },
+            "200": {
+              "$value": "#ffffff",
+              "$type": "color"
+            },
+            "300": {
+              "$value": "#ffffff",
+              "$type": "color"
+            },
+            "400": {
+              "$value": "#ffffff",
+              "$type": "color"
+            },
+            "500": {
+              "$value": "#ffffff",
+              "$type": "color"
+            },
+            "600": {
+              "$value": "#bdbcbb",
+              "$type": "color"
+            },
+            "700": {
+              "$value": "#8e8b8a",
+              "$type": "color"
+            },
+            "800": {
+              "$value": "#5f5b59",
+              "$type": "color"
+            },
+            "900": {
+              "$value": "#3e3937",
+              "$type": "color"
+            },
+            "950": {
+              "$value": "#27211f",
+              "$type": "color"
+            }
+          },
+          "surface_dark": {
+            "50": {
+              "$value": "#ececeb",
+              "$type": "color"
+            },
+            "100": {
+              "$value": "#d5d4d3",
+              "$type": "color"
+            },
+            "200": {
+              "$value": "#adabaa",
+              "$type": "color"
+            },
+            "300": {
+              "$value": "#7e7a79",
+              "$type": "color"
+            },
+            "400": {
+              "$value": "#484341",
+              "$type": "color"
+            },
+            "500": {
+              "$value": "#140e0b",
+              "$type": "color"
+            },
+            "600": {
+              "$value": "#140e0b",
+              "$type": "color"
+            },
+            "700": {
+              "$value": "#140e0b",
+              "$type": "color"
+            },
+            "800": {
+              "$value": "#140e0b",
+              "$type": "color"
+            },
+            "900": {
+              "$value": "#140e0b",
+              "$type": "color"
+            },
+            "950": {
+              "$value": "#140e0b",
+              "$type": "color"
+            }
           }
         }
       },
@@ -364,13 +773,11 @@
           },
           "md": {
             "$value": "8px",
-            "$type": "dimension",
-            "$description": "標準的なボタン、入力フォーム等の中核要素"
+            "$type": "dimension"
           },
           "lg": {
             "$value": "12px",
-            "$type": "dimension",
-            "$description": "カード、ダイアログ、入れ子コンテナ等 (24px ÷ 2)"
+            "$type": "dimension"
           },
           "xl": {
             "$value": "24px",
@@ -379,8 +786,7 @@
           },
           "full": {
             "$value": "9999px",
-            "$type": "dimension",
-            "$description": "完全な円形・カプセル型バッジ用"
+            "$type": "dimension"
           }
         }
       },
@@ -683,12 +1089,12 @@
           "sans": {
             "$value": "'Outfit', 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', sans-serif",
             "$type": "fontFamily",
-            "$description": "近未来的な幾何学性とカフェの親しみやすさが最高に溶け合う王道のモダンフォント"
+            "$description": "Primary sans font"
           },
           "mono": {
             "$value": "'Fira Code', 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace",
             "$type": "fontFamily",
-            "$description": "コードやシステム変数のための等幅フォント"
+            "$description": "Code and monospace font"
           }
         },
         "size": {
@@ -1140,12 +1546,9 @@
             "$description": "反転テキスト(暗い背景の上用)"
           },
           "muted": {
+            "$value": "{color.base.cafe.700}",
             "$type": "color",
-            "$value": {
-              "color": "{color.text.base}",
-              "alpha": "{alpha.firm}"
-            },
-            "$description": "補助テキスト (text.base + alpha.firm)"
+            "$description": "補助テキスト(Cafe 700 - WCAG 4.5:1準拠)"
           },
           "disabled": {
             "$value": "{color.base.milk.500}",
@@ -3182,7 +3585,7 @@
               "$value": {
                 "width": "{spacing.base.px}",
                 "style": "solid",
-                "color": "{color.base.sky.500}"
+                "color": "{color.border.primary}"
               },
               "$type": "border"
             }
@@ -3192,7 +3595,7 @@
               "$value": {
                 "width": "{spacing.base.px}",
                 "style": "solid",
-                "color": "{color.base.sky.500}"
+                "color": "{color.border.primary}"
               },
               "$type": "border"
             }
@@ -3202,7 +3605,7 @@
               "$value": {
                 "width": "{spacing.base.px}",
                 "style": "solid",
-                "color": "{color.base.sky.500}"
+                "color": "{color.border.primary}"
               },
               "$type": "border"
             }
@@ -3262,7 +3665,7 @@
               "$value": {
                 "width": "{spacing.base.px}",
                 "style": "solid",
-                "color": "{color.base.lavender.400}"
+                "color": "{color.border.accent}"
               },
               "$type": "border"
             }
@@ -3272,7 +3675,7 @@
               "$value": {
                 "width": "{spacing.base.px}",
                 "style": "solid",
-                "color": "{color.base.lavender.400}"
+                "color": "{color.border.accent}"
               },
               "$type": "border"
             }
@@ -3282,7 +3685,7 @@
               "$value": {
                 "width": "{spacing.base.px}",
                 "style": "solid",
-                "color": "{color.base.lavender.400}"
+                "color": "{color.border.accent}"
               },
               "$type": "border"
             }
@@ -3570,11 +3973,14 @@
         "controls",
         "field",
         "addon",
-        "hint"
+        "hint",
+        "choice",
+        "choice-group"
       ],
       "allowedStates": [
         "invalid",
         "focus",
+        "focus-within",
         "disabled",
         "readonly"
       ],
@@ -3681,6 +4087,40 @@
           },
           "marginTop": {
             "$value": "{spacing.base.px}",
+            "$type": "dimension"
+          }
+        },
+        "choice": {
+          "layout": {
+            "$value": {
+              "direction": "horizontal",
+              "alignment": "center",
+              "inline": true
+            },
+            "$type": "layout"
+          },
+          "gap": {
+            "$value": "{spacing.base.2}",
+            "$type": "dimension"
+          },
+          "fontSize": {
+            "$value": "{font.size.base}",
+            "$type": "dimension"
+          },
+          "color": {
+            "$value": "{color.text.base}",
+            "$type": "color"
+          }
+        },
+        "choice-group": {
+          "layout": {
+            "$value": {
+              "direction": "vertical"
+            },
+            "$type": "layout"
+          },
+          "gap": {
+            "$value": "{spacing.base.2}",
             "$type": "dimension"
           }
         }

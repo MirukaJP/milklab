@@ -139,6 +139,20 @@ function semanticLint(node: any, pathStr: string, filePath: string) {
     const child = node[key];
     if (typeof child === 'object' && child !== null) {
       if ('$value' in child && '$type' in child) {
+        // Unit check for dimensions
+        if (typeof child.$value === 'string' && (child.$type === 'dimension' || child.$type === 'spacing' || child.$type === 'fontSize')) {
+          const valStr = child.$value.trim();
+          const match = valStr.match(/^([0-9.]+)([a-zA-Z%]+)$/);
+          if (match) {
+            const unit = match[2];
+            const allowedForType = child.$type === 'fontSize' ? rules.allowedUnits?.fontSize : rules.allowedUnits?.spacing;
+            if (allowedForType && !allowedForType.includes(unit)) {
+              console.error(`❌ [Unit Violation] ${filePath} at "${fullPath}": Unit "${unit}" in "${valStr}" is not allowed. Allowed units: [${allowedForType.join(', ')}].`);
+              hasError = true;
+            }
+          }
+        }
+
         // Spacing Math Check (Exclude borderRadius, font, size, blur related dimension tokens)
         const isExcludedPath = fullPath.includes('borderRadius') || fullPath.includes('font') || fullPath.includes('lineHeight') || fullPath.includes('blur');
         if (!isExcludedPath && (child.$type === 'dimension' || child.$type === 'spacing') && typeof child.$value === 'string') {

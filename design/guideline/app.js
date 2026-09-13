@@ -20,6 +20,25 @@ document.addEventListener('DOMContentLoaded', async () => {
     if (sidebarTitle) sidebarTitle.textContent = `${brand.title || 'Design'} System`;
     const brandHeading = document.getElementById('brand-heading');
     if (brandHeading) brandHeading.textContent = `${brand.title || 'Design'} Guidelines`;
+
+    // Dynamic Google Fonts injection if specified in brand seeds
+    if (brand.seeds?.typography?.google_fonts_url) {
+      const existingFontLink = document.getElementById('dynamic-brand-fonts');
+      if (!existingFontLink) {
+        const link = document.createElement('link');
+        link.id = 'dynamic-brand-fonts';
+        link.rel = 'stylesheet';
+        link.href = brand.seeds.typography.google_fonts_url;
+        document.head.appendChild(link);
+      }
+    }
+
+    // Version badges
+    document.querySelectorAll('.mobile-header .badge__label, .sidebar__brand .badge__label').forEach(el => {
+      el.textContent = `v${brand.version || '1.0.0'}`;
+    });
+    const headerTitle = document.querySelector('.mobile-header .heading__title');
+    if (headerTitle) headerTitle.textContent = brand.title || 'Design System';
   }
 
   // テーマ切り替え
@@ -976,18 +995,18 @@ document.addEventListener('DOMContentLoaded', async () => {
                   <div class="grid grid--gap-lg grid--cols-wide">
                     <div class="card card--bordered card--primary">
                       <div class="card__header"><div class="card__title">Bordered Primary (.card--bordered.card--primary)</div></div>
-                      <div class="card__content">面塗り白背景（surface）に、プライマリ枠線・仕切り線（color.base.sky.500）を適用したカードです。</div>
+                      <div class="card__content">面塗り背景（color.bg.surface）に、プライマリ枠線・仕切り線（color.border.primary）を適用したカードです。</div>
                       <div class="card__footer typography-caption-sm text-muted">Bordered Primary Footer</div>
                     </div>
                     <div class="card card--bordered card--accent">
                       <div class="card__header"><div class="card__title">Bordered Accent (.card--bordered.card--accent)</div></div>
-                      <div class="card__content">面塗り白背景（surface）に、ラベンダー枠線・仕切り線（color.base.lavender.400）を適用したカードです。</div>
+                      <div class="card__content">面塗り背景（color.bg.surface）に、アクセント枠線・仕切り線（color.border.accent）を適用したカードです。</div>
                       <div class="card__footer typography-caption-sm text-muted">Bordered Accent Footer</div>
                     </div>
-                    <div class="card card--bordered card--primary">
-                      <div class="card__header"><div class="card__title">Bordered Primary (.card--bordered.card--primary)</div></div>
-                      <div class="card__content">面塗り白背景（surface）に、プライマリ枠線・仕切り線（color.base.sky.500）を適用したカードです。</div>
-                      <div class="card__footer typography-caption-sm text-muted">Bordered Primary Footer</div>
+                    <div class="card card--bordered card--muted">
+                      <div class="card__header"><div class="card__title">Bordered Muted (.card--bordered.card--muted)</div></div>
+                      <div class="card__content">面塗り背景（color.bg.surface）に、ミュート枠線・仕切り線（color.border.base）を適用したカードです。</div>
+                      <div class="card__footer typography-caption-sm text-muted">Bordered Muted Footer</div>
                     </div>
                   </div>
                 </div>

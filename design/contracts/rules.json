@@ -31,5 +31,8 @@
   "a11y": {
     "minimumContrastRatio": 4.5,
     "requireFocusVisible": true
+  },
+  "breakpoints": {
+    "mobile": "768px"
   }
 }

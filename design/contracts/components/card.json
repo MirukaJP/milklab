@@ -100,13 +100,13 @@
       "container": {
         "backgroundColor": { "$value": "{color.bg.primary}", "$type": "color" },
         "color": { "$value": "{color.text.on-primary}", "$type": "color" },
-        "border": { "$value": { "width": "{spacing.base.px}", "style": "solid", "color": "{color.base.sky.500}" }, "$type": "border" }
+        "border": { "$value": { "width": "{spacing.base.px}", "style": "solid", "color": "{color.border.primary}" }, "$type": "border" }
       },
       "header": {
-        "borderBottom": { "$value": { "width": "{spacing.base.px}", "style": "solid", "color": "{color.base.sky.500}" }, "$type": "border" }
+        "borderBottom": { "$value": { "width": "{spacing.base.px}", "style": "solid", "color": "{color.border.primary}" }, "$type": "border" }
       },
       "footer": {
-        "borderTop": { "$value": { "width": "{spacing.base.px}", "style": "solid", "color": "{color.base.sky.500}" }, "$type": "border" }
+        "borderTop": { "$value": { "width": "{spacing.base.px}", "style": "solid", "color": "{color.border.primary}" }, "$type": "border" }
       }
     },
     "muted": {
@@ -126,13 +126,13 @@
       "container": {
         "backgroundColor": { "$value": "{color.bg.accent}", "$type": "color" },
         "color": { "$value": "{color.text.on-accent}", "$type": "color" },
-        "border": { "$value": { "width": "{spacing.base.px}", "style": "solid", "color": "{color.base.lavender.400}" }, "$type": "border" }
+        "border": { "$value": { "width": "{spacing.base.px}", "style": "solid", "color": "{color.border.accent}" }, "$type": "border" }
       },
       "header": {
-        "borderBottom": { "$value": { "width": "{spacing.base.px}", "style": "solid", "color": "{color.base.lavender.400}" }, "$type": "border" }
+        "borderBottom": { "$value": { "width": "{spacing.base.px}", "style": "solid", "color": "{color.border.accent}" }, "$type": "border" }
       },
       "footer": {
-        "borderTop": { "$value": { "width": "{spacing.base.px}", "style": "solid", "color": "{color.base.lavender.400}" }, "$type": "border" }
+        "borderTop": { "$value": { "width": "{spacing.base.px}", "style": "solid", "color": "{color.border.accent}" }, "$type": "border" }
       }
     },
     "inverse": {

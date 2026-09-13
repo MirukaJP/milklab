@@ -59,6 +59,19 @@
       },
       "additionalProperties": false,
       "description": "状態（hover, active等）や属性セレクタ（[data-interactive=\"true\"]:hover等）によるスタイル"
+    },
+    "showcase": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "title": { "type": "string" },
+          "description": { "type": "string" },
+          "html": { "type": "string" }
+        },
+        "required": ["title", "html"]
+      },
+      "description": "ガイドラインポータル用の表示サンプル・スニペット定義"
     }
   },
   "required": ["name", "base"],
