@@ -41,7 +41,7 @@
         ]
       }
     },
-    "body": "\n# Brand Concept (Milk & Coffee)\n\nこのドキュメントは、本プロジェクト（ブランド）固有のデザインコンセプトや意図を自然言語で定義するものです。\nAIアシスタントやデザイナー・エンジニアは、具体的なデザイントークン（JSON）を設計・修正する前に、必ずこのドキュメントを参照してブランドの意図を汲み取ってください。\n\n---\n\n## 1. 全体コンセプト: \"Milk & Coffee\"\n* **テーマ**: 牛乳の持つ「なめらかさ」「純粋さ」と、香り豊かなコーヒーの「温かみ」「コク」を組み合わせた、透明感と心地よいコントラストが共存するモダンデザイン。\n* **印象**: クリアでフレッシュ、かつ有機的（オーガニック）な親しみやすさ。\n\n## 2. ２つの時間のストーリーと情景\n本ブランドでは、ライトテーマとダークテーマを単なる「白と黒の背景切り替え」として扱いません。２つの明度差を、**1日の特定の心地よい時間と情景**として再構築します。\n\n* **Light Theme: 「気持ちの良い晴れた日の朝食」**\n  * 窓から差し込む暖かな陽光、新鮮な空気、みずみずしい食材。明るくポジティブで解放感があり、爽やかなコントラストで満たされる世界。\n* **Dark Theme: 「すべてが落ち着いた夜のひとり時間（夜食）」**\n  * 照明を控えめにして楽しむ静かな没入タイム。過度な刺激（純粋な原色の眩しさ）を避け、温かみとコクのある低明度・静寂・安心感を提供する世界。\n\n## 3. レイヤー構造と基本配色方針 (Layer & Semantic Foundations)\n本ブランドでは、画面の空間的奥行き（深度）と情報の可読性を担保するため、背景・サーフェス・テキストの階層関係を以下のように定義します。\n\n### ① Light Theme（気持ちの良い晴れた日の朝食）\n* **Canvas / Main Background (`background.base`)**: `sky.50`（朝の澄んだ空気を感じさせる極薄のスカイブルー）\n* **Surface / Container Layer (`background.surface`)**: `white` または `milk.50`（新鮮な純白ミルクの清潔感あるコンテナ面。背面の空色からくっきりと浮き出るレイヤー）\n* **Text / Typography (`text.base`, `text.muted`)**:\n  * 基本テキスト (`text.base`): `cafe.900`（深煎りエスプレッソの濃厚なカフェダーク。純黒を避け、温かみと高いコントラスト比を両立）\n  * 補助テキスト (`text.muted`): `cafe.700`（視認性と落ち着きを兼ね備えたカフェミディアム）\n\n### ② Dark Theme（静かな夜のひとり時間）\n* **Canvas / Main Background (`background.base`)**: `cafe.900`（落ち着いた静寂のダークカフェ空間）\n* **Surface / Container Layer (`background.surface`)**: `cafe.950`（より深いコクを持った夜のコンテナ面。または `milk` の極微細ベール）\n* **Text / Typography (`text.base`, `text.muted`)**:\n  * 基本テキスト (`text.base`): `cafe.50`（柔らかく灯る温かいミルクホワイト）\n  * 補助テキスト (`text.muted`): `cafe.300`（静かで眩しくない補助テキスト）\n\n## 4. カラーパレットの意図 (Color Intent)\n各カラーパレットは、**「窓から見える景色」「食卓に並ぶ飲み物や料理」「部屋とテーブルの空間を美しく整え、リラックスした雰囲気作りをもたらす装飾（植物・アロマ）」**という**生活空間の3次元ストーリー**として配置されています。\n\n1. **食卓を支えるベース＆ドリンク (Café & Neutral)**\n   * **`milk`**: 朝を告げる新鮮な牛乳とミルクフォーム。温かみを感じるクリームホワイト。\n   * **`cafe`** (Milk + Coffee): 浅煎りラテから深煎りエスプレッソまでを包括するカフェスケール。従来の無機質なグレーを排し、温かみとコクを持ったグレイスケールとしてすべてのニュートラル（テキスト、枠線、暗色背景）を支える。\n\n2. **窓から見える空と時間経過 (Scenery)**\n   * **`sky`**: 朝食の窓辺（100〜300）の快晴の空から、日中の清潔なロイヤル・サファイアブルー（400〜600/Primary Action）、そしてすべてが静めどまってゆく夜空の星陰（700〜950）までをつなぐ透明なタイムライン。\n\n3. **食卓を彩る食材と美食 (Food & Dessert)**\n   * **`patisserie` (Warning/注目)**: 朝のシリアルやとろけるバターから、香ばしい黄金色の焼き加減、そして夜食に寄り添うタルトなどの焼き菓子までを現すゴールド・アンバー。\n   * **`berry` (Danger/Error)**: 朝の軽やかないちごミルクから、夜食のケーキに添える大人のバーガンディ/フランボワーズまで。暗闇でも心地よい存在感を維持する上品な赤。\n\n4. **空間を飾る安らぎの植物とアロマ (Room & Decoration)**\n   * **`herb` (Success/完了)**: 朝採りハーブや新鮮なサラダから、夜寝る前の温かく沈静するハーブティー・緑茶まで。安心・成功ステータスに寄り添う新鮮な緑。\n   * **`lavender` (Relax & Magic)**: 朝の心地よい涼み・さわやかなハーブの香りから、夜のひとり時間を静かに包み込んで極上の「眠りと安らぎ」を導くリフレッシュ・アロマパープル。心とお部屋を美しくトーンダウンさせ、深い安眠や特別な集中をもたらす装飾色。\n\n## 5. 形状と空間の意図 (Shape & Spacing Philosophy)\n* **丸み (Border Radius)**: 柔らかさと親密さを与えるために主要要素の角には一貫した丸み（`radius-fluid: 9999px` など）を適用する。一方で、規律や計測を示すような境界やインジケーター等の構造的要素には装飾的な丸みを排し（`radius: 0`）、機能に合わせた図形的シャープさを持たせること。\n* **Glassmorphism (すりガラス効果)**: UIの重なり（階層）を表現するために、単純な不透明色の塗り重ねではなく、半透明の `milk.glass` や `espresso.glass` に `backdrop-filter: blur()` を組み合わせ、背面の層を適度に透過させる表現を適切に使用する。可読性を維持するため、モーダルやカードなどの機能的な重なり表現にとどめること。\n* **間取りとハイブリッド・スケール構成 (Spacing Strategy)**:\n  * 過密な詰込みを避けた、ゆとりのあるレイアウトを構築する。この意図を正確に具現化するため、スペーシング・トークンは以下の明確な用途を持った4層（Hybrid Space Scale）で構成する。\n    1. **Static Scale (4px グリッド)**: 構造の数理的秩序を守るため、大枠の余白は4の倍数（0〜128px）を厳格な基準とする。\n    2. **Micro Optical Adjustment (1〜3px)**: アイコンとテキストの隣接時などに生じる「人間的な目の視覚的ズレ」を修正するための例外的な錯視補正としてのみ適用させる単一ピクセル群。\n    3. **Proportional Scale (em)**: ボタンのパディングや段落内部など、テキストのフォントサイズと連動して比例縮尺させるべき箇所には、固定ピクセルではなく比例単位（`em`）を義務付ける。（※キー名は \"property\" との混同を避けるため「proportional / em」と明記する）。\n    4. **Fluid Macro Scale (clamp) & Auto**: 画面幅の変化に順応させたいレイヤー区切りには `clamp()` による可変値を用い、空間の自動補正・無限延伸には `auto` キーワードを用いる。\n\n## 6. タイポグラフィとフォント構成 (Typography & Hierarchy)\n* **フォントファミリーの選定**: 朝・夜いずれのテーマにおいても、モダンで透明感が高く、画面上でのクリアな視認性と優れた汎用性を達成するため、「**Outfit & Noto Sans JP**」を公式フォントファミリーとして固定指定する。\n* **機能重視のスケール統制**: 装飾やアドホックな書体の見かけやすさに頼ることを断絶し、役割ごとに階層化されたサイズと定数による行高・太さの連鎖（トークン仕様）のみによって文字情報を構成する。\n\n## 7. 演出の規律と引き算の美学 (Zero-Noise & Minimalist Directives)\n* **装飾的ノイズの徹底排除**: 一時的な視覚の映えを目的とした「無意義な多色の混在」「グラデーションの乱用」「装飾枠線や意味のない区切り線」を強力に禁止する。\n* **直感的でシンプルなインタラクション**:\n  * 静的に置いてある通常の UI 要素や展示見本（ショーケース）においては、幾何学的な形とその間の『余白』自体の価値を見せるため、不要な色変更・過剰演出を加えないこと。\n  * `hover` などのユーザー操作が発生した際のアクションフィードバックも過剰な動きや光を取り入れず、必要な領域のみを明確な単一色（例：スカイブルー `sky-100` / `#e0f2fe` などの穏やかな面での反応）で塗りつぶし変更するにとどめるなど、機能的で明確な状態提示に専念すること。\n\n## 8. コンポーネントデザイン指針 (Component Design Directives) [任意]\nブランド固有のコンポーネント表現や造形的こだわりがある場合に記述します（未記述の場合は汎用標準ルールが適用されます）。\n\n* **Button (ボタン)**:\n  * 形状: 丸みのあるカプセル形状（`radius-fluid`）または適度な丸み（`radius.md`）を採用し、親しみやすさと押しやすさを両立。\n  * 階層と色彩:\n    * `Solid / Primary`: メインアクションとして `sky` 系ソリッド背景に白文字で明快なコントラストを確保。\n    * `Outline / Ghost`: 背景を透過させ、カフェトーンのボーダーまたは文字色で控えめな存在感を演出。\n    * `Surface / Soft`: ミルク色の淡い背景（`milk.100`〜`200`）を用いて、柔らかなタッチターゲットを形成。\n* **Card (カード)**:\n  * レイヤー構造: 朝（Light）は純白の清潔なサーフェス（`background.surface`）、夜（Dark）は深みのあるダークカフェ（`cafe.950`）として浮き上がらせる。\n  * 境界と影: 濃い境界線や過剰なドロップシャドウは避け、極薄のボーダー（`border.subtle`）またはすりガラス効果（Glassmorphism）で境界を表現。\n* **Input / Form Control (入力フォーム)**:\n  * 視覚的安定性: 背景色はサーフェスと馴染む透明感のあるトーンとし、フォーカス時に `primary`（`sky`）のフォーカスリングを穏やかに表示。\n  * 状態表現: プレースホルダーは `text.muted`、エラー時は `danger`（`berry`）のアクセントを適切に付与。\n"
+    "body": "\n# Brand Concept (Milk & Coffee)\n\nこのドキュメントは、本プロジェクト（ブランド）固有のデザインコンセプトや意図を自然言語で定義するものです。\nAIアシスタントやデザイナー・エンジニアは、具体的なデザイントークン（JSON）を設計・修正する前に、必ずこのドキュメントを参照してブランドの意図を汲み取ってください。\n\n---\n\n## 1. 全体コンセプト: \"Milk & Coffee\"\n* **テーマ**: 牛乳の持つ「なめらかさ」「純粋さ」と、香り豊かなコーヒーの「温かみ」「コク」を組み合わせた、透明感と心地よいコントラストが共存するモダンデザイン。\n* **印象**: クリアでフレッシュ、かつ有機的（オーガニック）な親しみやすさ。\n\n## 2. ２つの時間のストーリーと情景\n本ブランドでは、ライトテーマとダークテーマを単なる「白と黒の背景切り替え」として扱いません。２つの明度差を、**1日の特定の心地よい時間と情景**として再構築します。\n\n* **Light Theme: 「気持ちの良い晴れた日の朝食」**\n  * 窓から差し込む暖かな陽光、新鮮な空気、みずみずしい食材。明るくポジティブで解放感があり、爽やかなコントラストで満たされる世界。\n* **Dark Theme: 「すべてが落ち着いた夜のひとり時間（夜食）」**\n  * 照明を控えめにして楽しむ静かな没入タイム。過度な刺激（純粋な原色の眩しさ）を避け、温かみとコクのある低明度・静寂・安心感を提供する世界。\n\n## 3. レイヤー構造と基本配色方針 (Layer & Semantic Foundations)\n本ブランドでは、画面の空間的奥行き（深度）と情報の可読性を担保するため、背景・サーフェス・テキストの階層関係を以下のように定義します。\n\n### ① Light Theme（気持ちの良い晴れた日の朝食）\n* **Canvas / Main Background (`background.base`)**: `sky.50`（朝の澄んだ空気を感じさせる極薄のスカイブルー）\n* **Surface / Container Layer (`background.surface`)**: `white` または `milk.50`（新鮮な純白ミルクの清潔感あるコンテナ面。背面の空色からくっきりと浮き出るレイヤー）\n* **Text / Typography (`text.base`, `text.muted`)**:\n  * 基本テキスト (`text.base`): `cafe.900`（深煎りエスプレッソの濃厚なカフェダーク。純黒を避け、温かみと高いコントラスト比を両立）\n  * 補助テキスト (`text.muted`): `cafe.700`（視認性と落ち着きを兼ね備えたカフェミディアム）\n\n### ② Dark Theme（静かな夜のひとり時間）\n* **Canvas / Main Background (`background.base`)**: `cafe.900`（落ち着いた静寂のダークカフェ空間）\n* **Surface / Container Layer (`background.surface`)**: `cafe.950`（より深いコクを持った夜のコンテナ面。または `milk` の極微細ベール）\n* **Text / Typography (`text.base`, `text.muted`)**:\n  * 基本テキスト (`text.base`): `cafe.50`（柔らかく灯る温かいミルクホワイト）\n  * 補助テキスト (`text.muted`): `cafe.300`（静かで眩しくない補助テキスト）\n\n## 4. カラーパレットの意図 (Color Intent)\n各カラーパレットは、**「窓から見える景色」「食卓に並ぶ飲み物や料理」「部屋とテーブルの空間を美しく整え、リラックスした雰囲気作りをもたらす装飾（植物・アロマ）」**という**生活空間の3次元ストーリー**として配置されています。\n\n1. **食卓を支えるベース＆ドリンク (Café & Neutral)**\n   * **`milk`**: 朝を告げる新鮮な牛乳とミルクフォーム。温かみを感じるクリームホワイト。\n   * **`cafe`** (Milk + Coffee): 浅煎りラテから深煎りエスプレッソまでを包括するカフェスケール。従来の無機質なグレーを排し、温かみとコクを持ったグレイスケールとしてすべてのニュートラル（テキスト、枠線、暗色背景）を支える。\n\n2. **窓から見える空と時間経過 (Scenery)**\n   * **`sky`**: 朝食の窓辺（100〜300）の快晴の空から、日中の清潔なロイヤル・サファイアブルー（400〜600/Primary Action）、そしてすべてが静めどまってゆく夜空の星陰（700〜950）までをつなぐ透明なタイムライン。\n\n3. **食卓を彩る食材と美食 (Food & Dessert)**\n   * **`patisserie` (Warning/注目)**: 朝のシリアルやとろけるバターから、香ばしい黄金色の焼き加減、そして夜食に寄り添うタルトなどの焼き菓子までを現すゴールド・アンバー。\n   * **`berry` (Danger/Error)**: 朝の軽やかないちごミルクから、夜食のケーキに添える大人のバーガンディ/フランボワーズまで。暗闇でも心地よい存在感を維持する上品な赤。\n\n4. **空間を飾る安らぎの植物とアロマ (Room & Decoration)**\n   * **`herb` (Success/完了)**: 朝採りハーブや新鮮なサラダから、夜寝る前の温かく沈静するハーブティー・緑茶まで。安心・成功ステータスに寄り添う新鮮な緑。\n   * **`lavender` (Relax & Magic)**: 朝の心地よい涼み・さわやかなハーブの香りから、夜のひとり時間を静かに包み込んで極上の「眠りと安らぎ」を導くリフレッシュ・アロマパープル。心とお部屋を美しくトーンダウンさせ、深い安眠や特別な集中をもたらす装飾色。\n\n## 5. 形状と空間の意図 (Shape & Spacing Philosophy)\n* **丸み (Border Radius)**: 柔らかさと親密さを与えるために主要要素の角には一貫した丸み（`radius-fluid: 9999px` など）を適用する。一方で、規律や計測を示すような境界やインジケーター等の構造的要素には装飾的な丸みを排し（`radius: 0`）、機能に合わせた図形的シャープさを持たせること。\n* **Glassmorphism (すりガラス効果)**: UIの重なり（階層）を表現するために、単純な不透明色の塗り重ねではなく、半透明の `milk.glass` や `espresso.glass` に `backdrop-filter: blur()` を組み合わせ、背面の層を適度に透過させる表現を適切に使用する。可読性を維持するため、モーダルやカードなどの機能的な重なり表現にとどめること。\n* **間取りとハイブリッド・スケール構成 (Spacing Strategy)**:\n  * 過密な詰込みを避けた、ゆとりのあるレイアウトを構築する。この意図を正確に具現化するため、スペーシング・トークンは以下の明確な用途を持った4層（Hybrid Space Scale）で構成する。\n    1. **Static Scale (4px グリッド)**: 構造の数理的秩序を守るため、大枠の余白は4の倍数（0〜128px）を厳格な基準とする。\n    2. **Micro Optical Adjustment (1〜3px)**: アイコンとテキストの隣接時などに生じる「人間的な目の視覚的ズレ」を修正するための例外的な錯視補正としてのみ適用させる単一ピクセル群。\n    3. **Proportional Scale (em)**: ボタンのパディングや段落内部など、テキストのフォントサイズと連動して比例縮尺させるべき箇所には、固定ピクセルではなく比例単位（`em`）を義務付ける。（※キー名は \"property\" との混同を避けるため「proportional / em」と明記する）。\n    4. **Fluid Macro Scale (clamp) & Auto**: 画面幅の変化に順応させたいレイヤー区切りには `clamp()` による可変値を用い、空間の自動補正・無限延伸には `auto` キーワードを用いる。\n\n## 6. タイポグラフィとフォント構成 (Typography & Hierarchy)\n* **フォントファミリーの選定**: 朝・夜いずれのテーマにおいても、モダンで透明感が高く、画面上でのクリアな視認性と優れた汎用性を達成するため、「**Outfit & Noto Sans JP**」を公式フォントファミリーとして固定指定する。\n* **機能重視のスケール統制**: 装飾やアドホックな書体の見かけやすさに頼ることを断絶し、役割ごとに階層化されたサイズと定数による行高・太さの連鎖（トークン仕様）のみによって文字情報を構成する。\n\n## 7. 演出の規律と引き算の美学 (Zero-Noise & Minimalist Directives)\n* **装飾的ノイズの徹底排除**: 一時的な視覚の映えを目的とした「無意義な多色の混在」「グラデーションの乱用」「装飾枠線や意味のない区切り線」を強力に禁止する。\n* **直感的でシンプルなインタラクション**:\n  * 静的に置いてある通常の UI 要素や展示見本（ショーケース）においては、幾何学的な形とその間の『余白』自体の価値を見せるため、不要な色変更・過剰演出を加えないこと。\n  * `hover` などのユーザー操作が発生した際のアクションフィードバックも過剰な動きや光を取り入れず、必要な領域のみを明確な単一色（例：スカイブルー `sky-100` / `#e0f2fe` などの穏やかな面での反応）で塗りつぶし変更するにとどめるなど、機能的で明確な状態提示に専念すること。\n\n## 8. コンポーネントデザイン指針 (Component Design Directives) [任意]\nブランド固有のコンポーネント表現や造形的こだわりがある場合に記述します（未記述の場合は汎用標準ルールが適用されます）。\n\n* **Button (ボタン)**:\n  * 形状: 丸みのあるカプセル形状（`radius-fluid`）または適度な丸み（`radius.md`）を採用し、親しみやすさと押しやすさを両立。\n  * 階層と色彩:\n    * `Filled (塗りつぶし)`: 中央から外側に向けて少し明るくなる微細な放射グラデーション（`radial-gradient`）を施す。同時に、グラデーション非対応時やハイコントラストモード等のフォールバックとしてソリッド単色背景（`background-color`）を維持する。\n      * `Default Filled`: `neutral.700` から `neutral.800`（内側: cafe.700 -> 外側: cafe.800）\n      * `Primary Filled`: `primary.600` から `primary.500`（内側: sky.600 -> 外側: sky.500）\n      * `Accent Filled`: `accent.600` から `accent.500`（内側: lavender.600 -> 外側: lavender.500）\n    * `ステート系の禁止規律`: `Success`, `Warning`, `Danger` の各ステートカラーは、主要な意思決定アクション（Primary / Accent）との視覚的衝突や画面ノイズを防ぐため、**`Filled`（塗りつぶし）バリアントでの使用を禁止**する。ステート系のアクション・警告・通知ボタンには、必ず `Outline`（枠線）、`Ghost`（透明）、または `Tinted`（淡色ソフト背景）を使用すること。\n    * `Outline / Ghost`: 背景を透過させ、カフェトーンのボーダーまたは文字色で控えめな存在感を演出。\n    * `Surface / Soft`: ミルク色の淡い背景（`milk.100`〜`200`）を用いて、柔らかなタッチターゲットを形成。\n* **Card (カード)**:\n  * レイヤー構造: 朝（Light）は純白の清潔なサーフェス（`background.surface`）、夜（Dark）は深みのあるダークカフェ（`cafe.950`）として浮き上がらせる。\n  * 境界と影: 濃い境界線や過剰なドロップシャドウは避け、極薄のボーダー（`border.subtle`）またはすりガラス効果（Glassmorphism）で境界を表現。\n* **Input / Form Control (入力フォーム)**:\n  * 視覚的安定性: 背景色はサーフェスと馴染む透明感のあるトーンとし、フォーカス時に `primary`（`sky`）のフォーカスリングを穏やかに表示。\n  * 状態表現: プレースホルダーは `text.muted`、エラー時は `danger`（`berry`）のアクセントを適切に付与。\n"
   },
   "tokens": {
     "primitive": {
@@ -1717,77 +1717,36 @@
         }
       },
       "gradient": {
-        "neutral": {
-          "$type": "gradient",
-          "$value": {
-            "gradientType": "radial",
-            "from": "{color.base.cafe.900}",
-            "to": "{color.base.cafe.800}"
-          },
-          "$description": "Neutral 放射グラデーション (内側: cafe.900 -> 外側: cafe.800)"
-        },
-        "primary": {
-          "$type": "gradient",
-          "$value": {
-            "gradientType": "radial",
-            "from": "{color.base.sky.600}",
-            "to": "{color.base.sky.500}"
-          },
-          "$description": "Primary 放射グラデーション (内側: sky.600 -> 外側: sky.500)"
-        },
-        "accent": {
-          "$type": "gradient",
-          "$value": {
-            "gradientType": "radial",
-            "from": "{color.base.lavender.600}",
-            "to": "{color.base.lavender.500}"
-          },
-          "$description": "Accent 放射グラデーション (内側: lavender.600 -> 外側: lavender.500)"
-        }
-      },
-      "shadow": {
         "button": {
           "neutral": {
-            "$type": "shadow",
+            "$type": "gradient",
             "$value": {
-              "offsetX": "0px",
-              "offsetY": "2px",
-              "blur": "4px",
-              "spread": "0px",
-              "color": {
-                "color": "{color.base.cafe.900}",
-                "alpha": "{alpha.light}"
-              }
+              "gradientType": "radial",
+              "from": "{color.base.cafe.700}",
+              "to": "{color.base.cafe.800}",
+              "fallback": "{color.bg.inverse}"
             },
-            "$description": "Default Filled ボタンの薄いシャドウ (cafe.900 + 20%)"
+            "$description": "Filled Default ボタン用放射グラデーション (内側: cafe.700 -> 外側: cafe.800)"
           },
           "primary": {
-            "$type": "shadow",
+            "$type": "gradient",
             "$value": {
-              "offsetX": "0px",
-              "offsetY": "2px",
-              "blur": "4px",
-              "spread": "0px",
-              "color": {
-                "color": "{color.base.sky.800}",
-                "alpha": "{alpha.light}"
-              }
+              "gradientType": "radial",
+              "from": "{color.base.sky.600}",
+              "to": "{color.base.sky.500}",
+              "fallback": "{color.bg.primary}"
             },
-            "$description": "Primary Filled ボタンの薄いシャドウ (sky.800 + 20%)"
+            "$description": "Filled Primary ボタン用放射グラデーション (内側: sky.600 -> 外側: sky.500)"
           },
           "accent": {
-            "$type": "shadow",
+            "$type": "gradient",
             "$value": {
-              "offsetX": "0px",
-              "offsetY": "2px",
-              "blur": "4px",
-              "spread": "0px",
-              "color": {
-                "color": "{color.base.lavender.800}",
-                "alpha": "{alpha.light}"
-              }
+              "gradientType": "radial",
+              "from": "{color.base.lavender.600}",
+              "to": "{color.base.lavender.500}",
+              "fallback": "{color.bg.accent}"
             },
-            "$description": "Accent Filled ボタンの薄いシャドウ (lavender.800 + 20%)"
+            "$description": "Filled Accent ボタン用放射グラデーション (内側: lavender.600 -> 外側: lavender.500)"
           }
         }
       }
@@ -2208,77 +2167,36 @@
         }
       },
       "gradient": {
-        "neutral": {
-          "$type": "gradient",
-          "$value": {
-            "gradientType": "radial",
-            "from": "{color.base.milk.50}",
-            "to": "{color.base.milk.200}"
-          },
-          "$description": "Neutral 放射グラデーション (内側: milk.50 #ffffff -> 外側: milk.200 #f4f5f6)"
-        },
-        "primary": {
-          "$type": "gradient",
-          "$value": {
-            "gradientType": "radial",
-            "from": "{color.base.sky.600}",
-            "to": "{color.base.sky.500}"
-          },
-          "$description": "Primary 放射グラデーション (内側: sky.600 -> 外側: sky.500)"
-        },
-        "accent": {
-          "$type": "gradient",
-          "$value": {
-            "gradientType": "radial",
-            "from": "{color.base.lavender.600}",
-            "to": "{color.base.lavender.500}"
-          },
-          "$description": "Accent 放射グラデーション (内側: lavender.600 -> 外側: lavender.500)"
-        }
-      },
-      "shadow": {
         "button": {
           "neutral": {
-            "$type": "shadow",
+            "$type": "gradient",
             "$value": {
-              "offsetX": "0px",
-              "offsetY": "2px",
-              "blur": "4px",
-              "spread": "0px",
-              "color": {
-                "color": "{color.base.cafe.900}",
-                "alpha": "{alpha.light}"
-              }
+              "gradientType": "radial",
+              "from": "{color.base.cafe.700}",
+              "to": "{color.base.cafe.800}",
+              "fallback": "{color.bg.inverse}"
             },
-            "$description": "Default Filled ボタンの薄いシャドウ (cafe.900 + 20%)"
+            "$description": "Filled Default ボタン用放射グラデーション (内側: cafe.700 -> 外側: cafe.800)"
           },
           "primary": {
-            "$type": "shadow",
+            "$type": "gradient",
             "$value": {
-              "offsetX": "0px",
-              "offsetY": "2px",
-              "blur": "4px",
-              "spread": "0px",
-              "color": {
-                "color": "{color.base.sky.800}",
-                "alpha": "{alpha.light}"
-              }
+              "gradientType": "radial",
+              "from": "{color.base.sky.600}",
+              "to": "{color.base.sky.500}",
+              "fallback": "{color.bg.primary}"
             },
-            "$description": "Primary Filled ボタンの薄いシャドウ (sky.800 + 20%)"
+            "$description": "Filled Primary ボタン用放射グラデーション (内側: sky.600 -> 外側: sky.500)"
           },
           "accent": {
-            "$type": "shadow",
+            "$type": "gradient",
             "$value": {
-              "offsetX": "0px",
-              "offsetY": "2px",
-              "blur": "4px",
-              "spread": "0px",
-              "color": {
-                "color": "{color.base.lavender.800}",
-                "alpha": "{alpha.light}"
-              }
+              "gradientType": "radial",
+              "from": "{color.base.lavender.600}",
+              "to": "{color.base.lavender.500}",
+              "fallback": "{color.bg.accent}"
             },
-            "$description": "Accent Filled ボタンの薄いシャドウ (lavender.800 + 20%)"
+            "$description": "Filled Accent ボタン用放射グラデーション (内側: lavender.600 -> 外側: lavender.500)"
           }
         }
       }
@@ -3014,8 +2932,8 @@
         "filled": {
           "container": {
             "background": {
-              "$value": "{gradient.neutral}",
-              "$type": "gradient"
+              "$value": "{color.bg.inverse}",
+              "$type": "color"
             },
             "color": {
               "$value": "{color.text.inverse}",
@@ -3030,7 +2948,7 @@
               "$type": "border"
             },
             "shadow": {
-              "$value": "{shadow.button.neutral}",
+              "$value": "{elevation.level-1}",
               "$type": "shadow"
             }
           }
@@ -3071,10 +2989,6 @@
       "modifiers": {
         "primary": {
           "container": {
-            "background": {
-              "$value": "{gradient.primary}",
-              "$type": "gradient"
-            },
             "color": {
               "$value": "{color.text.primary}",
               "$type": "color"
@@ -3091,10 +3005,6 @@
         },
         "accent": {
           "container": {
-            "background": {
-              "$value": "{gradient.accent}",
-              "$type": "gradient"
-            },
             "color": {
               "$value": "{color.text.accent}",
               "$type": "color"

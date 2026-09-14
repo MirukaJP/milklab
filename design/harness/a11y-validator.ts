@@ -76,6 +76,9 @@ function buildTokenMap(primitiveObj: any, semanticObj: any): Record<string, Reso
             color: val.$value.color,
             alpha: resolveAlphaValue(val.$value.alpha)
           };
+        } else if (typeof val.$value === 'object' && val.$value !== null && (val.$type === 'gradient' || val.$value.gradientType)) {
+          const fallbackRef = val.$value.fallback || val.$value.from;
+          tokenMap[newKey] = { color: String(fallbackRef), alpha: 1 };
         } else {
           tokenMap[newKey] = { color: String(val.$value), alpha: 1 };
         }

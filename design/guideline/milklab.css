@@ -347,12 +347,9 @@
     --focusRing-width: 0.125rem;
     --focusRing-offset: 0.125rem;
     --focusRing-color: #3774b4;
-    --gradient-neutral: radial-gradient(#1a0f05, #322315);
-    --gradient-primary: radial-gradient(#165794, #3774b4);
-    --gradient-accent: radial-gradient(#66408a, #835daa);
-    --shadow-button-neutral: 0px 2px 4px 0px color-mix(in srgb, #1a0f05 20%, transparent);
-    --shadow-button-primary: 0px 2px 4px 0px color-mix(in srgb, #042749 20%, transparent);
-    --shadow-button-accent: 0px 2px 4px 0px color-mix(in srgb, #33124e 20%, transparent);
+    --gradient-button-neutral: radial-gradient(#4b3929, #322315);
+    --gradient-button-primary: radial-gradient(#165794, #3774b4);
+    --gradient-button-accent: radial-gradient(#66408a, #835daa);
   }
 
   [data-theme="dark"] {
@@ -425,12 +422,9 @@
     --focusRing-width: 0.125rem;
     --focusRing-offset: 0.125rem;
     --focusRing-color: #3774b4;
-    --gradient-neutral: radial-gradient(#f5f5f5, #d1d1d1);
-    --gradient-primary: radial-gradient(#165794, #3774b4);
-    --gradient-accent: radial-gradient(#66408a, #835daa);
-    --shadow-button-neutral: 0px 2px 4px 0px color-mix(in srgb, #1a0f05 20%, transparent);
-    --shadow-button-primary: 0px 2px 4px 0px color-mix(in srgb, #042749 20%, transparent);
-    --shadow-button-accent: 0px 2px 4px 0px color-mix(in srgb, #33124e 20%, transparent);
+    --gradient-button-neutral: radial-gradient(#4b3929, #322315);
+    --gradient-button-primary: radial-gradient(#165794, #3774b4);
+    --gradient-button-accent: radial-gradient(#66408a, #835daa);
   }
 
 }
@@ -606,12 +600,13 @@
     --badge-border-color: transparent;
     --badge-border-width: var(--spacing-base-px);
     --badge-shadow: none;
-    --badge-accent-bg: var(--gradient-neutral, var(--color-bg-primary));
+    --badge-accent-bg: var(--color-bg-inverse, var(--color-bg-primary));
+    --badge-accent-gradient: var(--gradient-button-neutral, none);
     --badge-accent-color: var(--color-text-inverse, var(--color-text-on-primary));
     --badge-accent-border: var(--color-border-neutral, var(--color-border-base));
     --badge-tint-bg: var(--color-tint-neutral, var(--color-bg-muted));
     --badge-accent-text: var(--color-text-base);
-    --badge-filled-shadow: var(--shadow-button-neutral, none);
+    --badge-filled-shadow: var(--elevation-level-1, none);
     display: inline-flex;
     flex-direction: row;
     align-items: center;
@@ -621,7 +616,7 @@
     padding-bottom: var(--spacing-base-2px);
     padding-left: var(--spacing-base-2);
     padding-right: var(--spacing-base-2);
-    background: var(--badge-bg);
+    background-color: var(--badge-bg);
     color: var(--badge-color);
     border: var(--badge-border-width) solid var(--badge-border-color);
     border-radius: var(--radius-pill);
@@ -642,18 +637,20 @@
     --badge-accent-text: var(--color-text-primary);
     --badge-accent-border: var(--color-border-primary);
     --badge-tint-bg: var(--color-tint-primary);
-    --badge-accent-bg: var(--gradient-primary, var(--color-bg-primary));
+    --badge-accent-bg: var(--color-bg-primary);
+    --badge-accent-gradient: var(--gradient-button-primary, none);
     --badge-accent-color: var(--color-text-on-primary);
-    --badge-filled-shadow: var(--shadow-button-primary, var(--shadow-base-md));
+    --badge-filled-shadow: var(--elevation-level-1, var(--shadow-base-sm));
     --badge-color: var(--color-text-primary);
   }
   .badge--accent {
     --badge-accent-text: var(--color-text-accent);
     --badge-accent-border: var(--color-border-accent);
     --badge-tint-bg: var(--color-tint-accent);
-    --badge-accent-bg: var(--gradient-accent, var(--color-bg-accent));
+    --badge-accent-bg: var(--color-bg-accent);
+    --badge-accent-gradient: var(--gradient-button-accent, none);
     --badge-accent-color: var(--color-text-on-accent);
-    --badge-filled-shadow: var(--shadow-button-accent, var(--shadow-base-md));
+    --badge-filled-shadow: var(--elevation-level-1, var(--shadow-base-sm));
     --badge-color: var(--color-text-accent);
   }
   .badge--success {
@@ -686,18 +683,21 @@
     --badge-border-color: transparent;
     --badge-color: var(--badge-accent-text);
     --badge-shadow: none;
+    background-image: none;
   }
   .badge--outlined {
     --badge-bg: transparent;
     --badge-border-color: var(--badge-accent-border);
     --badge-color: var(--badge-accent-text);
     --badge-shadow: none;
+    background-image: none;
   }
   .badge--filled {
     --badge-bg: var(--badge-accent-bg);
     --badge-color: var(--badge-accent-color);
     --badge-border-color: transparent;
     --badge-shadow: var(--badge-filled-shadow, none);
+    background-image: var(--badge-accent-gradient, none);
   }
 
   /* Button Base */
@@ -707,12 +707,13 @@
     --btn-border-color: transparent;
     --btn-border-width: var(--spacing-base-px);
     --btn-shadow: none;
-    --btn-accent-bg: var(--gradient-neutral, var(--color-bg-primary));
+    --btn-accent-bg: var(--color-bg-inverse, var(--color-bg-primary));
+    --btn-accent-gradient: var(--gradient-button-neutral, none);
     --btn-accent-color: var(--color-text-inverse, var(--color-text-on-primary));
     --btn-accent-border: var(--color-border-neutral, var(--color-border-base));
     --btn-tint-bg: var(--color-tint-neutral, var(--color-bg-muted));
     --btn-accent-text: var(--color-text-base);
-    --btn-filled-shadow: var(--shadow-button-neutral, none);
+    --btn-filled-shadow: var(--elevation-level-1, none);
     display: inline-flex;
     flex-direction: row;
     align-items: center;
@@ -726,7 +727,7 @@
     font-weight: var(--font-weight-medium);
     border-radius: var(--radius-pill);
     border: var(--btn-border-width) solid var(--btn-border-color);
-    background: var(--btn-bg);
+    background-color: var(--btn-bg);
     color: var(--btn-color);
     line-height: var(--font-lineHeight-tight);
     text-decoration: none;
@@ -745,18 +746,20 @@
     --btn-accent-text: var(--color-text-primary);
     --btn-accent-border: var(--color-border-primary);
     --btn-tint-bg: var(--color-tint-primary);
-    --btn-accent-bg: var(--gradient-primary, var(--color-bg-primary));
+    --btn-accent-bg: var(--color-bg-primary);
+    --btn-accent-gradient: var(--gradient-button-primary, none);
     --btn-accent-color: var(--color-text-on-primary);
-    --btn-filled-shadow: var(--shadow-button-primary, var(--shadow-base-md));
+    --btn-filled-shadow: var(--elevation-level-1, var(--shadow-base-sm));
     --btn-color: var(--color-text-primary);
   }
   .btn--accent {
     --btn-accent-text: var(--color-text-accent);
     --btn-accent-border: var(--color-border-accent);
     --btn-tint-bg: var(--color-tint-accent);
-    --btn-accent-bg: var(--gradient-accent, var(--color-bg-accent));
+    --btn-accent-bg: var(--color-bg-accent);
+    --btn-accent-gradient: var(--gradient-button-accent, none);
     --btn-accent-color: var(--color-text-on-accent);
-    --btn-filled-shadow: var(--shadow-button-accent, var(--shadow-base-md));
+    --btn-filled-shadow: var(--elevation-level-1, var(--shadow-base-sm));
     --btn-color: var(--color-text-accent);
   }
   .btn--success {
@@ -821,18 +824,21 @@
     --btn-color: var(--btn-accent-color);
     --btn-border-color: transparent;
     --btn-shadow: var(--btn-filled-shadow, none);
+    background-image: var(--btn-accent-gradient, none);
   }
   .btn--outlined {
     --btn-bg: transparent;
     --btn-border-color: var(--btn-accent-border);
     --btn-color: var(--btn-accent-text);
     --btn-shadow: none;
+    background-image: none;
   }
   .btn--tinted {
     --btn-bg: var(--btn-tint-bg);
     --btn-border-color: transparent;
     --btn-color: var(--btn-accent-text);
     --btn-shadow: none;
+    background-image: none;
   }
   /* Button States */
   .btn:hover:not(:disabled):not([aria-disabled="true"]):not([data-loading="true"]) {

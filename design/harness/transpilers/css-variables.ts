@@ -334,10 +334,18 @@ function processStyleMap(styleMap: any): { default: Record<string, string>; resp
       }
       if (typeof token.$value === 'object' && (token.$type === 'gradient' || token.$value.gradientType)) {
         const obj = token.$value;
+        let gradStr = '';
         if (obj.gradientType === 'radial') {
-          props[cssProp] = `radial-gradient(${resolveAliasForClass(obj.from)}, ${resolveAliasForClass(obj.to)})`;
+          gradStr = `radial-gradient(${resolveAliasForClass(obj.from)}, ${resolveAliasForClass(obj.to)})`;
         } else if (obj.gradientType === 'linear') {
-          props[cssProp] = `linear-gradient(${obj.angle || '135deg'}, ${resolveAliasForClass(obj.from)}, ${resolveAliasForClass(obj.to)})`;
+          gradStr = `linear-gradient(${obj.angle || '135deg'}, ${resolveAliasForClass(obj.from)}, ${resolveAliasForClass(obj.to)})`;
+        }
+        if (cssProp === 'background' || cssProp === 'background-image' || cssProp === 'background-color') {
+          const fallbackColor = resolveAliasForClass(obj.fallback || obj.from);
+          props['background-color'] = fallbackColor;
+          props['background-image'] = gradStr;
+        } else {
+          props[cssProp] = gradStr;
         }
         return props;
       }
@@ -446,16 +454,17 @@ for (const [key, data] of Object.entries(components)) {
         finalStyles[`--${componentName}-shadow`] = 'none';
 
         // Modifiers slot variables defaults
-        finalStyles[`--${componentName}-accent-bg`] = 'var(--gradient-neutral, var(--color-bg-primary))';
+        finalStyles[`--${componentName}-accent-bg`] = 'var(--color-bg-inverse, var(--color-bg-primary))';
+        finalStyles[`--${componentName}-accent-gradient`] = 'var(--gradient-button-neutral, none)';
         finalStyles[`--${componentName}-accent-color`] = 'var(--color-text-inverse, var(--color-text-on-primary))';
         finalStyles[`--${componentName}-accent-border`] = 'var(--color-border-neutral, var(--color-border-base))';
         finalStyles[`--${componentName}-tint-bg`] = 'var(--color-tint-neutral, var(--color-bg-muted))';
         finalStyles[`--${componentName}-accent-text`] = 'var(--color-text-base)';
-        finalStyles[`--${componentName}-filled-shadow`] = 'var(--shadow-button-neutral, none)';
+        finalStyles[`--${componentName}-filled-shadow`] = 'var(--elevation-level-1, none)';
 
         for (const [prop, val] of Object.entries(processed.default)) {
           if (prop === 'background' || prop === 'background-color') {
-            finalStyles['background'] = `var(--${componentName}-bg)`;
+            finalStyles['background-color'] = `var(--${componentName}-bg)`;
           } else if (prop === 'color') {
             finalStyles['color'] = `var(--${componentName}-color)`;
           } else if (prop === 'border' || prop === 'border-color') {
@@ -476,16 +485,19 @@ for (const [key, data] of Object.entries(components)) {
           finalStyles[`--${componentName}-color`] = `var(--${componentName}-accent-color)`;
           finalStyles[`--${componentName}-border-color`] = 'transparent';
           finalStyles[`--${componentName}-shadow`] = `var(--${componentName}-filled-shadow, none)`;
+          finalStyles['background-image'] = `var(--${componentName}-accent-gradient, none)`;
         } else if (classNamePart === 'outlined') {
           finalStyles[`--${componentName}-bg`] = 'transparent';
           finalStyles[`--${componentName}-border-color`] = `var(--${componentName}-accent-border)`;
           finalStyles[`--${componentName}-color`] = `var(--${componentName}-accent-text)`;
           finalStyles[`--${componentName}-shadow`] = 'none';
+          finalStyles['background-image'] = 'none';
         } else if (classNamePart === 'tinted') {
           finalStyles[`--${componentName}-bg`] = `var(--${componentName}-tint-bg)`;
           finalStyles[`--${componentName}-border-color`] = 'transparent';
           finalStyles[`--${componentName}-color`] = `var(--${componentName}-accent-text)`;
           finalStyles[`--${componentName}-shadow`] = 'none';
+          finalStyles['background-image'] = 'none';
         }
 
         // Standard Modifier (Color) mappings
@@ -493,17 +505,19 @@ for (const [key, data] of Object.entries(components)) {
           finalStyles[`--${componentName}-accent-text`] = 'var(--color-text-primary)';
           finalStyles[`--${componentName}-accent-border`] = 'var(--color-border-primary)';
           finalStyles[`--${componentName}-tint-bg`] = 'var(--color-tint-primary)';
-          finalStyles[`--${componentName}-accent-bg`] = 'var(--gradient-primary, var(--color-bg-primary))';
+          finalStyles[`--${componentName}-accent-bg`] = 'var(--color-bg-primary)';
+          finalStyles[`--${componentName}-accent-gradient`] = 'var(--gradient-button-primary, none)';
           finalStyles[`--${componentName}-accent-color`] = 'var(--color-text-on-primary)';
-          finalStyles[`--${componentName}-filled-shadow`] = 'var(--shadow-button-primary, var(--shadow-base-md))';
+          finalStyles[`--${componentName}-filled-shadow`] = 'var(--elevation-level-1, var(--shadow-base-sm))';
           finalStyles[`--${componentName}-color`] = 'var(--color-text-primary)';
         } else if (classNamePart === 'accent') {
           finalStyles[`--${componentName}-accent-text`] = 'var(--color-text-accent)';
           finalStyles[`--${componentName}-accent-border`] = 'var(--color-border-accent)';
           finalStyles[`--${componentName}-tint-bg`] = 'var(--color-tint-accent)';
-          finalStyles[`--${componentName}-accent-bg`] = 'var(--gradient-accent, var(--color-bg-accent))';
+          finalStyles[`--${componentName}-accent-bg`] = 'var(--color-bg-accent)';
+          finalStyles[`--${componentName}-accent-gradient`] = 'var(--gradient-button-accent, none)';
           finalStyles[`--${componentName}-accent-color`] = 'var(--color-text-on-accent)';
-          finalStyles[`--${componentName}-filled-shadow`] = 'var(--shadow-button-accent, var(--shadow-base-md))';
+          finalStyles[`--${componentName}-filled-shadow`] = 'var(--elevation-level-1, var(--shadow-base-sm))';
           finalStyles[`--${componentName}-color`] = 'var(--color-text-accent)';
         } else if (classNamePart === 'success') {
           finalStyles[`--${componentName}-accent-text`] = 'var(--color-text-success)';

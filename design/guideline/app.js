@@ -773,7 +773,7 @@ document.addEventListener('DOMContentLoaded', async () => {
               </div>
 
               <div>
-                <div class="typography-title-sm" style="margin-bottom: 0.5rem;">4. Filled Variants (.btn--filled: Optical Radial Gradient &amp; High Contrast Text)</div>
+                <div class="typography-title-sm" style="margin-bottom: 0.5rem;">4. Filled Variants (.btn--filled: Solid Semantic Background &amp; High Contrast Text)</div>
                 <div class="stack stack--horizontal stack--gap-md stack--wrap" style="align-items: center;">
                   <button class="btn btn--filled">Default</button>
                   <button class="btn btn--filled btn--primary">Primary</button>

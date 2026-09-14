@@ -36,10 +36,10 @@
   "variants": {
     "filled": {
       "container": {
-        "background": { "$value": "{gradient.neutral}", "$type": "gradient" },
+        "background": { "$value": "{color.bg.inverse}", "$type": "color" },
         "color": { "$value": "{color.text.inverse}", "$type": "color" },
         "border": { "$value": { "width": "{spacing.base.px}", "style": "solid", "color": "transparent" }, "$type": "border" },
-        "shadow": { "$value": "{shadow.button.neutral}", "$type": "shadow" }
+        "shadow": { "$value": "{elevation.level-1}", "$type": "shadow" }
       }
     },
     "outlined": {
@@ -58,14 +58,12 @@
   "modifiers": {
     "primary": {
       "container": {
-        "background": { "$value": "{gradient.primary}", "$type": "gradient" },
         "color": { "$value": "{color.text.primary}", "$type": "color" },
         "border": { "$value": { "width": "{spacing.base.px}", "style": "solid", "color": "{color.border.primary}" }, "$type": "border" }
       }
     },
     "accent": {
       "container": {
-        "background": { "$value": "{gradient.accent}", "$type": "gradient" },
         "color": { "$value": "{color.text.accent}", "$type": "color" },
         "border": { "$value": { "width": "{spacing.base.px}", "style": "solid", "color": "{color.border.accent}" }, "$type": "border" }
       }

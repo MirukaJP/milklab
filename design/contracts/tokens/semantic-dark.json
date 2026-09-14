@@ -188,77 +188,36 @@
     "color": { "$value": "{color.border.focus}", "$type": "color", "$description": "フォーカスリングの色" }
   },
   "gradient": {
-    "neutral": {
-      "$type": "gradient",
-      "$value": {
-        "gradientType": "radial",
-        "from": "{color.base.milk.50}",
-        "to": "{color.base.milk.200}"
-      },
-      "$description": "Neutral 放射グラデーション (内側: milk.50 #ffffff -> 外側: milk.200 #f4f5f6)"
-    },
-    "primary": {
-      "$type": "gradient",
-      "$value": {
-        "gradientType": "radial",
-        "from": "{color.base.sky.600}",
-        "to": "{color.base.sky.500}"
-      },
-      "$description": "Primary 放射グラデーション (内側: sky.600 -> 外側: sky.500)"
-    },
-    "accent": {
-      "$type": "gradient",
-      "$value": {
-        "gradientType": "radial",
-        "from": "{color.base.lavender.600}",
-        "to": "{color.base.lavender.500}"
-      },
-      "$description": "Accent 放射グラデーション (内側: lavender.600 -> 外側: lavender.500)"
-    }
-  },
-  "shadow": {
     "button": {
       "neutral": {
-        "$type": "shadow",
+        "$type": "gradient",
         "$value": {
-          "offsetX": "0px",
-          "offsetY": "2px",
-          "blur": "4px",
-          "spread": "0px",
-          "color": {
-            "color": "{color.base.cafe.900}",
-            "alpha": "{alpha.light}"
-          }
+          "gradientType": "radial",
+          "from": "{color.base.cafe.700}",
+          "to": "{color.base.cafe.800}",
+          "fallback": "{color.bg.inverse}"
         },
-        "$description": "Default Filled ボタンの薄いシャドウ (cafe.900 + 20%)"
+        "$description": "Filled Default ボタン用放射グラデーション (内側: cafe.700 -> 外側: cafe.800)"
       },
       "primary": {
-        "$type": "shadow",
+        "$type": "gradient",
         "$value": {
-          "offsetX": "0px",
-          "offsetY": "2px",
-          "blur": "4px",
-          "spread": "0px",
-          "color": {
-            "color": "{color.base.sky.800}",
-            "alpha": "{alpha.light}"
-          }
+          "gradientType": "radial",
+          "from": "{color.base.sky.600}",
+          "to": "{color.base.sky.500}",
+          "fallback": "{color.bg.primary}"
         },
-        "$description": "Primary Filled ボタンの薄いシャドウ (sky.800 + 20%)"
+        "$description": "Filled Primary ボタン用放射グラデーション (内側: sky.600 -> 外側: sky.500)"
       },
       "accent": {
-        "$type": "shadow",
+        "$type": "gradient",
         "$value": {
-          "offsetX": "0px",
-          "offsetY": "2px",
-          "blur": "4px",
-          "spread": "0px",
-          "color": {
-            "color": "{color.base.lavender.800}",
-            "alpha": "{alpha.light}"
-          }
+          "gradientType": "radial",
+          "from": "{color.base.lavender.600}",
+          "to": "{color.base.lavender.500}",
+          "fallback": "{color.bg.accent}"
         },
-        "$description": "Accent Filled ボタンの薄いシャドウ (lavender.800 + 20%)"
+        "$description": "Filled Accent ボタン用放射グラデーション (内側: lavender.600 -> 外側: lavender.500)"
       }
     }
   }
