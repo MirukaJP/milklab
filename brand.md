@@ -53,25 +53,66 @@ AIアシスタントやデザイナー・エンジニアは、具体的なデザ
 
 * **Light Theme: 「気持ちの良い晴れた日の朝食」**
   * 窓から差し込む暖かな陽光、新鮮な空気、みずみずしい食材。明るくポジティブで解放感があり、爽やかなコントラストで満たされる世界。
+  * グラスに注がれた冷たいミルクがメインイメージ。
 * **Dark Theme: 「すべてが落ち着いた夜のひとり時間（夜食）」**
   * 照明を控えめにして楽しむ静かな没入タイム。過度な刺激（純粋な原色の眩しさ）を避け、温かみとコクのある低明度・静寂・安心感を提供する世界。
+  * ほっとするコーヒーがメインイメージ。
 
 ## 3. レイヤー構造と基本配色方針 (Layer & Semantic Foundations)
 本ブランドでは、画面の空間的奥行き（深度）と情報の可読性を担保するため、背景・サーフェス・テキストの階層関係を以下のように定義します。
 
-### ① Light Theme（気持ちの良い晴れた日の朝食）
-* **Canvas / Main Background (`background.base`)**: `sky.50`（朝の澄んだ空気を感じさせる極薄のスカイブルー）
-* **Surface / Container Layer (`background.surface`)**: `white` または `milk.50`（新鮮な純白ミルクの清潔感あるコンテナ面。背面の空色からくっきりと浮き出るレイヤー）
-* **Text / Typography (`text.base`, `text.muted`)**:
-  * 基本テキスト (`text.base`): `cafe.900`（深煎りエスプレッソの濃厚なカフェダーク。純黒を避け、温かみと高いコントラスト比を両立）
-  * 補助テキスト (`text.muted`): `cafe.700`（視認性と落ち着きを兼ね備えたカフェミディアム）
+### 共通
+* **Primary**: `sky.500`（牛乳のパッケージをイメージするスカイブルー。ボタンや重要なリンクなどに使用する）
+  * background: `sky.500`
+  * text: `sky.600`
+  * border: `sky.500`
+* **Accent**: `lavender.500`（アクセントカラーとして使用する）
+  * background: `lavender.500`
+  * text: `lavender.600`
+  * border: `lavender.500`
+* **Success**: `herb.500`（成功ステータスに使用する）
+  * background: `herb.600`
+  * text: `herb.600`
+  * border: `herb.500`
+* **Warning**: `patisserie.500`（警告ステータスに使用する）
+  * background: `patisserie.500`
+  * text: `patisserie.700`
+  * border: `patisserie.500`
+* **Danger**: `berry.500`（危険ステータスに使用する）
+  * background: `berry.500`
+  * text: `berry.600`
+  * border: `berry.500`
 
-### ② Dark Theme（静かな夜のひとり時間）
-* **Canvas / Main Background (`background.base`)**: `cafe.900`（落ち着いた静寂のダークカフェ空間）
-* **Surface / Container Layer (`background.surface`)**: `cafe.950`（より深いコクを持った夜のコンテナ面。または `milk` の極微細ベール）
-* **Text / Typography (`text.base`, `text.muted`)**:
-  * 基本テキスト (`text.base`): `cafe.50`（柔らかく灯る温かいミルクホワイト）
-  * 補助テキスト (`text.muted`): `cafe.300`（静かで眩しくない補助テキスト）
+### Light Theme（気持ちの良い晴れた日の朝食）
+* Background:
+  * **Canvas / Main Background (`background.base`)**: `sky.50`（朝の澄んだ空気を感じさせる極薄のスカイブルー）
+  * **Surface / Container Layer (`background.surface`)**: `white`（新鮮な純白ミルクの清潔感あるコンテナ面。背面の空色からくっきりと浮き出るレイヤー）
+  * **Primary (`background.primary`)** : `sky.500`（牛乳のパッケージをイメージするスカイブルー。ボタンや重要なリンクなどに使用する）
+    * この背景の上のテキストは`white`のみ許可される
+  * **反転背景色 (`background.inverse`)**: `cafe.900`（視認性を確保するために必ず `cafe.900` を使用）
+* Text:
+  * **基本テキスト (`text.base`)** : `cafe.900`（深煎りエスプレッソの濃厚なカフェダーク。純黒を避け、温かみと高いコントラスト比を両立）
+  * **補助テキスト (`text.muted`)**: `cafe.700`（視認性と落ち着きを兼ね備えたカフェミディアム）
+  * **反転色テキスト (`text.inverse`)**: `white` (視認性を確保するために必ず `white` を使用)
+* Border:
+  * **基本ボーダー (`border.base`)**: `sky.200`（朝の澄んだ空気を感じさせる極薄のスカイブルー）
+  * **控えめボーダー (`border.muted`)**: `sky.100`（アクセントカラーとして使用する）
+
+### Dark Theme（静かな夜のひとり時間）
+ * Background:
+  * **Canvas / Main Background (`background.base`)**: `cafe.950`（より深いコクを持った最深のダークカフェ空間）
+  * **Surface / Container Layer (`background.surface`)**: `cafe.800`（手前に浮き上がるダークカフェのコンテナ面。または `milk` の極微細ベール）
+  * **Primary (`background.primary`)** : `sky.500`（牛乳のパッケージをイメージするスカイブルー。ボタンや重要なリンクなどに使用する）
+    * この背景の上のテキストは`white`のみ許可される
+  * **反転背景色 (`background.inverse`)**: `white`（視認性を確保するために必ず `white` を使用）
+* Text:
+  * **基本テキスト (`text.base`)** : `cafe.50`（柔らかく灯る温かいミルクホワイト）
+  * **補助テキスト (`text.muted`)**: `cafe.300`（静かで眩しくない補助テキスト）
+  * **反転色テキスト (`text.inverse`)**: `cafe.900` (視認性を確保するために必ず `cafe.900` を使用)
+* Border:
+  * **基本ボーダー (`border.base`)**: `cafe.600`（標準的な区切り線・コンポーネント枠）
+  * **控えめボーダー (`border.muted`)**: `cafe.700`（アクセントカラーとして使用する）
+
 
 ## 4. カラーパレットの意図 (Color Intent)
 各カラーパレットは、**「窓から見える景色」「食卓に並ぶ飲み物や料理」「部屋とテーブルの空間を美しく整え、リラックスした雰囲気作りをもたらす装飾（植物・アロマ）」**という**生活空間の3次元ストーリー**として配置されています。
@@ -93,7 +134,13 @@ AIアシスタントやデザイナー・エンジニアは、具体的なデザ
 
 ## 5. 形状と空間の意図 (Shape & Spacing Philosophy)
 * **丸み (Border Radius)**: 柔らかさと親密さを与えるために主要要素の角には一貫した丸み（`radius-fluid: 9999px` など）を適用する。一方で、規律や計測を示すような境界やインジケーター等の構造的要素には装飾的な丸みを排し（`radius: 0`）、機能に合わせた図形的シャープさを持たせること。
-* **Glassmorphism (すりガラス効果)**: UIの重なり（階層）を表現するために、単純な不透明色の塗り重ねではなく、半透明の `milk.glass` や `espresso.glass` に `backdrop-filter: blur()` を組み合わせ、背面の層を適度に透過させる表現を適切に使用する。可読性を維持するため、モーダルやカードなどの機能的な重なり表現にとどめること。
+* **Glassmorphism (すりガラス効果)**: UIの重なり（階層）を表現するために、単純な不透明色の塗り重ねではなく、半透明の `milk.glass` や `cafe.glass` に `backdrop-filter: blur()` を組み合わせ、背面の層を適度に透過させる表現を適切に使用する。可読性を維持するため、モーダルやカードなどの機能的な重なり表現にとどめること。
+  * **`milk.glass`**: 白濁したミルクの清潔感と透明感を表現する浅明度すりガラス層。
+    * 朝（Light）: 背景 `white` 60%透過 (`alpha.firm`) / ボーダー `white`
+    * 夜（Dark）: 背景 `white` 16%透過 (`alpha.low`) / ボーダー `milk.600`
+  * **`cafe.glass`**: カフェ・エスプレッソの深みと落ち着きを表現する濃明度すりガラス層。
+    * 朝（Light）: 背景 `cafe.500` 16%透過 (`alpha.low`) / ボーダー `cafe.500`
+    * 夜（Dark）: 背景 `cafe.950` 60%透過 (`alpha.firm`) / ボーダー `cafe.800`
 * **間取りとハイブリッド・スケール構成 (Spacing Strategy)**:
   * 過密な詰込みを避けた、ゆとりのあるレイアウトを構築する。この意図を正確に具現化するため、スペーシング・トークンは以下の明確な用途を持った4層（Hybrid Space Scale）で構成する。
     1. **Static Scale (4px グリッド)**: 構造の数理的秩序を守るため、大枠の余白は4の倍数（0〜128px）を厳格な基準とする。
@@ -115,18 +162,21 @@ AIアシスタントやデザイナー・エンジニアは、具体的なデザ
 ブランド固有のコンポーネント表現や造形的こだわりがある場合に記述します（未記述の場合は汎用標準ルールが適用されます）。
 
 * **Button (ボタン)**:
-  * 形状: 丸みのあるカプセル形状（`radius-fluid`）または適度な丸み（`radius.md`）を採用し、親しみやすさと押しやすさを両立。
-  * 階層と色彩:
+  * 形状: 丸みのあるカプセル形状（`radius-fluid` / `radius.pill`）または適度な丸み（`radius.md`）を採用し、親しみやすさと押しやすさを両立。
+  * バリアント体系と色彩:
     * `Filled (塗りつぶし)`: 中央から外側に向けて少し明るくなる微細な放射グラデーション（`radial-gradient`）を施す。同時に、グラデーション非対応時やハイコントラストモード等のフォールバックとしてソリッド単色背景（`background-color`）を維持する。
-      * `Default Filled`: `neutral.700` から `neutral.800`（内側: cafe.700 -> 外側: cafe.800）
-      * `Primary Filled`: `primary.600` から `primary.500`（内側: sky.600 -> 外側: sky.500）
-      * `Accent Filled`: `accent.600` から `accent.500`（内側: lavender.600 -> 外側: lavender.500）
-    * `ステート系の禁止規律`: `Success`, `Warning`, `Danger` の各ステートカラーは、主要な意思決定アクション（Primary / Accent）との視覚的衝突や画面ノイズを防ぐため、**`Filled`（塗りつぶし）バリアントでの使用を禁止**する。ステート系のアクション・警告・通知ボタンには、必ず `Outline`（枠線）、`Ghost`（透明）、または `Tinted`（淡色ソフト背景）を使用すること。
-    * `Outline / Ghost`: 背景を透過させ、カフェトーンのボーダーまたは文字色で控えめな存在感を演出。
-    * `Surface / Soft`: ミルク色の淡い背景（`milk.100`〜`200`）を用いて、柔らかなタッチターゲットを形成。
+      * `Default Filled`: 朝（Light）: `neutral.700` から `neutral.800`（内側: `cafe.700` -> 外側: `cafe.800`） / 夜（Dark）: `cafe.100` から `white`（内側: `cafe.100` -> 外側: `white`）
+      * `Primary Filled`: `primary.600` から `primary.500`（内側: `sky.600` -> 外側: `sky.500`）
+      * `Accent Filled`: `accent.600` から `accent.500`（内側: `lavender.600` -> 外側: `lavender.500`）
+    * `Outlined (枠線)`: 背景を透過（`transparent`）させ、カフェトーンのボーダー（`color.border.neutral`）で控えめな存在感を演出。
+    * `Tinted (淡色ソフト背景)`: ミルク色や淡いカフェトーン（`color.tint.neutral`）の背景を用いて、柔らかなタッチターゲットを形成。
+    * `Plain (透明・基底)`: 枠線や背景を持たず、基本テキスト色（`color.text.base`）のみで構成される最小限の基底スタイル。
+    * `ステート系の禁止規律`: `Success`, `Warning`, `Danger` の各ステートカラーは、主要な意思決定アクション（Primary / Accent）との視覚的衝突や画面ノイズを防ぐため、**`Filled`（塗りつぶし）バリアントでの使用を禁止**する。ステート系のアクション・警告・通知ボタンには、必ず `Outlined`（枠線）、`Plain`（透明）、または `Tinted`（淡色ソフト背景）を使用すること。
 * **Card (カード)**:
-  * レイヤー構造: 朝（Light）は純白の清潔なサーフェス（`background.surface`）、夜（Dark）は深みのあるダークカフェ（`cafe.950`）として浮き上がらせる。
-  * 境界と影: 濃い境界線や過剰なドロップシャドウは避け、極薄のボーダー（`border.subtle`）またはすりガラス効果（Glassmorphism）で境界を表現。
+  * バリアント体系とレイヤー構造:
+    * `Filled (塗りつぶし)`: 朝（Light）は純白の清潔なサーフェス（`background.surface`）、夜（Dark）は深みのあるダークカフェ（`cafe.800` / `background.surface`）として浮き上がらせる。
+    * `Bordered (枠線)`: 濃い境界線や過剰なドロップシャドウは避け、極薄のボーダー（`border.neutral` / `border.muted`）で境界を表現。
+    * `Glass (すりガラス)`: 半透明のミルクガラス（`milk.50` + 30%透過）に `backdrop-filter: blur()` を組み合わせ、背面の層を適度に透過させる表現。
 * **Input / Form Control (入力フォーム)**:
-  * 視覚的安定性: 背景色はサーフェスと馴染む透明感のあるトーンとし、フォーカス時に `primary`（`sky`）のフォーカスリングを穏やかに表示。
+  * 視覚的安定性: 背景色はサーフェスと馴染む透明感のあるトーンとし、フォーカス時に `primary`（`sky`）のフォーカスリング（`border.focus`）を穏やかに表示。
   * 状態表現: プレースホルダーは `text.muted`、エラー時は `danger`（`berry`）のアクセントを適切に付与。

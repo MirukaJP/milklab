@@ -1,8 +1,8 @@
 {
   "color": {
     "bg": {
-      "base": { "$value": "{color.base.cafe.900}", "$type": "color", "$description": "画面メイン背景(Cafe 900)" },
-      "surface": { "$value": "{color.base.cafe.950}", "$type": "color", "$description": "カード・サイドバーなどの手前レイヤー" },
+      "base": { "$value": "{color.base.cafe.950}", "$type": "color", "$description": "画面メイン背景(Cafe 950)" },
+      "surface": { "$value": "{color.base.cafe.800}", "$type": "color", "$description": "カード・サイドバーなどの手前レイヤー (Cafe 800)" },
       "muted": {
         "$type": "color",
         "$value": {
@@ -14,19 +14,35 @@
       "glass": {
         "$type": "color",
         "$value": {
-          "color": "{color.base.milk.50}",
+          "color": "{color.base.white}",
           "alpha": "{alpha.low}"
         },
-        "$description": "すりガラス背景（白の16%微細ベール）"
+        "$description": "すりガラス背景 (Milk: 純白 16%透過)"
       },
-      "primary": { "$value": "{color.base.sky.600}", "$type": "color", "$description": "プライマリ・アクション背景" },
+      "glass-milk": {
+        "$type": "color",
+        "$value": {
+          "color": "{color.base.white}",
+          "alpha": "{alpha.low}"
+        },
+        "$description": "すりガラス背景 (Milk: 純白 16%透過)"
+      },
+      "glass-cafe": {
+        "$type": "color",
+        "$value": {
+          "color": "{color.base.cafe.950}",
+          "alpha": "{alpha.firm}"
+        },
+        "$description": "すりガラス背景 (Cafe: Cafe 950 60%透過)"
+      },
+      "primary": { "$value": "{color.base.sky.500}", "$type": "color", "$description": "プライマリ・アクション背景 (sky.500)" },
       "success": { "$value": "{color.base.herb.600}", "$type": "color", "$description": "成功・完了ステータス背景" },
       "success-muted": { "$value": "{color.base.herb.950}", "$type": "color", "$description": "成功・完了の極深ミュート背景(バッジや通知用)" },
       "warning": { "$value": "{color.base.patisserie.500}", "$type": "color", "$description": "注意・警告ステータス背景" },
       "warning-muted": { "$value": "{color.base.patisserie.950}", "$type": "color", "$description": "注意・警告の極深ミュート背景" },
-      "danger": { "$value": "{color.base.berry.600}", "$type": "color", "$description": "危険・エラーステータス背景" },
+      "danger": { "$value": "{color.base.berry.500}", "$type": "color", "$description": "危険・エラーステータス背景 (berry.500)" },
       "danger-muted": { "$value": "{color.base.berry.950}", "$type": "color", "$description": "危険・エラーの極深ミュート背景" },
-      "accent": { "$value": "{color.base.lavender.600}", "$type": "color", "$description": "アクセント・AI・特別フィーチャー背景" },
+      "accent": { "$value": "{color.base.lavender.500}", "$type": "color", "$description": "アクセント・AI・特別フィーチャー背景 (lavender.500)" },
       "accent-muted": { "$value": "{color.base.lavender.950}", "$type": "color", "$description": "アクセントの極深ミュート背景" },
       "inverse": { "$value": "{color.base.white}", "$type": "color", "$description": "反転背景 (純白ハイライトコンテナ用 #ffffff)" }
     },
@@ -79,18 +95,18 @@
       "warning": { "$value": "{color.base.patisserie.300}", "$type": "color", "$description": "警告・注意を促すテキスト" },
       "danger": { "$value": "{color.base.berry.300}", "$type": "color", "$description": "エラー・危険を表すテキスト" },
       "accent": { "$value": "{color.base.lavender.300}", "$type": "color", "$description": "装飾・特別機能を彩るテキスト" },
-      "on-primary": { "$value": "{color.base.cafe.50}", "$type": "color", "$description": "bg.primary 上の文字色" },
-      "on-success": { "$value": "{color.base.cafe.50}", "$type": "color", "$description": "bg.success 上の文字色" },
+      "on-primary": { "$value": "{color.base.white}", "$type": "color", "$description": "bg.primary 上の文字色 (純白 #ffffff)" },
+      "on-success": { "$value": "{color.base.white}", "$type": "color", "$description": "bg.success 上の文字色 (純白 #ffffff)" },
       "on-success-muted": { "$value": "{color.base.herb.300}", "$type": "color", "$description": "bg.success-muted 上の文字色" },
-      "on-warning": { "$value": "{color.base.cafe.900}", "$type": "color", "$description": "bg.warning 上の文字色 (視認性担保のため黒系)" },
+      "on-warning": { "$value": "{color.base.white}", "$type": "color", "$description": "bg.warning 上の文字色 (純白 #ffffff)" },
       "on-warning-muted": { "$value": "{color.base.patisserie.300}", "$type": "color", "$description": "bg.warning-muted 上の文字色" },
-      "on-danger": { "$value": "{color.base.cafe.50}", "$type": "color", "$description": "bg.danger 上の文字色" },
+      "on-danger": { "$value": "{color.base.white}", "$type": "color", "$description": "bg.danger 上の文字色 (純白 #ffffff)" },
       "on-danger-muted": { "$value": "{color.base.berry.300}", "$type": "color", "$description": "bg.danger-muted 上の文字色" },
-      "on-accent": { "$value": "{color.base.cafe.50}", "$type": "color", "$description": "bg.accent 上の文字色" },
+      "on-accent": { "$value": "{color.base.white}", "$type": "color", "$description": "bg.accent 上の文字色 (純白 #ffffff)" },
       "on-accent-muted": { "$value": "{color.base.lavender.300}", "$type": "color", "$description": "bg.accent-muted 上の文字色" }
     },
     "border": {
-      "base": { "$value": "{color.base.cafe.800}", "$type": "color", "$description": "標準的な区切り線・コンポーネント枠(Cafe 800)" },
+      "base": { "$value": "{color.base.cafe.600}", "$type": "color", "$description": "標準的な区切り線・コンポーネント枠 (Cafe 600)" },
       "neutral": {
         "$type": "color",
         "$value": {
@@ -99,56 +115,22 @@
         },
         "$description": "デフォルトのアウトライン枠線(Milk 200 + alpha.firm 60%)"
       },
-      "muted": {
-        "$type": "color",
-        "$value": {
-          "color": "{color.base.cafe.800}",
-          "alpha": "{alpha.low}"
-        },
-        "$description": "控えめなカフェカラーのミュート区切り線(Cafe 800 + alpha.low)"
-      },
+      "muted": { "$value": "{color.base.cafe.700}", "$type": "color", "$description": "控えめな区切り線 (Cafe 700)" },
       "focus": { "$value": "{color.base.sky.500}", "$type": "color", "$description": "キーボードフォーカス・選択時のアウトライン" },
-      "primary": { "$value": "{color.base.sky.600}", "$type": "color", "$description": "プライマリアクション枠線(Sky 600)" },
-      "success": { "$value": "{color.base.herb.600}", "$type": "color", "$description": "成功ステータス枠線(Herb 600)" },
+      "primary": { "$value": "{color.base.sky.500}", "$type": "color", "$description": "プライマリアクション枠線 (sky.500)" },
+      "primary-muted": { "$value": "{color.base.sky.200}", "$type": "color", "$description": "プライマリ用の控えめな枠線・仕切り線" },
+      "success": { "$value": "{color.base.herb.500}", "$type": "color", "$description": "成功ステータス枠線 (herb.500)" },
       "success-muted": { "$value": "{color.base.herb.200}", "$type": "color", "$description": "成功バッジ・通知用の控えめな枠線" },
-      "warning": { "$value": "{color.base.patisserie.600}", "$type": "color", "$description": "警告ステータス枠線(Patisserie 600)" },
+      "warning": { "$value": "{color.base.patisserie.500}", "$type": "color", "$description": "警告ステータス枠線 (patisserie.500)" },
       "warning-muted": { "$value": "{color.base.patisserie.200}", "$type": "color", "$description": "注意・警告バッジ用ミュート枠線" },
-      "danger": { "$value": "{color.base.berry.600}", "$type": "color", "$description": "危険ステータス枠線(Berry 600)" },
+      "danger": { "$value": "{color.base.berry.500}", "$type": "color", "$description": "危険ステータス枠線 (berry.500)" },
       "danger-muted": { "$value": "{color.base.berry.200}", "$type": "color", "$description": "危険・エラー用バッジやソフトアラート枠" },
-      "accent": { "$value": "{color.base.lavender.500}", "$type": "color", "$description": "アクセント枠線(Lavender 500)" },
+      "accent": { "$value": "{color.base.lavender.500}", "$type": "color", "$description": "アクセント枠線 (lavender.500)" },
       "accent-muted": { "$value": "{color.base.lavender.200}", "$type": "color", "$description": "アクセント用の優しいミュート枠線" },
-      "glass": {
-        "$type": "color",
-        "$value": {
-          "color": "{color.base.milk.50}",
-          "alpha": "{alpha.low}"
-        },
-        "$description": "すりガラスの光彩ハイライト枠線 (Milk 50 + alpha.low 16%)"
-      },
-      "on-primary": {
-        "$type": "color",
-        "$value": {
-          "color": "{color.base.milk.50}",
-          "alpha": "{alpha.light}"
-        },
-        "$description": "bg.primary 上で使用する半透明の境界線・仕切り線 (Milk 50 + 20% alpha)"
-      },
-      "on-accent": {
-        "$type": "color",
-        "$value": {
-          "color": "{color.base.milk.50}",
-          "alpha": "{alpha.light}"
-        },
-        "$description": "bg.accent 上で使用する半透明の境界線・仕切り線 (Milk 50 + 20% alpha)"
-      },
-      "on-inverse": {
-        "$type": "color",
-        "$value": {
-          "color": "{color.base.milk.50}",
-          "alpha": "{alpha.low}"
-        },
-        "$description": "bg.inverse 上で使用する半透明の境界線・仕切り線 (Milk 50 + 16% alpha)"
-      }
+      "inverse": { "$value": "{color.base.sky.200}", "$type": "color", "$description": "反転コンテナ用の枠線・仕切り線" },
+      "glass": { "$value": "{color.base.milk.600}", "$type": "color", "$description": "すりガラス枠線 (Milk: Milk 600)" },
+      "glass-milk": { "$value": "{color.base.milk.600}", "$type": "color", "$description": "すりガラス枠線 (Milk: Milk 600)" },
+      "glass-cafe": { "$value": "{color.base.cafe.800}", "$type": "color", "$description": "すりガラス枠線 (Cafe: Cafe 800)" }
     },
     "state": {
       "hover": {
@@ -193,11 +175,11 @@
         "$type": "gradient",
         "$value": {
           "gradientType": "radial",
-          "from": "{color.base.cafe.700}",
-          "to": "{color.base.cafe.800}",
+          "from": "{color.base.cafe.100}",
+          "to": "{color.base.white}",
           "fallback": "{color.bg.inverse}"
         },
-        "$description": "Filled Default ボタン用放射グラデーション (内側: cafe.700 -> 外側: cafe.800)"
+        "$description": "Filled Default ボタン用放射グラデーション (内側: cafe.100 -> 外側: white)"
       },
       "primary": {
         "$type": "gradient",

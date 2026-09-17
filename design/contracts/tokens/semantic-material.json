@@ -5,11 +5,20 @@
       "milk": {
         "$type": "mixin",
         "$value": {
-          "backgroundColor": { "$value": "{color.bg.glass}" },
+          "backgroundColor": { "$value": "{color.bg.glass-milk}" },
           "backdropFilter": { "$value": "{blur.base.md}" },
-          "borderColor": { "$value": "{color.border.glass}" }
+          "borderColor": { "$value": "{color.border.glass-milk}" }
         },
-        "$description": "標準的なすりガラス質感（前面・カード用）"
+        "$description": "標準的なミルクすりガラス質感（前面・カード用）"
+      },
+      "cafe": {
+        "$type": "mixin",
+        "$value": {
+          "backgroundColor": { "$value": "{color.bg.glass-cafe}" },
+          "backdropFilter": { "$value": "{blur.base.md}" },
+          "borderColor": { "$value": "{color.border.glass-cafe}" }
+        },
+        "$description": "シックなカフェすりガラス質感（深みのあるコンテナ用）"
       }
     }
   }

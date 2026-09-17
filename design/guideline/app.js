@@ -86,7 +86,8 @@ document.addEventListener('DOMContentLoaded', async () => {
       <div class="nav-group">
         <div class="nav-group-title">Foundations</div>
         <a href="#foundations-color">Color (Semantic)</a>
-        <a href="#foundations-alpha">Alpha (Opacity)</a>
+        <a href="#foundations-alpha">Alpha (Color Translucency)</a>
+        <a href="#foundations-opacity">Opacity (Element States)</a>
         <a href="#foundations-typography">Typography (Composite)</a>
         <a href="#foundations-spacing">Spacing</a>
         <a href="#foundations-shape">Shape</a>
@@ -392,7 +393,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   }
 
   // =========================================================
-  // 5.5. Foundations: Alpha (Opacity & Translucency) の描画
+  // 5.5. Foundations: Alpha (Color Translucency) の描画
   // =========================================================
   const alphaShowcase = document.getElementById('alpha-showcase');
   if (alphaShowcase && tokens?.primitive?.alpha) {
@@ -419,6 +420,38 @@ document.addEventListener('DOMContentLoaded', async () => {
       `;
     }
     alphaShowcase.innerHTML = alphaHtml;
+  }
+
+  // =========================================================
+  // 5.6. Foundations: Opacity (Element States) の描画
+  // =========================================================
+  const opacityShowcase = document.getElementById('opacity-showcase');
+  if (opacityShowcase && tokens?.primitive?.opacity) {
+    let opacityHtml = '';
+    for (const [k, v] of Object.entries(tokens.primitive.opacity)) {
+      const val = v?.$value ?? v;
+      const desc = v?.$description || '';
+      const percent = Math.round(Number(val) * 100);
+      opacityHtml += `
+        <div class="card card--outline" style="overflow: hidden;">
+          <div style="padding: 1rem; min-height: 80px; display: flex; align-items: center; justify-content: center; background: repeating-conic-gradient(var(--color-surface-subtle) 0% 25%, transparent 0% 50%) 50% / 16px 16px;">
+            <div style="opacity: ${val}; width: 100%; display: flex; flex-direction: column; align-items: center; gap: 0.5rem;">
+              <button class="btn btn--filled btn--sm" style="pointer-events: none; width: 100%;">
+                <span class="btn__label">Sample Element</span>
+              </button>
+            </div>
+          </div>
+          <div class="card__content stack stack--gap-xs" style="padding: 0.75rem;">
+            <div class="stack stack--horizontal stack--gap-xs" style="justify-content: space-between; align-items: baseline;">
+              <span style="font-weight: 600; font-size: var(--font-size-sm);">opacity.${k}</span>
+              <span class="font-mono" style="font-size: var(--font-size-xs); color: var(--color-text-muted);">${val} (${percent}%)</span>
+            </div>
+            ${desc ? `<div style="font-size: var(--font-size-xs); color: var(--color-text-muted);">${desc}</div>` : ''}
+          </div>
+        </div>
+      `;
+    }
+    opacityShowcase.innerHTML = opacityHtml;
   }
 
   // =========================================================
@@ -852,6 +885,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             <div>
               <div class="typography-title-sm" style="margin-bottom: 0.5rem;">3. Filled Variants (.badge--filled)</div>
               <div class="stack stack--horizontal stack--gap-sm stack--wrap" style="align-items: center;">
+                <span class="badge badge--filled"><span class="badge__label">Default</span></span>
                 <span class="badge badge--filled badge--primary"><span class="badge__label">Primary</span></span>
                 <span class="badge badge--filled badge--accent"><span class="badge__label">Accent</span></span>
                 <span class="badge badge--filled badge--success"><span class="badge__label">Success</span></span>

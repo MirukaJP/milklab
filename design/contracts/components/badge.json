@@ -39,8 +39,8 @@
     },
     "filled": {
       "container": {
-        "background": { "$value": "{color.bg.primary}", "$type": "color" },
-        "color": { "$value": "{color.text.on-primary}", "$type": "color" },
+        "background": { "$value": "{color.bg.inverse}", "$type": "color" },
+        "color": { "$value": "{color.text.inverse}", "$type": "color" },
         "border": { "$value": { "width": "{spacing.base.px}", "style": "solid", "color": "transparent" }, "$type": "border" }
       }
     }
