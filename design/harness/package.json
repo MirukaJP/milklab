@@ -7,7 +7,10 @@
     "generate": "tsx generator.ts",
     "validate": "tsx brand-validator.ts && tsx validator.ts && tsx a11y-validator.ts",
     "build": "tsx transpilers/css-variables.ts",
-    "start": "npm run generate && npm run validate && npm run build"
+    "start": "npm run generate && npm run validate && npm run build",
+    "brand:save": "tsx brand-manager.ts save",
+    "brand:load": "tsx brand-manager.ts load",
+    "brand:list": "tsx brand-manager.ts list"
   },
   "keywords": [],
   "author": "",

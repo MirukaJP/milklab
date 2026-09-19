@@ -1,0 +1,166 @@
+{
+  "name": "Card",
+  "className": "card",
+  "description": "情報や要素をグルーピングして表示するコンテナコンポーネント",
+  "slots": ["container", "header", "title", "content", "footer"],
+  "allowedStates": ["interactive-hover"],
+  "base": {
+    "container": {
+      "backgroundColor": { "$value": "{color.bg.surface}", "$type": "color" },
+      "color": { "$value": "{color.text.base}", "$type": "color" },
+      "border": { "$value": { "width": "{spacing.base.px}", "style": "solid", "color": "transparent" }, "$type": "border" },
+      "borderRadius": { "$value": "{radius.container}", "$type": "dimension" },
+      "boxShadow": { "$value": "none", "$type": "string" },
+      "overflow": { "$value": "hidden", "$type": "string" }
+    },
+    "header": {
+      "padding": {
+        "default": { "$value": "{spacing.base.6}", "$type": "dimension" },
+        "mobile": { "$value": "{spacing.base.4}", "$type": "dimension" }
+      },
+      "borderBottom": { "$value": { "width": "{spacing.base.px}", "style": "solid", "color": "{color.border.muted}" }, "$type": "border" }
+    },
+    "title": {
+      "$mixin": "{typography.display-sm}"
+    },
+    "content": {
+      "$mixin": "{typography.body-base}",
+      "padding": {
+        "default": { "$value": "{spacing.base.6}", "$type": "dimension" },
+        "mobile": { "$value": "{spacing.base.4}", "$type": "dimension" }
+      }
+    },
+    "footer": {
+      "padding": {
+        "default": { "$value": "{spacing.base.6}", "$type": "dimension" },
+        "mobile": { "$value": "{spacing.base.4}", "$type": "dimension" }
+      },
+      "borderTop": { "$value": { "width": "{spacing.base.px}", "style": "solid", "color": "{color.border.muted}" }, "$type": "border" }
+    }
+  },
+  "variants": {
+    "filled": {
+      "container": {
+        "backgroundColor": { "$value": "{color.bg.surface}", "$type": "color" },
+        "border": { "$value": { "width": "{spacing.base.px}", "style": "solid", "color": "transparent" }, "$type": "border" }
+      }
+    },
+    "bordered": {
+      "container": {
+        "backgroundColor": { "$value": "{color.bg.surface}", "$type": "color" },
+        "border": { "$value": { "width": "{spacing.base.px}", "style": "solid", "color": "{color.border.base}" }, "$type": "border" }
+      },
+      "header": {
+        "borderBottom": { "$value": { "width": "{spacing.base.px}", "style": "solid", "color": "{color.border.base}" }, "$type": "border" }
+      },
+      "footer": {
+        "borderTop": { "$value": { "width": "{spacing.base.px}", "style": "solid", "color": "{color.border.base}" }, "$type": "border" }
+      }
+    },
+    "glass": {
+      "container": {
+        "$mixin": "{material.glass.milk}",
+        "border": { "$value": { "width": "{spacing.base.px}", "style": "solid", "color": "{color.border.glass}" }, "$type": "border" }
+      },
+      "header": {
+        "borderBottom": { "$value": { "width": "{spacing.base.px}", "style": "solid", "color": "{color.border.glass}" }, "$type": "border" }
+      },
+      "footer": {
+        "borderTop": { "$value": { "width": "{spacing.base.px}", "style": "solid", "color": "{color.border.glass}" }, "$type": "border" }
+      }
+    }
+  },
+  "modifiers": {
+    "shadow-sm": {
+      "container": {
+        "boxShadow": { "$value": "{shadow.base.sm}", "$type": "shadow" }
+      }
+    },
+    "shadow-md": {
+      "container": {
+        "boxShadow": { "$value": "{shadow.base.md}", "$type": "shadow" }
+      }
+    },
+    "shadow-lg": {
+      "container": {
+        "boxShadow": { "$value": "{shadow.base.lg}", "$type": "shadow" }
+      }
+    },
+    "shadow-xl": {
+      "container": {
+        "boxShadow": { "$value": "{shadow.base.xl}", "$type": "shadow" }
+      }
+    },
+    "shadow-none": {
+      "container": {
+        "boxShadow": { "$value": "none", "$type": "string" }
+      }
+    },
+    "primary": {
+      "container": {
+        "backgroundColor": { "$value": "{color.bg.primary}", "$type": "color" },
+        "color": { "$value": "{color.text.on-primary}", "$type": "color" },
+        "border": { "$value": { "width": "{spacing.base.px}", "style": "solid", "color": "{color.border.primary}" }, "$type": "border" }
+      },
+      "header": {
+        "borderBottom": { "$value": { "width": "{spacing.base.px}", "style": "solid", "color": "{color.border.primary-muted}" }, "$type": "border" }
+      },
+      "footer": {
+        "borderTop": { "$value": { "width": "{spacing.base.px}", "style": "solid", "color": "{color.border.primary-muted}" }, "$type": "border" }
+      }
+    },
+    "muted": {
+      "container": {
+        "backgroundColor": { "$value": "{color.bg.muted}", "$type": "color" },
+        "color": { "$value": "{color.text.base}", "$type": "color" },
+        "border": { "$value": { "width": "{spacing.base.px}", "style": "solid", "color": "{color.border.base}" }, "$type": "border" }
+      },
+      "header": {
+        "borderBottom": { "$value": { "width": "{spacing.base.px}", "style": "solid", "color": "{color.border.base}" }, "$type": "border" }
+      },
+      "footer": {
+        "borderTop": { "$value": { "width": "{spacing.base.px}", "style": "solid", "color": "{color.border.base}" }, "$type": "border" }
+      }
+    },
+    "accent": {
+      "container": {
+        "backgroundColor": { "$value": "{color.bg.accent}", "$type": "color" },
+        "color": { "$value": "{color.text.on-accent}", "$type": "color" },
+        "border": { "$value": { "width": "{spacing.base.px}", "style": "solid", "color": "{color.border.accent}" }, "$type": "border" }
+      },
+      "header": {
+        "borderBottom": { "$value": { "width": "{spacing.base.px}", "style": "solid", "color": "{color.border.accent-muted}" }, "$type": "border" }
+      },
+      "footer": {
+        "borderTop": { "$value": { "width": "{spacing.base.px}", "style": "solid", "color": "{color.border.accent-muted}" }, "$type": "border" }
+      }
+    },
+    "inverse": {
+      "container": {
+        "backgroundColor": { "$value": "{color.bg.inverse}", "$type": "color" },
+        "color": { "$value": "{color.text.inverse}", "$type": "color" },
+        "border": { "$value": { "width": "{spacing.base.px}", "style": "solid", "color": "transparent" }, "$type": "border" }
+      },
+      "header": {
+        "borderBottom": { "$value": { "width": "{spacing.base.px}", "style": "solid", "color": "{color.border.inverse}" }, "$type": "border" }
+      },
+      "footer": {
+        "borderTop": { "$value": { "width": "{spacing.base.px}", "style": "solid", "color": "{color.border.inverse}" }, "$type": "border" }
+      }
+    }
+  },
+  "contexts": {
+    "nested": {
+      "container": {
+        "borderRadius": { "$value": "{radius.nested-container}", "$type": "dimension" }
+      }
+    }
+  },
+  "states": {
+    "interactive-hover": {
+      "container": {
+        "boxShadow": { "$value": "{elevation.level-2}", "$type": "shadow" }
+      }
+    }
+  }
+}
