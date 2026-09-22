@@ -195,13 +195,9 @@ if (fs.existsSync(primitivePath)) {
   primitiveJson = JSON.parse(fs.readFileSync(primitivePath, 'utf8'));
 }
 
-// Update color base with seeds
-if (!primitiveJson.color) primitiveJson.color = { base: {} };
-if (!primitiveJson.color.base) primitiveJson.color.base = {};
-
-// Clean up previous surface_light/dark keys if they existed
-delete primitiveJson.color.base.surface_light;
-delete primitiveJson.color.base.surface_dark;
+// Update color base with seeds (reset base to eliminate stale brand keys)
+if (!primitiveJson.color) primitiveJson.color = {};
+primitiveJson.color.base = {};
 
 for (const [colorKey, hexVal] of Object.entries(seeds.colors)) {
   if (hexVal && typeof hexVal === 'string' && hexVal.startsWith('#')) {

@@ -17,7 +17,6 @@ export interface BrandSeeds {
   colors: {
     primary: string;
     neutral?: string;
-    accent?: string;
     secondary?: string;
     tertiary?: string;
     success?: string;
@@ -165,15 +164,14 @@ export function validateAndEnrichBrand(brand: BrandMetadata): { valid: boolean; 
     warnings.push('ℹ️ [Derived] "seeds.colors.neutral" not provided. Default pure neutral grayscale (#737373) applied.');
   }
 
-  // Accent / Secondary / Tertiary handling
-  if (!colors.accent) {
-    if (colors.secondary) {
-      colors.accent = colors.secondary;
-      warnings.push('ℹ️ [Derived] "seeds.colors.accent" mapped from "seeds.colors.secondary".');
-    } else {
-      colors.accent = '#7c51a5';
-      warnings.push('ℹ️ [Derived] "seeds.colors.accent" not provided. Auto-derived tone applied.');
-    }
+  // Secondary / Tertiary handling
+  if (!colors.secondary) {
+    colors.secondary = '#7c51a5';
+    warnings.push('ℹ️ [Derived] "seeds.colors.secondary" not provided. Auto-derived tone applied.');
+  }
+  if (!colors.tertiary) {
+    colors.tertiary = '#5290d2';
+    warnings.push('ℹ️ [Derived] "seeds.colors.tertiary" not provided. Auto-derived tone applied.');
   }
   if (!colors.success) {
     colors.success = '#308267';

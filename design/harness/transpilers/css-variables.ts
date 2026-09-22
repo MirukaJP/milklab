@@ -455,9 +455,6 @@ for (const [key, data] of Object.entries(components)) {
 
         // Modifiers slot variables defaults
         finalStyles[`--${componentName}-accent-bg`] = 'var(--color-bg-inverse, var(--color-bg-primary))';
-        if (componentName === 'btn') {
-          finalStyles[`--${componentName}-accent-gradient`] = 'var(--gradient-button-neutral, none)';
-        }
         finalStyles[`--${componentName}-accent-color`] = 'var(--color-text-inverse, var(--color-text-on-primary))';
         finalStyles[`--${componentName}-accent-border`] = 'var(--color-border-neutral, var(--color-border-base))';
         finalStyles[`--${componentName}-tint-bg`] = 'var(--color-tint-neutral, var(--color-bg-muted))';
@@ -487,11 +484,7 @@ for (const [key, data] of Object.entries(components)) {
           finalStyles[`--${componentName}-color`] = `var(--${componentName}-accent-color)`;
           finalStyles[`--${componentName}-border-color`] = 'transparent';
           finalStyles[`--${componentName}-shadow`] = `var(--${componentName}-filled-shadow, none)`;
-          if (componentName === 'btn') {
-            finalStyles['background-image'] = `var(--${componentName}-accent-gradient, none)`;
-          } else {
-            finalStyles['background-image'] = 'none';
-          }
+          finalStyles['background-image'] = 'none';
         } else if (classNamePart === 'outlined') {
           finalStyles[`--${componentName}-bg`] = 'transparent';
           finalStyles[`--${componentName}-border-color`] = `var(--${componentName}-accent-border)`;
@@ -512,23 +505,25 @@ for (const [key, data] of Object.entries(components)) {
           finalStyles[`--${componentName}-accent-border`] = 'var(--color-border-primary)';
           finalStyles[`--${componentName}-tint-bg`] = 'var(--color-tint-primary)';
           finalStyles[`--${componentName}-accent-bg`] = 'var(--color-bg-primary)';
-          if (componentName === 'btn') {
-            finalStyles[`--${componentName}-accent-gradient`] = 'var(--gradient-button-primary, none)';
-          }
           finalStyles[`--${componentName}-accent-color`] = 'var(--color-text-on-primary)';
           finalStyles[`--${componentName}-filled-shadow`] = 'var(--elevation-level-1, var(--shadow-base-sm))';
           finalStyles[`--${componentName}-color`] = 'var(--color-text-primary)';
-        } else if (classNamePart === 'accent') {
-          finalStyles[`--${componentName}-accent-text`] = 'var(--color-text-accent)';
-          finalStyles[`--${componentName}-accent-border`] = 'var(--color-border-accent)';
-          finalStyles[`--${componentName}-tint-bg`] = 'var(--color-tint-accent)';
-          finalStyles[`--${componentName}-accent-bg`] = 'var(--color-bg-accent)';
-          if (componentName === 'btn') {
-            finalStyles[`--${componentName}-accent-gradient`] = 'var(--gradient-button-accent, none)';
-          }
-          finalStyles[`--${componentName}-accent-color`] = 'var(--color-text-on-accent)';
+        } else if (classNamePart === 'secondary') {
+          finalStyles[`--${componentName}-accent-text`] = 'var(--color-text-secondary)';
+          finalStyles[`--${componentName}-accent-border`] = 'var(--color-border-secondary)';
+          finalStyles[`--${componentName}-tint-bg`] = 'var(--color-tint-secondary)';
+          finalStyles[`--${componentName}-accent-bg`] = 'var(--color-bg-secondary)';
+          finalStyles[`--${componentName}-accent-color`] = 'var(--color-text-on-secondary)';
           finalStyles[`--${componentName}-filled-shadow`] = 'var(--elevation-level-1, var(--shadow-base-sm))';
-          finalStyles[`--${componentName}-color`] = 'var(--color-text-accent)';
+          finalStyles[`--${componentName}-color`] = 'var(--color-text-secondary)';
+        } else if (classNamePart === 'tertiary') {
+          finalStyles[`--${componentName}-accent-text`] = 'var(--color-text-tertiary)';
+          finalStyles[`--${componentName}-accent-border`] = 'var(--color-border-tertiary)';
+          finalStyles[`--${componentName}-tint-bg`] = 'var(--color-tint-tertiary)';
+          finalStyles[`--${componentName}-accent-bg`] = 'var(--color-bg-tertiary)';
+          finalStyles[`--${componentName}-accent-color`] = 'var(--color-text-on-tertiary)';
+          finalStyles[`--${componentName}-filled-shadow`] = 'var(--elevation-level-1, var(--shadow-base-sm))';
+          finalStyles[`--${componentName}-color`] = 'var(--color-text-tertiary)';
         } else if (classNamePart === 'success') {
           finalStyles[`--${componentName}-accent-text`] = 'var(--color-text-success)';
           finalStyles[`--${componentName}-accent-border`] = 'var(--color-border-success)';
@@ -628,11 +623,16 @@ for (const [key, data] of Object.entries(components)) {
               finalStyles['--card-color'] = 'var(--color-text-on-primary)';
               finalStyles['--card-accent-border'] = 'var(--color-border-primary)';
               finalStyles['--card-divider-color'] = 'var(--color-border-primary-muted, var(--color-border-primary))';
-            } else if (classNamePart === 'accent') {
-              finalStyles['--card-bg'] = 'var(--color-bg-accent)';
-              finalStyles['--card-color'] = 'var(--color-text-on-accent)';
-              finalStyles['--card-accent-border'] = 'var(--color-border-accent)';
-              finalStyles['--card-divider-color'] = 'var(--color-border-accent-muted, var(--color-border-accent))';
+            } else if (classNamePart === 'secondary') {
+              finalStyles['--card-bg'] = 'var(--color-bg-secondary)';
+              finalStyles['--card-color'] = 'var(--color-text-on-secondary)';
+              finalStyles['--card-accent-border'] = 'var(--color-border-secondary)';
+              finalStyles['--card-divider-color'] = 'var(--color-border-secondary-muted, var(--color-border-secondary))';
+            } else if (classNamePart === 'tertiary') {
+              finalStyles['--card-bg'] = 'var(--color-bg-tertiary)';
+              finalStyles['--card-color'] = 'var(--color-text-on-tertiary)';
+              finalStyles['--card-accent-border'] = 'var(--color-border-tertiary)';
+              finalStyles['--card-divider-color'] = 'var(--color-border-tertiary-muted, var(--color-border-tertiary))';
             } else if (classNamePart === 'muted') {
               finalStyles['--card-bg'] = 'var(--color-bg-muted)';
               finalStyles['--card-color'] = 'var(--color-text-base)';

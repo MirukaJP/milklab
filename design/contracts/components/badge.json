@@ -52,10 +52,16 @@
         "border": { "$value": { "width": "{spacing.base.px}", "style": "solid", "color": "{color.border.primary}" }, "$type": "border" }
       }
     },
-    "accent": {
+    "secondary": {
       "container": {
-        "color": { "$value": "{color.text.accent}", "$type": "color" },
-        "border": { "$value": { "width": "{spacing.base.px}", "style": "solid", "color": "{color.border.accent}" }, "$type": "border" }
+        "color": { "$value": "{color.text.secondary}", "$type": "color" },
+        "border": { "$value": { "width": "{spacing.base.px}", "style": "solid", "color": "{color.border.secondary}" }, "$type": "border" }
+      }
+    },
+    "tertiary": {
+      "container": {
+        "color": { "$value": "{color.text.tertiary}", "$type": "color" },
+        "border": { "$value": { "width": "{spacing.base.px}", "style": "solid", "color": "{color.border.tertiary}" }, "$type": "border" }
       }
     },
     "success": {

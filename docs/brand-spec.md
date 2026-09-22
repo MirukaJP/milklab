@@ -53,7 +53,8 @@ seeds:
     lavender: "#926bba"
     primary: "{seeds.colors.sky}"
     neutral: "{seeds.colors.cafe}"
-    accent: "{seeds.colors.lavender}"
+    secondary: "{seeds.colors.lavender}"
+    tertiary: "{seeds.colors.patisserie}"
     success: "{seeds.colors.herb}"
     warning: "{seeds.colors.patisserie}"
     danger: "{seeds.colors.berry}"
@@ -93,9 +94,8 @@ seeds:
 | :--- | :--- | :---: | :--- | :--- |
 | `primary` | string | **必須** | - | 主要アクション（CTAボタン、重要リンク等）の色。直接 Hex またはエイリアス。 |
 | `neutral` | string | 任意 | `#737373` (彩度0) | 基本テキスト、境界線、ダークテーマ背景のベースとなる色。省略時は彩度0の無彩色グレーを自動適用。 |
-| `accent` | string | 任意 | `secondary` の値 または `#7c51a5` | 特別な機能やハイライト用のアクセント色。`secondary` や `tertiary` などの命名も許容。 |
-| `secondary` | string | 任意 | - | `accent` の代替または第2のブランドカラーとして定義可能。 |
-| `tertiary` | string | 任意 | - | 第3のブランドカラーとして定義可能。 |
+| `secondary` | string | 任意 | - | サブアクセントトーン（第2のブランドカラー）。省略時は自動導出。 |
+| `tertiary` | string | 任意 | - | 第3のブランドカラー。省略時は自動導出。 |
 | `success` | string | 任意 | `#308267` | 成功・完了ステータス色。省略時は標準グリーンを自動導出。 |
 | `warning` | string | 任意 | `#d9660c` | 警告・注意ステータス色。省略時は標準アンバーを自動導出。 |
 | `danger` | string | 任意 | `#c12a52` | エラー・危険ステータス色。省略時は標準クリムゾンを自動導出。 |
@@ -139,7 +139,7 @@ seeds:
 | `name` | 欠落 | 🚨 **エラー停止 (Exit 1)** | システムを識別する一意キーのため必須。ユーザーに修正を差し戻す。 |
 | `seeds.colors.primary` | 欠落 | 🚨 **エラー停止 (Exit 1)** | プライマリ色がなければブランドが成立しないため必須。 |
 | `seeds.colors.neutral` | 欠落 | ℹ️ **デフォルト値適用** | 省略時は彩度0の純粋グレースケール（`#737373`）を自動適用。 |
-| `accent / success / warning / danger` | 欠落 | ⚠️ **警告表示 ＋ 自動導出** | 汎用の標準ステータストーン（または `secondary` 等）を自動適用して生成を継続。 |
+| `secondary / tertiary / success / warning / danger` | 欠落 | ⚠️ **警告表示 ＋ 自動導出** | 汎用の標準ステータストーンやサブトーンを自動適用して生成を継続。 |
 | `typography.*` | 欠落 | ℹ️ **デフォルト値適用** | `sans-serif` (16px / 1.25) を安全に適用。 |
 | `shape.*` | 欠落 | ℹ️ **デフォルト値適用** | 8px (md) / 12px (lg) / 9999px (full) を安全に適用。 |
 | `spacing.*` | 欠落 | ℹ️ **デフォルト値適用** | 4px グリッド ＋ [1, 2, 3]px 錯視補正を安全に適用。 |
@@ -256,7 +256,8 @@ seeds:
     # 2. セマンティック割り当て (エイリアスまたはHex)
     primary: "{seeds.colors.base_blue}"
     neutral: "{seeds.colors.base_slate}"
-    accent: "{seeds.colors.base_violet}"
+    secondary: "{seeds.colors.base_violet}"
+    tertiary: "{seeds.colors.base_emerald}"
     success: "{seeds.colors.base_emerald}"
     warning: "{seeds.colors.base_amber}"
     danger: "{seeds.colors.base_rose}"
