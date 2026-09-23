@@ -1,5 +1,6 @@
 import * as fs from 'fs';
 import * as path from 'path';
+import { deriveHarmonizedSeeds } from './utils/color';
 
 console.log('🔍 Starting Brand Specification (Layer 1) Validation...');
 
@@ -155,35 +156,36 @@ export function validateAndEnrichBrand(brand: BrandMetadata): { valid: boolean; 
     errors.push('❌ [Critical] "seeds.colors.primary" is required. Specify a valid hex/color code.');
   }
 
-  // 2. Semi-Critical (Derived Defaults)
+  // 2. Semi-Critical (Primary-based OKLCH Dynamic Harmony Defaults)
   const colors = brand.seeds.colors || (brand.seeds.colors = { primary: '#3b74bc' });
 
-  // Neutral defaults to pure achromatic grayscale (#737373) if omitted
-  if (!colors.neutral) {
-    colors.neutral = '#737373';
-    warnings.push('ℹ️ [Derived] "seeds.colors.neutral" not provided. Default pure neutral grayscale (#737373) applied.');
-  }
+  if (colors.primary) {
+    const harmonized = deriveHarmonizedSeeds(colors.primary);
 
-  // Secondary / Tertiary handling
-  if (!colors.secondary) {
-    colors.secondary = '#7c51a5';
-    warnings.push('ℹ️ [Derived] "seeds.colors.secondary" not provided. Auto-derived tone applied.');
-  }
-  if (!colors.tertiary) {
-    colors.tertiary = '#5290d2';
-    warnings.push('ℹ️ [Derived] "seeds.colors.tertiary" not provided. Auto-derived tone applied.');
-  }
-  if (!colors.success) {
-    colors.success = '#308267';
-    warnings.push('ℹ️ [Derived] "seeds.colors.success" not provided. Standard green tone applied.');
-  }
-  if (!colors.warning) {
-    colors.warning = '#d9660c';
-    warnings.push('ℹ️ [Derived] "seeds.colors.warning" not provided. Standard amber tone applied.');
-  }
-  if (!colors.danger) {
-    colors.danger = '#c12a52';
-    warnings.push('ℹ️ [Derived] "seeds.colors.danger" not provided. Standard crimson tone applied.');
+    if (!colors.neutral) {
+      colors.neutral = harmonized.neutral;
+      warnings.push(`ℹ️ [Derived] "seeds.colors.neutral" not provided. Primary-harmonized OKLCH gray (${harmonized.neutral}) applied.`);
+    }
+    if (!colors.secondary) {
+      colors.secondary = harmonized.secondary;
+      warnings.push(`ℹ️ [Derived] "seeds.colors.secondary" not provided. Primary-harmonized OKLCH tone (${harmonized.secondary}) applied.`);
+    }
+    if (!colors.tertiary) {
+      colors.tertiary = harmonized.tertiary;
+      warnings.push(`ℹ️ [Derived] "seeds.colors.tertiary" not provided. Primary-harmonized OKLCH tone (${harmonized.tertiary}) applied.`);
+    }
+    if (!colors.success) {
+      colors.success = harmonized.success;
+      warnings.push(`ℹ️ [Derived] "seeds.colors.success" not provided. Primary-fitted OKLCH green (${harmonized.success}) applied.`);
+    }
+    if (!colors.warning) {
+      colors.warning = harmonized.warning;
+      warnings.push(`ℹ️ [Derived] "seeds.colors.warning" not provided. Primary-fitted OKLCH amber (${harmonized.warning}) applied.`);
+    }
+    if (!colors.danger) {
+      colors.danger = harmonized.danger;
+      warnings.push(`ℹ️ [Derived] "seeds.colors.danger" not provided. Primary-fitted OKLCH crimson (${harmonized.danger}) applied.`);
+    }
   }
 
   // 3. Optional (Fallbacks)

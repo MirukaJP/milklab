@@ -94,15 +94,15 @@ Layer 1 である `BRAND.md`（ブランド憲法・数理シード）を入力�
 ### 2.2 推論・導出補完ルール (Derived Defaults)
 `BRAND.md` でシードカラーや形状パラメータが省略された場合、ハーネスが最適なデフォルト値を全自動補完します。
 
-| パラメータ | 必須/補完 | 補完条件・デフォルト値 |
+| パラメータ | 必須/補完 | 補完条件・自動導出ロジック (OKLCH 知覚色空間) |
 | :--- | :--- | :--- |
 | `seeds.colors.primary` | **必須** | 未指定の場合はエラー。 |
-| `seeds.colors.neutral` | 補完 | 未指定時は完全無彩色の標準グレー `#737373` を適用。 |
-| `seeds.colors.secondary` | 補完 | 未指定時はサブアクセントトーン `#7c51a5` を自動生成。 |
-| `seeds.colors.tertiary` | 補完 | 未指定時は第3トーンを自動生成。 |
-| `seeds.colors.success` | 補完 | 未指定時は標準セーフティグリーン `#308267` を適用。 |
-| `seeds.colors.warning` | 補完 | 未指定時は標準アテンションアンバー `#d9660c` を適用。 |
-| `seeds.colors.danger` | 補完 | 未指定時は標準アラートクリムゾン `#c12a52` を適用。 |
+| `seeds.colors.secondary` | 補完 | `primary` の OKLCH 色相を +45° シフト（Analogous 類似色相）して自動合成。 |
+| `seeds.colors.tertiary` | 補完 | `primary` の OKLCH 色相を +180° シフト（Complementary 補色対比、彩度0.85）して自動合成。 |
+| `seeds.colors.neutral` | 補完 | `primary` の色相ニュアンスを継承した微量彩度 ($C \le 0.025, L=0.55$) の上品なグレーを自動合成。 |
+| `seeds.colors.success` | 補完 | 国際標準グリーン色相 ($H=145^\circ$) を `primary` の明度・彩度トーンに合わせてフィッティング。 |
+| `seeds.colors.warning` | 補完 | 国際標準アンバー色相 ($H=75^\circ$) を `primary` の明度・彩度トーンに合わせてフィッティング。 |
+| `seeds.colors.danger` | 補完 | 国際標準クリムゾン色相 ($H=25^\circ$) を `primary` の明度・彩度トーンに合わせてフィッティング。 |
 | `seeds.typography.sans` | 補完 | 未指定時は `"sans-serif"` |
 | `seeds.typography.mono` | 補完 | 未指定時は `"'Fira Code', monospace"` |
 | `seeds.shape.base_radius_px` | 補完 | 未指定時は `8` (8px) |
