@@ -1,0 +1,39 @@
+{
+  "name": "Loading",
+  "className": "loading",
+  "description": "データ読み込み中状態を示すスピナー・プログレスインジケーター",
+  "slots": ["container", "spinner", "label"],
+  "allowedStates": [],
+  "base": {
+    "container": {
+      "layout": { "$value": { "direction": "horizontal", "alignment": "center", "inline": true }, "$type": "layout" },
+      "gap": { "$value": "{spacing.base.2}", "$type": "dimension" }
+    },
+    "spinner": {
+      "color": { "$value": "{color.text.primary}", "$type": "color" },
+      "fontSize": { "$value": "{font.size.lg}", "$type": "dimension" }
+    },
+    "label": {
+      "$mixin": "{typography.body-sm}",
+      "color": { "$value": "{color.text.muted}", "$type": "color" }
+    }
+  },
+  "modifiers": {
+    "sm": {
+      "spinner": {
+        "fontSize": { "$value": "{font.size.base}", "$type": "dimension" }
+      },
+      "label": {
+        "fontSize": { "$value": "{font.size.xs}", "$type": "dimension" }
+      }
+    },
+    "lg": {
+      "spinner": {
+        "fontSize": { "$value": "{font.size.xl}", "$type": "dimension" }
+      },
+      "label": {
+        "fontSize": { "$value": "{font.size.base}", "$type": "dimension" }
+      }
+    }
+  }
+}

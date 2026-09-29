@@ -1,0 +1,990 @@
+{
+  "color": {
+    "base": {
+      "primary": {
+        "50": {
+          "$value": "#f0f5fe",
+          "$type": "color"
+        },
+        "100": {
+          "$value": "#dce9fd",
+          "$type": "color"
+        },
+        "200": {
+          "$value": "#b8d2fd",
+          "$type": "color"
+        },
+        "300": {
+          "$value": "#8bb5fa",
+          "$type": "color"
+        },
+        "400": {
+          "$value": "#4d8ffb",
+          "$type": "color"
+        },
+        "500": {
+          "$value": "#246bdc",
+          "$type": "color"
+        },
+        "600": {
+          "$value": "#0e4eb0",
+          "$type": "color"
+        },
+        "700": {
+          "$value": "#013686",
+          "$type": "color"
+        },
+        "800": {
+          "$value": "#022258",
+          "$type": "color"
+        },
+        "900": {
+          "$value": "#000f30",
+          "$type": "color"
+        },
+        "950": {
+          "$value": "#000414",
+          "$type": "color"
+        }
+      },
+      "neutral": {
+        "50": {
+          "$value": "#f1f5fc",
+          "$type": "color"
+        },
+        "100": {
+          "$value": "#e3e8f0",
+          "$type": "color"
+        },
+        "200": {
+          "$value": "#cbd1db",
+          "$type": "color"
+        },
+        "300": {
+          "$value": "#aeb5c0",
+          "$type": "color"
+        },
+        "400": {
+          "$value": "#8b939f",
+          "$type": "color"
+        },
+        "500": {
+          "$value": "#6a727f",
+          "$type": "color"
+        },
+        "600": {
+          "$value": "#4e5662",
+          "$type": "color"
+        },
+        "700": {
+          "$value": "#373d48",
+          "$type": "color"
+        },
+        "800": {
+          "$value": "#212730",
+          "$type": "color"
+        },
+        "900": {
+          "$value": "#0d1219",
+          "$type": "color"
+        },
+        "950": {
+          "$value": "#030408",
+          "$type": "color"
+        }
+      },
+      "secondary": {
+        "50": {
+          "$value": "#f7f3fe",
+          "$type": "color"
+        },
+        "100": {
+          "$value": "#eee2fd",
+          "$type": "color"
+        },
+        "200": {
+          "$value": "#ddc4fc",
+          "$type": "color"
+        },
+        "300": {
+          "$value": "#c89df9",
+          "$type": "color"
+        },
+        "400": {
+          "$value": "#ab72e6",
+          "$type": "color"
+        },
+        "500": {
+          "$value": "#8c4bc7",
+          "$type": "color"
+        },
+        "600": {
+          "$value": "#6e2ba6",
+          "$type": "color"
+        },
+        "700": {
+          "$value": "#540b85",
+          "$type": "color"
+        },
+        "800": {
+          "$value": "#360757",
+          "$type": "color"
+        },
+        "900": {
+          "$value": "#1b0130",
+          "$type": "color"
+        },
+        "950": {
+          "$value": "#080013",
+          "$type": "color"
+        }
+      },
+      "tertiary": {
+        "50": {
+          "$value": "#fef4e2",
+          "$type": "color"
+        },
+        "100": {
+          "$value": "#fee4ba",
+          "$type": "color"
+        },
+        "200": {
+          "$value": "#eccc98",
+          "$type": "color"
+        },
+        "300": {
+          "$value": "#d4ae6e",
+          "$type": "color"
+        },
+        "400": {
+          "$value": "#b58a3c",
+          "$type": "color"
+        },
+        "500": {
+          "$value": "#916a1a",
+          "$type": "color"
+        },
+        "600": {
+          "$value": "#6e4f12",
+          "$type": "color"
+        },
+        "700": {
+          "$value": "#513803",
+          "$type": "color"
+        },
+        "800": {
+          "$value": "#342303",
+          "$type": "color"
+        },
+        "900": {
+          "$value": "#1a0f00",
+          "$type": "color"
+        },
+        "950": {
+          "$value": "#080400",
+          "$type": "color"
+        }
+      },
+      "success": {
+        "50": {
+          "$value": "#e1ffe1",
+          "$type": "color"
+        },
+        "100": {
+          "$value": "#befabf",
+          "$type": "color"
+        },
+        "200": {
+          "$value": "#9ce79e",
+          "$type": "color"
+        },
+        "300": {
+          "$value": "#71cd76",
+          "$type": "color"
+        },
+        "400": {
+          "$value": "#3bad47",
+          "$type": "color"
+        },
+        "500": {
+          "$value": "#0d8927",
+          "$type": "color"
+        },
+        "600": {
+          "$value": "#0a681c",
+          "$type": "color"
+        },
+        "700": {
+          "$value": "#0a4b14",
+          "$type": "color"
+        },
+        "800": {
+          "$value": "#06300b",
+          "$type": "color"
+        },
+        "900": {
+          "$value": "#011703",
+          "$type": "color"
+        },
+        "950": {
+          "$value": "#000701",
+          "$type": "color"
+        }
+      },
+      "warning": {
+        "50": {
+          "$value": "#fef3e5",
+          "$type": "color"
+        },
+        "100": {
+          "$value": "#fde4c1",
+          "$type": "color"
+        },
+        "200": {
+          "$value": "#f0ca95",
+          "$type": "color"
+        },
+        "300": {
+          "$value": "#d9ab6b",
+          "$type": "color"
+        },
+        "400": {
+          "$value": "#bb8737",
+          "$type": "color"
+        },
+        "500": {
+          "$value": "#966712",
+          "$type": "color"
+        },
+        "600": {
+          "$value": "#724d0d",
+          "$type": "color"
+        },
+        "700": {
+          "$value": "#52370b",
+          "$type": "color"
+        },
+        "800": {
+          "$value": "#362201",
+          "$type": "color"
+        },
+        "900": {
+          "$value": "#1a0f01",
+          "$type": "color"
+        },
+        "950": {
+          "$value": "#080400",
+          "$type": "color"
+        }
+      },
+      "danger": {
+        "50": {
+          "$value": "#fff2f0",
+          "$type": "color"
+        },
+        "100": {
+          "$value": "#ffe0dc",
+          "$type": "color"
+        },
+        "200": {
+          "$value": "#fdbfb9",
+          "$type": "color"
+        },
+        "300": {
+          "$value": "#ff9088",
+          "$type": "color"
+        },
+        "400": {
+          "$value": "#e95e59",
+          "$type": "color"
+        },
+        "500": {
+          "$value": "#c73234",
+          "$type": "color"
+        },
+        "600": {
+          "$value": "#9d171f",
+          "$type": "color"
+        },
+        "700": {
+          "$value": "#770310",
+          "$type": "color"
+        },
+        "800": {
+          "$value": "#4e0308",
+          "$type": "color"
+        },
+        "900": {
+          "$value": "#2a0002",
+          "$type": "color"
+        },
+        "950": {
+          "$value": "#100000",
+          "$type": "color"
+        }
+      },
+      "white": {
+        "$value": "#ffffff",
+        "$type": "color"
+      },
+      "black": {
+        "$value": "#000000",
+        "$type": "color"
+      }
+    }
+  },
+  "borderRadius": {
+    "base": {
+      "0": {
+        "$value": "0px",
+        "$type": "dimension",
+        "$description": "直角・シャープな要素・インジケーター用"
+      },
+      "xs": {
+        "$value": "2px",
+        "$type": "dimension",
+        "$description": "極小の丸み・チェックボックス等"
+      },
+      "sm": {
+        "$value": "4px",
+        "$type": "dimension",
+        "$description": "タグ、極小ボタン用"
+      },
+      "6px": {
+        "$value": "6px",
+        "$type": "dimension",
+        "$description": "6pxの丸み"
+      },
+      "md": {
+        "$value": "8px",
+        "$type": "dimension"
+      },
+      "lg": {
+        "$value": "12px",
+        "$type": "dimension"
+      },
+      "xl": {
+        "$value": "24px",
+        "$type": "dimension",
+        "$description": "モーダル、大きな画像パネル等"
+      },
+      "full": {
+        "$value": "9999px",
+        "$type": "dimension"
+      }
+    }
+  },
+  "shadow": {
+    "base": {
+      "sm": {
+        "$value": {
+          "offsetX": "0px",
+          "offsetY": "2px",
+          "blur": "8px",
+          "spread": "0px",
+          "color": "rgba(25, 42, 70, 0.08)"
+        },
+        "$type": "shadow",
+        "$description": "カードなどの静的で自然な薄い青み影"
+      },
+      "md": {
+        "$value": {
+          "offsetX": "0px",
+          "offsetY": "4px",
+          "blur": "16px",
+          "spread": "-1px",
+          "color": "rgba(25, 42, 70, 0.12)"
+        },
+        "$type": "shadow",
+        "$description": "ドロップダウンなどの少し浮いた青み影"
+      },
+      "lg": {
+        "$value": {
+          "offsetX": "0px",
+          "offsetY": "8px",
+          "blur": "24px",
+          "spread": "-2px",
+          "color": "rgba(25, 42, 70, 0.16)"
+        },
+        "$type": "shadow",
+        "$description": "ホバー時やダイアログの強い浮遊感"
+      },
+      "xl": {
+        "$value": {
+          "offsetX": "0px",
+          "offsetY": "16px",
+          "blur": "36px",
+          "spread": "-4px",
+          "color": "rgba(25, 42, 70, 0.20)"
+        },
+        "$type": "shadow",
+        "$description": "モーダル等の最前面の深いリッチな影"
+      }
+    }
+  },
+  "blur": {
+    "base": {
+      "sm": {
+        "$value": "2px",
+        "$type": "dimension",
+        "$description": "すりガラス(極弱)"
+      },
+      "md": {
+        "$value": "4px",
+        "$type": "dimension",
+        "$description": "すりガラス(弱)"
+      },
+      "lg": {
+        "$value": "6px",
+        "$type": "dimension",
+        "$description": "すりガラス(中)"
+      },
+      "xl": {
+        "$value": "8px",
+        "$type": "dimension",
+        "$description": "すりガラス(強)"
+      }
+    }
+  },
+  "zIndex": {
+    "base": {
+      "base": {
+        "$value": 0,
+        "$type": "number",
+        "$description": "標準のレイヤー"
+      },
+      "content": {
+        "$value": 10,
+        "$type": "number",
+        "$description": "コンテンツレイヤー（内部浮き要素等）"
+      },
+      "navigation": {
+        "$value": 50,
+        "$type": "number",
+        "$description": "ヘッダーやナビゲーションバー"
+      },
+      "overlay": {
+        "$value": 100,
+        "$type": "number",
+        "$description": "ドロップダウン、ポップオーバー等のオーバーレイ"
+      },
+      "modal": {
+        "$value": 1000,
+        "$type": "number",
+        "$description": "画面を覆うモーダル"
+      },
+      "toast": {
+        "$value": 9999,
+        "$type": "number",
+        "$description": "最前面の通知（トースト）"
+      }
+    }
+  },
+  "spacing": {
+    "base": {
+      "0": {
+        "$value": "0",
+        "$type": "dimension",
+        "$description": "0px: ゼロ余白"
+      },
+      "1": {
+        "$value": "0.25rem",
+        "$type": "dimension",
+        "$description": "4px: グリッドの起点"
+      },
+      "2": {
+        "$value": "0.5rem",
+        "$type": "dimension",
+        "$description": "8px: 基準ミニマージン・ギャップ"
+      },
+      "3": {
+        "$value": "0.75rem",
+        "$type": "dimension",
+        "$description": "12px: リッチな内部パディング"
+      },
+      "4": {
+        "$value": "1rem",
+        "$type": "dimension",
+        "$description": "16px: 王道コンポーネント余白"
+      },
+      "5": {
+        "$value": "1.25rem",
+        "$type": "dimension",
+        "$description": "20px: 豊かな余白"
+      },
+      "6": {
+        "$value": "1.5rem",
+        "$type": "dimension",
+        "$description": "24px: 大きなコンポーネント区切り"
+      },
+      "8": {
+        "$value": "2rem",
+        "$type": "dimension",
+        "$description": "32px: モジュールやセクションの区切り"
+      },
+      "10": {
+        "$value": "2.5rem",
+        "$type": "dimension",
+        "$description": "40px: 重大ブロックの境界"
+      },
+      "12": {
+        "$value": "3rem",
+        "$type": "dimension",
+        "$description": "48px: スキマ感溢れる開放マージン"
+      },
+      "16": {
+        "$value": "4rem",
+        "$type": "dimension",
+        "$description": "64px: ラージセクション区切り"
+      },
+      "20": {
+        "$value": "5rem",
+        "$type": "dimension",
+        "$description": "80px: トップレベル余白"
+      },
+      "24": {
+        "$value": "6rem",
+        "$type": "dimension",
+        "$description": "96px: ヒーロー前後エリア用"
+      },
+      "32": {
+        "$value": "8rem",
+        "$type": "dimension",
+        "$description": "128px: 広大ヴィジョン余白"
+      },
+      "px": {
+        "$value": "0.0625rem",
+        "$type": "dimension",
+        "$description": "1px: 錯視・ストローク・極小オフセット補正用"
+      },
+      "2px": {
+        "$value": "0.125rem",
+        "$type": "dimension",
+        "$description": "2px: 錯視・アイコン隣の微粒子補正用"
+      },
+      "3px": {
+        "$value": "0.1875rem",
+        "$type": "dimension",
+        "$description": "3px: 錯視・中央軸・ミニバッジ調整用"
+      }
+    },
+    "em": {
+      "2xs": {
+        "$value": "0.25em",
+        "$type": "dimension",
+        "$description": "フォント同期: アイコンとテキスト間の締まった気高いギャップ"
+      },
+      "xs": {
+        "$value": "0.5em",
+        "$type": "dimension",
+        "$description": "フォント同期: 半文字分の心地の良いリズム・軽やかなインライン分離"
+      },
+      "sm": {
+        "$value": "0.75em",
+        "$type": "dimension",
+        "$description": "フォント同期: 見出しやリスト間におけるスマートな間引き"
+      },
+      "base": {
+        "$value": "1em",
+        "$type": "dimension",
+        "$description": "フォント同期: ジャスト1文字分・確実で自然な段落・ブロック隔たり"
+      },
+      "lg": {
+        "$value": "1.5em",
+        "$type": "dimension",
+        "$description": "フォント同期: 見出し手前など、グループ構成をドラマチックに分割"
+      },
+      "xl": {
+        "$value": "2em",
+        "$type": "dimension",
+        "$description": "フォント同期: 2文字分の深いブランクエリア・明示的な切り離し"
+      }
+    },
+    "fluid": {
+      "xs": {
+        "$value": {
+          "min": "0.5rem",
+          "base": "0.4rem",
+          "rate": "0.5vw",
+          "max": "0.75rem"
+        },
+        "$type": "dimension",
+        "$description": "流動スケール: 8px ~ 12px (小さな可変隙間)"
+      },
+      "sm": {
+        "$value": {
+          "min": "0.75rem",
+          "base": "0.65rem",
+          "rate": "0.4vw",
+          "max": "1rem"
+        },
+        "$type": "dimension",
+        "$description": "流動スケール: 12px ~ 16px (気軽なモジュール間隔)"
+      },
+      "base": {
+        "$value": {
+          "min": "1rem",
+          "base": "0.8rem",
+          "rate": "0.8vw",
+          "max": "1.5rem"
+        },
+        "$type": "dimension",
+        "$description": "流動スケール: 16px ~ 24px (標準・カード同士の可変距離感)"
+      },
+      "lg": {
+        "$value": {
+          "min": "1.5rem",
+          "base": "1.1rem",
+          "rate": "1.6vw",
+          "max": "2.5rem"
+        },
+        "$type": "dimension",
+        "$description": "流動スケール: 24px ~ 40px (ブロックや主要要素の仕切り)"
+      },
+      "xl": {
+        "$value": {
+          "min": "2rem",
+          "base": "1.4rem",
+          "rate": "2.5vw",
+          "max": "3.5rem"
+        },
+        "$type": "dimension",
+        "$description": "流動スケール: 32px ~ 56px (セクション間の優雅な間取り)"
+      },
+      "2xl": {
+        "$value": {
+          "min": "2.5rem",
+          "base": "1.5rem",
+          "rate": "4.0vw",
+          "max": "5rem"
+        },
+        "$type": "dimension",
+        "$description": "流動スケール: 40px ~ 80px (広域セクション間取り・至極の開放感)"
+      }
+    },
+    "auto": {
+      "$value": "auto",
+      "$type": "string",
+      "$description": "余白充填・中央寄せ。アプリ変換時はSpacer()/Modifier.weight(1f)等に解釈"
+    }
+  },
+  "font": {
+    "family": {
+      "sans": {
+        "$value": "sans-serif",
+        "$type": "fontFamily",
+        "$description": "Primary sans font"
+      },
+      "mono": {
+        "$value": "'Fira Code', monospace",
+        "$type": "fontFamily",
+        "$description": "Code and monospace font"
+      }
+    },
+    "size": {
+      "xs": {
+        "$value": "0.75rem",
+        "$type": "dimension",
+        "$description": "12px: バッジ・注釈・補足用"
+      },
+      "sm": {
+        "$value": "0.875rem",
+        "$type": "dimension",
+        "$description": "14px: セカンダリ・サブ情報用"
+      },
+      "base": {
+        "$value": "1rem",
+        "$type": "dimension",
+        "$description": "16px: 本文・基準サイズ"
+      },
+      "lg": {
+        "$value": "1.125rem",
+        "$type": "dimension",
+        "$description": "18px: リード文・小見出し用"
+      },
+      "xl": {
+        "$value": "1.25rem",
+        "$type": "dimension",
+        "$description": "20px: セクションタイトル用"
+      },
+      "2xl": {
+        "$value": "1.5rem",
+        "$type": "dimension",
+        "$description": "24px: 中見出し用"
+      },
+      "3xl": {
+        "$value": "1.875rem",
+        "$type": "dimension",
+        "$description": "30px: ページ見出し用"
+      },
+      "4xl": {
+        "$value": "2.25rem",
+        "$type": "dimension",
+        "$description": "36px: ヒーロー・大見出し用"
+      },
+      "fluid-xs": {
+        "$value": {
+          "min": "0.75rem",
+          "base": "0.7rem",
+          "rate": "0.23vw",
+          "max": "0.875rem"
+        },
+        "$type": "dimension",
+        "$description": "Fluidバッジ・注釈 (12px ~ 14px)"
+      },
+      "fluid-sm": {
+        "$value": {
+          "min": "0.875rem",
+          "base": "0.825rem",
+          "rate": "0.23vw",
+          "max": "1rem"
+        },
+        "$type": "dimension",
+        "$description": "Fluidセカンダリ (14px ~ 16px)"
+      },
+      "fluid-base": {
+        "$value": {
+          "min": "1rem",
+          "base": "0.9rem",
+          "rate": "0.44vw",
+          "max": "1.25rem"
+        },
+        "$type": "dimension",
+        "$description": "Fluid本文 (16px ~ 20px / スクリーン拡大に応じて可視性を高める自動可変)"
+      },
+      "fluid-lg": {
+        "$value": {
+          "min": "1.125rem",
+          "base": "1.02rem",
+          "rate": "0.44vw",
+          "max": "1.375rem"
+        },
+        "$type": "dimension",
+        "$description": "Fluidリード文 (18px ~ 22px / 上品にスケールアップする少し大きめの文章・補足用)"
+      },
+      "fluid-xl": {
+        "$value": {
+          "min": "1.25rem",
+          "base": "0.975rem",
+          "rate": "1.36vw",
+          "max": "2rem"
+        },
+        "$type": "dimension",
+        "$description": "Fluidセクション見出し (20px ~ 32px / スマホでの折れを防ぎ、PCで輝く力強い見出し)"
+      },
+      "fluid-2xl": {
+        "$value": {
+          "min": "1.5rem",
+          "base": "0.95rem",
+          "rate": "2.73vw",
+          "max": "3rem"
+        },
+        "$type": "dimension",
+        "$description": "Fluidトップヒーロー見出し (24px ~ 48px / 画面を過剰に占有することなく品格を保ち抜く大見出し)"
+      },
+      "fluid-col15": {
+        "$value": {
+          "min": "1.25rem",
+          "rate": "5.33vw",
+          "max": "1.75rem"
+        },
+        "$type": "dimension",
+        "$description": "1行約15文字収容保証・80vw描画エリア基準 (20px ~ 28px / ショートキャッチコピー・タイトルカード用)"
+      },
+      "fluid-col20": {
+        "$value": {
+          "min": "1rem",
+          "rate": "4.0vw",
+          "max": "1.375rem"
+        },
+        "$type": "dimension",
+        "$description": "1行約20文字収容保証・80vw描画エリア基準 (16px ~ 22px / 美しく整理された読みやすいグリッド感の保証)"
+      },
+      "fluid-col30": {
+        "$value": {
+          "min": "0.875rem",
+          "rate": "2.67vw",
+          "max": "1.125rem"
+        },
+        "$type": "dimension",
+        "$description": "1行約30文字収容保証・80vw描画エリア基準 (14px ~ 18px / 説明文や長文パラグラフに最適な可読密度)"
+      }
+    },
+    "weight": {
+      "regular": {
+        "$value": 400,
+        "$type": "fontWeight",
+        "$description": "標準・本文"
+      },
+      "medium": {
+        "$value": 500,
+        "$type": "fontWeight",
+        "$description": "中太・ボタンやアクティブタブ用"
+      },
+      "semibold": {
+        "$value": 600,
+        "$type": "fontWeight",
+        "$description": "やや太・見出しや強調用"
+      },
+      "bold": {
+        "$value": 700,
+        "$type": "fontWeight",
+        "$description": "極太・大見出し・目立つラベル用"
+      }
+    },
+    "letterSpacing": {
+      "normal": {
+        "$value": "0em",
+        "$type": "dimension",
+        "$description": "標準文字間隔"
+      },
+      "wide": {
+        "$value": "0.08em",
+        "$type": "dimension",
+        "$description": "見出し・ナビゲーション用の広めの文字間隔"
+      }
+    },
+    "lineHeight": {
+      "tight": {
+        "$value": 1.25,
+        "$type": "lineHeight",
+        "$description": "見出し向け・タイトな行間"
+      },
+      "normal": {
+        "$value": 1.5,
+        "$type": "lineHeight",
+        "$description": "標準UI・短文向けの均整の取れた行間"
+      },
+      "relaxed": {
+        "$value": 1.75,
+        "$type": "lineHeight",
+        "$description": "長文ドキュメント・記事向けのゆったりした可読性行間"
+      },
+      "loose": {
+        "$value": 2,
+        "$type": "lineHeight",
+        "$description": "さらに行間の広い開放的・詩的な長文および広大スペース向けの行間"
+      }
+    }
+  },
+  "alpha": {
+    "transparent": {
+      "$value": 0,
+      "$type": "alpha",
+      "$description": "完全透明 (0%)"
+    },
+    "lowest": {
+      "$value": 0.04,
+      "$type": "alpha",
+      "$description": "極微細なベール・最小透過度 (4%)"
+    },
+    "lower": {
+      "$value": 0.08,
+      "$type": "alpha",
+      "$description": "ホバー等の微細ベール (8%)"
+    },
+    "low": {
+      "$value": 0.16,
+      "$type": "alpha",
+      "$description": "アクティブ・枠線等の弱透過 (16%)"
+    },
+    "light": {
+      "$value": 0.2,
+      "$type": "alpha",
+      "$description": "ボタンシャドウ等の軽やかな透過 (20%)"
+    },
+    "high": {
+      "$value": 0.3,
+      "$type": "alpha",
+      "$description": "装飾面・インジケーター等のハイ透過 (30%)"
+    },
+    "higher": {
+      "$value": 0.6,
+      "$type": "alpha",
+      "$description": "補助テキスト・Tint背景等のしっかりした透過 (60%)"
+    },
+    "highest": {
+      "$value": 0.88,
+      "$type": "alpha",
+      "$description": "強い遮蔽・最上位透過ベール (88%)"
+    },
+    "solid": {
+      "$value": 1,
+      "$type": "alpha",
+      "$description": "完全不透明 (100%)"
+    }
+  },
+  "opacity": {
+    "invisible": {
+      "$value": 0,
+      "$type": "opacity",
+      "$description": "要素の完全透明化"
+    },
+    "disabled": {
+      "$value": 0.45,
+      "$type": "opacity",
+      "$description": "要素の非活性・無効化状態 (45%透過)"
+    },
+    "solid": {
+      "$value": 1,
+      "$type": "opacity",
+      "$description": "要素の通常不透明状態"
+    }
+  },
+  "duration": {
+    "instant": {
+      "$value": "50ms",
+      "$type": "duration",
+      "$description": "即時反応 (50ms)"
+    },
+    "fast": {
+      "$value": "150ms",
+      "$type": "duration",
+      "$description": "ホバー・色変化などの微細な反応 (150ms)"
+    },
+    "normal": {
+      "$value": "200ms",
+      "$type": "duration",
+      "$description": "標準的な開閉・状態遷移 (200ms)"
+    },
+    "slow": {
+      "$value": "300ms",
+      "$type": "duration",
+      "$description": "モーダル・ドロワー等の大きな移動 (300ms)"
+    }
+  },
+  "easing": {
+    "standard": {
+      "$value": "cubic-bezier(0.2, 0, 0, 1)",
+      "$type": "cubicBezier",
+      "$description": "標準的な加減速"
+    },
+    "ease-out": {
+      "$value": "cubic-bezier(0, 0, 0.2, 1)",
+      "$type": "cubicBezier",
+      "$description": "滑らかな減速"
+    },
+    "ease-in": {
+      "$value": "cubic-bezier(0.4, 0, 1, 1)",
+      "$type": "cubicBezier",
+      "$description": "滑らかな加速"
+    }
+  },
+  "transition": {
+    "colors": {
+      "$value": "background-color 150ms cubic-bezier(0.2, 0, 0, 1), border-color 150ms cubic-bezier(0.2, 0, 0, 1), color 150ms cubic-bezier(0.2, 0, 0, 1), filter 150ms cubic-bezier(0.2, 0, 0, 1), box-shadow 150ms cubic-bezier(0.2, 0, 0, 1)",
+      "$type": "transition",
+      "$description": "カラー・フィルター・シャドウの滑らかな遷移"
+    },
+    "transform": {
+      "$value": "transform 150ms cubic-bezier(0.2, 0, 0, 1), box-shadow 150ms cubic-bezier(0.2, 0, 0, 1)",
+      "$type": "transition",
+      "$description": "インタラクティブ浮遊・変形アニメーション"
+    },
+    "fade": {
+      "$value": "opacity 150ms cubic-bezier(0.2, 0, 0, 1)",
+      "$type": "transition",
+      "$description": "フェードイン・フェードアウト"
+    }
+  }
+}

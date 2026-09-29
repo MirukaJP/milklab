@@ -22,7 +22,8 @@
       "warning-muted": { "$value": "{color.base.warning.950}", "$type": "color", "$description": "注意・警告の極深ミュート背景" },
       "danger": { "$value": "{color.base.danger.500}", "$type": "color", "$description": "危険・エラーステータス背景 (danger.500)" },
       "danger-muted": { "$value": "{color.base.danger.950}", "$type": "color", "$description": "危険・エラーの極深ミュート背景" },
-      "inverse": { "$value": "{color.base.white}", "$type": "color", "$description": "反転背景 (純白ハイライトコンテナ用 #ffffff)" }
+      "inverse": { "$value": "{color.base.white}", "$type": "color", "$description": "反転背景 (純白ハイライトコンテナ用 #ffffff)" },
+      "overlay": { "$type": "color", "$value": { "color": "{color.base.neutral.950}", "alpha": "{alpha.highest}" }, "$description": "モーダル・ドロワー等の背景遮蔽オーバーレイ" }
     },
     "tint": {
       "neutral": {

@@ -1,0 +1,31 @@
+{
+  "name": "FloatText",
+  "className": "float-text",
+  "description": "画像等のメディア要素をテキストが自然に回り込むレイアウトコンポーネント",
+  "slots": ["container", "media", "content"],
+  "allowedStates": [],
+  "base": {
+    "container": {
+      "overflow": { "$value": "hidden", "$type": "string" }
+    },
+    "media": {
+      "marginBottom": { "$value": "{spacing.base.4}", "$type": "dimension" }
+    },
+    "content": {
+      "$mixin": "{typography.body-base}",
+      "color": { "$value": "{color.text.base}", "$type": "color" }
+    }
+  },
+  "modifiers": {
+    "left": {
+      "media": {
+        "paddingRight": { "$value": "{spacing.base.5}", "$type": "dimension" }
+      }
+    },
+    "right": {
+      "media": {
+        "paddingLeft": { "$value": "{spacing.base.5}", "$type": "dimension" }
+      }
+    }
+  }
+}

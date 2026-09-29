@@ -1,0 +1,116 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "W3C DTCG Design Tokens Schema",
+  "description": "デザイントークンの構造とエイリアスを定義するメタスキーマ",
+  "type": "object",
+  "properties": {
+    "$schema": { "type": "string" }
+  },
+  "patternProperties": {
+    "^[a-zA-Z0-9_-]+$": {
+      "anyOf": [
+        { "$ref": "#/definitions/tokenGroup" },
+        { "$ref": "#/definitions/token" }
+      ]
+    }
+  },
+  "definitions": {
+    "tokenGroup": {
+      "type": "object",
+      "patternProperties": {
+        "^[a-zA-Z0-9_-]+$": {
+          "anyOf": [
+            { "$ref": "#/definitions/tokenGroup" },
+            { "$ref": "#/definitions/token" }
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "token": {
+      "type": "object",
+      "properties": {
+        "$value": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "strategy": { "type": "string" },
+                "minWidth": { "type": "string" },
+                "direction": { "type": "string" },
+                "alignment": { "type": "string" },
+                "justify": { "type": "string" },
+                "wrap": { "type": "boolean" },
+                "inline": { "type": "boolean" },
+                "paddingY": { "type": "string" },
+                "paddingX": { "type": "string" },
+                "paddingTop": { "type": "string" },
+                "paddingBottom": { "type": "string" },
+                "paddingLeft": { "type": "string" },
+                "paddingRight": { "type": "string" },
+                "marginY": { "type": "string" },
+                "marginX": { "type": "string" },
+                "marginTop": { "type": "string" },
+                "marginBottom": { "type": "string" },
+                "marginLeft": { "type": "string" },
+                "marginRight": { "type": "string" },
+                "width": { "type": "string" },
+                "style": { "type": "string" },
+                "color": {
+                  "anyOf": [
+                    { "type": "string" },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "color": { "type": "string" },
+                        "alpha": { "type": ["number", "string"] }
+                      },
+                      "required": ["color", "alpha"]
+                    }
+                  ]
+                },
+                "alpha": { "type": ["number", "string"] },
+                "min": { "type": "string" },
+                "max": { "type": "string" },
+                "base": { "type": "string" },
+                "rate": { "type": "string" },
+                "offsetX": { "type": "string" },
+                "offsetY": { "type": "string" },
+                "blur": { "type": "string" },
+                "spread": { "type": "string" },
+                "gradientType": { "type": "string" },
+                "angle": { "type": "string" },
+                "from": { "type": "string" },
+                "to": { "type": "string" },
+                "fallback": { "type": "string" },
+                "stops": { "type": "array" },
+                "grayscale": { "type": "number" },
+                "brightness": { "type": "number" },
+                "contrast": { "type": "number" },
+                "saturate": { "type": "number" }
+              }
+            }
+          ],
+          "description": "トークンの絶対値、またはエイリアス参照({path.to.token})、もしくは構造体（layout等）"
+        },
+        "$type": {
+          "type": "string",
+          "enum": ["color", "dimension", "fontSize", "fontFamily", "fontWeight", "lineHeight", "duration", "cubicBezier", "transition", "shadow", "string", "keyword", "number", "mixin", "layout", "alpha", "opacity", "gradient", "filter"],
+          "description": "トークンの型"
+        },
+        "$description": {
+          "type": "string"
+        }
+      },
+      "required": ["$value"],
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

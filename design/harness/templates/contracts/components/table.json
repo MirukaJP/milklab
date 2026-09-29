@@ -1,0 +1,43 @@
+{
+  "name": "Table",
+  "className": "table",
+  "description": "構造化データを列・行の表形式で一覧表示するコンポーネント",
+  "slots": ["container", "head", "body", "row", "cell", "header-cell"],
+  "allowedStates": ["hover", "selected"],
+  "base": {
+    "container": {
+      "backgroundColor": { "$value": "{color.bg.surface}", "$type": "color" },
+      "border": { "$value": { "width": "{spacing.base.px}", "style": "solid", "color": "{color.border.base}" }, "$type": "border" },
+      "borderRadius": { "$value": "{radius.element}", "$type": "dimension" },
+      "overflow": { "$value": "hidden", "$type": "string" }
+    },
+    "head": {
+      "backgroundColor": { "$value": "{color.bg.muted}", "$type": "color" },
+      "borderBottom": { "$value": { "width": "{spacing.base.px}", "style": "solid", "color": "{color.border.base}" }, "$type": "border" }
+    },
+    "header-cell": {
+      "$mixin": "{typography.caption-base}",
+      "fontWeight": { "$value": "{font.weight.bold}", "$type": "fontWeight" },
+      "color": { "$value": "{color.text.base}", "$type": "color" },
+      "padding": { "$value": { "paddingY": "{spacing.base.3}", "paddingX": "{spacing.base.4}" }, "$type": "dimension" }
+    },
+    "cell": {
+      "$mixin": "{typography.body-sm}",
+      "color": { "$value": "{color.text.base}", "$type": "color" },
+      "padding": { "$value": { "paddingY": "{spacing.base.3}", "paddingX": "{spacing.base.4}" }, "$type": "dimension" },
+      "borderBottom": { "$value": { "width": "{spacing.base.px}", "style": "solid", "color": "{color.border.muted}" }, "$type": "border" }
+    }
+  },
+  "states": {
+    "hover": {
+      "row": {
+        "backgroundColor": { "$value": "{color.bg.muted}", "$type": "color" }
+      }
+    },
+    "selected": {
+      "row": {
+        "backgroundColor": { "$value": "{color.tint.primary}", "$type": "color" }
+      }
+    }
+  }
+}

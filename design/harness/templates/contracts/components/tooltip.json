@@ -1,0 +1,21 @@
+{
+  "name": "Tooltip",
+  "className": "tooltip",
+  "description": "ホバー時などに補足テキストを表示するオーバーレイ表示コンポーネント",
+  "slots": ["container", "content", "arrow"],
+  "allowedStates": [],
+  "base": {
+    "container": {
+      "backgroundColor": { "$value": "{color.bg.inverse}", "$type": "color" },
+      "color": { "$value": "{color.text.inverse}", "$type": "color" },
+      "padding": { "$value": { "paddingY": "{spacing.base.2}", "paddingX": "{spacing.base.3}" }, "$type": "dimension" },
+      "borderRadius": { "$value": "{radius.element}", "$type": "dimension" },
+      "boxShadow": { "$value": "{elevation.level-2}", "$type": "shadow" }
+    },
+    "content": {
+      "$mixin": "{typography.caption-sm}",
+      "backgroundColor": { "$value": "{color.bg.inverse}", "$type": "color" },
+      "color": { "$value": "{color.text.inverse}", "$type": "color" }
+    }
+  }
+}

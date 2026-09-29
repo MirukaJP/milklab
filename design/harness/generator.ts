@@ -29,6 +29,38 @@ console.log(`ℹ️ Generating contracts for brand: "${brand.title}" (${brand.na
 if (!fs.existsSync(TOKENS_DIR)) fs.mkdirSync(TOKENS_DIR, { recursive: true });
 if (!fs.existsSync(COMPONENTS_DIR)) fs.mkdirSync(COMPONENTS_DIR, { recursive: true });
 
+// Auto-seed contracts from templates if blank or incomplete
+const TEMPLATES_DIR = path.resolve(__dirname, 'templates/contracts');
+
+function copyRecursiveSync(src: string, dest: string) {
+  if (!fs.existsSync(src)) return;
+  if (!fs.existsSync(dest)) fs.mkdirSync(dest, { recursive: true });
+
+  const entries = fs.readdirSync(src, { withFileTypes: true });
+  for (const entry of entries) {
+    const srcPath = path.join(src, entry.name);
+    const destPath = path.join(dest, entry.name);
+
+    if (entry.isDirectory()) {
+      copyRecursiveSync(srcPath, destPath);
+    } else {
+      fs.copyFileSync(srcPath, destPath);
+    }
+  }
+}
+
+const isComponentsEmpty = !fs.existsSync(COMPONENTS_DIR) ||
+  fs.readdirSync(COMPONENTS_DIR).filter(f => f.endsWith('.json')).length === 0;
+
+const isSemanticTokensMissing = !fs.existsSync(path.join(TOKENS_DIR, 'semantic-light.json'));
+
+if (isComponentsEmpty || isSemanticTokensMissing) {
+  console.log('ℹ️ Blank or incomplete contracts detected. Auto-seeding standard contracts & tokens from harness templates...');
+  copyRecursiveSync(TEMPLATES_DIR, CONTRACTS_DIR);
+  console.log('✅ Standard component contracts and tokens successfully seeded from templates.');
+}
+
+
 // 2. Synthesize Tokens
 // OKLCH Color Space & Perceptual Color Scale Synthesis Engine
 

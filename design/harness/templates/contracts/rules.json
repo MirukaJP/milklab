@@ -1,0 +1,38 @@
+{
+  "name": "Global Design Rules",
+  "description": "プロジェクト全体に適用される禁止ルールおよび制約",
+  "forbiddenStyles": [
+    "margin",
+    "margin-top",
+    "margin-bottom",
+    "margin-left",
+    "margin-right",
+    "float",
+    "clear",
+    "display",
+    "flexDirection",
+    "flexWrap",
+    "alignItems",
+    "justifyContent",
+    "cursor"
+  ],
+  "allowedUnits": {
+    "spacing": ["rem", "em", "vw", "vh", "px", "auto", "ch", "lh", "%"],
+    "fontSize": ["rem", "em", "vw", "px"],
+    "border": ["px"]
+  },
+  "namingRules": {
+    "forbiddenKeys": ["prop", "var", "val", "default", "type"]
+  },
+  "spacingRules": {
+    "gridBasePx": 4,
+    "allowedMicroOffsets": [1, 2, 3]
+  },
+  "a11y": {
+    "minimumContrastRatio": 4.5,
+    "requireFocusVisible": true
+  },
+  "breakpoints": {
+    "mobile": "768px"
+  }
+}

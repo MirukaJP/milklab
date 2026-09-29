@@ -17,7 +17,7 @@
       "padding": { "$value": { "paddingY": "{spacing.base.3}", "paddingX": "{spacing.base.6}" }, "$type": "dimension" },
       "fontSize": { "$value": "{font.size.base}", "$type": "dimension" },
       "fontWeight": { "$value": "{font.weight.medium}", "$type": "fontWeight" },
-      "borderRadius": { "$value": "{radius.pill}", "$type": "dimension" },
+      "borderRadius": { "$value": "{radius.element}", "$type": "dimension" },
       "border": { "$value": { "width": "{spacing.base.px}", "style": "solid", "color": "transparent" }, "$type": "border" },
       "background": { "$value": "transparent", "$type": "color" },
       "color": { "$value": "{color.text.base}", "$type": "color" },

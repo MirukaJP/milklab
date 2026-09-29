@@ -832,6 +832,18 @@
         "$description": "極太・大見出し・目立つラベル用"
       }
     },
+    "letterSpacing": {
+      "normal": {
+        "$value": "0em",
+        "$type": "dimension",
+        "$description": "標準文字間隔"
+      },
+      "wide": {
+        "$value": "0.08em",
+        "$type": "dimension",
+        "$description": "見出し・ナビゲーション用の広めの文字間隔"
+      }
+    },
     "lineHeight": {
       "tight": {
         "$value": 1.25,

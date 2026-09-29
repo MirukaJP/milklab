@@ -547,8 +547,8 @@
   .input__choice input[type="radio"] {
     appearance: none;
     -webkit-appearance: none;
-    width: 1.25rem;
-    height: 1.25rem;
+    width: var(--spacing-base-5);
+    height: var(--spacing-base-5);
     margin: 0;
     background-color: var(--color-bg-surface);
     border: var(--spacing-base-px) solid var(--color-border-base);

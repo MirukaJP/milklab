@@ -1,0 +1,70 @@
+{
+  "name": "Drawer",
+  "className": "drawer",
+  "description": "画面端からスライドイン表示されるサイドバーパネルコンテナ",
+  "slots": ["container", "overlay", "header", "title", "content", "footer", "close-button"],
+  "allowedStates": ["open"],
+  "base": {
+    "overlay": {
+      "backgroundColor": { "$value": "{color.bg.overlay}", "$type": "color" }
+    },
+    "container": {
+      "layout": { "$value": { "direction": "vertical" }, "$type": "layout" },
+      "backgroundColor": { "$value": "{color.bg.surface}", "$type": "color" },
+      "boxShadow": { "$value": "{elevation.level-3}", "$type": "shadow" }
+    },
+    "header": {
+      "layout": { "$value": { "direction": "horizontal", "alignment": "center", "justify": "between" }, "$type": "layout" },
+      "padding": { "$value": { "paddingY": "{spacing.base.4}", "paddingX": "{spacing.base.6}" }, "$type": "dimension" },
+      "borderBottom": { "$value": { "width": "{spacing.base.px}", "style": "solid", "color": "{color.border.muted}" }, "$type": "border" }
+    },
+    "title": {
+      "$mixin": "{typography.display-sm}",
+      "color": { "$value": "{color.text.base}", "$type": "color" }
+    },
+    "content": {
+      "$mixin": "{typography.body-base}",
+      "padding": { "$value": { "paddingY": "{spacing.base.6}", "paddingX": "{spacing.base.6}" }, "$type": "dimension" },
+      "color": { "$value": "{color.text.base}", "$type": "color" },
+      "overflow": { "$value": "auto", "$type": "string" }
+    },
+    "footer": {
+      "layout": { "$value": { "direction": "horizontal", "alignment": "center", "justify": "end" }, "$type": "layout" },
+      "gap": { "$value": "{spacing.base.3}", "$type": "dimension" },
+      "padding": { "$value": { "paddingY": "{spacing.base.4}", "paddingX": "{spacing.base.6}" }, "$type": "dimension" },
+      "borderTop": { "$value": { "width": "{spacing.base.px}", "style": "solid", "color": "{color.border.muted}" }, "$type": "border" }
+    },
+    "close-button": {
+      "color": { "$value": "{color.text.muted}", "$type": "color" },
+      "borderRadius": { "$value": "{radius.pill}", "$type": "dimension" },
+      "padding": { "$value": { "paddingY": "{spacing.base.1}", "paddingX": "{spacing.base.2}" }, "$type": "dimension" },
+      "transition": { "$value": "{transition.colors}", "$type": "transition" }
+    }
+  },
+  "variants": {
+    "right": {
+      "container": {
+        "boxShadow": { "$value": "{elevation.level-3}", "$type": "shadow" }
+      }
+    },
+    "left": {
+      "container": {
+        "boxShadow": { "$value": "{elevation.level-3}", "$type": "shadow" }
+      }
+    }
+  },
+  "states": {
+    "open": {
+      "container": {
+        "boxShadow": { "$value": "{elevation.level-3}", "$type": "shadow" }
+      }
+    }
+  },
+  "showcase": [
+    {
+      "title": "サイドドロワー (Navigation & Detail Drawer)",
+      "description": "設定、フィルター、モバイルメニューなどのスライドパネルです。",
+      "html": "<div class=\"drawer drawer--right demo-container-md\">\n  <div class=\"drawer__header\">\n    <div class=\"drawer__title\">フィルター設定</div>\n    <button class=\"drawer__close-button\" aria-label=\"閉じる\">✕</button>\n  </div>\n  <div class=\"drawer__content stack stack--gap-md\">\n    <div class=\"typography-label-sm\">カテゴリ絞り込み</div>\n    <div class=\"stack stack--gap-xs\">\n      <label class=\"stack stack--horizontal stack--gap-sm stack--align-center\"><input type=\"checkbox\" checked> デザイントークン</label>\n      <label class=\"stack stack--horizontal stack--gap-sm stack--align-center\"><input type=\"checkbox\" checked> コンポーネント契約</label>\n      <label class=\"stack stack--horizontal stack--gap-sm stack--align-center\"><input type=\"checkbox\"> プラットフォームアダプター</label>\n    </div>\n  </div>\n  <div class=\"drawer__footer\">\n    <button class=\"btn btn--outlined btn--sm\">リセット</button>\n    <button class=\"btn btn--filled btn--primary btn--sm\">適用する</button>\n  </div>\n</div>"
+    }
+  ]
+}

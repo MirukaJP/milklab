@@ -1,0 +1,160 @@
+{
+  "name": "Button",
+  "className": "btn",
+  "description": "システム全体で共通使用されるボタンコンポーネント",
+  "allowedStates": [
+    "hover",
+    "active",
+    "focus-visible",
+    "disabled",
+    "loading"
+  ],
+  "slots": ["container", "icon", "label"],
+  "base": {
+    "container": {
+      "layout": { "$value": { "direction": "horizontal", "alignment": "center", "justify": "center", "inline": true }, "$type": "layout" },
+      "gap": { "$value": "{spacing.base.2}", "$type": "dimension" },
+      "padding": { "$value": { "paddingY": "{spacing.base.3}", "paddingX": "{spacing.base.6}" }, "$type": "dimension" },
+      "fontSize": { "$value": "{font.size.base}", "$type": "dimension" },
+      "fontWeight": { "$value": "{font.weight.medium}", "$type": "fontWeight" },
+      "borderRadius": { "$value": "{radius.element}", "$type": "dimension" },
+      "border": { "$value": { "width": "{spacing.base.px}", "style": "solid", "color": "transparent" }, "$type": "border" },
+      "background": { "$value": "transparent", "$type": "color" },
+      "color": { "$value": "{color.text.base}", "$type": "color" },
+      "lineHeight": { "$value": "{font.lineHeight.tight}", "$type": "lineHeight" },
+      "textDecoration": { "$value": "none", "$type": "string" },
+      "transition": { "$value": "{transition.colors}", "$type": "transition" }
+    },
+    "icon": {
+      "layout": { "$value": { "direction": "horizontal" }, "$type": "layout" },
+      "fontSize": { "$value": "{spacing.em.base}", "$type": "dimension" }
+    },
+    "label": {
+      "lineHeight": { "$value": "{font.lineHeight.tight}", "$type": "lineHeight" }
+    }
+  },
+  "variants": {
+    "filled": {
+      "container": {
+        "background": { "$value": "{color.bg.inverse}", "$type": "color" },
+        "color": { "$value": "{color.text.inverse}", "$type": "color" },
+        "border": { "$value": { "width": "{spacing.base.px}", "style": "solid", "color": "transparent" }, "$type": "border" },
+        "shadow": { "$value": "{elevation.level-1}", "$type": "shadow" }
+      }
+    },
+    "outlined": {
+      "container": {
+        "background": { "$value": "transparent", "$type": "color" },
+        "border": { "$value": { "width": "{spacing.base.px}", "style": "solid", "color": "{color.border.neutral}" }, "$type": "border" }
+      }
+    },
+    "tinted": {
+      "container": {
+        "background": { "$value": "{color.tint.neutral}", "$type": "color" },
+        "border": { "$value": { "width": "{spacing.base.px}", "style": "solid", "color": "transparent" }, "$type": "border" }
+      }
+    }
+  },
+  "modifiers": {
+    "primary": {
+      "container": {
+        "color": { "$value": "{color.text.primary}", "$type": "color" },
+        "border": { "$value": { "width": "{spacing.base.px}", "style": "solid", "color": "{color.border.primary}" }, "$type": "border" }
+      }
+    },
+    "secondary": {
+      "container": {
+        "color": { "$value": "{color.text.secondary}", "$type": "color" },
+        "border": { "$value": { "width": "{spacing.base.px}", "style": "solid", "color": "{color.border.secondary}" }, "$type": "border" }
+      }
+    },
+    "tertiary": {
+      "container": {
+        "color": { "$value": "{color.text.tertiary}", "$type": "color" },
+        "border": { "$value": { "width": "{spacing.base.px}", "style": "solid", "color": "{color.border.tertiary}" }, "$type": "border" }
+      }
+    },
+    "success": {
+      "container": {
+        "color": { "$value": "{color.text.success}", "$type": "color" },
+        "border": { "$value": { "width": "{spacing.base.px}", "style": "solid", "color": "{color.border.success}" }, "$type": "border" }
+      }
+    },
+    "warning": {
+      "container": {
+        "color": { "$value": "{color.text.warning}", "$type": "color" },
+        "border": { "$value": { "width": "{spacing.base.px}", "style": "solid", "color": "{color.border.warning}" }, "$type": "border" }
+      }
+    },
+    "danger": {
+      "container": {
+        "color": { "$value": "{color.text.danger}", "$type": "color" },
+        "border": { "$value": { "width": "{spacing.base.px}", "style": "solid", "color": "{color.border.danger}" }, "$type": "border" }
+      }
+    },
+    "xs": {
+      "container": {
+        "padding": { "$value": { "paddingY": "{spacing.base.2px}", "paddingX": "{spacing.base.2}" }, "$type": "dimension" },
+        "fontSize": { "$value": "{font.size.xs}", "$type": "dimension" },
+        "gap": { "$value": "{spacing.base.1}", "$type": "dimension" }
+      }
+    },
+    "sm": {
+      "container": {
+        "padding": { "$value": { "paddingY": "{spacing.base.2}", "paddingX": "{spacing.base.4}" }, "$type": "dimension" },
+        "fontSize": { "$value": "{font.size.sm}", "$type": "dimension" },
+        "gap": { "$value": "{spacing.base.1}", "$type": "dimension" }
+      }
+    },
+    "lg": {
+      "container": {
+        "padding": { "$value": { "paddingY": "{spacing.base.4}", "paddingX": "{spacing.base.8}" }, "$type": "dimension" },
+        "fontSize": { "$value": "{font.size.lg}", "$type": "dimension" },
+        "gap": { "$value": "{spacing.base.2}", "$type": "dimension" }
+      }
+    },
+    "xl": {
+      "container": {
+        "padding": { "$value": { "paddingY": "{spacing.base.5}", "paddingX": "{spacing.base.10}" }, "$type": "dimension" },
+        "fontSize": { "$value": "{font.size.xl}", "$type": "dimension" },
+        "gap": { "$value": "{spacing.base.3}", "$type": "dimension" }
+      }
+    }
+  },
+  "states": {
+    "hover": {
+      "container": {
+        "filter": { "$value": "brightness(0.95)" }
+      }
+    },
+    "active": {
+      "container": {
+        "transform": { "$value": "scale(0.98)" }
+      }
+    },
+    "focus-visible": {
+      "container": {
+        "outline": { "$value": { "width": "{spacing.base.2px}", "style": "solid", "color": "{color.border.focus}" }, "$type": "border" },
+        "outlineOffset": { "$value": "{spacing.base.2px}", "$type": "dimension" }
+      }
+    },
+    "disabled": {
+      "container": {
+        "opacity": { "$value": "{opacity.disabled}", "$type": "opacity" },
+        "filter": {
+          "$type": "filter",
+          "$value": {
+            "grayscale": 0.8
+          }
+        },
+        "pointerEvents": { "$value": "none" }
+      }
+    },
+    "loading": {
+      "container": {
+        "opacity": { "$value": "{opacity.disabled}", "$type": "opacity" },
+        "pointerEvents": { "$value": "none" }
+      }
+    }
+  }
+}

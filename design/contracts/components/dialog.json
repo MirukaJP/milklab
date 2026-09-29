@@ -1,0 +1,71 @@
+{
+  "name": "Dialog",
+  "className": "dialog",
+  "description": "モーダル対話表示ウィンドウ・オーバーレイコンポーネント",
+  "slots": ["container", "overlay", "header", "title", "content", "footer", "close-button"],
+  "allowedStates": ["open"],
+  "base": {
+    "overlay": {
+      "backgroundColor": { "$value": "{color.bg.overlay}", "$type": "color" }
+    },
+    "container": {
+      "backgroundColor": { "$value": "{color.bg.surface}", "$type": "color" },
+      "border": { "$value": { "width": "{spacing.base.px}", "style": "solid", "color": "{color.border.base}" }, "$type": "border" },
+      "borderRadius": { "$value": "{radius.container}", "$type": "dimension" },
+      "boxShadow": { "$value": "{elevation.level-3}", "$type": "shadow" },
+      "overflow": { "$value": "hidden", "$type": "string" }
+    },
+    "header": {
+      "layout": { "$value": { "direction": "horizontal", "alignment": "center", "justify": "between" }, "$type": "layout" },
+      "padding": { "$value": { "paddingY": "{spacing.base.4}", "paddingX": "{spacing.base.6}" }, "$type": "dimension" },
+      "borderBottom": { "$value": { "width": "{spacing.base.px}", "style": "solid", "color": "{color.border.muted}" }, "$type": "border" }
+    },
+    "title": {
+      "$mixin": "{typography.display-sm}",
+      "color": { "$value": "{color.text.base}", "$type": "color" }
+    },
+    "content": {
+      "$mixin": "{typography.body-base}",
+      "padding": { "$value": { "paddingY": "{spacing.base.6}", "paddingX": "{spacing.base.6}" }, "$type": "dimension" },
+      "color": { "$value": "{color.text.base}", "$type": "color" }
+    },
+    "footer": {
+      "layout": { "$value": { "direction": "horizontal", "alignment": "center", "justify": "end" }, "$type": "layout" },
+      "gap": { "$value": "{spacing.base.3}", "$type": "dimension" },
+      "padding": { "$value": { "paddingY": "{spacing.base.4}", "paddingX": "{spacing.base.6}" }, "$type": "dimension" },
+      "borderTop": { "$value": { "width": "{spacing.base.px}", "style": "solid", "color": "{color.border.muted}" }, "$type": "border" }
+    },
+    "close-button": {
+      "color": { "$value": "{color.text.muted}", "$type": "color" },
+      "borderRadius": { "$value": "{radius.pill}", "$type": "dimension" },
+      "padding": { "$value": { "paddingY": "{spacing.base.1}", "paddingX": "{spacing.base.2}" }, "$type": "dimension" },
+      "transition": { "$value": "{transition.colors}", "$type": "transition" }
+    }
+  },
+  "variants": {
+    "sm": {
+      "container": {
+        "boxShadow": { "$value": "{elevation.level-2}", "$type": "shadow" }
+      }
+    },
+    "lg": {
+      "container": {
+        "boxShadow": { "$value": "{elevation.level-3}", "$type": "shadow" }
+      }
+    }
+  },
+  "states": {
+    "open": {
+      "container": {
+        "boxShadow": { "$value": "{elevation.level-3}", "$type": "shadow" }
+      }
+    }
+  },
+  "showcase": [
+    {
+      "title": "確認ダイアログ (Confirmation Dialog)",
+      "description": "ユーザーの明示的な確認や重要な決定を求めるモーダルウィンドウです。",
+      "html": "<div class=\"dialog demo-container-md\">\n  <div class=\"dialog__header\">\n    <div class=\"dialog__title\">変更内容の破棄</div>\n    <button class=\"dialog__close-button\" aria-label=\"閉じる\">✕</button>\n  </div>\n  <div class=\"dialog__content\">\n    保存されていない変更があります。このままページを離れると、入力したすべてのデータが失われます。\n  </div>\n  <div class=\"dialog__footer\">\n    <button class=\"btn btn--outlined btn--sm\">編集を続ける</button>\n    <button class=\"btn btn--filled btn--danger btn--sm\">破棄して移動</button>\n  </div>\n</div>"
+    }
+  ]
+}

@@ -105,6 +105,13 @@ function loadBrand(brandName: string) {
   console.log(`🎉 Successfully loaded and activated brand "${brandName}"! Run "npm run start" to build.`);
 }
 
+function clearContracts() {
+  if (fs.existsSync(CONTRACTS_DIR)) {
+    fs.rmSync(CONTRACTS_DIR, { recursive: true, force: true });
+    console.log('🗑️ Cleared design/contracts directory.');
+  }
+}
+
 const args = process.argv.slice(2);
 const command = args[0];
 const arg1 = args[1];
@@ -119,10 +126,15 @@ switch (command) {
   case 'load':
     loadBrand(arg1);
     break;
+  case 'clear':
+    clearContracts();
+    break;
   default:
     console.log('Usage:');
     console.log('  tsx brand-manager.ts list');
     console.log('  tsx brand-manager.ts save <brand-name>');
     console.log('  tsx brand-manager.ts load <brand-name>');
+    console.log('  tsx brand-manager.ts clear');
     break;
 }
+

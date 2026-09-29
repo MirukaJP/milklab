@@ -1,0 +1,58 @@
+{
+  "name": "Carousel",
+  "className": "carousel",
+  "description": "複数スライドコンテンツを横スライド切替表示するメディアコンポーネント",
+  "slots": ["container", "track", "slide", "nav-button", "pagination"],
+  "allowedStates": [],
+  "base": {
+    "container": {
+      "overflow": { "$value": "hidden", "$type": "string" },
+      "borderRadius": { "$value": "{radius.container}", "$type": "dimension" },
+      "backgroundColor": { "$value": "{color.bg.surface}", "$type": "color" },
+      "border": { "$value": { "width": "{spacing.base.px}", "style": "solid", "color": "{color.border.base}" }, "$type": "border" },
+      "boxShadow": { "$value": "{elevation.level-1}", "$type": "shadow" }
+    },
+    "track": {
+      "layout": { "$value": { "direction": "horizontal" }, "$type": "layout" },
+      "gap": { "$value": "{spacing.base.0}", "$type": "dimension" }
+    },
+    "slide": {
+      "padding": { "$value": "{spacing.base.6}", "$type": "dimension" },
+      "backgroundColor": { "$value": "{color.bg.surface}", "$type": "color" }
+    },
+    "nav-button": {
+      "backgroundColor": { "$value": "{color.bg.surface}", "$type": "color" },
+      "color": { "$value": "{color.text.base}", "$type": "color" },
+      "borderRadius": { "$value": "{radius.pill}", "$type": "dimension" },
+      "boxShadow": { "$value": "{elevation.level-2}", "$type": "shadow" },
+      "border": { "$value": { "width": "{spacing.base.px}", "style": "solid", "color": "{color.border.base}" }, "$type": "border" },
+      "padding": { "$value": { "paddingY": "{spacing.base.2}", "paddingX": "{spacing.base.3}" }, "$type": "dimension" },
+      "transition": { "$value": "{transition.colors}", "$type": "transition" }
+    },
+    "pagination": {
+      "layout": { "$value": { "direction": "horizontal", "alignment": "center", "justify": "center" }, "$type": "layout" },
+      "gap": { "$value": "{spacing.base.2}", "$type": "dimension" },
+      "padding": { "$value": { "paddingY": "{spacing.base.3}", "paddingX": "{spacing.base.4}" }, "$type": "dimension" }
+    }
+  },
+  "variants": {
+    "card": {
+      "container": {
+        "boxShadow": { "$value": "{elevation.level-2}", "$type": "shadow" }
+      }
+    },
+    "flat": {
+      "container": {
+        "border": { "$value": { "width": "{spacing.base.0}", "style": "none", "color": "transparent" }, "$type": "border" },
+        "boxShadow": { "$value": "none", "$type": "string" }
+      }
+    }
+  },
+  "showcase": [
+    {
+      "title": "スライドカルーセル (Carousel with Controls)",
+      "description": "メディアやプロモーションカードを切り替えるスライド表示です。",
+      "html": "<div class=\"carousel demo-container-lg\">\n  <div class=\"carousel__track\">\n    <div class=\"carousel__slide stack stack--gap-sm stack--align-center\">\n      <div class=\"typography-display-sm\">スライド 1: メタ・デザインシステム</div>\n      <div class=\"typography-body-sm text-muted\">プラットフォームを問わない一貫したUIアーキテクチャ</div>\n    </div>\n  </div>\n  <div class=\"carousel__pagination stack stack--horizontal stack--gap-xs\">\n    <span class=\"badge badge--primary badge--soft\">1</span>\n    <span class=\"badge badge--neutral badge--soft\">2</span>\n    <span class=\"badge badge--neutral badge--soft\">3</span>\n  </div>\n</div>"
+    }
+  ]
+}

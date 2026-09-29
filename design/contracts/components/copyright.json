@@ -1,0 +1,17 @@
+{
+  "name": "Copyright",
+  "className": "copyright",
+  "description": "フッターやページ末尾に配置される著作権表記テキスト",
+  "slots": ["container", "symbol", "text"],
+  "allowedStates": [],
+  "base": {
+    "container": {
+      "layout": { "$value": { "direction": "horizontal", "alignment": "center", "inline": true }, "$type": "layout" },
+      "gap": { "$value": "{spacing.base.1}", "$type": "dimension" }
+    },
+    "text": {
+      "$mixin": "{typography.caption-sm}",
+      "color": { "$value": "{color.text.muted}", "$type": "color" }
+    }
+  }
+}

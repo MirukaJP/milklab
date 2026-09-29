@@ -2,13 +2,25 @@ document.addEventListener('DOMContentLoaded', async () => {
   console.log('Guideline Portal Initialized (Dynamic Catalog Mode).');
 
   let catalog = null;
-  try {
-    const res = await fetch('catalog.json');
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    catalog = await res.json();
-  } catch (err) {
-    console.error('Failed to load catalog.json:', err);
-    return;
+  const embeddedDataEl = document.getElementById('catalog-data');
+  if (embeddedDataEl && embeddedDataEl.textContent.trim()) {
+    try {
+      catalog = JSON.parse(embeddedDataEl.textContent);
+      console.log('Loaded catalog from embedded #catalog-data script tag.');
+    } catch (e) {
+      console.warn('Failed to parse embedded #catalog-data:', e);
+    }
+  }
+
+  if (!catalog) {
+    try {
+      const res = await fetch('catalog.json');
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      catalog = await res.json();
+    } catch (err) {
+      console.error('Failed to load catalog.json:', err);
+      return;
+    }
   }
 
   const { brand, tokens, components } = catalog;
@@ -20,6 +32,9 @@ document.addEventListener('DOMContentLoaded', async () => {
     if (sidebarTitle) sidebarTitle.textContent = `${brand.title || 'Design'} System`;
     const brandHeading = document.getElementById('brand-heading');
     if (brandHeading) brandHeading.textContent = `${brand.title || 'Design'} Guidelines`;
+    const brandDesc = document.getElementById('brand-desc');
+    if (brandDesc && brand.description) brandDesc.textContent = brand.description;
+
 
     // Dynamic Google Fonts injection if specified in brand seeds
     if (brand.seeds?.typography?.google_fonts_url) {
@@ -143,6 +158,19 @@ document.addEventListener('DOMContentLoaded', async () => {
     return `<span class="badge badge--soft ${modifier}"><span class="badge__label font-mono">${text}</span></span>`;
   }
 
+  // Fail-Local: Strip hardcoded inline styles in any rendered HTML (Nothing formed)
+  function sanitizeInlineStyles(htmlString) {
+    if (!htmlString || typeof htmlString !== 'string') return '';
+    return htmlString.replace(/style=["']([^"']*)["']/gi, (match, styleContent) => {
+      // Check if style contains raw hardcoded values (raw px, rem, em, hex, rgb)
+      if (/(#[0-9a-fA-F]{3,8}|rgba?\(|\b[1-9]\d*(\.\d+)?(px|rem|em|vh|vw)\b)/i.test(styleContent)) {
+        console.warn(`⚠️ [Fail-Local] Omitted hardcoded inline style: "${styleContent}". Nothing formed.`);
+        return ''; // Drop completely - nothing formed
+      }
+      return match;
+    });
+  }
+
   // Helper: Token Alias ({path.to.token}) -> CSS Var (--path-to-token)
   function aliasToVar(aliasStr) {
     if (!aliasStr || typeof aliasStr !== 'string') return '';
@@ -200,7 +228,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     // 単一カラー（white, black等）の描画
     if (standaloneColors.length > 0) {
       paletteHtml += `
-        <div class="card card--outline">
+        <div class="card card--bordered">
           <div class="card__header">
             <div class="card__title">Standalone Neutrals</div>
           </div>
@@ -210,10 +238,10 @@ document.addEventListener('DOMContentLoaded', async () => {
       for (const item of standaloneColors) {
         const varName = `--color-base-${item.name}`;
         paletteHtml += `
-          <div class="stack stack--gap-xs" style="font-size: var(--font-size-xs);">
-            <div style="height: 48px; border-radius: var(--radius-sm); background-color: var(${varName}); border: 1px solid rgba(128,128,128,0.2);"></div>
+          <div class="stack stack--gap-xs typography-caption-xs">
+            <div class="swatch-preview" style="background-color: var(${varName});"></div>
             <div style="font-weight: 600;">${item.name}</div>
-            <div class="font-mono" style="color: var(--color-text-muted); font-size: 10px;">${item.$value}</div>
+            <div class="font-mono text-muted">${item.$value}</div>
           </div>
         `;
       }
@@ -224,11 +252,11 @@ document.addEventListener('DOMContentLoaded', async () => {
       `;
     }
 
-    // カラースケールグループ（Milk, Latte, Sky, Patisserie, etc.）の描画
+    // カラースケールグループの描画
     for (const group of scaleGroups) {
       const title = group.name.charAt(0).toUpperCase() + group.name.slice(1);
       paletteHtml += `
-        <div class="card card--outline">
+        <div class="card card--bordered">
           <div class="card__header">
             <div class="card__title">${title} Scale</div>
           </div>
@@ -239,10 +267,10 @@ document.addEventListener('DOMContentLoaded', async () => {
         const varName = `--color-base-${group.name}-${step}`;
         const hex = (stepVal && typeof stepVal === 'object' && stepVal.$value) ? stepVal.$value : stepVal;
         paletteHtml += `
-          <div class="stack stack--gap-xs" style="font-size: var(--font-size-xs);">
-            <div style="height: 48px; border-radius: var(--radius-sm); background-color: var(${varName}); border: 1px solid rgba(128,128,128,0.2);"></div>
+          <div class="stack stack--gap-xs typography-caption-xs">
+            <div class="swatch-preview" style="background-color: var(${varName});"></div>
             <div style="font-weight: 600;">${step}</div>
-            <div class="font-mono" style="color: var(--color-text-muted); font-size: 10px;">${formatTokenValue(hex)}</div>
+            <div class="font-mono text-muted">${formatTokenValue(hex)}</div>
           </div>
         `;
       }
@@ -267,7 +295,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     // Font Family
     if (family) {
       typoScalesHtml += `
-        <div class="card card--outline">
+        <div class="card card--bordered">
           <div class="card__header"><div class="card__title">Font Family</div></div>
           <div class="card__content grid grid--cols-wide grid--gap-md">
       `;
@@ -277,8 +305,8 @@ document.addEventListener('DOMContentLoaded', async () => {
         typoScalesHtml += `
           <div class="stack stack--gap-xs" style="font-family: var(--font-family-${k});">
             <div style="font-weight: 600; font-size: var(--font-size-lg);">${k} (${val})</div>
-            <div style="font-size: var(--font-size-sm); color: var(--color-text-muted);">${desc}</div>
-            <div style="font-size: var(--font-size-base); padding: 0.5rem; background: var(--color-bg-muted); border-radius: var(--radius-xs);">
+            <div class="text-muted typography-caption-sm">${desc}</div>
+            <div class="demo-stage typography-body-base">
               ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz 0123456789
             </div>
           </div>
@@ -290,7 +318,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     // Font Size
     if (size) {
       typoScalesHtml += `
-        <div class="card card--outline">
+        <div class="card card--bordered">
           <div class="card__header"><div class="card__title">Font Size Scales</div></div>
           <div class="card__content stack stack--gap-md">
       `;
@@ -298,10 +326,10 @@ document.addEventListener('DOMContentLoaded', async () => {
         const val = v?.$value || v;
         const desc = v?.$description || '';
         typoScalesHtml += `
-          <div class="stack stack--horizontal stack--gap-md" style="align-items: baseline; border-bottom: 1px solid var(--color-border-muted); padding-bottom: 0.5rem;">
-            <div style="min-width: 140px;" class="stack stack--gap-xs">
+          <div class="stack stack--horizontal stack--gap-md" style="align-items: baseline; border-bottom: var(--spacing-base-px) solid var(--color-border-muted); padding-bottom: var(--spacing-base-2);">
+            <div class="stack stack--gap-xs" style="min-width: var(--layout-column-dense);">
               <div style="font-weight: 600;">size.${k}</div>
-              <div class="font-mono" style="font-size: var(--font-size-xs); color: var(--color-text-muted);">${formatTokenValue(val)}</div>
+              <div class="font-mono text-muted typography-caption-xs">${formatTokenValue(val)}</div>
             </div>
             <div style="font-size: var(--font-size-${k}); line-height: 1.2; flex-grow: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
               Milk & Coffee Modern Typography
@@ -315,16 +343,16 @@ document.addEventListener('DOMContentLoaded', async () => {
     // Font Weight
     if (weight) {
       typoScalesHtml += `
-        <div class="card card--outline">
+        <div class="card card--bordered">
           <div class="card__header"><div class="card__title">Font Weight Scales</div></div>
           <div class="card__content grid grid--cols-wide grid--gap-md">
       `;
       for (const [k, v] of Object.entries(weight)) {
         const val = v?.$value || v;
         typoScalesHtml += `
-          <div class="stack stack--gap-xs" style="padding: 1rem; background: var(--color-bg-muted); border-radius: var(--radius-sm);">
+          <div class="stack stack--gap-xs demo-stage">
             <div style="font-weight: var(--font-weight-${k}); font-size: var(--font-size-xl);">weight.${k} (${val})</div>
-            <div style="font-size: var(--font-size-sm); color: var(--color-text-muted);">The quick brown fox jumps over the lazy dog.</div>
+            <div class="text-muted typography-caption-sm">The quick brown fox jumps over the lazy dog.</div>
           </div>
         `;
       }
@@ -334,16 +362,16 @@ document.addEventListener('DOMContentLoaded', async () => {
     // Line Height
     if (lineHeight) {
       typoScalesHtml += `
-        <div class="card card--outline">
+        <div class="card card--bordered">
           <div class="card__header"><div class="card__title">Line Height Scales</div></div>
           <div class="card__content grid grid--cols-wide grid--gap-md">
       `;
       for (const [k, v] of Object.entries(lineHeight)) {
         const val = v?.$value || v;
         typoScalesHtml += `
-          <div class="stack stack--gap-xs" style="padding: 1rem; background: var(--color-bg-muted); border-radius: var(--radius-sm);">
+          <div class="stack stack--gap-xs demo-stage">
             <div style="font-weight: 600; font-size: var(--font-size-sm);">lineHeight.${k} (${val})</div>
-            <div style="line-height: var(--font-lineHeight-${k}); font-size: var(--font-size-sm); margin-top: 0.5rem; background: var(--color-bg-surface); padding: 0.5rem; border-radius: var(--radius-xs);">
+            <div class="demo-stage typography-body-sm" style="line-height: var(--font-lineHeight-${k});">
               デザインシステムは単なる規則ではなく、心地よい体験を紡ぐための共通言語です。自然なリズムで行間を保ちます。
             </div>
           </div>
@@ -377,12 +405,12 @@ document.addEventListener('DOMContentLoaded', async () => {
     for (const item of semColors) {
       const varName = `--color-${item.name}`;
       semHtml += `
-        <div class="card card--outline">
-          <div class="card__content stack stack--horizontal stack--gap-md" style="align-items: center;">
-            <div style="width: 48px; height: 48px; min-width: 48px; border-radius: var(--radius-base); background-color: var(${varName}); border: 1px solid rgba(128,128,128,0.2);"></div>
+        <div class="card card--bordered">
+          <div class="card__content stack stack--horizontal stack--gap-md stack--align-center">
+            <div class="swatch-preview demo-box-md" style="background-color: var(${varName});"></div>
             <div class="stack stack--gap-xs">
               <div style="font-weight: 600; font-size: var(--font-size-sm);">${varName}</div>
-              <div style="color: var(--color-text-muted); font-size: var(--font-size-xs);">${formatTokenValue(item.val)}</div>
+              <div class="text-muted typography-caption-xs">${formatTokenValue(item.val)}</div>
             </div>
           </div>
         </div>
@@ -403,18 +431,18 @@ document.addEventListener('DOMContentLoaded', async () => {
       const desc = v?.$description || '';
       const percent = Math.round(Number(val) * 100);
       alphaHtml += `
-        <div class="card card--outline" style="overflow: hidden;">
-          <div style="height: 72px; position: relative; background: linear-gradient(135deg, var(--color-base-sky-500), var(--color-base-lavender-600)); display: flex; align-items: center; justify-content: center;">
-            <div style="width: 70%; height: 60%; border-radius: var(--radius-sm); background-color: rgba(255, 255, 255, ${val}); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: var(--font-size-sm); color: #2b2017; box-shadow: var(--elevation-level-1);">
+        <div class="card card--bordered">
+          <div class="swatch-preview" style="background: linear-gradient(135deg, var(--color-base-primary-500), var(--color-base-secondary-600));">
+            <div class="swatch-preview" style="width: 70%; height: 60%; background-color: color-mix(in srgb, var(--color-base-white) ${percent}%, transparent); font-weight: 700; font-size: var(--font-size-sm); color: var(--color-text-inverse);">
               ${percent}%
             </div>
           </div>
-          <div class="card__content stack stack--gap-xs" style="padding: 0.75rem;">
-            <div class="stack stack--horizontal stack--gap-xs" style="justify-content: space-between; align-items: baseline;">
+          <div class="card__content stack stack--gap-xs swatch-card-content">
+            <div class="stack stack--horizontal stack--gap-xs stack--justify-between" style="align-items: baseline;">
               <span style="font-weight: 600; font-size: var(--font-size-sm);">alpha.${k}</span>
-              <span class="font-mono" style="font-size: var(--font-size-xs); color: var(--color-text-muted);">${val}</span>
+              <span class="font-mono text-muted typography-caption-xs">${val}</span>
             </div>
-            ${desc ? `<div style="font-size: var(--font-size-xs); color: var(--color-text-muted);">${desc}</div>` : ''}
+            ${desc ? `<div class="text-muted typography-caption-xs">${desc}</div>` : ''}
           </div>
         </div>
       `;
@@ -433,20 +461,20 @@ document.addEventListener('DOMContentLoaded', async () => {
       const desc = v?.$description || '';
       const percent = Math.round(Number(val) * 100);
       opacityHtml += `
-        <div class="card card--outline" style="overflow: hidden;">
-          <div style="padding: 1rem; min-height: 80px; display: flex; align-items: center; justify-content: center; background: repeating-conic-gradient(var(--color-surface-subtle) 0% 25%, transparent 0% 50%) 50% / 16px 16px;">
-            <div style="opacity: ${val}; width: 100%; display: flex; flex-direction: column; align-items: center; gap: 0.5rem;">
-              <button class="btn btn--filled btn--sm" style="pointer-events: none; width: 100%;">
+        <div class="card card--bordered">
+          <div class="demo-stage stack stack--align-center stack--justify-center">
+            <div class="width-full stack stack--align-center" style="opacity: ${val};">
+              <button class="btn btn--filled btn--sm width-full" style="pointer-events: none;">
                 <span class="btn__label">Sample Element</span>
               </button>
             </div>
           </div>
-          <div class="card__content stack stack--gap-xs" style="padding: 0.75rem;">
-            <div class="stack stack--horizontal stack--gap-xs" style="justify-content: space-between; align-items: baseline;">
+          <div class="card__content stack stack--gap-xs swatch-card-content">
+            <div class="stack stack--horizontal stack--gap-xs stack--justify-between" style="align-items: baseline;">
               <span style="font-weight: 600; font-size: var(--font-size-sm);">opacity.${k}</span>
-              <span class="font-mono" style="font-size: var(--font-size-xs); color: var(--color-text-muted);">${val} (${percent}%)</span>
+              <span class="font-mono text-muted typography-caption-xs">${val} (${percent}%)</span>
             </div>
-            ${desc ? `<div style="font-size: var(--font-size-xs); color: var(--color-text-muted);">${desc}</div>` : ''}
+            ${desc ? `<div class="text-muted typography-caption-xs">${desc}</div>` : ''}
           </div>
         </div>
       `;
@@ -475,7 +503,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         const lhVar = aliasToVar(lhVal);
 
         typoHtml += `
-          <div class="card card--outline">
+          <div class="card card--bordered">
             <div class="card__header stack stack--horizontal stack--gap-sm" style="justify-content: space-between;">
               <div class="card__title">${category}.${variant}</div>
               ${createBadge(`$mixin: {typography.${category}.${variant}}`)}
@@ -505,7 +533,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     // Base (4px grid)
     if (tokens.primitive.spacing.base) {
       spHtml += `
-        <div class="card card--outline">
+        <div class="card card--bordered">
           <div class="card__header"><div class="card__title">Base 4px Grid Scales</div></div>
           <div class="card__content grid grid--cols-dense grid--gap-md">
       `;
@@ -513,7 +541,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         const val = v?.$value || v;
         spHtml += `
           <div class="stack stack--gap-xs" style="font-size: var(--font-size-xs);">
-            <div style="height: 8px; width: ${formatTokenValue(val)}; max-width: 100%; background: var(--color-bg-primary); border-radius: var(--radius-xs);"></div>
+            <div style="height: var(--spacing-base-2); width: ${formatTokenValue(val)}; max-width: 100%; background: var(--color-bg-primary); border-radius: var(--radius-xs);"></div>
             <div style="font-weight: 600;">base.${k}</div>
             <div class="font-mono" style="color: var(--color-text-muted);">${formatTokenValue(val)}</div>
           </div>
@@ -525,7 +553,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     // Em Proportional
     if (tokens.primitive.spacing.em) {
       spHtml += `
-        <div class="card card--outline">
+        <div class="card card--bordered">
           <div class="card__header"><div class="card__title">Em Font-Proportional Scales</div></div>
           <div class="card__content grid grid--cols-dense grid--gap-md">
       `;
@@ -544,7 +572,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     // Fluid Scales
     if (tokens.primitive.spacing.fluid) {
       spHtml += `
-        <div class="card card--outline">
+        <div class="card card--bordered">
           <div class="card__header"><div class="card__title">Fluid Responsive Scales</div></div>
           <div class="card__content grid grid--cols-wide grid--gap-md">
       `;
@@ -553,7 +581,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         spHtml += `
           <div class="stack stack--gap-xs" style="font-size: var(--font-size-xs);">
             <div style="font-weight: 600;">fluid.${k}</div>
-            <div class="font-mono" style="color: var(--color-text-muted); font-size: 11px;">${formatTokenValue(val)}</div>
+            <div class="font-mono" style="color: var(--color-text-muted); font-size: var(--font-size-xs);">${formatTokenValue(val)}</div>
           </div>
         `;
       }
@@ -573,10 +601,10 @@ document.addEventListener('DOMContentLoaded', async () => {
     for (const [k, v] of Object.entries(tokens.primitive.borderRadius.base)) {
       const val = v?.$value || v;
       radHtml += `
-        <div class="card card--outline" style="text-align: center; padding: 1.5rem;">
-          <div style="width: 60px; height: 60px; margin: 0 auto 1rem; border: 2px solid var(--color-border-primary); border-radius: var(--borderRadius-base-${k}); background: var(--color-bg-surface);"></div>
+        <div class="card card--bordered swatch-card-content stack stack--align-center">
+          <div class="demo-box-md swatch-preview" style="border: var(--spacing-base-2px) solid var(--color-border-primary); border-radius: var(--borderRadius-base-${k}); background: var(--color-bg-surface);"></div>
           <div style="font-weight:600; font-size: var(--font-size-sm);">${k}</div>
-          <div class="font-mono" style="color: var(--color-text-muted); font-size: var(--font-size-xs);">${formatTokenValue(val)}</div>
+          <div class="font-mono text-muted typography-caption-xs">${formatTokenValue(val)}</div>
         </div>
       `;
     }
@@ -589,8 +617,8 @@ document.addEventListener('DOMContentLoaded', async () => {
     let shHtml = '';
     for (const [k] of Object.entries(tokens.primitive.shadow.base)) {
       shHtml += `
-        <div class="card card--outline" style="text-align: center; padding: 1.5rem;">
-          <div style="width: 80px; height: 50px; margin: 0 auto 1rem; border-radius: var(--radius-md); background: var(--color-bg-surface); box-shadow: var(--shadow-base-${k});"></div>
+        <div class="card card--bordered swatch-card-content stack stack--align-center">
+          <div class="demo-box-md swatch-preview" style="border-radius: var(--radius-element); background: var(--color-bg-surface); box-shadow: var(--shadow-base-${k});"></div>
           <div style="font-weight:600; font-size: var(--font-size-sm);">${k}</div>
         </div>
       `;
@@ -605,13 +633,13 @@ document.addEventListener('DOMContentLoaded', async () => {
     for (const [k, v] of Object.entries(tokens.primitive.blur.base)) {
       const val = v?.$value || v;
       blurHtml += `
-        <div class="card card--outline" style="text-align: center; overflow: hidden; position: relative;">
-          <div style="height: 100px; background: repeating-linear-gradient(45deg, var(--color-bg-primary) 0, var(--color-bg-primary) 12px, var(--color-base-sky-950) 12px, var(--color-base-sky-950) 24px); display: flex; align-items: center; justify-content: center;">
-            <div style="width: 80%; height: 60%; background: rgba(255, 255, 255, 0.25); border: 1px solid rgba(255, 255, 255, 0.4); border-radius: var(--radius-sm); backdrop-filter: blur(var(--blur-base-${k})); -webkit-backdrop-filter: blur(var(--blur-base-${k})); display: flex; align-items: center; justify-content: center; font-weight: 600; color: white;">
-              ${k} (${formatTokenValue(val)})
+        <div class="card card--bordered stack stack--align-center">
+          <div class="swatch-preview width-full" style="background: var(--color-bg-muted);">
+            <div class="demo-box-md swatch-preview" style="backdrop-filter: blur(var(--blur-base-${k})); -webkit-backdrop-filter: blur(var(--blur-base-${k})); background: var(--color-tint-primary);">
+              <span class="typography-caption-xs">${k}</span>
             </div>
           </div>
-          <div style="padding: 0.75rem; font-weight:600; font-size: var(--font-size-sm);">${k}</div>
+          <div class="swatch-card-content typography-caption-sm" style="font-weight:600;">${k}</div>
         </div>
       `;
     }
@@ -626,13 +654,13 @@ document.addEventListener('DOMContentLoaded', async () => {
       const val = v?.$value ?? v;
       const desc = v?.$description || '';
       zHtml += `
-        <div class="card card--outline" style="padding: 0.75rem 1rem;">
-          <div class="stack stack--horizontal stack--gap-md" style="justify-content: space-between; align-items: center;">
-            <div class="stack stack--horizontal stack--gap-sm" style="align-items: center;">
-              <span class="badge badge--soft _primary"><span class="badge__label font-mono">${val}</span></span>
+        <div class="card card--bordered swatch-card-content">
+          <div class="stack stack--horizontal stack--gap-md stack--justify-between stack--align-center">
+            <div class="stack stack--horizontal stack--gap-sm stack--align-center">
+              <span class="badge badge--soft badge--primary"><span class="badge__label font-mono">${val}</span></span>
               <span style="font-weight: 600; font-size: var(--font-size-sm);">zIndex.${k}</span>
             </div>
-            <span style="color: var(--color-text-muted); font-size: var(--font-size-xs);">${desc}</span>
+            <span class="text-muted typography-caption-xs">${desc}</span>
           </div>
         </div>
       `;
@@ -659,51 +687,86 @@ document.addEventListener('DOMContentLoaded', async () => {
       const states = Object.keys(compData.states || {});
 
       compsHtml += `
-        <div id="component-${compName}" class="stack stack--gap-lg" style="border-top: 1px solid var(--color-border-base); padding-top: 2.5rem;">
-          <div>
-            <div class="stack stack--horizontal stack--gap-sm" style="align-items: baseline;">
-              <h3 style="margin:0; font-size: var(--font-size-2xl);">${displayName}</h3>
-              <span class="font-mono" style="color: var(--color-text-muted); font-size: var(--font-size-sm);">.${className}</span>
+        <div id="component-${compName}" class="stack stack--gap-lg" style="border-top: var(--spacing-base-px) solid var(--color-border-base); padding-top: var(--spacing-base-10);">
+          <div class="stack stack--gap-sm">
+            <div class="heading">
+              <div class="stack stack--horizontal stack--gap-sm stack--align-center">
+                <h3 class="heading__title typography-title-xl">${displayName}</h3>
+                <span class="font-mono text-muted typography-caption-base">.${className}</span>
+              </div>
+              ${desc ? `<p class="heading__description typography-body-sm text-muted">${desc}</p>` : ''}
             </div>
-            <p style="color: var(--color-text-muted); margin-top: 0.5rem;">${desc}</p>
-            <div class="stack stack--horizontal stack--gap-xs" style="margin-top: 0.5rem; flex-wrap: wrap;">
-              ${slots.map(s => createBadge(`slot: ${s}`)).join(' ')}
-              ${variants.map(v => createBadge(`variant: ${v}`, '_primary')).join(' ')}
-              ${modifiers.map(m => createBadge(`mod: ${m}`, '_accent')).join(' ')}
-              ${states.map(st => createBadge(`state: ${st}`, '_success')).join(' ')}
+            
+            <div class="table-container">
+              <table class="table width-full">
+                <thead class="table__head">
+                  <tr class="table__row">
+                    <th class="table__header-cell">Slots (スロット)</th>
+                    <th class="table__header-cell">Variants (形状)</th>
+                    <th class="table__header-cell">Modifiers (修飾)</th>
+                    <th class="table__header-cell">States (状態)</th>
+                  </tr>
+                </thead>
+                <tbody class="table__body">
+                  <tr class="table__row">
+                    <td class="table__cell font-mono">${slots.length > 0 ? slots.join(', ') : '<span class="text-muted">-</span>'}</td>
+                    <td class="table__cell font-mono">${variants.length > 0 ? variants.join(', ') : '<span class="text-muted">-</span>'}</td>
+                    <td class="table__cell font-mono">${modifiers.length > 0 ? modifiers.join(', ') : '<span class="text-muted">-</span>'}</td>
+                    <td class="table__cell font-mono">${states.length > 0 ? states.join(', ') : '<span class="text-muted">-</span>'}</td>
+                  </tr>
+                </tbody>
+              </table>
             </div>
           </div>
           <div class="component-stage">
       `;
 
-      // 各コンポーネント専用プレビュー
-      if (compName === 'stack') {
+      // 1. 契約JSONに定義された showcase を最優先で描画
+      if (Array.isArray(compData.showcase) && compData.showcase.length > 0) {
+        compsHtml += `
+          <div class="stack stack--gap-lg">
+            ${compData.showcase.map(sc => `
+              <div class="card card--bordered stack stack--gap-md swatch-card-content">
+                ${sc.title ? `<div class="heading"><h4 class="heading__title typography-title-sm">${sc.title}</h4></div>` : ''}
+                ${sc.description ? `<p class="typography-body-sm text-muted">${sc.description}</p>` : ''}
+                <div class="showcase-preview demo-stage width-full">
+                  ${sc.html}
+                </div>
+                <details class="stack stack--gap-2xs">
+                  <summary class="typography-caption-sm text-muted" style="cursor: pointer; user-select: none;">HTMLコードを表示</summary>
+                  <pre class="demo-stage font-mono typography-caption-xs"><code>${(sc.html || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')}</code></pre>
+                </details>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      } else if (compName === 'stack') {
         compsHtml += `
           <div class="stack stack--gap-xl">
             <!-- 1. Vertical Stack -->
             <div>
-              <div class="typography-title-sm" style="margin-bottom: 0.75rem;">1. Vertical Stack (Default / 縦並び)</div>
-              <div class="stack stack--gap-md" style="border: 1.5px dashed var(--color-border-base); padding: var(--spacing-base-4); border-radius: var(--radius-element); background: transparent;">
-                <div style="background-color: var(--color-bg-muted); border: 1px solid var(--color-border-muted); padding: var(--spacing-base-3); border-radius: var(--radius-xs); font-size: var(--font-size-sm); text-align: center;">Item 1</div>
-                <div style="background-color: var(--color-bg-muted); border: 1px solid var(--color-border-muted); padding: var(--spacing-base-3); border-radius: var(--radius-xs); font-size: var(--font-size-sm); text-align: center;">Item 2</div>
-                <div style="background-color: var(--color-bg-muted); border: 1px solid var(--color-border-muted); padding: var(--spacing-base-3); border-radius: var(--radius-xs); font-size: var(--font-size-sm); text-align: center;">Item 3</div>
+              <div class="typography-title-sm">1. Vertical Stack (Default / 縦並び)</div>
+              <div class="stack stack--gap-md">
+                <div>Item 1</div>
+                <div>Item 2</div>
+                <div>Item 3</div>
               </div>
             </div>
 
             <!-- 2. Horizontal Stack -->
             <div>
-              <div class="typography-title-sm" style="margin-bottom: 0.75rem;">2. Horizontal Stack (.stack--horizontal / 横並び)</div>
-              <div class="stack stack--horizontal stack--gap-md" style="border: 1.5px dashed var(--color-border-base); padding: var(--spacing-base-4); border-radius: var(--radius-element); background: transparent;">
-                <div style="flex: 1; background-color: var(--color-bg-muted); border: 1px solid var(--color-border-muted); padding: var(--spacing-base-3); border-radius: var(--radius-xs); font-size: var(--font-size-sm); text-align: center;">Item A</div>
-                <div style="flex: 1; background-color: var(--color-bg-muted); border: 1px solid var(--color-border-muted); padding: var(--spacing-base-3); border-radius: var(--radius-xs); font-size: var(--font-size-sm); text-align: center;">Item B</div>
-                <div style="flex: 1; background-color: var(--color-bg-muted); border: 1px solid var(--color-border-muted); padding: var(--spacing-base-3); border-radius: var(--radius-xs); font-size: var(--font-size-sm); text-align: center;">Item C</div>
+              <div class="typography-title-sm">2. Horizontal Stack (.stack--horizontal / 横並び)</div>
+              <div class="stack stack--horizontal stack--gap-md">
+                <div>Item A</div>
+                <div>Item B</div>
+                <div>Item C</div>
               </div>
             </div>
 
             <!-- 3. Justify Between & Align Center -->
             <div>
-              <div class="typography-title-sm" style="margin-bottom: 0.75rem;">3. Justify &amp; Align (.stack--justify-between, .stack--align-center)</div>
-              <div class="stack stack--horizontal stack--justify-between stack--align-center" style="border: 1.5px dashed var(--color-border-base); padding: var(--spacing-base-4); border-radius: var(--radius-element); background: transparent; min-height: 72px;">
+              <div class="typography-title-sm">3. Justify &amp; Align (.stack--justify-between, .stack--align-center)</div>
+              <div class="stack stack--horizontal stack--justify-between stack--align-center">
                 <span class="badge badge--tinted"><span class="badge__label">Left Badge</span></span>
                 <span class="badge badge--tinted badge--primary"><span class="badge__label">Center Primary</span></span>
                 <span class="badge badge--tinted badge--accent"><span class="badge__label">Right Accent</span></span>
@@ -712,8 +775,8 @@ document.addEventListener('DOMContentLoaded', async () => {
 
             <!-- 4. Flex Wrap -->
             <div>
-              <div class="typography-title-sm" style="margin-bottom: 0.75rem;">4. Flex Wrap (.stack--wrap)</div>
-              <div class="stack stack--horizontal stack--wrap stack--gap-sm" style="border: 1.5px dashed var(--color-border-base); padding: var(--spacing-base-4); border-radius: var(--radius-element); background: transparent;">
+              <div class="typography-title-sm">4. Flex Wrap (.stack--wrap)</div>
+              <div class="stack stack--horizontal stack--wrap stack--gap-sm">
                 <span class="badge badge--tinted"><span class="badge__label">カフェラテ</span></span>
                 <span class="badge badge--tinted badge--primary"><span class="badge__label">ロイヤルミルクティー</span></span>
                 <span class="badge badge--tinted badge--accent"><span class="badge__label">抹茶ラテ</span></span>
@@ -731,35 +794,35 @@ document.addEventListener('DOMContentLoaded', async () => {
           <div class="stack stack--gap-xl">
             <!-- 1. Standard Responsive Grid -->
             <div>
-              <div class="typography-title-sm" style="margin-bottom: 0.75rem;">1. Standard Grid (Default / min-width: 240px, gap-md)</div>
-              <div class="grid" style="border: 1.5px dashed var(--color-border-base); padding: var(--spacing-base-4); border-radius: var(--radius-element); background: transparent;">
-                <div style="background-color: var(--color-bg-muted); border: 1px solid var(--color-border-muted); padding: var(--spacing-base-4); border-radius: var(--radius-xs); font-size: var(--font-size-sm); text-align: center;">Grid Item 1</div>
-                <div style="background-color: var(--color-bg-muted); border: 1px solid var(--color-border-muted); padding: var(--spacing-base-4); border-radius: var(--radius-xs); font-size: var(--font-size-sm); text-align: center;">Grid Item 2</div>
-                <div style="background-color: var(--color-bg-muted); border: 1px solid var(--color-border-muted); padding: var(--spacing-base-4); border-radius: var(--radius-xs); font-size: var(--font-size-sm); text-align: center;">Grid Item 3</div>
-                <div style="background-color: var(--color-bg-muted); border: 1px solid var(--color-border-muted); padding: var(--spacing-base-4); border-radius: var(--radius-xs); font-size: var(--font-size-sm); text-align: center;">Grid Item 4</div>
+              <div class="typography-title-sm">1. Standard Grid (Default / min-width: 240px, gap-md)</div>
+              <div class="grid">
+                <div>Grid Item 1</div>
+                <div>Grid Item 2</div>
+                <div>Grid Item 3</div>
+                <div>Grid Item 4</div>
               </div>
             </div>
 
             <!-- 2. Dense Columns Grid -->
             <div>
-              <div class="typography-title-sm" style="margin-bottom: 0.75rem;">2. Dense Grid (.grid--cols-dense, .grid--gap-sm / min-width: 160px, gap-sm)</div>
-              <div class="grid grid--cols-dense grid--gap-sm" style="border: 1.5px dashed var(--color-border-base); padding: var(--spacing-base-4); border-radius: var(--radius-element); background: transparent;">
-                <div style="background-color: var(--color-bg-muted); border: 1px solid var(--color-border-muted); padding: var(--spacing-base-3); border-radius: var(--radius-xs); font-size: var(--font-size-sm); text-align: center;">Dense 1</div>
-                <div style="background-color: var(--color-bg-muted); border: 1px solid var(--color-border-muted); padding: var(--spacing-base-3); border-radius: var(--radius-xs); font-size: var(--font-size-sm); text-align: center;">Dense 2</div>
-                <div style="background-color: var(--color-bg-muted); border: 1px solid var(--color-border-muted); padding: var(--spacing-base-3); border-radius: var(--radius-xs); font-size: var(--font-size-sm); text-align: center;">Dense 3</div>
-                <div style="background-color: var(--color-bg-muted); border: 1px solid var(--color-border-muted); padding: var(--spacing-base-3); border-radius: var(--radius-xs); font-size: var(--font-size-sm); text-align: center;">Dense 4</div>
-                <div style="background-color: var(--color-bg-muted); border: 1px solid var(--color-border-muted); padding: var(--spacing-base-3); border-radius: var(--radius-xs); font-size: var(--font-size-sm); text-align: center;">Dense 5</div>
-                <div style="background-color: var(--color-bg-muted); border: 1px solid var(--color-border-muted); padding: var(--spacing-base-3); border-radius: var(--radius-xs); font-size: var(--font-size-sm); text-align: center;">Dense 6</div>
+              <div class="typography-title-sm">2. Dense Grid (.grid--cols-dense, .grid--gap-sm / min-width: 160px, gap-sm)</div>
+              <div class="grid grid--cols-dense grid--gap-sm">
+                <div>Dense 1</div>
+                <div>Dense 2</div>
+                <div>Dense 3</div>
+                <div>Dense 4</div>
+                <div>Dense 5</div>
+                <div>Dense 6</div>
               </div>
             </div>
 
             <!-- 3. Wide Columns Grid -->
             <div>
-              <div class="typography-title-sm" style="margin-bottom: 0.75rem;">3. Wide Grid (.grid--cols-wide, .grid--gap-lg / min-width: 320px, gap-lg)</div>
-              <div class="grid grid--cols-wide grid--gap-lg" style="border: 1.5px dashed var(--color-border-base); padding: var(--spacing-base-4); border-radius: var(--radius-element); background: transparent;">
-                <div style="background-color: var(--color-bg-muted); border: 1px solid var(--color-border-muted); padding: var(--spacing-base-4); border-radius: var(--radius-xs); font-size: var(--font-size-sm); text-align: center;">Wide Column A (min 320px)</div>
-                <div style="background-color: var(--color-bg-muted); border: 1px solid var(--color-border-muted); padding: var(--spacing-base-4); border-radius: var(--radius-xs); font-size: var(--font-size-sm); text-align: center;">Wide Column B (min 320px)</div>
-                <div style="background-color: var(--color-bg-muted); border: 1px solid var(--color-border-muted); padding: var(--spacing-base-4); border-radius: var(--radius-xs); font-size: var(--font-size-sm); text-align: center;">Wide Column C (min 320px)</div>
+              <div class="typography-title-sm">3. Wide Grid (.grid--cols-wide, .grid--gap-lg / min-width: 320px, gap-lg)</div>
+              <div class="grid grid--cols-wide grid--gap-lg">
+                <div>Wide Column A (min 320px)</div>
+                <div>Wide Column B (min 320px)</div>
+                <div>Wide Column C (min 320px)</div>
               </div>
             </div>
           </div>
@@ -770,8 +833,8 @@ document.addEventListener('DOMContentLoaded', async () => {
             <!-- 1. Variants × Colors Matrix -->
             <div class="stack stack--gap-md">
               <div>
-                <div class="typography-title-sm" style="margin-bottom: 0.5rem;">1. Plain Variants (No background default)</div>
-                <div class="stack stack--horizontal stack--gap-md stack--wrap" style="align-items: center;">
+                <div class="typography-title-sm">1. Plain Variants (No background default)</div>
+                <div class="stack stack--horizontal stack--gap-md stack--wrap">
                   <button class="btn">Default</button>
                   <button class="btn btn--primary">Primary</button>
                   <button class="btn btn--accent">Accent</button>
@@ -782,8 +845,8 @@ document.addEventListener('DOMContentLoaded', async () => {
               </div>
 
               <div>
-                <div class="typography-title-sm" style="margin-bottom: 0.5rem;">2. Tinted Variants (.btn--tinted: Soft muted background)</div>
-                <div class="stack stack--horizontal stack--gap-md stack--wrap" style="align-items: center;">
+                <div class="typography-title-sm">2. Tinted Variants (.btn--tinted: Soft muted background)</div>
+                <div class="stack stack--horizontal stack--gap-md stack--wrap">
                   <button class="btn btn--tinted">Default</button>
                   <button class="btn btn--tinted btn--primary">Primary</button>
                   <button class="btn btn--tinted btn--accent">Accent</button>
@@ -794,8 +857,8 @@ document.addEventListener('DOMContentLoaded', async () => {
               </div>
 
               <div>
-                <div class="typography-title-sm" style="margin-bottom: 0.5rem;">3. Outlined Variants (.btn--outlined: Border only)</div>
-                <div class="stack stack--horizontal stack--gap-md stack--wrap" style="align-items: center;">
+                <div class="typography-title-sm">3. Outlined Variants (.btn--outlined: Border only)</div>
+                <div class="stack stack--horizontal stack--gap-md stack--wrap">
                   <button class="btn btn--outlined">Default</button>
                   <button class="btn btn--outlined btn--primary">Primary</button>
                   <button class="btn btn--outlined btn--accent">Accent</button>
@@ -806,20 +869,20 @@ document.addEventListener('DOMContentLoaded', async () => {
               </div>
 
               <div>
-                <div class="typography-title-sm" style="margin-bottom: 0.5rem;">4. Filled Variants (.btn--filled: Solid Semantic Background &amp; High Contrast Text)</div>
-                <div class="stack stack--horizontal stack--gap-md stack--wrap" style="align-items: center;">
+                <div class="typography-title-sm">4. Filled Variants (.btn--filled: Solid Semantic Background &amp; High Contrast Text)</div>
+                <div class="stack stack--horizontal stack--gap-md stack--wrap">
                   <button class="btn btn--filled">Default</button>
                   <button class="btn btn--filled btn--primary">Primary</button>
                   <button class="btn btn--filled btn--accent">Accent</button>
                 </div>
-                <div class="typography-caption-xs text-muted" style="margin-top: 0.25rem;">※ステート系（Success / Warning / Danger）は主要アクションの視覚優先度を保護するため Filled を許可していません。</div>
+                <div class="typography-caption-xs text-muted">※ステート系（Success / Warning / Danger）は主要アクションの視覚優先度を保護するため Filled を許可していません。</div>
               </div>
             </div>
 
             <!-- 2. Sizes (5 Levels: xs, sm, base, lg, xl) -->
             <div>
-              <div class="typography-title-sm" style="margin-bottom: 0.75rem;">Sizes (5 Levels Scale)</div>
-              <div class="stack stack--horizontal stack--gap-md stack--wrap" style="align-items: center;">
+              <div class="typography-title-sm">Sizes (5 Levels Scale)</div>
+              <div class="stack stack--horizontal stack--gap-md stack--wrap">
                 <button class="btn btn--filled btn--primary btn--xs">Extra Small</button>
                 <button class="btn btn--filled btn--primary btn--sm">Small</button>
                 <button class="btn btn--filled btn--primary">Base Medium</button>
@@ -830,8 +893,8 @@ document.addEventListener('DOMContentLoaded', async () => {
 
             <!-- 3. States -->
             <div>
-              <div class="typography-title-sm" style="margin-bottom: 0.75rem;">States</div>
-              <div class="stack stack--horizontal stack--gap-md stack--wrap" style="align-items: center;">
+              <div class="typography-title-sm">States</div>
+              <div class="stack stack--horizontal stack--gap-md stack--wrap">
                 <button class="btn btn--filled btn--primary">Normal State</button>
                 <button class="btn btn--filled btn--primary" disabled>Disabled State</button>
                 <button class="btn btn--filled btn--primary" data-loading="true">Loading State</button>
@@ -841,14 +904,14 @@ document.addEventListener('DOMContentLoaded', async () => {
 
             <!-- 4. Link Buttons (Anchor <a>) -->
             <div>
-              <div class="typography-title-sm" style="margin-bottom: 0.75rem;">Link Buttons (Anchor &lt;a&gt;)</div>
-              <div class="stack stack--horizontal stack--gap-md stack--wrap" style="align-items: center;">
+              <div class="typography-title-sm">Link Buttons (Anchor &lt;a&gt;)</div>
+              <div class="stack stack--horizontal stack--gap-md stack--wrap">
                 <a href="#overview" class="btn btn--filled btn--primary">Filled Link</a>
                 <a href="#components" class="btn btn--outlined btn--primary">Outlined Link</a>
                 <a href="#components" class="btn btn--tinted btn--primary">Tinted Link</a>
                 <a href="#overview" class="btn btn--primary">Plain Link</a>
               </div>
-              <div class="typography-caption-xs text-muted" style="margin-top: 0.25rem;">※アンカー要素に適用した際も、不要な下線（text-decoration）は排除されボタンとして振る舞います。</div>
+              <div class="typography-caption-xs text-muted">※アンカー要素に適用した際も、不要な下線（text-decoration）は排除されボタンとして振る舞います。</div>
             </div>
           </div>
         `;
@@ -857,8 +920,8 @@ document.addEventListener('DOMContentLoaded', async () => {
           <div class="stack stack--gap-lg">
             <!-- 1. Tinted Variants -->
             <div>
-              <div class="typography-title-sm" style="margin-bottom: 0.5rem;">1. Tinted Variants (.badge--tinted)</div>
-              <div class="stack stack--horizontal stack--gap-sm stack--wrap" style="align-items: center;">
+              <div class="typography-title-sm">1. Tinted Variants (.badge--tinted)</div>
+              <div class="stack stack--horizontal stack--gap-sm stack--wrap">
                 <span class="badge badge--tinted"><span class="badge__label">Default</span></span>
                 <span class="badge badge--tinted badge--primary"><span class="badge__label">Primary</span></span>
                 <span class="badge badge--tinted badge--accent"><span class="badge__label">Accent</span></span>
@@ -870,8 +933,8 @@ document.addEventListener('DOMContentLoaded', async () => {
 
             <!-- 2. Outlined Variants -->
             <div>
-              <div class="typography-title-sm" style="margin-bottom: 0.5rem;">2. Outlined Variants (.badge--outlined)</div>
-              <div class="stack stack--horizontal stack--gap-sm stack--wrap" style="align-items: center;">
+              <div class="typography-title-sm">2. Outlined Variants (.badge--outlined)</div>
+              <div class="stack stack--horizontal stack--gap-sm stack--wrap">
                 <span class="badge badge--outlined"><span class="badge__label">Default</span></span>
                 <span class="badge badge--outlined badge--primary"><span class="badge__label">Primary</span></span>
                 <span class="badge badge--outlined badge--accent"><span class="badge__label">Accent</span></span>
@@ -883,8 +946,8 @@ document.addEventListener('DOMContentLoaded', async () => {
 
             <!-- 3. Filled Variants -->
             <div>
-              <div class="typography-title-sm" style="margin-bottom: 0.5rem;">3. Filled Variants (.badge--filled)</div>
-              <div class="stack stack--horizontal stack--gap-sm stack--wrap" style="align-items: center;">
+              <div class="typography-title-sm">3. Filled Variants (.badge--filled)</div>
+              <div class="stack stack--horizontal stack--gap-sm stack--wrap">
                 <span class="badge badge--filled"><span class="badge__label">Default</span></span>
                 <span class="badge badge--filled badge--primary"><span class="badge__label">Primary</span></span>
                 <span class="badge badge--filled badge--accent"><span class="badge__label">Accent</span></span>
@@ -900,7 +963,7 @@ document.addEventListener('DOMContentLoaded', async () => {
           <div class="stack stack--gap-xl">
             <!-- 1. デフォルト (Filled) -->
             <div>
-              <div class="typography-title-sm" style="margin-bottom: 0.75rem;">1. デフォルト (Filled)</div>
+              <div class="typography-title-sm">1. デフォルト (Filled)</div>
               <div class="grid grid--gap-lg grid--cols-wide">
                 <div class="card">
                   <div class="card__header"><div class="card__title">Header + Body + Footer</div></div>
@@ -923,7 +986,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
             <!-- 2. Bordered -->
             <div>
-              <div class="typography-title-sm" style="margin-bottom: 0.75rem;">2. Bordered (.card--bordered: border.base)</div>
+              <div class="typography-title-sm">2. Bordered (.card--bordered: border.base)</div>
               <div class="grid grid--gap-lg grid--cols-wide">
                 <div class="card card--bordered">
                   <div class="card__header"><div class="card__title">Header + Body + Footer</div></div>
@@ -946,7 +1009,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
             <!-- 3. Glass -->
             <div>
-              <div class="typography-title-sm" style="margin-bottom: 0.75rem;">3. Glass (.card--glass)</div>
+              <div class="typography-title-sm">3. Glass (.card--glass)</div>
               <div class="grid grid--gap-lg grid--cols-wide">
                 <div class="card card--glass">
                   <div class="card__header"><div class="card__title">Header + Body + Footer</div></div>
@@ -969,7 +1032,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
             <!-- 4. Shadow -->
             <div>
-              <div class="typography-title-sm" style="margin-bottom: 0.75rem;">4. Shadow (.card--shadow-*)</div>
+              <div class="typography-title-sm">4. Shadow (.card--shadow-*)</div>
               <div class="grid grid--gap-lg grid--cols-wide">
                 <div class="card card--shadow-sm">
                   <div class="card__header"><div class="card__title">Shadow Small (.card--shadow-sm)</div></div>
@@ -996,10 +1059,10 @@ document.addEventListener('DOMContentLoaded', async () => {
 
             <!-- 5. Modifiers -->
             <div>
-              <div class="typography-title-sm" style="margin-bottom: 0.75rem;">5. Modifiers (Filled &amp; Bordered Color Variations)</div>
+              <div class="typography-title-sm">5. Modifiers (Filled &amp; Bordered Color Variations)</div>
               <div class="stack stack--gap-lg">
                 <div>
-                  <div class="typography-caption-xs text-muted" style="margin-bottom: 0.5rem;">Filled Modifiers</div>
+                  <div class="typography-caption-xs text-muted">Filled Modifiers</div>
                   <div class="grid grid--gap-lg grid--cols-wide">
                     <div class="card card--muted">
                       <div class="card__header"><div class="card__title">Muted (.card--muted)</div></div>
@@ -1025,7 +1088,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                 </div>
 
                 <div>
-                  <div class="typography-caption-xs text-muted" style="margin-bottom: 0.5rem;">Bordered Modifiers (Surface Background + Colored Borders)</div>
+                  <div class="typography-caption-xs text-muted">Bordered Modifiers (Surface Background + Colored Borders)</div>
                   <div class="grid grid--gap-lg grid--cols-wide">
                     <div class="card card--bordered card--primary">
                       <div class="card__header"><div class="card__title">Bordered Primary (.card--bordered.card--primary)</div></div>
@@ -1049,11 +1112,11 @@ document.addEventListener('DOMContentLoaded', async () => {
 
             <!-- 6. Contexts -->
             <div>
-              <div class="typography-title-sm" style="margin-bottom: 0.75rem;">6. Contexts (Nested .card .card)</div>
+              <div class="typography-title-sm">6. Contexts (Nested .card .card)</div>
               <div class="grid grid--gap-lg grid--cols-wide">
                 <div class="card card--bordered">
                   <div class="card__content">
-                    <div class="typography-label-md" style="margin-bottom: 1rem;">親カード (.card: radius.container 24px)</div>
+                    <div class="typography-label-md">親カード (.card: radius.container 24px)</div>
                     <div class="card card--bordered">
                       <div class="card__content">
                         子カード (.card .card: radius.nested-container 12px / 親の 24px ÷ 2)
@@ -1066,7 +1129,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
             <!-- 7. Interaction -->
             <div>
-              <div class="typography-title-sm" style="margin-bottom: 0.75rem;">7. Interaction (data-interactive="true")</div>
+              <div class="typography-title-sm">7. Interaction (data-interactive="true")</div>
               <div class="grid grid--gap-lg grid--cols-wide">
                 <div class="card card--bordered card--shadow-sm" data-interactive="true">
                   <div class="card__header"><div class="card__title">Interactive Card (data-interactive="true")</div></div>
@@ -1082,7 +1145,7 @@ document.addEventListener('DOMContentLoaded', async () => {
           <div class="stack stack--gap-xl">
             <!-- 1. 基本的な入力タイプ -->
             <div>
-              <div class="typography-title-sm" style="margin-bottom: 0.75rem;">1. 基本的な入力タイプ</div>
+              <div class="typography-title-sm">1. 基本的な入力タイプ</div>
               <div class="grid grid--cols-wide grid--gap-lg">
                 <div class="input">
                   <label class="input__label">お名前 (Text)</label>
@@ -1124,7 +1187,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
             <!-- 2. パスワード -->
             <div>
-              <div class="typography-title-sm" style="margin-bottom: 0.75rem;">2. パスワード</div>
+              <div class="typography-title-sm">2. パスワード</div>
               <div class="grid grid--cols-wide grid--gap-lg">
                 <div class="input">
                   <label class="input__label">パスワード (Password / 目のアイコン切替)</label>
@@ -1151,7 +1214,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
             <!-- 3. 日時系 -->
             <div>
-              <div class="typography-title-sm" style="margin-bottom: 0.75rem;">3. 日時系</div>
+              <div class="typography-title-sm">3. 日時系</div>
               <div class="grid grid--cols-wide grid--gap-lg">
                 <div class="input">
                   <label class="input__label">予約日 (Date)</label>
@@ -1179,7 +1242,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
             <!-- 4. 複数行 -->
             <div>
-              <div class="typography-title-sm" style="margin-bottom: 0.75rem;">4. 複数行</div>
+              <div class="typography-title-sm">4. 複数行</div>
               <div class="grid grid--cols-wide grid--gap-lg">
                 <div class="input">
                   <label class="input__label">お問い合わせ内容 (Textarea)</label>
@@ -1200,7 +1263,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
             <!-- 5. ドロップダウン選択 -->
             <div>
-              <div class="typography-title-sm" style="margin-bottom: 0.75rem;">5. ドロップダウン選択</div>
+              <div class="typography-title-sm">5. ドロップダウン選択</div>
               <div class="grid grid--cols-wide grid--gap-lg">
                 <div class="input">
                   <label class="input__label">ドリンクメニュー (Select)</label>
@@ -1240,7 +1303,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
             <!-- 6. ラジオボタン・チェックボックス -->
             <div>
-              <div class="typography-title-sm" style="margin-bottom: 0.75rem;">6. ラジオボタン・チェックボックス</div>
+              <div class="typography-title-sm">6. ラジオボタン・チェックボックス</div>
               <div class="grid grid--cols-wide grid--gap-lg">
                 <!-- Checkboxes -->
                 <div class="input">
@@ -1294,7 +1357,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
             <!-- 7. 状態 -->
             <div>
-              <div class="typography-title-sm" style="margin-bottom: 0.75rem;">7. 状態</div>
+              <div class="typography-title-sm">7. 状態</div>
               <div class="grid grid--cols-wide grid--gap-lg">
                 <div class="input">
                   <label class="input__label">通常状態 (Normal)</label>
@@ -1329,7 +1392,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
             <!-- 8. サイズ展開 -->
             <div>
-              <div class="typography-title-sm" style="margin-bottom: 0.75rem;">8. サイズ展開 (sm / base / lg)</div>
+              <div class="typography-title-sm">8. サイズ展開 (sm / base / lg)</div>
               <div class="grid grid--cols-wide grid--gap-lg">
                 <div class="input input--sm">
                   <label class="input__label">スモール (.input--sm)</label>
@@ -1354,11 +1417,11 @@ document.addEventListener('DOMContentLoaded', async () => {
                 </div>
               </div>
 
-              <div class="typography-caption-xs text-muted" style="margin-top: 1rem; margin-bottom: 0.5rem;">ボタンとのインライン連携例 (Inline with Buttons)</div>
+              <div class="typography-caption-xs text-muted">ボタンとのインライン連携例 (Inline with Buttons)</div>
               <div class="stack stack--gap-md">
                 <!-- Small combo -->
-                <div class="stack stack--horizontal stack--gap-sm" style="align-items: flex-end;">
-                  <div class="input input--sm" style="flex: 1; max-width: 320px;">
+                <div class="stack stack--horizontal stack--gap-sm">
+                  <div class="input input--sm">
                     <label class="input__label">Small Search</label>
                     <div class="input__controls">
                       <input type="text" class="input__field" placeholder="キーワード検索...">
@@ -1368,8 +1431,8 @@ document.addEventListener('DOMContentLoaded', async () => {
                 </div>
 
                 <!-- Base combo -->
-                <div class="stack stack--horizontal stack--gap-sm" style="align-items: flex-end;">
-                  <div class="input" style="flex: 1; max-width: 320px;">
+                <div class="stack stack--horizontal stack--gap-sm">
+                  <div class="input">
                     <label class="input__label">Base Search</label>
                     <div class="input__controls">
                       <input type="text" class="input__field" placeholder="キーワード検索...">
@@ -1379,8 +1442,8 @@ document.addEventListener('DOMContentLoaded', async () => {
                 </div>
 
                 <!-- Large combo -->
-                <div class="stack stack--horizontal stack--gap-sm" style="align-items: flex-end;">
-                  <div class="input input--lg" style="flex: 1; max-width: 320px;">
+                <div class="stack stack--horizontal stack--gap-sm">
+                  <div class="input input--lg">
                     <label class="input__label">Large Search</label>
                     <div class="input__controls">
                       <input type="text" class="input__field" placeholder="キーワード検索...">
@@ -1390,6 +1453,333 @@ document.addEventListener('DOMContentLoaded', async () => {
                 </div>
               </div>
             </div>
+          </div>
+        `;
+      } else if (compName === 'select') {
+        compsHtml += `
+          <div class="stack stack--gap-md">
+            <div class="select width-full">
+              <label class="select__label typography-title-xs">都道府県を選択</label>
+              <div class="input__controls">
+                <select class="select__field input__field">
+                  <option value="1">東京都</option>
+                  <option value="2">大阪府</option>
+                  <option value="3">京都府</option>
+                </select>
+                <div class="select__icon input__addon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+                </div>
+              </div>
+              <div class="select__hint typography-caption-xs text-muted">主要都市を選択してください。</div>
+            </div>
+          </div>
+        `;
+      } else if (compName === 'combobox') {
+        compsHtml += `
+          <div class="stack stack--gap-md">
+            <div class="combobox width-full">
+              <label class="combobox__label typography-title-xs">タグ検索 (Combobox)</label>
+              <input type="text" class="combobox__field input__field" value="TypeScript" placeholder="検索ワードを入力...">
+              <div class="combobox__list">
+                <div class="combobox__option combobox__option--selected typography-body-xs">TypeScript (Selected)</div>
+                <div class="combobox__option typography-body-xs">JavaScript</div>
+                <div class="combobox__option typography-body-xs">React</div>
+              </div>
+              <div class="combobox__hint typography-caption-xs text-muted">候補を選択してください。</div>
+            </div>
+          </div>
+        `;
+      } else if (compName === 'switch') {
+        compsHtml += `
+          <div class="stack stack--gap-md">
+            <label class="switch stack stack--horizontal stack--align-center stack--gap-sm">
+              <span class="switch__slider">
+                <span></span>
+              </span>
+              <span class="switch__label typography-body-sm">通知を受け取る (ON)</span>
+            </label>
+            <label class="switch stack stack--horizontal stack--align-center stack--gap-sm">
+              <span class="switch__slider">
+                <span></span>
+              </span>
+              <span class="switch__label typography-body-sm">ダークモード自動切換 (OFF)</span>
+            </label>
+          </div>
+        `;
+      } else if (compName === 'search-bar' || compName === 'searchbar') {
+        compsHtml += `
+          <div class="stack stack--gap-md">
+            <div class="search-bar stack stack--horizontal stack--align-center">
+              <div class="search-bar__icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              </div>
+              <input type="text" class="search-bar__field input__field" value="デザインシステム">
+              <button class="search-bar__clear-button btn btn--plain btn--sm" aria-label="Clear">✕</button>
+            </div>
+          </div>
+        `;
+      } else if (compName === 'file-uploader' || compName === 'fileuploader') {
+        compsHtml += `
+          <div class="file-uploader stack stack--align-center stack--justify-center stack--gap-sm">
+            <div class="file-uploader__icon">
+              <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            </div>
+            <div class="file-uploader__title typography-title-sm">ファイルをドラッグ＆ドロップ</div>
+            <div class="file-uploader__description typography-body-xs text-muted">またはコンピューターから参照 (PNG, JPG, PDF 最大 10MB)</div>
+            <div class="file-uploader__hint badge badge--soft"><span class="badge__label">ドラッグしてアップロード</span></div>
+          </div>
+        `;
+      } else if (compName === 'chip') {
+        compsHtml += `
+          <div class="stack stack--horizontal stack--wrap stack--gap-sm">
+            <div class="chip chip--primary stack stack--horizontal stack--align-center stack--gap-xs">
+              <span class="chip__label typography-body-xs">UI/UX Design</span>
+              <button class="chip__delete-button">✕</button>
+            </div>
+            <div class="chip chip--secondary stack stack--horizontal stack--align-center stack--gap-xs">
+              <span class="chip__label typography-body-xs">TypeScript</span>
+              <button class="chip__delete-button">✕</button>
+            </div>
+            <div class="chip stack stack--horizontal stack--align-center stack--gap-xs">
+              <span class="chip__label typography-body-xs">Design System</span>
+            </div>
+          </div>
+        `;
+      } else if (compName === 'alert') {
+        compsHtml += `
+          <div class="stack stack--gap-md">
+            <div class="alert alert--info alert--primary stack stack--horizontal stack--align-center stack--gap-md">
+              <div class="alert__icon">ℹ️</div>
+              <div class="stack stack--gap-2xs">
+                <div class="alert__title typography-title-sm">システム更新のお知らせ</div>
+                <div class="alert__description typography-body-xs">新機能が追加されました。ガイドラインを確認してください。</div>
+              </div>
+              <button class="alert__close-button btn btn--plain btn--sm">✕</button>
+            </div>
+            <div class="alert alert--success stack stack--horizontal stack--align-center stack--gap-md">
+              <div class="alert__icon">✅</div>
+              <div class="stack stack--gap-2xs">
+                <div class="alert__title typography-title-sm">保存が完了しました</div>
+                <div class="alert__description typography-body-xs">設定が正常に保存されました。</div>
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (compName === 'tooltip') {
+        compsHtml += `
+          <div class="stack stack--horizontal stack--align-center stack--gap-md">
+            <div>
+              <button class="btn btn--outlined btn--sm">Hover Preview</button>
+              <div class="tooltip tooltip__content">
+                補足用ツールチップです
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (compName === 'table') {
+        compsHtml += `
+          <div>
+            <table class="table width-full">
+              <thead>
+                <tr>
+                  <th class="table__header-cell">ID</th>
+                  <th class="table__header-cell">コンポーネント</th>
+                  <th class="table__header-cell">分類</th>
+                  <th class="table__header-cell">ステータス</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="table__cell">#01</td>
+                  <td class="table__cell">Button</td>
+                  <td class="table__cell">Form Control</td>
+                  <td class="table__cell"><span class="badge badge--success badge--soft"><span class="badge__label">Ready</span></span></td>
+                </tr>
+                <tr>
+                  <td class="table__cell">#02</td>
+                  <td class="table__cell">Table</td>
+                  <td class="table__cell">Data Display</td>
+                  <td class="table__cell"><span class="badge badge--primary badge--soft"><span class="badge__label">Active</span></span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        `;
+      } else if (compName === 'loading') {
+        compsHtml += `
+          <div class="stack stack--horizontal stack--align-center stack--gap-xl">
+            <div class="loading stack stack--horizontal stack--align-center stack--gap-sm">
+              <div class="loading__spinner"></div>
+              <span class="loading__label typography-body-xs">データ読み込み中...</span>
+            </div>
+            <div class="loading loading--skeleton"></div>
+          </div>
+        `;
+      } else if (compName === 'image') {
+        compsHtml += `
+          <figure class="image stack stack--gap-xs">
+            <div>
+              Sample Media Image
+            </div>
+            <figcaption class="image__caption typography-caption-xs text-muted">図1. レスポンシブ画像サンプル</figcaption>
+          </figure>
+        `;
+      } else if (compName === 'link') {
+        compsHtml += `
+          <div class="stack stack--horizontal stack--gap-lg">
+            <a href="#link" class="link link--primary typography-body-base">プライマリリンク</a>
+            <a href="#link" class="link link--subtle typography-body-base">控えめなリンク</a>
+            <a href="#link" class="link link--external typography-body-base">
+              外部サイト ↗
+            </a>
+          </div>
+        `;
+      } else if (compName === 'list') {
+        compsHtml += `
+          <div class="stack stack--horizontal stack--gap-2xl">
+            <div>
+              <div class="typography-title-xs">Unordered List</div>
+              <ul class="list stack stack--gap-xs">
+                <li class="list__item typography-body-sm"><span class="list__bullet">・</span> OKLCH カラー合成</li>
+                <li class="list__item typography-body-sm"><span class="list__bullet">・</span> DTCG スキーマ準拠</li>
+                <li class="list__item typography-body-sm"><span class="list__bullet">・</span> WCAG AA アクセシビリティ</li>
+              </ul>
+            </div>
+            <div>
+              <div class="typography-title-xs">Ordered List</div>
+              <ol class="list list--ordered stack stack--gap-xs">
+                <li class="list__item typography-body-sm">BRAND.md 設定</li>
+                <li class="list__item typography-body-sm">Contracts 自動生成</li>
+                <li class="list__item typography-body-sm">ガイドライン出力</li>
+              </ol>
+            </div>
+          </div>
+        `;
+      } else if (compName === 'blockquote') {
+        compsHtml += `
+          <blockquote class="blockquote stack stack--gap-xs">
+            <p class="blockquote__quote typography-body-base">
+              "デザインシステムは単なるコンポーネント集ではなく、製品開発の秩序と創造性を加速させる共通言語である。"
+            </p>
+            <cite class="blockquote__caption typography-caption-xs text-muted">— デザインシステム憲章 より</cite>
+          </blockquote>
+        `;
+      } else if (compName === 'annotation') {
+        compsHtml += `
+          <div class="stack stack--gap-xs">
+            <div class="typography-body-sm">システム内のすべてのカラー表現は OKLCH 色空間に基づき算出されています。※1</div>
+            <div class="annotation annotation__text typography-caption-xs text-muted">※1 人間の視覚特性に合わせて明度と彩度が均一に制御された次世代色空間。</div>
+          </div>
+        `;
+      } else if (compName === 'callout') {
+        compsHtml += `
+          <div class="stack stack--gap-md">
+            <div class="callout callout--primary stack stack--horizontal stack--gap-md">
+              <div class="callout__icon">💡</div>
+              <div class="stack stack--gap-2xs">
+                <div class="callout__title typography-title-xs">ヒント: OKLCH 自動合成</div>
+                <div class="callout__content typography-body-xs">BRAND.md の primary カラー1色を指定するだけで、11段階の基底カラー全スケールが数理合成されます。</div>
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (compName === 'copyright') {
+        compsHtml += `
+          <footer class="copyright">
+            <span class="copyright__text typography-caption-xs text-muted">© 2026 Minimal Seed Brand. All rights reserved.</span>
+          </footer>
+        `;
+      } else if (compName === 'tab') {
+        compsHtml += `
+          <div class="tab stack stack--horizontal stack--gap-md">
+            <button class="tab__item tab__item--active btn btn--plain">概要 (Overview)</button>
+            <button class="tab__item btn btn--plain">コンポーネント (Components)</button>
+            <button class="tab__item btn btn--plain">トークン (Tokens)</button>
+          </div>
+        `;
+      } else if (compName === 'pagination') {
+        compsHtml += `
+          <div class="pagination stack stack--horizontal stack--align-center stack--gap-xs">
+            <button class="pagination__item btn btn--outlined btn--sm">‹ 前へ</button>
+            <button class="pagination__item btn btn--outlined btn--sm">1</button>
+            <button class="pagination__item pagination__item--active btn btn--filled btn--primary btn--sm">2</button>
+            <button class="pagination__item btn btn--outlined btn--sm">3</button>
+            <button class="pagination__item btn btn--outlined btn--sm">次へ ›</button>
+          </div>
+        `;
+      } else if (compName === 'menu-list' || compName === 'menulist') {
+        compsHtml += `
+          <div class="menu-list stack stack--gap-2xs">
+            <div class="menu-list__item menu-list__item--active">ダッシュボード</div>
+            <div class="menu-list__item">プロジェクト一覧</div>
+            <div class="menu-list__item">設定アカウント</div>
+          </div>
+        `;
+      } else if (compName === 'drawer') {
+        compsHtml += `
+          <div class="drawer">
+            <div class="typography-title-sm">Drawer Menu (サイドメニュー)</div>
+            <div class="typography-body-xs text-muted">画面端から出現するスライドメニューパネル構造です。</div>
+          </div>
+        `;
+      } else if (compName === 'header-container' || compName === 'headercontainer') {
+        compsHtml += `
+          <div class="header-container stack stack--horizontal stack--justify-between stack--align-center">
+            <div class="typography-title-sm">App Header Container</div>
+            <span class="badge badge--primary badge--soft"><span class="badge__label">Header Bar</span></span>
+          </div>
+        `;
+      } else if (compName === 'carousel') {
+        compsHtml += `
+          <div class="carousel stack stack--gap-sm">
+            <div>
+              Slide 1 / 3
+            </div>
+            <div class="stack stack--horizontal stack--justify-between stack--align-center">
+              <button class="carousel__nav-button btn btn--outlined btn--sm">‹ Prev</button>
+              <div class="typography-caption-xs text-muted">1 of 3</div>
+              <button class="carousel__nav-button btn btn--outlined btn--sm">Next ›</button>
+            </div>
+          </div>
+        `;
+      } else if (compName === 'dialog') {
+        compsHtml += `
+          <div class="dialog card card--bordered">
+            <div class="stack stack--horizontal stack--justify-between stack--align-center">
+              <div class="typography-title-md">ダイアログウィンドウ</div>
+              <button class="dialog__close-button btn btn--plain btn--sm">✕</button>
+            </div>
+            <div class="typography-body-sm">変更内容を保存せずに終了しますか？この操作は元に戻せません。</div>
+            <div class="stack stack--horizontal stack--justify-end stack--gap-sm">
+              <button class="btn btn--outlined btn--sm">キャンセル</button>
+              <button class="btn btn--filled btn--danger btn--sm">破棄して終了</button>
+            </div>
+          </div>
+        `;
+      } else if (compName === 'accordion') {
+        compsHtml += `
+          <div class="accordion stack stack--gap-xs">
+            <div class="accordion__item">
+              <div class="accordion__header">
+                <span>Q. デザインシステムの導入手順について</span>
+                <span>▼</span>
+              </div>
+              <div class="accordion__content">
+                A. BRAND.md を定義し、npm run start を実行するだけで全コンポーネントが動的構築されます。
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (compName === 'float-text' || compName === 'floattext') {
+        compsHtml += `
+          <div class="float-text">
+            <div>
+              Float Image
+            </div>
+            <div class="float-text__content typography-body-sm">
+              FloatText はメディア要素とテキストの美しい回り込み配置を実現します。レスポンシブな長文コンテンツや解説カード内で自然な視線誘導をサポートします。
+            </div>
+            <div></div>
           </div>
         `;
       } else if (compName === 'heading') {
@@ -1429,7 +1819,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         compsHtml += `
           <div class="stack stack--gap-lg">
             <div>
-              <div class="typography-title-sm" style="margin-bottom: 0.5rem;">Horizontal Dividers</div>
+              <div class="typography-title-sm">Horizontal Dividers</div>
               <div class="stack stack--gap-md">
                 <div class="typography-body-sm">コンテンツ上部</div>
                 <div class="divider"></div>
@@ -1439,8 +1829,8 @@ document.addEventListener('DOMContentLoaded', async () => {
               </div>
             </div>
             <div>
-              <div class="typography-title-sm" style="margin-bottom: 0.5rem;">Vertical Divider (.divider--vertical)</div>
-              <div class="stack stack--horizontal stack--gap-md" style="height: 48px; align-items: center;">
+              <div class="typography-title-sm">Vertical Divider (.divider--vertical)</div>
+              <div class="stack stack--horizontal stack--gap-md">
                 <div class="typography-body-sm">左側セクション</div>
                 <div class="divider divider--vertical"></div>
                 <div class="typography-body-sm">中央セクション</div>
@@ -1450,9 +1840,10 @@ document.addEventListener('DOMContentLoaded', async () => {
             </div>
           </div>
         `;
-      } else {
+      }
+ else {
         compsHtml += `
-          <div class="card card--outline p-4">
+          <div class="card card--bordered p-4">
             <div class="font-mono text-muted typography-caption-sm">
               Preview for component .${compName}
             </div>
@@ -1467,7 +1858,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       `;
     }
 
-    componentsList.innerHTML = compsHtml;
+    componentsList.innerHTML = sanitizeInlineStyles(compsHtml);
   }
 });
 

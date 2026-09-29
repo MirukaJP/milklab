@@ -1,0 +1,40 @@
+{
+  "name": "Tab",
+  "className": "tab",
+  "description": "コンテンツ表示を切り替えるタブバーナビゲーションコンポーネント",
+  "slots": ["container", "list", "item", "label", "icon", "indicator"],
+  "allowedStates": ["active", "disabled"],
+  "base": {
+    "container": {
+      "borderBottom": { "$value": { "width": "{spacing.base.px}", "style": "solid", "color": "{color.border.base}" }, "$type": "border" }
+    },
+    "list": {
+      "layout": { "$value": { "direction": "horizontal", "alignment": "center" }, "$type": "layout" },
+      "gap": { "$value": "{spacing.base.4}", "$type": "dimension" }
+    },
+    "item": {
+      "layout": { "$value": { "direction": "horizontal", "alignment": "center" }, "$type": "layout" },
+      "gap": { "$value": "{spacing.base.2}", "$type": "dimension" },
+      "padding": { "$value": { "paddingY": "{spacing.base.3}", "paddingX": "{spacing.base.4}" }, "$type": "dimension" },
+      "color": { "$value": "{color.text.muted}", "$type": "color" }
+    },
+    "label": {
+      "$mixin": "{typography.body-base}",
+      "fontWeight": { "$value": "{font.weight.medium}", "$type": "fontWeight" }
+    }
+  },
+  "states": {
+    "active": {
+      "item": {
+        "color": { "$value": "{color.text.primary}", "$type": "color" },
+        "borderBottom": { "$value": { "width": "{spacing.base.2px}", "style": "solid", "color": "{color.border.primary}" }, "$type": "border" }
+      }
+    },
+    "disabled": {
+      "item": {
+        "opacity": { "$value": "{opacity.disabled}", "$type": "opacity" },
+        "pointerEvents": { "$value": "none" }
+      }
+    }
+  }
+}

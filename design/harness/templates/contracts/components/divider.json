@@ -1,0 +1,28 @@
+{
+  "name": "Divider",
+  "description": "コンテンツ間の境界を明示するセパレーターコンポーネント",
+  "slots": ["container"],
+  "base": {
+    "container": {
+      "border": { "$value": { "width": "0", "style": "none", "color": "transparent" }, "$type": "border" },
+      "backgroundColor": { "$value": "{color.border.base}", "$type": "color" },
+      "height": { "$value": "{spacing.base.px}", "$type": "dimension" },
+      "width": { "$value": "{size.proportion.full}", "$type": "dimension" }
+    }
+  },
+  "variants": {
+    "vertical": {
+      "container": {
+        "height": { "$value": "{size.proportion.full}", "$type": "dimension" },
+        "width": { "$value": "{spacing.base.px}", "$type": "dimension" }
+      }
+    }
+  },
+  "modifiers": {
+    "muted": {
+      "container": {
+        "backgroundColor": { "$value": "{color.border.muted}", "$type": "color" }
+      }
+    }
+  }
+}

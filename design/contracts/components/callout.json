@@ -1,0 +1,126 @@
+{
+  "name": "Callout",
+  "className": "callout",
+  "description": "注意点やアドバイスなどの重要補足コンテンツを強調表示するコンテナ",
+  "slots": ["container", "icon", "title", "content"],
+  "allowedStates": [],
+  "base": {
+    "container": {
+      "layout": { "$value": { "direction": "horizontal", "alignment": "start" }, "$type": "layout" },
+      "gap": { "$value": "{spacing.base.4}", "$type": "dimension" },
+      "padding": { "$value": { "paddingY": "{spacing.base.4}", "paddingX": "{spacing.base.5}" }, "$type": "dimension" },
+      "backgroundColor": { "$value": "{color.tint.neutral}", "$type": "color" },
+      "borderLeft": { "$value": { "width": "{spacing.base.1}", "style": "solid", "color": "{color.border.neutral}" }, "$type": "border" },
+      "borderRadius": { "$value": "{radius.container}", "$type": "dimension" }
+    },
+    "icon": {
+      "fontSize": { "$value": "{font.size.lg}", "$type": "dimension" },
+      "color": { "$value": "{color.text.base}", "$type": "color" }
+    },
+    "title": {
+      "$mixin": "{typography.body-base}",
+      "fontWeight": { "$value": "{font.weight.bold}", "$type": "fontWeight" },
+      "color": { "$value": "{color.text.base}", "$type": "color" }
+    },
+    "content": {
+      "$mixin": "{typography.body-sm}",
+      "color": { "$value": "{color.text.base}", "$type": "color" }
+    }
+  },
+  "variants": {
+    "accent-left": {
+      "container": {
+        "backgroundColor": { "$value": "{color.tint.neutral}", "$type": "color" },
+        "border": { "$value": { "width": "{spacing.base.0}", "style": "none", "color": "transparent" }, "$type": "border" },
+        "borderLeft": { "$value": { "width": "{spacing.base.1}", "style": "solid", "color": "{color.border.neutral}" }, "$type": "border" },
+        "borderRadius": { "$value": "{radius.container}", "$type": "dimension" }
+      }
+    },
+    "bordered": {
+      "container": {
+        "backgroundColor": { "$value": "{color.bg.surface}", "$type": "color" },
+        "border": { "$value": { "width": "{spacing.base.px}", "style": "solid", "color": "{color.border.base}" }, "$type": "border" },
+        "borderLeft": { "$value": { "width": "{spacing.base.1}", "style": "solid", "color": "{color.border.primary}" }, "$type": "border" }
+      }
+    },
+    "card": {
+      "container": {
+        "backgroundColor": { "$value": "{color.bg.surface}", "$type": "color" },
+        "border": { "$value": { "width": "{spacing.base.px}", "style": "solid", "color": "{color.border.base}" }, "$type": "border" },
+        "boxShadow": { "$value": "{elevation.level-1}", "$type": "shadow" }
+      }
+    }
+  },
+  "modifiers": {
+    "neutral": {
+      "container": {
+        "backgroundColor": { "$value": "{color.tint.neutral}", "$type": "color" },
+        "borderLeftColor": { "$value": "{color.border.neutral}", "$type": "color" }
+      },
+      "icon": {
+        "color": { "$value": "{color.text.muted}", "$type": "color" }
+      }
+    },
+    "primary": {
+      "container": {
+        "backgroundColor": { "$value": "{color.tint.primary}", "$type": "color" },
+        "borderLeftColor": { "$value": "{color.border.primary}", "$type": "color" }
+      },
+      "icon": {
+        "color": { "$value": "{color.text.primary}", "$type": "color" }
+      }
+    },
+    "secondary": {
+      "container": {
+        "backgroundColor": { "$value": "{color.tint.secondary}", "$type": "color" },
+        "borderLeftColor": { "$value": "{color.border.secondary}", "$type": "color" }
+      },
+      "icon": {
+        "color": { "$value": "{color.text.secondary}", "$type": "color" }
+      }
+    },
+    "tertiary": {
+      "container": {
+        "backgroundColor": { "$value": "{color.tint.tertiary}", "$type": "color" },
+        "borderLeftColor": { "$value": "{color.border.tertiary}", "$type": "color" }
+      },
+      "icon": {
+        "color": { "$value": "{color.text.tertiary}", "$type": "color" }
+      }
+    },
+    "success": {
+      "container": {
+        "backgroundColor": { "$value": "{color.tint.success}", "$type": "color" },
+        "borderLeftColor": { "$value": "{color.border.success}", "$type": "color" }
+      },
+      "icon": {
+        "color": { "$value": "{color.text.success}", "$type": "color" }
+      }
+    },
+    "warning": {
+      "container": {
+        "backgroundColor": { "$value": "{color.tint.warning}", "$type": "color" },
+        "borderLeftColor": { "$value": "{color.border.warning}", "$type": "color" }
+      },
+      "icon": {
+        "color": { "$value": "{color.text.warning}", "$type": "color" }
+      }
+    },
+    "danger": {
+      "container": {
+        "backgroundColor": { "$value": "{color.tint.danger}", "$type": "color" },
+        "borderLeftColor": { "$value": "{color.border.danger}", "$type": "color" }
+      },
+      "icon": {
+        "color": { "$value": "{color.text.danger}", "$type": "color" }
+      }
+    }
+  },
+  "showcase": [
+    {
+      "title": "コールアウト・ヒントブロック (Callout Tips)",
+      "description": "ドキュメントやガイド内のTips、注意書き、補足情報を明示します。",
+      "html": "<div class=\"stack stack--gap-md demo-container-lg\">\n  <div class=\"callout callout--accent-left callout--primary\">\n    <div class=\"callout__icon\">💡</div>\n    <div class=\"stack stack--gap-xs\">\n      <div class=\"callout__title\">プロのヒント</div>\n      <div class=\"callout__content\">コンポーネント契約に直接マージンを記述せず、親コンテナの stack gap を使用することで高い再利用性が維持されます。</div>\n    </div>\n  </div>\n  <div class=\"callout callout--accent-left callout--success\">\n    <div class=\"callout__icon\">✅</div>\n    <div class=\"stack stack--gap-xs\">\n      <div class=\"callout__title\">ベストプラクティス</div>\n      <div class=\"callout__content\">WCAG 2.1 AA のコントラスト判定は自動検証パイプラインによってコミット前に常に検査されます。</div>\n    </div>\n  </div>\n</div>"
+    }
+  ]
+}

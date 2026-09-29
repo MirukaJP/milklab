@@ -1,0 +1,45 @@
+{
+  "name": "MenuList",
+  "className": "menu-list",
+  "description": "ドロップダウンやサイドバーで使われる縦型アクションメニューリスト",
+  "slots": ["container", "item", "icon", "label", "divider"],
+  "allowedStates": ["active", "disabled", "hover"],
+  "base": {
+    "container": {
+      "layout": { "$value": { "direction": "vertical" }, "$type": "layout" },
+      "backgroundColor": { "$value": "{color.bg.surface}", "$type": "color" },
+      "border": { "$value": { "width": "{spacing.base.px}", "style": "solid", "color": "{color.border.base}" }, "$type": "border" },
+      "borderRadius": { "$value": "{radius.container}", "$type": "dimension" },
+      "padding": { "$value": { "paddingY": "{spacing.base.2}", "paddingX": "{spacing.base.0}" }, "$type": "dimension" },
+      "boxShadow": { "$value": "{elevation.level-2}", "$type": "shadow" }
+    },
+    "item": {
+      "layout": { "$value": { "direction": "horizontal", "alignment": "center" }, "$type": "layout" },
+      "gap": { "$value": "{spacing.base.3}", "$type": "dimension" },
+      "padding": { "$value": { "paddingY": "{spacing.base.3}", "paddingX": "{spacing.base.4}" }, "$type": "dimension" },
+      "color": { "$value": "{color.text.base}", "$type": "color" }
+    },
+    "label": {
+      "$mixin": "{typography.body-sm}"
+    }
+  },
+  "states": {
+    "hover": {
+      "item": {
+        "backgroundColor": { "$value": "{color.bg.muted}", "$type": "color" }
+      }
+    },
+    "active": {
+      "item": {
+        "backgroundColor": { "$value": "{color.tint.primary}", "$type": "color" },
+        "color": { "$value": "{color.text.primary}", "$type": "color" }
+      }
+    },
+    "disabled": {
+      "item": {
+        "opacity": { "$value": "{opacity.disabled}", "$type": "opacity" },
+        "pointerEvents": { "$value": "none" }
+      }
+    }
+  }
+}

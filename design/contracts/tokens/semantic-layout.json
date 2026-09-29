@@ -9,6 +9,22 @@
     "proportion": {
       "half": { "$value": "50%", "$type": "dimension" },
       "full": { "$value": "100%", "$type": "dimension" }
+    },
+    "sidebar": {
+      "width": { "$value": "{layout.column.base}", "$type": "dimension", "$description": "サイドバーナビゲーションの標準幅" }
+    },
+    "header": {
+      "height": { "$value": "56px", "$type": "dimension", "$description": "モバイルおよび標準ヘッダーの高さ" }
+    },
+    "container": {
+      "max": { "$value": "1280px", "$type": "dimension", "$description": "メインコンテンツ領域の最大幅" },
+      "sm": { "$value": "320px", "$type": "dimension", "$description": "小型ダイアログ・カードの推奨幅" },
+      "md": { "$value": "480px", "$type": "dimension", "$description": "中型ダイアログ・フォームの推奨幅" },
+      "lg": { "$value": "560px", "$type": "dimension", "$description": "大型カード・カルーセルの推奨幅" }
+    },
+    "viewport": {
+      "fullHeight": { "$value": "100vh", "$type": "dimension", "$description": "全画面ビューポート高さ" },
+      "drawerMax": { "$value": "85vw", "$type": "dimension", "$description": "モバイルドロワー最大幅" }
     }
   },
   "size": {

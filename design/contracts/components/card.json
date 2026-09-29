@@ -8,8 +8,8 @@
     "container": {
       "backgroundColor": { "$value": "{color.bg.surface}", "$type": "color" },
       "color": { "$value": "{color.text.base}", "$type": "color" },
-      "border": { "$value": { "width": "{spacing.base.px}", "style": "solid", "color": "transparent" }, "$type": "border" },
-      "borderRadius": { "$value": "{radius.container}", "$type": "dimension" },
+      "border": { "$value": { "width": "{spacing.base.px}", "style": "solid", "color": "{color.border.base}" }, "$type": "border" },
+      "borderRadius": { "$value": "{radius.element}", "$type": "dimension" },
       "boxShadow": { "$value": "none", "$type": "string" },
       "overflow": { "$value": "hidden", "$type": "string" }
     },

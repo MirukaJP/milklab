@@ -870,6 +870,18 @@
             "$description": "極太・大見出し・目立つラベル用"
           }
         },
+        "letterSpacing": {
+          "normal": {
+            "$value": "0em",
+            "$type": "dimension",
+            "$description": "標準文字間隔"
+          },
+          "wide": {
+            "$value": "0.08em",
+            "$type": "dimension",
+            "$description": "見出し・ナビゲーション用の広めの文字間隔"
+          }
+        },
         "lineHeight": {
           "tight": {
             "$value": 1.25,
@@ -1091,6 +1103,14 @@
             "$value": "{color.base.neutral.900}",
             "$type": "color",
             "$description": "反転背景 (ダーク調コンテナ用)"
+          },
+          "overlay": {
+            "$type": "color",
+            "$value": {
+              "color": "{color.base.neutral.950}",
+              "alpha": "{alpha.higher}"
+            },
+            "$description": "モーダル・ドロワー等の背景遮蔽オーバーレイ"
           }
         },
         "tint": {
@@ -1509,6 +1529,14 @@
             "$value": "{color.base.white}",
             "$type": "color",
             "$description": "反転背景 (純白ハイライトコンテナ用 #ffffff)"
+          },
+          "overlay": {
+            "$type": "color",
+            "$value": {
+              "color": "{color.base.neutral.950}",
+              "alpha": "{alpha.highest}"
+            },
+            "$description": "モーダル・ドロワー等の背景遮蔽オーバーレイ"
           }
         },
         "tint": {
@@ -2183,6 +2211,54 @@
             "$value": "100%",
             "$type": "dimension"
           }
+        },
+        "sidebar": {
+          "width": {
+            "$value": "{layout.column.base}",
+            "$type": "dimension",
+            "$description": "サイドバーナビゲーションの標準幅"
+          }
+        },
+        "header": {
+          "height": {
+            "$value": "56px",
+            "$type": "dimension",
+            "$description": "モバイルおよび標準ヘッダーの高さ"
+          }
+        },
+        "container": {
+          "max": {
+            "$value": "1280px",
+            "$type": "dimension",
+            "$description": "メインコンテンツ領域の最大幅"
+          },
+          "sm": {
+            "$value": "320px",
+            "$type": "dimension",
+            "$description": "小型ダイアログ・カードの推奨幅"
+          },
+          "md": {
+            "$value": "480px",
+            "$type": "dimension",
+            "$description": "中型ダイアログ・フォームの推奨幅"
+          },
+          "lg": {
+            "$value": "560px",
+            "$type": "dimension",
+            "$description": "大型カード・カルーセルの推奨幅"
+          }
+        },
+        "viewport": {
+          "fullHeight": {
+            "$value": "100vh",
+            "$type": "dimension",
+            "$description": "全画面ビューポート高さ"
+          },
+          "drawerMax": {
+            "$value": "85vw",
+            "$type": "dimension",
+            "$description": "モバイルドロワー最大幅"
+          }
         }
       },
       "size": {
@@ -2241,6 +2317,580 @@
     }
   },
   "components": {
+    "accordion": {
+      "name": "Accordion",
+      "className": "accordion",
+      "description": "開閉式折りたたみコンテンツパネルコンポーネント",
+      "slots": [
+        "container",
+        "item",
+        "header",
+        "title",
+        "icon",
+        "content"
+      ],
+      "allowedStates": [
+        "expanded",
+        "disabled"
+      ],
+      "base": {
+        "container": {
+          "layout": {
+            "$value": {
+              "direction": "vertical"
+            },
+            "$type": "layout"
+          },
+          "gap": {
+            "$value": "{spacing.base.0}",
+            "$type": "dimension"
+          }
+        },
+        "item": {
+          "border": {
+            "$value": {
+              "width": "{spacing.base.px}",
+              "style": "solid",
+              "color": "{color.border.base}"
+            },
+            "$type": "border"
+          },
+          "borderRadius": {
+            "$value": "{radius.container}",
+            "$type": "dimension"
+          },
+          "overflow": {
+            "$value": "hidden",
+            "$type": "string"
+          },
+          "backgroundColor": {
+            "$value": "{color.bg.surface}",
+            "$type": "color"
+          }
+        },
+        "header": {
+          "layout": {
+            "$value": {
+              "direction": "horizontal",
+              "alignment": "center",
+              "justify": "between"
+            },
+            "$type": "layout"
+          },
+          "padding": {
+            "$value": {
+              "paddingY": "{spacing.base.4}",
+              "paddingX": "{spacing.base.5}"
+            },
+            "$type": "dimension"
+          },
+          "backgroundColor": {
+            "$value": "{color.bg.surface}",
+            "$type": "color"
+          },
+          "color": {
+            "$value": "{color.text.base}",
+            "$type": "color"
+          },
+          "transition": {
+            "$value": "{transition.colors}",
+            "$type": "transition"
+          }
+        },
+        "title": {
+          "$mixin": "{typography.body-base}",
+          "fontWeight": {
+            "$value": "{font.weight.medium}",
+            "$type": "fontWeight"
+          },
+          "color": {
+            "$value": "{color.text.base}",
+            "$type": "color"
+          }
+        },
+        "icon": {
+          "color": {
+            "$value": "{color.text.muted}",
+            "$type": "color"
+          },
+          "fontSize": {
+            "$value": "{font.size.sm}",
+            "$type": "dimension"
+          },
+          "transition": {
+            "$value": "{transition.transform}",
+            "$type": "transition"
+          }
+        },
+        "content": {
+          "$mixin": "{typography.body-base}",
+          "padding": {
+            "$value": {
+              "paddingY": "{spacing.base.4}",
+              "paddingX": "{spacing.base.5}"
+            },
+            "$type": "dimension"
+          },
+          "borderTop": {
+            "$value": {
+              "width": "{spacing.base.px}",
+              "style": "solid",
+              "color": "{color.border.muted}"
+            },
+            "$type": "border"
+          },
+          "color": {
+            "$value": "{color.text.base}",
+            "$type": "color"
+          }
+        }
+      },
+      "variants": {
+        "bordered": {
+          "item": {
+            "border": {
+              "$value": {
+                "width": "{spacing.base.px}",
+                "style": "solid",
+                "color": "{color.border.base}"
+              },
+              "$type": "border"
+            },
+            "borderRadius": {
+              "$value": "{radius.container}",
+              "$type": "dimension"
+            }
+          }
+        },
+        "separated": {
+          "container": {
+            "gap": {
+              "$value": "{spacing.base.3}",
+              "$type": "dimension"
+            }
+          },
+          "item": {
+            "border": {
+              "$value": {
+                "width": "{spacing.base.px}",
+                "style": "solid",
+                "color": "{color.border.base}"
+              },
+              "$type": "border"
+            },
+            "borderRadius": {
+              "$value": "{radius.container}",
+              "$type": "dimension"
+            },
+            "boxShadow": {
+              "$value": "{elevation.level-1}",
+              "$type": "shadow"
+            }
+          }
+        },
+        "flush": {
+          "item": {
+            "border": {
+              "$value": {
+                "width": "{spacing.base.0}",
+                "style": "none",
+                "color": "transparent"
+              },
+              "$type": "border"
+            },
+            "borderBottom": {
+              "$value": {
+                "width": "{spacing.base.px}",
+                "style": "solid",
+                "color": "{color.border.muted}"
+              },
+              "$type": "border"
+            },
+            "borderRadius": {
+              "$value": "{radius.sharp}",
+              "$type": "dimension"
+            }
+          }
+        }
+      },
+      "states": {
+        "expanded": {
+          "header": {
+            "backgroundColor": {
+              "$value": "{color.tint.neutral}",
+              "$type": "color"
+            }
+          },
+          "icon": {
+            "color": {
+              "$value": "{color.text.primary}",
+              "$type": "color"
+            },
+            "transform": {
+              "$value": "rotate(180deg)",
+              "$type": "string"
+            }
+          }
+        },
+        "disabled": {
+          "header": {
+            "opacity": {
+              "$value": "{opacity.disabled}",
+              "$type": "opacity"
+            },
+            "pointerEvents": {
+              "$value": "none",
+              "$type": "string"
+            }
+          }
+        }
+      },
+      "showcase": [
+        {
+          "title": "標準アコーディオン (Separated & Bordered)",
+          "description": "質問と回答（FAQ）や階層化設定パネルに適した開閉コンポーネントです。",
+          "html": "<div class=\"accordion accordion--separated demo-container-lg\">\n  <div class=\"accordion__item is-expanded\">\n    <div class=\"accordion__header\">\n      <span class=\"accordion__title\">メタ・デザインシステムの導入メリットとは何ですか？</span>\n      <span class=\"accordion__icon\">▼</span>\n    </div>\n    <div class=\"accordion__content\">\n      ブランドやプラットフォームに依存しない共通契約により、単一の真実情報（SSOT）からWeb、iOS、Android向けのトークンとコンポーネントを全自動生成できます。\n    </div>\n  </div>\n  <div class=\"accordion__item\">\n    <div class=\"accordion__header\">\n      <span class=\"accordion__title\">コントラスト比やアクセシビリティはどのように担保されますか？</span>\n      <span class=\"accordion__icon\">▼</span>\n    </div>\n    <div class=\"accordion__content\">\n      OKLCH色空間での知覚均等展開と、HarnessエンジンによるWCAG 2.1 AA（4.5:1以上）の自動数学判定により完全に保証されます。\n    </div>\n  </div>\n</div>"
+        }
+      ]
+    },
+    "alert": {
+      "name": "Alert",
+      "className": "alert",
+      "description": "重要なお知らせやシステムフィードバックメッセージを表示するコンテナコンポーネント",
+      "slots": [
+        "container",
+        "icon",
+        "title",
+        "content",
+        "close-button"
+      ],
+      "allowedStates": [],
+      "base": {
+        "container": {
+          "layout": {
+            "$value": {
+              "direction": "horizontal",
+              "alignment": "start"
+            },
+            "$type": "layout"
+          },
+          "gap": {
+            "$value": "{spacing.base.4}",
+            "$type": "dimension"
+          },
+          "padding": {
+            "$value": {
+              "paddingY": "{spacing.base.4}",
+              "paddingX": "{spacing.base.5}"
+            },
+            "$type": "dimension"
+          },
+          "backgroundColor": {
+            "$value": "{color.tint.neutral}",
+            "$type": "color"
+          },
+          "color": {
+            "$value": "{color.text.base}",
+            "$type": "color"
+          },
+          "border": {
+            "$value": {
+              "width": "{spacing.base.px}",
+              "style": "solid",
+              "color": "{color.border.neutral}"
+            },
+            "$type": "border"
+          },
+          "borderRadius": {
+            "$value": "{radius.container}",
+            "$type": "dimension"
+          }
+        },
+        "icon": {
+          "fontSize": {
+            "$value": "{font.size.lg}",
+            "$type": "dimension"
+          },
+          "color": {
+            "$value": "{color.text.base}",
+            "$type": "color"
+          }
+        },
+        "title": {
+          "$mixin": "{typography.body-base}",
+          "fontWeight": {
+            "$value": "{font.weight.bold}",
+            "$type": "fontWeight"
+          },
+          "color": {
+            "$value": "{color.text.base}",
+            "$type": "color"
+          }
+        },
+        "content": {
+          "$mixin": "{typography.body-sm}",
+          "color": {
+            "$value": "{color.text.base}",
+            "$type": "color"
+          }
+        },
+        "close-button": {
+          "color": {
+            "$value": "{color.text.muted}",
+            "$type": "color"
+          },
+          "fontSize": {
+            "$value": "{font.size.base}",
+            "$type": "dimension"
+          },
+          "borderRadius": {
+            "$value": "{radius.pill}",
+            "$type": "dimension"
+          },
+          "padding": {
+            "$value": {
+              "paddingY": "{spacing.base.1}",
+              "paddingX": "{spacing.base.2}"
+            },
+            "$type": "dimension"
+          },
+          "transition": {
+            "$value": "{transition.colors}",
+            "$type": "transition"
+          }
+        }
+      },
+      "variants": {
+        "subtle": {
+          "container": {
+            "backgroundColor": {
+              "$value": "{color.tint.neutral}",
+              "$type": "color"
+            },
+            "border": {
+              "$value": {
+                "width": "{spacing.base.px}",
+                "style": "solid",
+                "color": "{color.border.neutral}"
+              },
+              "$type": "border"
+            }
+          }
+        },
+        "filled": {
+          "container": {
+            "backgroundColor": {
+              "$value": "{color.bg.inverse}",
+              "$type": "color"
+            },
+            "color": {
+              "$value": "{color.text.inverse}",
+              "$type": "color"
+            },
+            "border": {
+              "$value": {
+                "width": "{spacing.base.px}",
+                "style": "solid",
+                "color": "transparent"
+              },
+              "$type": "border"
+            }
+          }
+        },
+        "outlined": {
+          "container": {
+            "backgroundColor": {
+              "$value": "{color.bg.surface}",
+              "$type": "color"
+            },
+            "border": {
+              "$value": {
+                "width": "{spacing.base.px}",
+                "style": "solid",
+                "color": "{color.border.base}"
+              },
+              "$type": "border"
+            }
+          }
+        }
+      },
+      "modifiers": {
+        "neutral": {
+          "container": {
+            "backgroundColor": {
+              "$value": "{color.tint.neutral}",
+              "$type": "color"
+            },
+            "borderColor": {
+              "$value": "{color.border.neutral}",
+              "$type": "color"
+            }
+          },
+          "icon": {
+            "color": {
+              "$value": "{color.text.muted}",
+              "$type": "color"
+            }
+          }
+        },
+        "primary": {
+          "container": {
+            "backgroundColor": {
+              "$value": "{color.tint.primary}",
+              "$type": "color"
+            },
+            "borderColor": {
+              "$value": "{color.border.primary}",
+              "$type": "color"
+            }
+          },
+          "icon": {
+            "color": {
+              "$value": "{color.text.primary}",
+              "$type": "color"
+            }
+          }
+        },
+        "secondary": {
+          "container": {
+            "backgroundColor": {
+              "$value": "{color.tint.secondary}",
+              "$type": "color"
+            },
+            "borderColor": {
+              "$value": "{color.border.secondary}",
+              "$type": "color"
+            }
+          },
+          "icon": {
+            "color": {
+              "$value": "{color.text.secondary}",
+              "$type": "color"
+            }
+          }
+        },
+        "tertiary": {
+          "container": {
+            "backgroundColor": {
+              "$value": "{color.tint.tertiary}",
+              "$type": "color"
+            },
+            "borderColor": {
+              "$value": "{color.border.tertiary}",
+              "$type": "color"
+            }
+          },
+          "icon": {
+            "color": {
+              "$value": "{color.text.tertiary}",
+              "$type": "color"
+            }
+          }
+        },
+        "success": {
+          "container": {
+            "backgroundColor": {
+              "$value": "{color.tint.success}",
+              "$type": "color"
+            },
+            "borderColor": {
+              "$value": "{color.border.success}",
+              "$type": "color"
+            }
+          },
+          "icon": {
+            "color": {
+              "$value": "{color.text.success}",
+              "$type": "color"
+            }
+          }
+        },
+        "warning": {
+          "container": {
+            "backgroundColor": {
+              "$value": "{color.tint.warning}",
+              "$type": "color"
+            },
+            "borderColor": {
+              "$value": "{color.border.warning}",
+              "$type": "color"
+            }
+          },
+          "icon": {
+            "color": {
+              "$value": "{color.text.warning}",
+              "$type": "color"
+            }
+          }
+        },
+        "danger": {
+          "container": {
+            "backgroundColor": {
+              "$value": "{color.tint.danger}",
+              "$type": "color"
+            },
+            "borderColor": {
+              "$value": "{color.border.danger}",
+              "$type": "color"
+            }
+          },
+          "icon": {
+            "color": {
+              "$value": "{color.text.danger}",
+              "$type": "color"
+            }
+          }
+        }
+      },
+      "showcase": [
+        {
+          "title": "アラート・ステータス通知 (Alert Modifiers)",
+          "description": "情報、成功、警告、エラーなどの各種フィードバックメッセージを表示します。",
+          "html": "<div class=\"stack stack--gap-md demo-container-lg\">\n  <div class=\"alert alert--primary\">\n    <div class=\"alert__icon\">ℹ️</div>\n    <div class=\"stack stack--gap-xs\">\n      <div class=\"alert__title\">アップデート完了</div>\n      <div class=\"alert__content\">新しいデザインシステムトークンが正常に同期されました。</div>\n    </div>\n    <button class=\"alert__close-button\" aria-label=\"閉じる\">✕</button>\n  </div>\n  <div class=\"alert alert--warning\">\n    <div class=\"alert__icon\">⚠️</div>\n    <div class=\"stack stack--gap-xs\">\n      <div class=\"alert__title\">設定の確認</div>\n      <div class=\"alert__content\">一部のコントラスト設定が検証待ちです。</div>\n    </div>\n  </div>\n  <div class=\"alert alert--danger\">\n    <div class=\"alert__icon\">⛔</div>\n    <div class=\"stack stack--gap-xs\">\n      <div class=\"alert__title\">エラーが発生しました</div>\n      <div class=\"alert__content\">リクエストの処理中に接続がタイムアウトしました。</div>\n    </div>\n  </div>\n</div>"
+        }
+      ]
+    },
+    "annotation": {
+      "name": "Annotation",
+      "className": "annotation",
+      "description": "本文に付随する脚注・補足注釈テキスト",
+      "slots": [
+        "container",
+        "mark",
+        "content"
+      ],
+      "allowedStates": [],
+      "base": {
+        "container": {
+          "layout": {
+            "$value": {
+              "direction": "horizontal",
+              "alignment": "start",
+              "inline": true
+            },
+            "$type": "layout"
+          },
+          "gap": {
+            "$value": "{spacing.base.1}",
+            "$type": "dimension"
+          }
+        },
+        "mark": {
+          "$mixin": "{typography.caption-sm}",
+          "color": {
+            "$value": "{color.text.muted}",
+            "$type": "color"
+          }
+        },
+        "content": {
+          "$mixin": "{typography.caption-sm}",
+          "color": {
+            "$value": "{color.text.muted}",
+            "$type": "color"
+          }
+        }
+      }
+    },
     "badge": {
       "name": "Badge",
       "className": "badge",
@@ -2477,6 +3127,215 @@
         }
       }
     },
+    "blockquote": {
+      "name": "Blockquote",
+      "className": "blockquote",
+      "description": "他ソースからの引用文言を美しく強調表示するコンテナ",
+      "slots": [
+        "container",
+        "quote",
+        "caption",
+        "cite"
+      ],
+      "allowedStates": [],
+      "base": {
+        "container": {
+          "padding": {
+            "$value": {
+              "paddingY": "{spacing.base.4}",
+              "paddingX": "{spacing.base.5}"
+            },
+            "$type": "dimension"
+          },
+          "borderLeft": {
+            "$value": {
+              "width": "{spacing.base.1}",
+              "style": "solid",
+              "color": "{color.border.primary}"
+            },
+            "$type": "border"
+          },
+          "backgroundColor": {
+            "$value": "{color.bg.muted}",
+            "$type": "color"
+          },
+          "borderRadius": {
+            "$value": "{radius.element}",
+            "$type": "dimension"
+          },
+          "layout": {
+            "$value": {
+              "direction": "vertical"
+            },
+            "$type": "layout"
+          },
+          "gap": {
+            "$value": "{spacing.base.2}",
+            "$type": "dimension"
+          }
+        },
+        "quote": {
+          "$mixin": "{typography.body-base}",
+          "fontStyle": {
+            "$value": "italic",
+            "$type": "string"
+          },
+          "color": {
+            "$value": "{color.text.base}",
+            "$type": "color"
+          }
+        },
+        "caption": {
+          "$mixin": "{typography.caption-sm}",
+          "color": {
+            "$value": "{color.text.muted}",
+            "$type": "color"
+          }
+        },
+        "cite": {
+          "$mixin": "{typography.caption-sm}",
+          "color": {
+            "$value": "{color.text.primary}",
+            "$type": "color"
+          },
+          "fontStyle": {
+            "$value": "normal",
+            "$type": "string"
+          },
+          "fontWeight": {
+            "$value": "{font.weight.medium}",
+            "$type": "fontWeight"
+          }
+        }
+      },
+      "variants": {
+        "accent-left": {
+          "container": {
+            "backgroundColor": {
+              "$value": "{color.bg.muted}",
+              "$type": "color"
+            },
+            "borderLeft": {
+              "$value": {
+                "width": "{spacing.base.1}",
+                "style": "solid",
+                "color": "{color.border.primary}"
+              },
+              "$type": "border"
+            }
+          }
+        },
+        "card": {
+          "container": {
+            "backgroundColor": {
+              "$value": "{color.bg.surface}",
+              "$type": "color"
+            },
+            "border": {
+              "$value": {
+                "width": "{spacing.base.px}",
+                "style": "solid",
+                "color": "{color.border.base}"
+              },
+              "$type": "border"
+            },
+            "borderRadius": {
+              "$value": "{radius.container}",
+              "$type": "dimension"
+            },
+            "boxShadow": {
+              "$value": "{elevation.level-1}",
+              "$type": "shadow"
+            }
+          }
+        },
+        "minimal": {
+          "container": {
+            "backgroundColor": {
+              "$value": "transparent",
+              "$type": "color"
+            },
+            "borderLeft": {
+              "$value": {
+                "width": "{spacing.base.1}",
+                "style": "solid",
+                "color": "{color.border.muted}"
+              },
+              "$type": "border"
+            },
+            "borderRadius": {
+              "$value": "{radius.sharp}",
+              "$type": "dimension"
+            }
+          }
+        }
+      },
+      "modifiers": {
+        "neutral": {
+          "container": {
+            "borderLeftColor": {
+              "$value": "{color.border.neutral}",
+              "$type": "color"
+            }
+          },
+          "cite": {
+            "color": {
+              "$value": "{color.text.muted}",
+              "$type": "color"
+            }
+          }
+        },
+        "primary": {
+          "container": {
+            "borderLeftColor": {
+              "$value": "{color.border.primary}",
+              "$type": "color"
+            }
+          },
+          "cite": {
+            "color": {
+              "$value": "{color.text.primary}",
+              "$type": "color"
+            }
+          }
+        },
+        "secondary": {
+          "container": {
+            "borderLeftColor": {
+              "$value": "{color.border.secondary}",
+              "$type": "color"
+            }
+          },
+          "cite": {
+            "color": {
+              "$value": "{color.text.secondary}",
+              "$type": "color"
+            }
+          }
+        },
+        "tertiary": {
+          "container": {
+            "borderLeftColor": {
+              "$value": "{color.border.tertiary}",
+              "$type": "color"
+            }
+          },
+          "cite": {
+            "color": {
+              "$value": "{color.text.tertiary}",
+              "$type": "color"
+            }
+          }
+        }
+      },
+      "showcase": [
+        {
+          "title": "標準引用ブロック (Blockquote with Citation)",
+          "description": "論文や文献、ステートメントの引用文を著者・出典とともに表示します。",
+          "html": "<blockquote class=\"blockquote blockquote--accent-left blockquote--primary demo-container-lg\">\n  <p class=\"blockquote__quote\">「デザインとは、単なる視覚的装飾ではなく、物事がどのように機能するかという根本的な秩序である。」</p>\n  <footer class=\"blockquote__caption\">\n    — スティーブ・ジョブズ, <cite class=\"blockquote__cite\">The GigaOM Interview (2003)</cite>\n  </footer>\n</blockquote>"
+        }
+      ]
+    },
     "button": {
       "name": "Button",
       "className": "btn",
@@ -2524,7 +3383,7 @@
             "$type": "fontWeight"
           },
           "borderRadius": {
-            "$value": "{radius.pill}",
+            "$value": "{radius.element}",
             "$type": "dimension"
           },
           "border": {
@@ -2868,6 +3727,293 @@
         }
       }
     },
+    "callout": {
+      "name": "Callout",
+      "className": "callout",
+      "description": "注意点やアドバイスなどの重要補足コンテンツを強調表示するコンテナ",
+      "slots": [
+        "container",
+        "icon",
+        "title",
+        "content"
+      ],
+      "allowedStates": [],
+      "base": {
+        "container": {
+          "layout": {
+            "$value": {
+              "direction": "horizontal",
+              "alignment": "start"
+            },
+            "$type": "layout"
+          },
+          "gap": {
+            "$value": "{spacing.base.4}",
+            "$type": "dimension"
+          },
+          "padding": {
+            "$value": {
+              "paddingY": "{spacing.base.4}",
+              "paddingX": "{spacing.base.5}"
+            },
+            "$type": "dimension"
+          },
+          "backgroundColor": {
+            "$value": "{color.tint.neutral}",
+            "$type": "color"
+          },
+          "borderLeft": {
+            "$value": {
+              "width": "{spacing.base.1}",
+              "style": "solid",
+              "color": "{color.border.neutral}"
+            },
+            "$type": "border"
+          },
+          "borderRadius": {
+            "$value": "{radius.container}",
+            "$type": "dimension"
+          }
+        },
+        "icon": {
+          "fontSize": {
+            "$value": "{font.size.lg}",
+            "$type": "dimension"
+          },
+          "color": {
+            "$value": "{color.text.base}",
+            "$type": "color"
+          }
+        },
+        "title": {
+          "$mixin": "{typography.body-base}",
+          "fontWeight": {
+            "$value": "{font.weight.bold}",
+            "$type": "fontWeight"
+          },
+          "color": {
+            "$value": "{color.text.base}",
+            "$type": "color"
+          }
+        },
+        "content": {
+          "$mixin": "{typography.body-sm}",
+          "color": {
+            "$value": "{color.text.base}",
+            "$type": "color"
+          }
+        }
+      },
+      "variants": {
+        "accent-left": {
+          "container": {
+            "backgroundColor": {
+              "$value": "{color.tint.neutral}",
+              "$type": "color"
+            },
+            "border": {
+              "$value": {
+                "width": "{spacing.base.0}",
+                "style": "none",
+                "color": "transparent"
+              },
+              "$type": "border"
+            },
+            "borderLeft": {
+              "$value": {
+                "width": "{spacing.base.1}",
+                "style": "solid",
+                "color": "{color.border.neutral}"
+              },
+              "$type": "border"
+            },
+            "borderRadius": {
+              "$value": "{radius.container}",
+              "$type": "dimension"
+            }
+          }
+        },
+        "bordered": {
+          "container": {
+            "backgroundColor": {
+              "$value": "{color.bg.surface}",
+              "$type": "color"
+            },
+            "border": {
+              "$value": {
+                "width": "{spacing.base.px}",
+                "style": "solid",
+                "color": "{color.border.base}"
+              },
+              "$type": "border"
+            },
+            "borderLeft": {
+              "$value": {
+                "width": "{spacing.base.1}",
+                "style": "solid",
+                "color": "{color.border.primary}"
+              },
+              "$type": "border"
+            }
+          }
+        },
+        "card": {
+          "container": {
+            "backgroundColor": {
+              "$value": "{color.bg.surface}",
+              "$type": "color"
+            },
+            "border": {
+              "$value": {
+                "width": "{spacing.base.px}",
+                "style": "solid",
+                "color": "{color.border.base}"
+              },
+              "$type": "border"
+            },
+            "boxShadow": {
+              "$value": "{elevation.level-1}",
+              "$type": "shadow"
+            }
+          }
+        }
+      },
+      "modifiers": {
+        "neutral": {
+          "container": {
+            "backgroundColor": {
+              "$value": "{color.tint.neutral}",
+              "$type": "color"
+            },
+            "borderLeftColor": {
+              "$value": "{color.border.neutral}",
+              "$type": "color"
+            }
+          },
+          "icon": {
+            "color": {
+              "$value": "{color.text.muted}",
+              "$type": "color"
+            }
+          }
+        },
+        "primary": {
+          "container": {
+            "backgroundColor": {
+              "$value": "{color.tint.primary}",
+              "$type": "color"
+            },
+            "borderLeftColor": {
+              "$value": "{color.border.primary}",
+              "$type": "color"
+            }
+          },
+          "icon": {
+            "color": {
+              "$value": "{color.text.primary}",
+              "$type": "color"
+            }
+          }
+        },
+        "secondary": {
+          "container": {
+            "backgroundColor": {
+              "$value": "{color.tint.secondary}",
+              "$type": "color"
+            },
+            "borderLeftColor": {
+              "$value": "{color.border.secondary}",
+              "$type": "color"
+            }
+          },
+          "icon": {
+            "color": {
+              "$value": "{color.text.secondary}",
+              "$type": "color"
+            }
+          }
+        },
+        "tertiary": {
+          "container": {
+            "backgroundColor": {
+              "$value": "{color.tint.tertiary}",
+              "$type": "color"
+            },
+            "borderLeftColor": {
+              "$value": "{color.border.tertiary}",
+              "$type": "color"
+            }
+          },
+          "icon": {
+            "color": {
+              "$value": "{color.text.tertiary}",
+              "$type": "color"
+            }
+          }
+        },
+        "success": {
+          "container": {
+            "backgroundColor": {
+              "$value": "{color.tint.success}",
+              "$type": "color"
+            },
+            "borderLeftColor": {
+              "$value": "{color.border.success}",
+              "$type": "color"
+            }
+          },
+          "icon": {
+            "color": {
+              "$value": "{color.text.success}",
+              "$type": "color"
+            }
+          }
+        },
+        "warning": {
+          "container": {
+            "backgroundColor": {
+              "$value": "{color.tint.warning}",
+              "$type": "color"
+            },
+            "borderLeftColor": {
+              "$value": "{color.border.warning}",
+              "$type": "color"
+            }
+          },
+          "icon": {
+            "color": {
+              "$value": "{color.text.warning}",
+              "$type": "color"
+            }
+          }
+        },
+        "danger": {
+          "container": {
+            "backgroundColor": {
+              "$value": "{color.tint.danger}",
+              "$type": "color"
+            },
+            "borderLeftColor": {
+              "$value": "{color.border.danger}",
+              "$type": "color"
+            }
+          },
+          "icon": {
+            "color": {
+              "$value": "{color.text.danger}",
+              "$type": "color"
+            }
+          }
+        }
+      },
+      "showcase": [
+        {
+          "title": "コールアウト・ヒントブロック (Callout Tips)",
+          "description": "ドキュメントやガイド内のTips、注意書き、補足情報を明示します。",
+          "html": "<div class=\"stack stack--gap-md demo-container-lg\">\n  <div class=\"callout callout--accent-left callout--primary\">\n    <div class=\"callout__icon\">💡</div>\n    <div class=\"stack stack--gap-xs\">\n      <div class=\"callout__title\">プロのヒント</div>\n      <div class=\"callout__content\">コンポーネント契約に直接マージンを記述せず、親コンテナの stack gap を使用することで高い再利用性が維持されます。</div>\n    </div>\n  </div>\n  <div class=\"callout callout--accent-left callout--success\">\n    <div class=\"callout__icon\">✅</div>\n    <div class=\"stack stack--gap-xs\">\n      <div class=\"callout__title\">ベストプラクティス</div>\n      <div class=\"callout__content\">WCAG 2.1 AA のコントラスト判定は自動検証パイプラインによってコミット前に常に検査されます。</div>\n    </div>\n  </div>\n</div>"
+        }
+      ]
+    },
     "card": {
       "name": "Card",
       "className": "card",
@@ -2896,12 +4042,12 @@
             "$value": {
               "width": "{spacing.base.px}",
               "style": "solid",
-              "color": "transparent"
+              "color": "{color.border.base}"
             },
             "$type": "border"
           },
           "borderRadius": {
-            "$value": "{radius.container}",
+            "$value": "{radius.element}",
             "$type": "dimension"
           },
           "boxShadow": {
@@ -3287,6 +4433,699 @@
         }
       }
     },
+    "carousel": {
+      "name": "Carousel",
+      "className": "carousel",
+      "description": "複数スライドコンテンツを横スライド切替表示するメディアコンポーネント",
+      "slots": [
+        "container",
+        "track",
+        "slide",
+        "nav-button",
+        "pagination"
+      ],
+      "allowedStates": [],
+      "base": {
+        "container": {
+          "overflow": {
+            "$value": "hidden",
+            "$type": "string"
+          },
+          "borderRadius": {
+            "$value": "{radius.container}",
+            "$type": "dimension"
+          },
+          "backgroundColor": {
+            "$value": "{color.bg.surface}",
+            "$type": "color"
+          },
+          "border": {
+            "$value": {
+              "width": "{spacing.base.px}",
+              "style": "solid",
+              "color": "{color.border.base}"
+            },
+            "$type": "border"
+          },
+          "boxShadow": {
+            "$value": "{elevation.level-1}",
+            "$type": "shadow"
+          }
+        },
+        "track": {
+          "layout": {
+            "$value": {
+              "direction": "horizontal"
+            },
+            "$type": "layout"
+          },
+          "gap": {
+            "$value": "{spacing.base.0}",
+            "$type": "dimension"
+          }
+        },
+        "slide": {
+          "padding": {
+            "$value": "{spacing.base.6}",
+            "$type": "dimension"
+          },
+          "backgroundColor": {
+            "$value": "{color.bg.surface}",
+            "$type": "color"
+          }
+        },
+        "nav-button": {
+          "backgroundColor": {
+            "$value": "{color.bg.surface}",
+            "$type": "color"
+          },
+          "color": {
+            "$value": "{color.text.base}",
+            "$type": "color"
+          },
+          "borderRadius": {
+            "$value": "{radius.pill}",
+            "$type": "dimension"
+          },
+          "boxShadow": {
+            "$value": "{elevation.level-2}",
+            "$type": "shadow"
+          },
+          "border": {
+            "$value": {
+              "width": "{spacing.base.px}",
+              "style": "solid",
+              "color": "{color.border.base}"
+            },
+            "$type": "border"
+          },
+          "padding": {
+            "$value": {
+              "paddingY": "{spacing.base.2}",
+              "paddingX": "{spacing.base.3}"
+            },
+            "$type": "dimension"
+          },
+          "transition": {
+            "$value": "{transition.colors}",
+            "$type": "transition"
+          }
+        },
+        "pagination": {
+          "layout": {
+            "$value": {
+              "direction": "horizontal",
+              "alignment": "center",
+              "justify": "center"
+            },
+            "$type": "layout"
+          },
+          "gap": {
+            "$value": "{spacing.base.2}",
+            "$type": "dimension"
+          },
+          "padding": {
+            "$value": {
+              "paddingY": "{spacing.base.3}",
+              "paddingX": "{spacing.base.4}"
+            },
+            "$type": "dimension"
+          }
+        }
+      },
+      "variants": {
+        "card": {
+          "container": {
+            "boxShadow": {
+              "$value": "{elevation.level-2}",
+              "$type": "shadow"
+            }
+          }
+        },
+        "flat": {
+          "container": {
+            "border": {
+              "$value": {
+                "width": "{spacing.base.0}",
+                "style": "none",
+                "color": "transparent"
+              },
+              "$type": "border"
+            },
+            "boxShadow": {
+              "$value": "none",
+              "$type": "string"
+            }
+          }
+        }
+      },
+      "showcase": [
+        {
+          "title": "スライドカルーセル (Carousel with Controls)",
+          "description": "メディアやプロモーションカードを切り替えるスライド表示です。",
+          "html": "<div class=\"carousel demo-container-lg\">\n  <div class=\"carousel__track\">\n    <div class=\"carousel__slide stack stack--gap-sm stack--align-center\">\n      <div class=\"typography-display-sm\">スライド 1: メタ・デザインシステム</div>\n      <div class=\"typography-body-sm text-muted\">プラットフォームを問わない一貫したUIアーキテクチャ</div>\n    </div>\n  </div>\n  <div class=\"carousel__pagination stack stack--horizontal stack--gap-xs\">\n    <span class=\"badge badge--primary badge--soft\">1</span>\n    <span class=\"badge badge--neutral badge--soft\">2</span>\n    <span class=\"badge badge--neutral badge--soft\">3</span>\n  </div>\n</div>"
+        }
+      ]
+    },
+    "chip": {
+      "name": "Chip",
+      "className": "chip",
+      "description": "タグ付けやフィルター条件の表示・選択用要素コンポーネント",
+      "slots": [
+        "container",
+        "avatar",
+        "label",
+        "delete-button"
+      ],
+      "allowedStates": [
+        "selected",
+        "disabled"
+      ],
+      "base": {
+        "container": {
+          "layout": {
+            "$value": {
+              "direction": "horizontal",
+              "alignment": "center",
+              "inline": true
+            },
+            "$type": "layout"
+          },
+          "gap": {
+            "$value": "{spacing.base.2}",
+            "$type": "dimension"
+          },
+          "padding": {
+            "$value": {
+              "paddingY": "{spacing.base.1}",
+              "paddingX": "{spacing.base.3}"
+            },
+            "$type": "dimension"
+          },
+          "backgroundColor": {
+            "$value": "{color.tint.neutral}",
+            "$type": "color"
+          },
+          "color": {
+            "$value": "{color.text.base}",
+            "$type": "color"
+          },
+          "border": {
+            "$value": {
+              "width": "{spacing.base.px}",
+              "style": "solid",
+              "color": "transparent"
+            },
+            "$type": "border"
+          },
+          "borderRadius": {
+            "$value": "{radius.pill}",
+            "$type": "dimension"
+          }
+        },
+        "label": {
+          "$mixin": "{typography.caption-base}",
+          "color": {
+            "$value": "{color.text.base}",
+            "$type": "color"
+          }
+        },
+        "delete-button": {
+          "color": {
+            "$value": "{color.text.muted}",
+            "$type": "color"
+          }
+        }
+      },
+      "variants": {
+        "outlined": {
+          "container": {
+            "backgroundColor": {
+              "$value": "transparent",
+              "$type": "color"
+            },
+            "border": {
+              "$value": {
+                "width": "{spacing.base.px}",
+                "style": "solid",
+                "color": "{color.border.base}"
+              },
+              "$type": "border"
+            }
+          }
+        }
+      },
+      "modifiers": {
+        "primary": {
+          "container": {
+            "color": {
+              "$value": "{color.text.primary}",
+              "$type": "color"
+            },
+            "border": {
+              "$value": {
+                "width": "{spacing.base.px}",
+                "style": "solid",
+                "color": "{color.border.primary}"
+              },
+              "$type": "border"
+            }
+          }
+        },
+        "secondary": {
+          "container": {
+            "color": {
+              "$value": "{color.text.secondary}",
+              "$type": "color"
+            },
+            "border": {
+              "$value": {
+                "width": "{spacing.base.px}",
+                "style": "solid",
+                "color": "{color.border.secondary}"
+              },
+              "$type": "border"
+            }
+          }
+        }
+      },
+      "states": {
+        "selected": {
+          "container": {
+            "backgroundColor": {
+              "$value": "{color.bg.inverse}",
+              "$type": "color"
+            },
+            "color": {
+              "$value": "{color.text.inverse}",
+              "$type": "color"
+            }
+          }
+        },
+        "disabled": {
+          "container": {
+            "opacity": {
+              "$value": "{opacity.disabled}",
+              "$type": "opacity"
+            },
+            "pointerEvents": {
+              "$value": "none"
+            }
+          }
+        }
+      }
+    },
+    "combobox": {
+      "name": "Combobox",
+      "className": "combobox",
+      "description": "検索入力補完機能を備えた選択コンポーネント",
+      "slots": [
+        "container",
+        "label",
+        "field",
+        "dropdown",
+        "option",
+        "hint"
+      ],
+      "allowedStates": [
+        "focus",
+        "disabled"
+      ],
+      "base": {
+        "container": {
+          "layout": {
+            "$value": {
+              "direction": "vertical"
+            },
+            "$type": "layout"
+          },
+          "gap": {
+            "$value": "{spacing.base.1}",
+            "$type": "dimension"
+          }
+        },
+        "label": {
+          "$mixin": "{typography.caption-base}",
+          "fontWeight": {
+            "$value": "{font.weight.medium}",
+            "$type": "fontWeight"
+          },
+          "color": {
+            "$value": "{color.text.base}",
+            "$type": "color"
+          }
+        },
+        "field": {
+          "$mixin": "{typography.body-base}",
+          "backgroundColor": {
+            "$value": "{color.bg.surface}",
+            "$type": "color"
+          },
+          "color": {
+            "$value": "{color.text.base}",
+            "$type": "color"
+          },
+          "padding": {
+            "$value": {
+              "paddingY": "{spacing.base.3}",
+              "paddingX": "{spacing.base.4}"
+            },
+            "$type": "dimension"
+          },
+          "border": {
+            "$value": {
+              "width": "{spacing.base.px}",
+              "style": "solid",
+              "color": "{color.border.base}"
+            },
+            "$type": "border"
+          },
+          "borderRadius": {
+            "$value": "{radius.element}",
+            "$type": "dimension"
+          },
+          "transition": {
+            "$value": "{transition.colors}",
+            "$type": "transition"
+          }
+        },
+        "dropdown": {
+          "backgroundColor": {
+            "$value": "{color.bg.surface}",
+            "$type": "color"
+          },
+          "border": {
+            "$value": {
+              "width": "{spacing.base.px}",
+              "style": "solid",
+              "color": "{color.border.base}"
+            },
+            "$type": "border"
+          },
+          "borderRadius": {
+            "$value": "{radius.container}",
+            "$type": "dimension"
+          },
+          "boxShadow": {
+            "$value": "{elevation.level-2}",
+            "$type": "shadow"
+          },
+          "padding": {
+            "$value": {
+              "paddingY": "{spacing.base.2}",
+              "paddingX": "{spacing.base.1}"
+            },
+            "$type": "dimension"
+          },
+          "overflow": {
+            "$value": "auto",
+            "$type": "string"
+          }
+        },
+        "option": {
+          "$mixin": "{typography.body-sm}",
+          "padding": {
+            "$value": {
+              "paddingY": "{spacing.base.2}",
+              "paddingX": "{spacing.base.3}"
+            },
+            "$type": "dimension"
+          },
+          "color": {
+            "$value": "{color.text.base}",
+            "$type": "color"
+          },
+          "borderRadius": {
+            "$value": "{radius.element}",
+            "$type": "dimension"
+          },
+          "transition": {
+            "$value": "{transition.colors}",
+            "$type": "transition"
+          }
+        },
+        "hint": {
+          "$mixin": "{typography.caption-sm}",
+          "color": {
+            "$value": "{color.text.muted}",
+            "$type": "color"
+          }
+        }
+      },
+      "states": {
+        "focus": {
+          "field": {
+            "border": {
+              "$value": {
+                "width": "{spacing.base.px}",
+                "style": "solid",
+                "color": "{color.border.focus}"
+              },
+              "$type": "border"
+            },
+            "boxShadow": {
+              "$value": "{elevation.level-1}",
+              "$type": "shadow"
+            }
+          }
+        },
+        "disabled": {
+          "container": {
+            "opacity": {
+              "$value": "{opacity.disabled}",
+              "$type": "opacity"
+            },
+            "pointerEvents": {
+              "$value": "none",
+              "$type": "string"
+            }
+          }
+        }
+      },
+      "showcase": [
+        {
+          "title": "コンボボックス（オートコンプリート選択）",
+          "description": "文字入力によるリアルタイム絞り込みと選択候補のドロップダウン表示です。",
+          "html": "<div class=\"combobox demo-container-sm\">\n  <label class=\"combobox__label\">デザインシステム</label>\n  <input type=\"text\" class=\"combobox__field\" value=\"OKLCH\" placeholder=\"キーワードを入力...\">\n  <div class=\"combobox__dropdown\">\n    <div class=\"combobox__option\">✓ OKLCH 知覚均等カラースケール</div>\n    <div class=\"combobox__option\">W3C DTCG トークン</div>\n    <div class=\"combobox__option\">SwiftUI 等価セマンティクス</div>\n  </div>\n  <div class=\"combobox__hint\">候補から矢印キーまたはクリックで選択</div>\n</div>"
+        }
+      ]
+    },
+    "copyright": {
+      "name": "Copyright",
+      "className": "copyright",
+      "description": "フッターやページ末尾に配置される著作権表記テキスト",
+      "slots": [
+        "container",
+        "symbol",
+        "text"
+      ],
+      "allowedStates": [],
+      "base": {
+        "container": {
+          "layout": {
+            "$value": {
+              "direction": "horizontal",
+              "alignment": "center",
+              "inline": true
+            },
+            "$type": "layout"
+          },
+          "gap": {
+            "$value": "{spacing.base.1}",
+            "$type": "dimension"
+          }
+        },
+        "text": {
+          "$mixin": "{typography.caption-sm}",
+          "color": {
+            "$value": "{color.text.muted}",
+            "$type": "color"
+          }
+        }
+      }
+    },
+    "dialog": {
+      "name": "Dialog",
+      "className": "dialog",
+      "description": "モーダル対話表示ウィンドウ・オーバーレイコンポーネント",
+      "slots": [
+        "container",
+        "overlay",
+        "header",
+        "title",
+        "content",
+        "footer",
+        "close-button"
+      ],
+      "allowedStates": [
+        "open"
+      ],
+      "base": {
+        "overlay": {
+          "backgroundColor": {
+            "$value": "{color.bg.overlay}",
+            "$type": "color"
+          }
+        },
+        "container": {
+          "backgroundColor": {
+            "$value": "{color.bg.surface}",
+            "$type": "color"
+          },
+          "border": {
+            "$value": {
+              "width": "{spacing.base.px}",
+              "style": "solid",
+              "color": "{color.border.base}"
+            },
+            "$type": "border"
+          },
+          "borderRadius": {
+            "$value": "{radius.container}",
+            "$type": "dimension"
+          },
+          "boxShadow": {
+            "$value": "{elevation.level-3}",
+            "$type": "shadow"
+          },
+          "overflow": {
+            "$value": "hidden",
+            "$type": "string"
+          }
+        },
+        "header": {
+          "layout": {
+            "$value": {
+              "direction": "horizontal",
+              "alignment": "center",
+              "justify": "between"
+            },
+            "$type": "layout"
+          },
+          "padding": {
+            "$value": {
+              "paddingY": "{spacing.base.4}",
+              "paddingX": "{spacing.base.6}"
+            },
+            "$type": "dimension"
+          },
+          "borderBottom": {
+            "$value": {
+              "width": "{spacing.base.px}",
+              "style": "solid",
+              "color": "{color.border.muted}"
+            },
+            "$type": "border"
+          }
+        },
+        "title": {
+          "$mixin": "{typography.display-sm}",
+          "color": {
+            "$value": "{color.text.base}",
+            "$type": "color"
+          }
+        },
+        "content": {
+          "$mixin": "{typography.body-base}",
+          "padding": {
+            "$value": {
+              "paddingY": "{spacing.base.6}",
+              "paddingX": "{spacing.base.6}"
+            },
+            "$type": "dimension"
+          },
+          "color": {
+            "$value": "{color.text.base}",
+            "$type": "color"
+          }
+        },
+        "footer": {
+          "layout": {
+            "$value": {
+              "direction": "horizontal",
+              "alignment": "center",
+              "justify": "end"
+            },
+            "$type": "layout"
+          },
+          "gap": {
+            "$value": "{spacing.base.3}",
+            "$type": "dimension"
+          },
+          "padding": {
+            "$value": {
+              "paddingY": "{spacing.base.4}",
+              "paddingX": "{spacing.base.6}"
+            },
+            "$type": "dimension"
+          },
+          "borderTop": {
+            "$value": {
+              "width": "{spacing.base.px}",
+              "style": "solid",
+              "color": "{color.border.muted}"
+            },
+            "$type": "border"
+          }
+        },
+        "close-button": {
+          "color": {
+            "$value": "{color.text.muted}",
+            "$type": "color"
+          },
+          "borderRadius": {
+            "$value": "{radius.pill}",
+            "$type": "dimension"
+          },
+          "padding": {
+            "$value": {
+              "paddingY": "{spacing.base.1}",
+              "paddingX": "{spacing.base.2}"
+            },
+            "$type": "dimension"
+          },
+          "transition": {
+            "$value": "{transition.colors}",
+            "$type": "transition"
+          }
+        }
+      },
+      "variants": {
+        "sm": {
+          "container": {
+            "boxShadow": {
+              "$value": "{elevation.level-2}",
+              "$type": "shadow"
+            }
+          }
+        },
+        "lg": {
+          "container": {
+            "boxShadow": {
+              "$value": "{elevation.level-3}",
+              "$type": "shadow"
+            }
+          }
+        }
+      },
+      "states": {
+        "open": {
+          "container": {
+            "boxShadow": {
+              "$value": "{elevation.level-3}",
+              "$type": "shadow"
+            }
+          }
+        }
+      },
+      "showcase": [
+        {
+          "title": "確認ダイアログ (Confirmation Dialog)",
+          "description": "ユーザーの明示的な確認や重要な決定を求めるモーダルウィンドウです。",
+          "html": "<div class=\"dialog demo-container-md\">\n  <div class=\"dialog__header\">\n    <div class=\"dialog__title\">変更内容の破棄</div>\n    <button class=\"dialog__close-button\" aria-label=\"閉じる\">✕</button>\n  </div>\n  <div class=\"dialog__content\">\n    保存されていない変更があります。このままページを離れると、入力したすべてのデータが失われます。\n  </div>\n  <div class=\"dialog__footer\">\n    <button class=\"btn btn--outlined btn--sm\">編集を続ける</button>\n    <button class=\"btn btn--filled btn--danger btn--sm\">破棄して移動</button>\n  </div>\n</div>"
+        }
+      ]
+    },
     "divider": {
       "name": "Divider",
       "description": "コンテンツ間の境界を明示するセパレーターコンポーネント",
@@ -3337,6 +5176,449 @@
             "backgroundColor": {
               "$value": "{color.border.muted}",
               "$type": "color"
+            }
+          }
+        }
+      }
+    },
+    "drawer": {
+      "name": "Drawer",
+      "className": "drawer",
+      "description": "画面端からスライドイン表示されるサイドバーパネルコンテナ",
+      "slots": [
+        "container",
+        "overlay",
+        "header",
+        "title",
+        "content",
+        "footer",
+        "close-button"
+      ],
+      "allowedStates": [
+        "open"
+      ],
+      "base": {
+        "overlay": {
+          "backgroundColor": {
+            "$value": "{color.bg.overlay}",
+            "$type": "color"
+          }
+        },
+        "container": {
+          "layout": {
+            "$value": {
+              "direction": "vertical"
+            },
+            "$type": "layout"
+          },
+          "backgroundColor": {
+            "$value": "{color.bg.surface}",
+            "$type": "color"
+          },
+          "boxShadow": {
+            "$value": "{elevation.level-3}",
+            "$type": "shadow"
+          }
+        },
+        "header": {
+          "layout": {
+            "$value": {
+              "direction": "horizontal",
+              "alignment": "center",
+              "justify": "between"
+            },
+            "$type": "layout"
+          },
+          "padding": {
+            "$value": {
+              "paddingY": "{spacing.base.4}",
+              "paddingX": "{spacing.base.6}"
+            },
+            "$type": "dimension"
+          },
+          "borderBottom": {
+            "$value": {
+              "width": "{spacing.base.px}",
+              "style": "solid",
+              "color": "{color.border.muted}"
+            },
+            "$type": "border"
+          }
+        },
+        "title": {
+          "$mixin": "{typography.display-sm}",
+          "color": {
+            "$value": "{color.text.base}",
+            "$type": "color"
+          }
+        },
+        "content": {
+          "$mixin": "{typography.body-base}",
+          "padding": {
+            "$value": {
+              "paddingY": "{spacing.base.6}",
+              "paddingX": "{spacing.base.6}"
+            },
+            "$type": "dimension"
+          },
+          "color": {
+            "$value": "{color.text.base}",
+            "$type": "color"
+          },
+          "overflow": {
+            "$value": "auto",
+            "$type": "string"
+          }
+        },
+        "footer": {
+          "layout": {
+            "$value": {
+              "direction": "horizontal",
+              "alignment": "center",
+              "justify": "end"
+            },
+            "$type": "layout"
+          },
+          "gap": {
+            "$value": "{spacing.base.3}",
+            "$type": "dimension"
+          },
+          "padding": {
+            "$value": {
+              "paddingY": "{spacing.base.4}",
+              "paddingX": "{spacing.base.6}"
+            },
+            "$type": "dimension"
+          },
+          "borderTop": {
+            "$value": {
+              "width": "{spacing.base.px}",
+              "style": "solid",
+              "color": "{color.border.muted}"
+            },
+            "$type": "border"
+          }
+        },
+        "close-button": {
+          "color": {
+            "$value": "{color.text.muted}",
+            "$type": "color"
+          },
+          "borderRadius": {
+            "$value": "{radius.pill}",
+            "$type": "dimension"
+          },
+          "padding": {
+            "$value": {
+              "paddingY": "{spacing.base.1}",
+              "paddingX": "{spacing.base.2}"
+            },
+            "$type": "dimension"
+          },
+          "transition": {
+            "$value": "{transition.colors}",
+            "$type": "transition"
+          }
+        }
+      },
+      "variants": {
+        "right": {
+          "container": {
+            "boxShadow": {
+              "$value": "{elevation.level-3}",
+              "$type": "shadow"
+            }
+          }
+        },
+        "left": {
+          "container": {
+            "boxShadow": {
+              "$value": "{elevation.level-3}",
+              "$type": "shadow"
+            }
+          }
+        }
+      },
+      "states": {
+        "open": {
+          "container": {
+            "boxShadow": {
+              "$value": "{elevation.level-3}",
+              "$type": "shadow"
+            }
+          }
+        }
+      },
+      "showcase": [
+        {
+          "title": "サイドドロワー (Navigation & Detail Drawer)",
+          "description": "設定、フィルター、モバイルメニューなどのスライドパネルです。",
+          "html": "<div class=\"drawer drawer--right demo-container-md\">\n  <div class=\"drawer__header\">\n    <div class=\"drawer__title\">フィルター設定</div>\n    <button class=\"drawer__close-button\" aria-label=\"閉じる\">✕</button>\n  </div>\n  <div class=\"drawer__content stack stack--gap-md\">\n    <div class=\"typography-label-sm\">カテゴリ絞り込み</div>\n    <div class=\"stack stack--gap-xs\">\n      <label class=\"stack stack--horizontal stack--gap-sm stack--align-center\"><input type=\"checkbox\" checked> デザイントークン</label>\n      <label class=\"stack stack--horizontal stack--gap-sm stack--align-center\"><input type=\"checkbox\" checked> コンポーネント契約</label>\n      <label class=\"stack stack--horizontal stack--gap-sm stack--align-center\"><input type=\"checkbox\"> プラットフォームアダプター</label>\n    </div>\n  </div>\n  <div class=\"drawer__footer\">\n    <button class=\"btn btn--outlined btn--sm\">リセット</button>\n    <button class=\"btn btn--filled btn--primary btn--sm\">適用する</button>\n  </div>\n</div>"
+        }
+      ]
+    },
+    "file-uploader": {
+      "name": "FileUploader",
+      "className": "file-uploader",
+      "description": "ファイルのドラッグ＆ドロップおよび選択アップロードエリア",
+      "slots": [
+        "container",
+        "icon",
+        "title",
+        "description",
+        "button",
+        "hint"
+      ],
+      "allowedStates": [
+        "drag-over",
+        "disabled"
+      ],
+      "base": {
+        "container": {
+          "layout": {
+            "$value": {
+              "direction": "vertical",
+              "alignment": "center",
+              "justify": "center"
+            },
+            "$type": "layout"
+          },
+          "backgroundColor": {
+            "$value": "{color.bg.surface}",
+            "$type": "color"
+          },
+          "border": {
+            "$value": {
+              "width": "{spacing.base.px}",
+              "style": "dashed",
+              "color": "{color.border.base}"
+            },
+            "$type": "border"
+          },
+          "borderRadius": {
+            "$value": "{radius.container}",
+            "$type": "dimension"
+          },
+          "padding": {
+            "$value": {
+              "paddingY": "{spacing.base.8}",
+              "paddingX": "{spacing.base.6}"
+            },
+            "$type": "dimension"
+          },
+          "gap": {
+            "$value": "{spacing.base.3}",
+            "$type": "dimension"
+          },
+          "transition": {
+            "$value": "{transition.colors}",
+            "$type": "transition"
+          }
+        },
+        "icon": {
+          "color": {
+            "$value": "{color.text.muted}",
+            "$type": "color"
+          },
+          "fontSize": {
+            "$value": "{font.size.xl}",
+            "$type": "dimension"
+          }
+        },
+        "title": {
+          "$mixin": "{typography.body-base}",
+          "fontWeight": {
+            "$value": "{font.weight.medium}",
+            "$type": "fontWeight"
+          },
+          "color": {
+            "$value": "{color.text.base}",
+            "$type": "color"
+          }
+        },
+        "description": {
+          "$mixin": "{typography.caption-base}",
+          "color": {
+            "$value": "{color.text.muted}",
+            "$type": "color"
+          }
+        },
+        "button": {
+          "backgroundColor": {
+            "$value": "{color.bg.surface}",
+            "$type": "color"
+          },
+          "color": {
+            "$value": "{color.text.base}",
+            "$type": "color"
+          },
+          "border": {
+            "$value": {
+              "width": "{spacing.base.px}",
+              "style": "solid",
+              "color": "{color.border.base}"
+            },
+            "$type": "border"
+          },
+          "borderRadius": {
+            "$value": "{radius.element}",
+            "$type": "dimension"
+          },
+          "padding": {
+            "$value": {
+              "paddingY": "{spacing.base.2}",
+              "paddingX": "{spacing.base.4}"
+            },
+            "$type": "dimension"
+          },
+          "fontSize": {
+            "$value": "{font.size.sm}",
+            "$type": "dimension"
+          },
+          "fontWeight": {
+            "$value": "{font.weight.medium}",
+            "$type": "fontWeight"
+          },
+          "transition": {
+            "$value": "{transition.colors}",
+            "$type": "transition"
+          }
+        },
+        "hint": {
+          "$mixin": "{typography.caption-sm}",
+          "color": {
+            "$value": "{color.text.muted}",
+            "$type": "color"
+          }
+        }
+      },
+      "modifiers": {
+        "success": {
+          "container": {
+            "borderColor": {
+              "$value": "{color.border.success}",
+              "$type": "color"
+            },
+            "backgroundColor": {
+              "$value": "{color.tint.success}",
+              "$type": "color"
+            }
+          },
+          "icon": {
+            "color": {
+              "$value": "{color.text.success}",
+              "$type": "color"
+            }
+          }
+        },
+        "danger": {
+          "container": {
+            "borderColor": {
+              "$value": "{color.border.danger}",
+              "$type": "color"
+            },
+            "backgroundColor": {
+              "$value": "{color.tint.danger}",
+              "$type": "color"
+            }
+          },
+          "icon": {
+            "color": {
+              "$value": "{color.text.danger}",
+              "$type": "color"
+            }
+          }
+        }
+      },
+      "states": {
+        "drag-over": {
+          "container": {
+            "backgroundColor": {
+              "$value": "{color.tint.primary}",
+              "$type": "color"
+            },
+            "border": {
+              "$value": {
+                "width": "{spacing.base.px}",
+                "style": "solid",
+                "color": "{color.border.primary}"
+              },
+              "$type": "border"
+            }
+          },
+          "icon": {
+            "color": {
+              "$value": "{color.text.primary}",
+              "$type": "color"
+            }
+          }
+        },
+        "disabled": {
+          "container": {
+            "opacity": {
+              "$value": "{opacity.disabled}",
+              "$type": "opacity"
+            },
+            "pointerEvents": {
+              "$value": "none",
+              "$type": "string"
+            }
+          }
+        }
+      },
+      "showcase": [
+        {
+          "title": "ファイルアップローダー (Drag & Drop Uploader)",
+          "description": "ドラッグ＆ドロップおよびファイルダイアログ選択に対応したアップロードエリアです。",
+          "html": "<div class=\"file-uploader demo-container-md\">\n  <div class=\"file-uploader__icon\">📁</div>\n  <div class=\"file-uploader__title\">ここにファイルをドラッグ＆ドロップ</div>\n  <div class=\"file-uploader__description\">または、お使いの端末からファイルを選択してください</div>\n  <button class=\"file-uploader__button\">ファイルを選択</button>\n  <div class=\"file-uploader__hint\">対応フォーマット: PNG, JPG, PDF (最大 25MB)</div>\n</div>"
+        }
+      ]
+    },
+    "float-text": {
+      "name": "FloatText",
+      "className": "float-text",
+      "description": "画像等のメディア要素をテキストが自然に回り込むレイアウトコンポーネント",
+      "slots": [
+        "container",
+        "media",
+        "content"
+      ],
+      "allowedStates": [],
+      "base": {
+        "container": {
+          "overflow": {
+            "$value": "hidden",
+            "$type": "string"
+          }
+        },
+        "media": {
+          "marginBottom": {
+            "$value": "{spacing.base.4}",
+            "$type": "dimension"
+          }
+        },
+        "content": {
+          "$mixin": "{typography.body-base}",
+          "color": {
+            "$value": "{color.text.base}",
+            "$type": "color"
+          }
+        }
+      },
+      "modifiers": {
+        "left": {
+          "media": {
+            "paddingRight": {
+              "$value": "{spacing.base.5}",
+              "$type": "dimension"
+            }
+          }
+        },
+        "right": {
+          "media": {
+            "paddingLeft": {
+              "$value": "{spacing.base.5}",
+              "$type": "dimension"
             }
           }
         }
@@ -3403,6 +5685,177 @@
           }
         }
       }
+    },
+    "header-container": {
+      "name": "HeaderContainer",
+      "className": "header-container",
+      "description": "画面上部に固定・配置されるナビゲーションヘッダー構造枠",
+      "slots": [
+        "container",
+        "brand",
+        "nav",
+        "actions"
+      ],
+      "allowedStates": [
+        "sticky"
+      ],
+      "base": {
+        "container": {
+          "layout": {
+            "$value": {
+              "direction": "horizontal",
+              "alignment": "center",
+              "justify": "between"
+            },
+            "$type": "layout"
+          },
+          "padding": {
+            "$value": {
+              "paddingY": "{spacing.base.4}",
+              "paddingX": "{spacing.base.6}"
+            },
+            "$type": "dimension"
+          },
+          "backgroundColor": {
+            "$value": "{color.bg.surface}",
+            "$type": "color"
+          },
+          "borderBottom": {
+            "$value": {
+              "width": "{spacing.base.px}",
+              "style": "solid",
+              "color": "{color.border.base}"
+            },
+            "$type": "border"
+          },
+          "transition": {
+            "$value": "{transition.colors}",
+            "$type": "transition"
+          }
+        },
+        "brand": {
+          "layout": {
+            "$value": {
+              "direction": "horizontal",
+              "alignment": "center"
+            },
+            "$type": "layout"
+          },
+          "gap": {
+            "$value": "{spacing.base.3}",
+            "$type": "dimension"
+          },
+          "color": {
+            "$value": "{color.text.base}",
+            "$type": "color"
+          },
+          "fontWeight": {
+            "$value": "{font.weight.bold}",
+            "$type": "fontWeight"
+          },
+          "fontSize": {
+            "$value": "{font.size.lg}",
+            "$type": "dimension"
+          }
+        },
+        "nav": {
+          "layout": {
+            "$value": {
+              "direction": "horizontal",
+              "alignment": "center"
+            },
+            "$type": "layout"
+          },
+          "gap": {
+            "$value": "{spacing.base.6}",
+            "$type": "dimension"
+          }
+        },
+        "actions": {
+          "layout": {
+            "$value": {
+              "direction": "horizontal",
+              "alignment": "center"
+            },
+            "$type": "layout"
+          },
+          "gap": {
+            "$value": "{spacing.base.3}",
+            "$type": "dimension"
+          }
+        }
+      },
+      "variants": {
+        "bordered": {
+          "container": {
+            "borderBottom": {
+              "$value": {
+                "width": "{spacing.base.px}",
+                "style": "solid",
+                "color": "{color.border.base}"
+              },
+              "$type": "border"
+            }
+          }
+        },
+        "floating": {
+          "container": {
+            "border": {
+              "$value": {
+                "width": "{spacing.base.px}",
+                "style": "solid",
+                "color": "{color.border.base}"
+              },
+              "$type": "border"
+            },
+            "borderRadius": {
+              "$value": "{radius.container}",
+              "$type": "dimension"
+            },
+            "boxShadow": {
+              "$value": "{elevation.level-2}",
+              "$type": "shadow"
+            }
+          }
+        },
+        "glass": {
+          "container": {
+            "backgroundColor": {
+              "$value": "{color.bg.surface}",
+              "$type": "color"
+            },
+            "backdropFilter": {
+              "$value": "{blur.base.xl}",
+              "$type": "dimension"
+            },
+            "borderBottom": {
+              "$value": {
+                "width": "{spacing.base.px}",
+                "style": "solid",
+                "color": "{color.border.muted}"
+              },
+              "$type": "border"
+            }
+          }
+        }
+      },
+      "states": {
+        "sticky": {
+          "container": {
+            "boxShadow": {
+              "$value": "{elevation.level-1}",
+              "$type": "shadow"
+            }
+          }
+        }
+      },
+      "showcase": [
+        {
+          "title": "ナビゲーションヘッダー (Header Container with Slots)",
+          "description": "ロゴ、ナビゲーションメニュー、およびアクションボタンスロットを統合したヘッダーです。",
+          "html": "<header class=\"header-container header-container--bordered\">\n  <div class=\"header-container__brand\">\n    <span class=\"badge badge--primary badge--soft\">DH</span>\n    <span>Design Harness</span>\n  </div>\n  <nav class=\"header-container__nav\">\n    <a href=\"#\" class=\"link\">ドキュメント</a>\n    <a href=\"#\" class=\"link\">トークン</a>\n    <a href=\"#\" class=\"link\">コンポーネント</a>\n  </nav>\n  <div class=\"header-container__actions\">\n    <button class=\"btn btn--outlined btn--sm\">ログイン</button>\n    <button class=\"btn btn--filled btn--primary btn--sm\">始める</button>\n  </div>\n</header>"
+        }
+      ]
     },
     "heading": {
       "name": "Heading",
@@ -3494,6 +5947,52 @@
         "sm": {
           "title": {
             "$mixin": "{typography.display-sm}"
+          }
+        }
+      }
+    },
+    "image": {
+      "name": "Image",
+      "className": "img",
+      "description": "レスポンシブ表示・アスペクト比固定対応の画像フレームコンポーネント",
+      "slots": [
+        "container",
+        "media",
+        "caption"
+      ],
+      "allowedStates": [],
+      "base": {
+        "container": {
+          "overflow": {
+            "$value": "hidden",
+            "$type": "string"
+          },
+          "borderRadius": {
+            "$value": "{radius.container}",
+            "$type": "dimension"
+          }
+        },
+        "media": {
+          "maxWidth": {
+            "$value": "100%",
+            "$type": "dimension"
+          }
+        },
+        "caption": {
+          "$mixin": "{typography.caption-sm}",
+          "color": {
+            "$value": "{color.text.muted}",
+            "$type": "color"
+          }
+        }
+      },
+      "variants": {
+        "avatar": {
+          "container": {
+            "borderRadius": {
+              "$value": "{radius.pill}",
+              "$type": "dimension"
+            }
           }
         }
       }
@@ -3811,6 +6310,702 @@
         }
       }
     },
+    "link": {
+      "name": "Link",
+      "className": "link",
+      "description": "ハイパーリンク・ナビゲーションインラインアクション要素",
+      "slots": [
+        "container",
+        "icon",
+        "label"
+      ],
+      "allowedStates": [
+        "hover",
+        "visited",
+        "focus-visible"
+      ],
+      "base": {
+        "container": {
+          "color": {
+            "$value": "{color.text.primary}",
+            "$type": "color"
+          },
+          "textDecoration": {
+            "$value": "underline",
+            "$type": "string"
+          },
+          "transition": {
+            "$value": "{transition.colors}",
+            "$type": "transition"
+          }
+        },
+        "icon": {
+          "fontSize": {
+            "$value": "{spacing.em.base}",
+            "$type": "dimension"
+          }
+        }
+      },
+      "variants": {
+        "subtle": {
+          "container": {
+            "textDecoration": {
+              "$value": "none",
+              "$type": "string"
+            }
+          }
+        }
+      },
+      "states": {
+        "hover": {
+          "container": {
+            "color": {
+              "$value": "{color.text.primary}",
+              "$type": "color"
+            },
+            "textDecoration": {
+              "$value": "underline",
+              "$type": "string"
+            }
+          }
+        },
+        "focus-visible": {
+          "container": {
+            "outline": {
+              "$value": {
+                "width": "{spacing.base.2px}",
+                "style": "solid",
+                "color": "{color.border.focus}"
+              },
+              "$type": "border"
+            },
+            "outlineOffset": {
+              "$value": "{spacing.base.2px}",
+              "$type": "dimension"
+            }
+          }
+        }
+      }
+    },
+    "list": {
+      "name": "List",
+      "className": "list",
+      "description": "箇条書き (bullet) および番号付き (ordered) リスト表示コンポーネント",
+      "slots": [
+        "container",
+        "item",
+        "bullet",
+        "content"
+      ],
+      "allowedStates": [],
+      "base": {
+        "container": {
+          "layout": {
+            "$value": {
+              "direction": "vertical"
+            },
+            "$type": "layout"
+          },
+          "gap": {
+            "$value": "{spacing.base.2}",
+            "$type": "dimension"
+          },
+          "paddingLeft": {
+            "$value": "{spacing.base.5}",
+            "$type": "dimension"
+          }
+        },
+        "item": {
+          "$mixin": "{typography.body-base}",
+          "color": {
+            "$value": "{color.text.base}",
+            "$type": "color"
+          }
+        },
+        "bullet": {
+          "color": {
+            "$value": "{color.text.primary}",
+            "$type": "color"
+          }
+        }
+      },
+      "variants": {
+        "none": {
+          "container": {
+            "paddingLeft": {
+              "$value": "{spacing.base.0}",
+              "$type": "dimension"
+            }
+          }
+        }
+      }
+    },
+    "loading": {
+      "name": "Loading",
+      "className": "loading",
+      "description": "データ読み込み中状態を示すスピナー・プログレスインジケーター",
+      "slots": [
+        "container",
+        "spinner",
+        "label"
+      ],
+      "allowedStates": [],
+      "base": {
+        "container": {
+          "layout": {
+            "$value": {
+              "direction": "horizontal",
+              "alignment": "center",
+              "inline": true
+            },
+            "$type": "layout"
+          },
+          "gap": {
+            "$value": "{spacing.base.2}",
+            "$type": "dimension"
+          }
+        },
+        "spinner": {
+          "color": {
+            "$value": "{color.text.primary}",
+            "$type": "color"
+          },
+          "fontSize": {
+            "$value": "{font.size.lg}",
+            "$type": "dimension"
+          }
+        },
+        "label": {
+          "$mixin": "{typography.body-sm}",
+          "color": {
+            "$value": "{color.text.muted}",
+            "$type": "color"
+          }
+        }
+      },
+      "modifiers": {
+        "sm": {
+          "spinner": {
+            "fontSize": {
+              "$value": "{font.size.base}",
+              "$type": "dimension"
+            }
+          },
+          "label": {
+            "fontSize": {
+              "$value": "{font.size.xs}",
+              "$type": "dimension"
+            }
+          }
+        },
+        "lg": {
+          "spinner": {
+            "fontSize": {
+              "$value": "{font.size.xl}",
+              "$type": "dimension"
+            }
+          },
+          "label": {
+            "fontSize": {
+              "$value": "{font.size.base}",
+              "$type": "dimension"
+            }
+          }
+        }
+      }
+    },
+    "menu-list": {
+      "name": "MenuList",
+      "className": "menu-list",
+      "description": "ドロップダウンやサイドバーで使われる縦型アクションメニューリスト",
+      "slots": [
+        "container",
+        "item",
+        "icon",
+        "label",
+        "divider"
+      ],
+      "allowedStates": [
+        "active",
+        "disabled",
+        "hover"
+      ],
+      "base": {
+        "container": {
+          "layout": {
+            "$value": {
+              "direction": "vertical"
+            },
+            "$type": "layout"
+          },
+          "backgroundColor": {
+            "$value": "{color.bg.surface}",
+            "$type": "color"
+          },
+          "border": {
+            "$value": {
+              "width": "{spacing.base.px}",
+              "style": "solid",
+              "color": "{color.border.base}"
+            },
+            "$type": "border"
+          },
+          "borderRadius": {
+            "$value": "{radius.container}",
+            "$type": "dimension"
+          },
+          "padding": {
+            "$value": {
+              "paddingY": "{spacing.base.2}",
+              "paddingX": "{spacing.base.0}"
+            },
+            "$type": "dimension"
+          },
+          "boxShadow": {
+            "$value": "{elevation.level-2}",
+            "$type": "shadow"
+          }
+        },
+        "item": {
+          "layout": {
+            "$value": {
+              "direction": "horizontal",
+              "alignment": "center"
+            },
+            "$type": "layout"
+          },
+          "gap": {
+            "$value": "{spacing.base.3}",
+            "$type": "dimension"
+          },
+          "padding": {
+            "$value": {
+              "paddingY": "{spacing.base.3}",
+              "paddingX": "{spacing.base.4}"
+            },
+            "$type": "dimension"
+          },
+          "color": {
+            "$value": "{color.text.base}",
+            "$type": "color"
+          }
+        },
+        "label": {
+          "$mixin": "{typography.body-sm}"
+        }
+      },
+      "states": {
+        "hover": {
+          "item": {
+            "backgroundColor": {
+              "$value": "{color.bg.muted}",
+              "$type": "color"
+            }
+          }
+        },
+        "active": {
+          "item": {
+            "backgroundColor": {
+              "$value": "{color.tint.primary}",
+              "$type": "color"
+            },
+            "color": {
+              "$value": "{color.text.primary}",
+              "$type": "color"
+            }
+          }
+        },
+        "disabled": {
+          "item": {
+            "opacity": {
+              "$value": "{opacity.disabled}",
+              "$type": "opacity"
+            },
+            "pointerEvents": {
+              "$value": "none"
+            }
+          }
+        }
+      }
+    },
+    "pagination": {
+      "name": "Pagination",
+      "className": "pagination",
+      "description": "多ページコンテンツのページ切り替えコントロール",
+      "slots": [
+        "container",
+        "button",
+        "item",
+        "ellipsis"
+      ],
+      "allowedStates": [
+        "active",
+        "disabled"
+      ],
+      "base": {
+        "container": {
+          "layout": {
+            "$value": {
+              "direction": "horizontal",
+              "alignment": "center",
+              "justify": "center"
+            },
+            "$type": "layout"
+          },
+          "gap": {
+            "$value": "{spacing.base.2}",
+            "$type": "dimension"
+          }
+        },
+        "item": {
+          "layout": {
+            "$value": {
+              "direction": "horizontal",
+              "alignment": "center",
+              "justify": "center"
+            },
+            "$type": "layout"
+          },
+          "padding": {
+            "$value": {
+              "paddingY": "{spacing.base.2}",
+              "paddingX": "{spacing.base.3}"
+            },
+            "$type": "dimension"
+          },
+          "borderRadius": {
+            "$value": "{radius.element}",
+            "$type": "dimension"
+          },
+          "backgroundColor": {
+            "$value": "{color.bg.surface}",
+            "$type": "color"
+          },
+          "color": {
+            "$value": "{color.text.base}",
+            "$type": "color"
+          }
+        }
+      },
+      "states": {
+        "active": {
+          "item": {
+            "backgroundColor": {
+              "$value": "{color.bg.inverse}",
+              "$type": "color"
+            },
+            "color": {
+              "$value": "{color.text.inverse}",
+              "$type": "color"
+            }
+          }
+        },
+        "disabled": {
+          "item": {
+            "opacity": {
+              "$value": "{opacity.disabled}",
+              "$type": "opacity"
+            },
+            "pointerEvents": {
+              "$value": "none"
+            }
+          }
+        }
+      }
+    },
+    "search-bar": {
+      "name": "SearchBar",
+      "className": "search-bar",
+      "description": "検索アイコン・入力フィールド・クリアボタンを備えた検索コンポーネント",
+      "slots": [
+        "container",
+        "icon",
+        "field",
+        "clear-button"
+      ],
+      "allowedStates": [
+        "focus",
+        "disabled"
+      ],
+      "base": {
+        "container": {
+          "layout": {
+            "$value": {
+              "direction": "horizontal",
+              "alignment": "center"
+            },
+            "$type": "layout"
+          },
+          "backgroundColor": {
+            "$value": "{color.bg.surface}",
+            "$type": "color"
+          },
+          "border": {
+            "$value": {
+              "width": "{spacing.base.px}",
+              "style": "solid",
+              "color": "{color.border.base}"
+            },
+            "$type": "border"
+          },
+          "borderRadius": {
+            "$value": "{radius.pill}",
+            "$type": "dimension"
+          },
+          "padding": {
+            "$value": {
+              "paddingY": "{spacing.base.2}",
+              "paddingX": "{spacing.base.4}"
+            },
+            "$type": "dimension"
+          },
+          "gap": {
+            "$value": "{spacing.base.2}",
+            "$type": "dimension"
+          }
+        },
+        "icon": {
+          "color": {
+            "$value": "{color.text.muted}",
+            "$type": "color"
+          }
+        },
+        "field": {
+          "$mixin": "{typography.body-base}",
+          "color": {
+            "$value": "{color.text.base}",
+            "$type": "color"
+          },
+          "border": {
+            "$value": {
+              "width": "{spacing.base.0}",
+              "style": "none",
+              "color": "transparent"
+            },
+            "$type": "border"
+          },
+          "outline": {
+            "$value": "none"
+          }
+        },
+        "clear-button": {
+          "color": {
+            "$value": "{color.text.muted}",
+            "$type": "color"
+          }
+        }
+      },
+      "states": {
+        "focus": {
+          "container": {
+            "border": {
+              "$value": {
+                "width": "{spacing.base.px}",
+                "style": "solid",
+                "color": "{color.border.focus}"
+              },
+              "$type": "border"
+            },
+            "outline": {
+              "$value": {
+                "width": "{spacing.base.2px}",
+                "style": "solid",
+                "color": "{color.border.focus}"
+              },
+              "$type": "border"
+            }
+          }
+        },
+        "disabled": {
+          "container": {
+            "opacity": {
+              "$value": "{opacity.disabled}",
+              "$type": "opacity"
+            },
+            "pointerEvents": {
+              "$value": "none"
+            }
+          }
+        }
+      }
+    },
+    "select": {
+      "name": "Select",
+      "className": "select",
+      "description": "ドロップダウンリストから項目を選択するコントロールコンポーネント",
+      "slots": [
+        "container",
+        "label",
+        "field",
+        "icon",
+        "option",
+        "hint"
+      ],
+      "allowedStates": [
+        "invalid",
+        "focus",
+        "disabled"
+      ],
+      "base": {
+        "container": {
+          "layout": {
+            "$value": {
+              "direction": "vertical"
+            },
+            "$type": "layout"
+          },
+          "gap": {
+            "$value": "{spacing.base.1}",
+            "$type": "dimension"
+          }
+        },
+        "label": {
+          "$mixin": "{typography.caption-base}",
+          "color": {
+            "$value": "{color.text.base}",
+            "$type": "color"
+          }
+        },
+        "field": {
+          "$mixin": "{typography.body-base}",
+          "layout": {
+            "$value": {
+              "direction": "horizontal",
+              "alignment": "center",
+              "justify": "between"
+            },
+            "$type": "layout"
+          },
+          "backgroundColor": {
+            "$value": "{color.bg.surface}",
+            "$type": "color"
+          },
+          "color": {
+            "$value": "{color.text.base}",
+            "$type": "color"
+          },
+          "padding": {
+            "$value": {
+              "paddingY": "{spacing.base.3}",
+              "paddingX": "{spacing.base.4}"
+            },
+            "$type": "dimension"
+          },
+          "border": {
+            "$value": {
+              "width": "{spacing.base.px}",
+              "style": "solid",
+              "color": "{color.border.base}"
+            },
+            "$type": "border"
+          },
+          "borderRadius": {
+            "$value": "{radius.element}",
+            "$type": "dimension"
+          }
+        },
+        "icon": {
+          "color": {
+            "$value": "{color.text.muted}",
+            "$type": "color"
+          }
+        },
+        "hint": {
+          "$mixin": "{typography.caption-sm}",
+          "color": {
+            "$value": "{color.text.muted}",
+            "$type": "color"
+          }
+        }
+      },
+      "modifiers": {
+        "sm": {
+          "field": {
+            "padding": {
+              "$value": {
+                "paddingY": "{spacing.base.2}",
+                "paddingX": "{spacing.base.3}"
+              },
+              "$type": "dimension"
+            },
+            "fontSize": {
+              "$value": "{font.size.sm}",
+              "$type": "dimension"
+            }
+          }
+        },
+        "lg": {
+          "field": {
+            "padding": {
+              "$value": {
+                "paddingY": "{spacing.base.4}",
+                "paddingX": "{spacing.base.5}"
+              },
+              "$type": "dimension"
+            },
+            "fontSize": {
+              "$value": "{font.size.lg}",
+              "$type": "dimension"
+            }
+          }
+        }
+      },
+      "states": {
+        "focus": {
+          "field": {
+            "border": {
+              "$value": {
+                "width": "{spacing.base.px}",
+                "style": "solid",
+                "color": "{color.border.focus}"
+              },
+              "$type": "border"
+            },
+            "outline": {
+              "$value": {
+                "width": "{spacing.base.2px}",
+                "style": "solid",
+                "color": "{color.border.focus}"
+              },
+              "$type": "border"
+            },
+            "outlineOffset": {
+              "$value": "{spacing.base.px}",
+              "$type": "dimension"
+            }
+          }
+        },
+        "invalid": {
+          "field": {
+            "border": {
+              "$value": {
+                "width": "{spacing.base.px}",
+                "style": "solid",
+                "color": "{color.border.danger}"
+              },
+              "$type": "border"
+            }
+          },
+          "hint": {
+            "color": {
+              "$value": "{color.text.danger}",
+              "$type": "color"
+            }
+          }
+        },
+        "disabled": {
+          "container": {
+            "opacity": {
+              "$value": "{opacity.disabled}",
+              "$type": "opacity"
+            },
+            "pointerEvents": {
+              "$value": "none"
+            }
+          }
+        }
+      }
+    },
     "stack": {
       "name": "Stack",
       "description": "要素を一次元（縦または横）に並べるレイアウトコンテナ",
@@ -3894,6 +7089,388 @@
               },
               "$type": "layout"
             }
+          }
+        }
+      }
+    },
+    "switch": {
+      "name": "Switch",
+      "className": "switch",
+      "description": "ON/OFFの二項状態を切り替えるトグルスイッチコントロール",
+      "slots": [
+        "container",
+        "track",
+        "thumb",
+        "label"
+      ],
+      "allowedStates": [
+        "checked",
+        "disabled",
+        "focus-visible"
+      ],
+      "base": {
+        "container": {
+          "layout": {
+            "$value": {
+              "direction": "horizontal",
+              "alignment": "center",
+              "inline": true
+            },
+            "$type": "layout"
+          },
+          "gap": {
+            "$value": "{spacing.base.2}",
+            "$type": "dimension"
+          }
+        },
+        "track": {
+          "backgroundColor": {
+            "$value": "{color.bg.muted}",
+            "$type": "color"
+          },
+          "borderRadius": {
+            "$value": "{radius.pill}",
+            "$type": "dimension"
+          },
+          "padding": {
+            "$value": "{spacing.base.2px}",
+            "$type": "dimension"
+          },
+          "transition": {
+            "$value": "{transition.colors}",
+            "$type": "transition"
+          }
+        },
+        "thumb": {
+          "backgroundColor": {
+            "$value": "{color.bg.surface}",
+            "$type": "color"
+          },
+          "borderRadius": {
+            "$value": "{radius.pill}",
+            "$type": "dimension"
+          },
+          "boxShadow": {
+            "$value": "{elevation.level-1}",
+            "$type": "shadow"
+          }
+        },
+        "label": {
+          "$mixin": "{typography.body-base}",
+          "color": {
+            "$value": "{color.text.base}",
+            "$type": "color"
+          }
+        }
+      },
+      "modifiers": {
+        "sm": {
+          "label": {
+            "fontSize": {
+              "$value": "{font.size.sm}",
+              "$type": "dimension"
+            }
+          }
+        }
+      },
+      "states": {
+        "checked": {
+          "track": {
+            "backgroundColor": {
+              "$value": "{color.bg.primary}",
+              "$type": "color"
+            }
+          }
+        },
+        "focus-visible": {
+          "track": {
+            "outline": {
+              "$value": {
+                "width": "{spacing.base.2px}",
+                "style": "solid",
+                "color": "{color.border.focus}"
+              },
+              "$type": "border"
+            },
+            "outlineOffset": {
+              "$value": "{spacing.base.px}",
+              "$type": "dimension"
+            }
+          }
+        },
+        "disabled": {
+          "container": {
+            "opacity": {
+              "$value": "{opacity.disabled}",
+              "$type": "opacity"
+            },
+            "pointerEvents": {
+              "$value": "none"
+            }
+          }
+        }
+      }
+    },
+    "tab": {
+      "name": "Tab",
+      "className": "tab",
+      "description": "コンテンツ表示を切り替えるタブバーナビゲーションコンポーネント",
+      "slots": [
+        "container",
+        "list",
+        "item",
+        "label",
+        "icon",
+        "indicator"
+      ],
+      "allowedStates": [
+        "active",
+        "disabled"
+      ],
+      "base": {
+        "container": {
+          "borderBottom": {
+            "$value": {
+              "width": "{spacing.base.px}",
+              "style": "solid",
+              "color": "{color.border.base}"
+            },
+            "$type": "border"
+          }
+        },
+        "list": {
+          "layout": {
+            "$value": {
+              "direction": "horizontal",
+              "alignment": "center"
+            },
+            "$type": "layout"
+          },
+          "gap": {
+            "$value": "{spacing.base.4}",
+            "$type": "dimension"
+          }
+        },
+        "item": {
+          "layout": {
+            "$value": {
+              "direction": "horizontal",
+              "alignment": "center"
+            },
+            "$type": "layout"
+          },
+          "gap": {
+            "$value": "{spacing.base.2}",
+            "$type": "dimension"
+          },
+          "padding": {
+            "$value": {
+              "paddingY": "{spacing.base.3}",
+              "paddingX": "{spacing.base.4}"
+            },
+            "$type": "dimension"
+          },
+          "color": {
+            "$value": "{color.text.muted}",
+            "$type": "color"
+          }
+        },
+        "label": {
+          "$mixin": "{typography.body-base}",
+          "fontWeight": {
+            "$value": "{font.weight.medium}",
+            "$type": "fontWeight"
+          }
+        }
+      },
+      "states": {
+        "active": {
+          "item": {
+            "color": {
+              "$value": "{color.text.primary}",
+              "$type": "color"
+            },
+            "borderBottom": {
+              "$value": {
+                "width": "{spacing.base.2px}",
+                "style": "solid",
+                "color": "{color.border.primary}"
+              },
+              "$type": "border"
+            }
+          }
+        },
+        "disabled": {
+          "item": {
+            "opacity": {
+              "$value": "{opacity.disabled}",
+              "$type": "opacity"
+            },
+            "pointerEvents": {
+              "$value": "none"
+            }
+          }
+        }
+      }
+    },
+    "table": {
+      "name": "Table",
+      "className": "table",
+      "description": "構造化データを列・行の表形式で一覧表示するコンポーネント",
+      "slots": [
+        "container",
+        "head",
+        "body",
+        "row",
+        "cell",
+        "header-cell"
+      ],
+      "allowedStates": [
+        "hover",
+        "selected"
+      ],
+      "base": {
+        "container": {
+          "backgroundColor": {
+            "$value": "{color.bg.surface}",
+            "$type": "color"
+          },
+          "border": {
+            "$value": {
+              "width": "{spacing.base.px}",
+              "style": "solid",
+              "color": "{color.border.base}"
+            },
+            "$type": "border"
+          },
+          "borderRadius": {
+            "$value": "{radius.element}",
+            "$type": "dimension"
+          },
+          "overflow": {
+            "$value": "hidden",
+            "$type": "string"
+          }
+        },
+        "head": {
+          "backgroundColor": {
+            "$value": "{color.bg.muted}",
+            "$type": "color"
+          },
+          "borderBottom": {
+            "$value": {
+              "width": "{spacing.base.px}",
+              "style": "solid",
+              "color": "{color.border.base}"
+            },
+            "$type": "border"
+          }
+        },
+        "header-cell": {
+          "$mixin": "{typography.caption-base}",
+          "fontWeight": {
+            "$value": "{font.weight.bold}",
+            "$type": "fontWeight"
+          },
+          "color": {
+            "$value": "{color.text.base}",
+            "$type": "color"
+          },
+          "padding": {
+            "$value": {
+              "paddingY": "{spacing.base.3}",
+              "paddingX": "{spacing.base.4}"
+            },
+            "$type": "dimension"
+          }
+        },
+        "cell": {
+          "$mixin": "{typography.body-sm}",
+          "color": {
+            "$value": "{color.text.base}",
+            "$type": "color"
+          },
+          "padding": {
+            "$value": {
+              "paddingY": "{spacing.base.3}",
+              "paddingX": "{spacing.base.4}"
+            },
+            "$type": "dimension"
+          },
+          "borderBottom": {
+            "$value": {
+              "width": "{spacing.base.px}",
+              "style": "solid",
+              "color": "{color.border.muted}"
+            },
+            "$type": "border"
+          }
+        }
+      },
+      "states": {
+        "hover": {
+          "row": {
+            "backgroundColor": {
+              "$value": "{color.bg.muted}",
+              "$type": "color"
+            }
+          }
+        },
+        "selected": {
+          "row": {
+            "backgroundColor": {
+              "$value": "{color.tint.primary}",
+              "$type": "color"
+            }
+          }
+        }
+      }
+    },
+    "tooltip": {
+      "name": "Tooltip",
+      "className": "tooltip",
+      "description": "ホバー時などに補足テキストを表示するオーバーレイ表示コンポーネント",
+      "slots": [
+        "container",
+        "content",
+        "arrow"
+      ],
+      "allowedStates": [],
+      "base": {
+        "container": {
+          "backgroundColor": {
+            "$value": "{color.bg.inverse}",
+            "$type": "color"
+          },
+          "color": {
+            "$value": "{color.text.inverse}",
+            "$type": "color"
+          },
+          "padding": {
+            "$value": {
+              "paddingY": "{spacing.base.2}",
+              "paddingX": "{spacing.base.3}"
+            },
+            "$type": "dimension"
+          },
+          "borderRadius": {
+            "$value": "{radius.element}",
+            "$type": "dimension"
+          },
+          "boxShadow": {
+            "$value": "{elevation.level-2}",
+            "$type": "shadow"
+          }
+        },
+        "content": {
+          "$mixin": "{typography.caption-sm}",
+          "backgroundColor": {
+            "$value": "{color.bg.inverse}",
+            "$type": "color"
+          },
+          "color": {
+            "$value": "{color.text.inverse}",
+            "$type": "color"
           }
         }
       }

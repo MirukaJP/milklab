@@ -244,13 +244,13 @@ finalCss += `  .input__choice-group {\n    display: flex;\n    flex-direction: c
 finalCss += `  .input__choice-group--inline {\n    flex-direction: row;\n    flex-wrap: wrap;\n    gap: var(--spacing-base-4);\n  }\n`;
 finalCss += `  .input__choice {\n    display: inline-flex;\n    align-items: center;\n    gap: var(--spacing-base-2);\n    cursor: pointer;\n    font-size: var(--font-size-base);\n    color: var(--color-text-base);\n    user-select: none;\n  }\n`;
 finalCss += `  .input__choice:has(:disabled) {\n    cursor: not-allowed;\n    opacity: var(--opacity-disabled);\n    filter: grayscale(0.8);\n    pointer-events: none;\n  }\n`;
-finalCss += `  .input__choice input[type="checkbox"],\n  .input__choice input[type="radio"] {\n    appearance: none;\n    -webkit-appearance: none;\n    width: 1.25rem;\n    height: 1.25rem;\n    margin: 0;\n    background-color: var(--color-bg-surface);\n    border: var(--spacing-base-px) solid var(--color-border-base);\n    cursor: pointer;\n    display: inline-grid;\n    place-content: center;\n    flex-shrink: 0;\n    transition: background-color var(--duration-fast, 150ms), border-color var(--duration-fast, 150ms);\n  }\n`;
-finalCss += `  .input__choice input[type="checkbox"] {\n    border-radius: var(--borderRadius-base-sm, 4px);\n  }\n`;
-finalCss += `  .input__choice input[type="radio"] {\n    border-radius: 50%;\n  }\n`;
+finalCss += `  .input__choice input[type="checkbox"],\n  .input__choice input[type="radio"] {\n    appearance: none;\n    -webkit-appearance: none;\n    width: var(--spacing-base-5);\n    height: var(--spacing-base-5);\n    margin: 0;\n    background-color: var(--color-bg-surface);\n    border: var(--spacing-base-px) solid var(--color-border-base);\n    cursor: pointer;\n    display: inline-grid;\n    place-content: center;\n    flex-shrink: 0;\n    transition: background-color var(--duration-fast), border-color var(--duration-fast);\n  }\n`;
+finalCss += `  .input__choice input[type="checkbox"] {\n    border-radius: var(--borderRadius-base-sm);\n  }\n`;
+finalCss += `  .input__choice input[type="radio"] {\n    border-radius: var(--borderRadius-base-full);\n  }\n`;
 finalCss += `  .input__choice input[type="checkbox"]:hover:not(:disabled),\n  .input__choice input[type="radio"]:hover:not(:disabled) {\n    border-color: var(--color-border-focus);\n  }\n`;
 finalCss += `  .input__choice input[type="checkbox"]:focus-visible,\n  .input__choice input[type="radio"]:focus-visible {\n    outline: var(--spacing-base-2px) solid var(--color-border-focus);\n    outline-offset: var(--spacing-base-2px);\n  }\n`;
-finalCss += `  .input__choice input[type="checkbox"]:checked {\n    background-color: var(--color-bg-primary);\n    border-color: var(--color-bg-primary);\n    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E");\n    background-size: 70% 70%;\n    background-position: center;\n    background-repeat: no-repeat;\n  }\n`;
-finalCss += `  .input__choice input[type="radio"]:checked {\n    background-color: var(--color-bg-primary);\n    border-color: var(--color-bg-primary);\n    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Ccircle cx='12' cy='12' r='5'/%3E%3C/svg%3E");\n    background-size: 100% 100%;\n    background-position: center;\n    background-repeat: no-repeat;\n  }\n`;
+finalCss += `  .input__choice input[type="checkbox"]:checked {\n    background-color: var(--color-bg-primary);\n    border-color: var(--color-bg-primary);\n    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E");\n    background-size: var(--layout-proportion-half, 50%) var(--layout-proportion-half, 50%);\n    background-position: center;\n    background-repeat: no-repeat;\n  }\n`;
+finalCss += `  .input__choice input[type="radio"]:checked {\n    background-color: var(--color-bg-primary);\n    border-color: var(--color-bg-primary);\n    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23ffffff'%3E%3Ccircle cx='12' cy='12' r='5'/%3E%3C/svg%3E");\n    background-size: var(--layout-proportion-full, 100%) var(--layout-proportion-full, 100%);\n    background-position: center;\n    background-repeat: no-repeat;\n  }\n`;
 finalCss += `  .input__choice input[type="checkbox"]:disabled,\n  .input__choice input[type="radio"]:disabled {\n    opacity: var(--opacity-disabled);\n    filter: grayscale(0.8);\n    cursor: not-allowed;\n    pointer-events: none;\n  }\n`;
 finalCss += `}\n\n`;
 
@@ -404,11 +404,35 @@ function processStyleMap(styleMap: any): { default: Record<string, string>; resp
   return { default: defaultStyles, responsive: responsiveStyles };
 }
 
+function isHardcodedValue(prop: string, val: string): boolean {
+  if (!val || typeof val !== 'string') return false;
+  const trimmed = val.trim();
+  // Safe resets / keywords
+  if (/^(0|0px|none|transparent|inherit|initial|auto|currentColor|solid|dashed|dotted|inline-block|block|flex|inline-flex|grid|inline-grid|hidden|center|stretch|start|end|baseline|relative|absolute|fixed|sticky)$/i.test(trimmed)) return false;
+  // Standard CSS transforms / easings / filters if purely standard functions with vars
+  if (/^(ease|linear|cubic-bezier|blur|grayscale|brightness)/.test(trimmed) && trimmed.includes('var(')) return false;
+
+  // Check for raw colors not wrapped in var()
+  const hasRawColor = /(#[0-9a-fA-F]{3,8}|rgba?\([^)]+\)|hsla?\([^)]+\))/i.test(trimmed) && !trimmed.includes('var(');
+  if (hasRawColor) return true;
+
+  // Check for raw dimensions not inside var()
+  const stripped = trimmed.replace(/var\([^)]+\)/g, '');
+  const hasRawDim = /\b([1-9]\d*(\.\d+)?|0\.\d+)(px|rem|em|vh|vw)\b/i.test(stripped);
+  if (hasRawDim) return true;
+
+  return false;
+}
+
 function buildCssRule(selector: string, styles: Record<string, string>, indent = '  '): string {
   const entries = Object.entries(styles);
   if (entries.length === 0) return '';
   let css = `${indent}${selector} {\n`;
   for (const [prop, val] of entries) {
+    if (isHardcodedValue(prop, val)) {
+      console.warn(`⚠️  [Fail-Local] Omitted hardcoded property in "${selector}":\n    "${prop}: ${val}" was DROPPED. Nothing formed for this property.\n    💡 トークンの追加が必要です: Contracts に対応するトークンを定義し、var(...) で参照してください。`);
+      continue; // Drop hardcoded property - nothing formed
+    }
     css += `${indent}  ${prop}: ${val};\n`;
   }
   css += `${indent}}\n`;
@@ -854,14 +878,67 @@ const catalogJsonStr = JSON.stringify(catalogData, null, 2);
 fs.writeFileSync(CATALOG_JSON_FILE, catalogJsonStr, 'utf8');
 console.log(`✅ Catalog JSON generated at: ${CATALOG_JSON_FILE}`);
 
-// Update index.html stylesheet link
+// Update or Auto-Seed index.html & guideline portal assets
 try {
+  const HTML_TEMPLATE_FILE = path.resolve(__dirname, '../templates/guideline/index.html');
+  const APP_JS_TEMPLATE_FILE = path.resolve(__dirname, '../templates/guideline/app.js');
+  const MAIN_CSS_TEMPLATE_FILE = path.resolve(__dirname, '../templates/guideline/main.css');
+
+  const APP_JS_FILE = path.join(GUIDELINE_DIR, 'app.js');
+  const MAIN_CSS_FILE = path.join(GUIDELINE_DIR, 'main.css');
+
+  if (!fs.existsSync(GUIDELINE_DIR)) fs.mkdirSync(GUIDELINE_DIR, { recursive: true });
+
+  if (!fs.existsSync(INDEX_HTML_FILE) && fs.existsSync(HTML_TEMPLATE_FILE)) {
+    fs.copyFileSync(HTML_TEMPLATE_FILE, INDEX_HTML_FILE);
+    console.log(`ℹ️ Auto-seeded index.html from harness templates.`);
+  }
+  if (!fs.existsSync(APP_JS_FILE) && fs.existsSync(APP_JS_TEMPLATE_FILE)) {
+    fs.copyFileSync(APP_JS_TEMPLATE_FILE, APP_JS_FILE);
+    console.log(`ℹ️ Auto-seeded app.js from harness templates.`);
+  }
+  if (!fs.existsSync(MAIN_CSS_FILE) && fs.existsSync(MAIN_CSS_TEMPLATE_FILE)) {
+    fs.copyFileSync(MAIN_CSS_TEMPLATE_FILE, MAIN_CSS_FILE);
+    console.log(`ℹ️ Auto-seeded main.css from harness templates.`);
+  }
+
+
   if (fs.existsSync(INDEX_HTML_FILE)) {
     let html = fs.readFileSync(INDEX_HTML_FILE, 'utf8');
+
+    // 1. Stylesheet link
     html = html.replace(/<link\s+rel="stylesheet"\s+href="[^"]*?(?<!main)\.css">/i, `<link rel="stylesheet" href="${brandSlug}.css">`);
+
+    // 2. Title tag
+    html = html.replace(/<title>.*?<\/title>/i, `<title>${brandMeta.title || 'Design'} Guidelines</title>`);
+
+    // 3. Mobile Header & Sidebar titles & Overview badge
+    html = html.replace(/<h2 id="sidebar-title" class="heading__title">.*?<\/h2>/i, `<h2 id="sidebar-title" class="heading__title">${brandMeta.title || 'Design'} System</h2>`);
+    html = html.replace(/(<header class="mobile-header">[\s\S]*?<span class="heading__title">)(.*?)(<\/span>)/i, `$1${brandMeta.title || 'Design System'}$3`);
+    html = html.replace(/(<span class="badge badge--soft badge--primary"><span class="badge__label">)(.*?)(<\/span><\/span>)/i, `$1${brandMeta.title || 'Design System'}$3`);
+
+
+    // 4. Hero Section Heading & Description
+    html = html.replace(/<h1 id="brand-heading" class="typography-display-lg">.*?<\/h1>/i, `<h1 id="brand-heading" class="typography-display-lg">${brandMeta.title || 'Design'} Guidelines</h1>`);
+    if (brandMeta.description) {
+      html = html.replace(/<p id="brand-desc" class="typography-body-base">[\s\S]*?<\/p>/i, `<p id="brand-desc" class="typography-body-base">\n                ${brandMeta.description}\n              </p>`);
+    }
+
+    // 5. Version numbers
+    html = html.replace(/v\d+\.\d+\.\d+/g, `v${brandMeta.version || '1.0.0'}`);
+
+    // 6. Embed catalog JSON inline for zero-CORS / offline file:// support
+    const catalogDataScript = `<script id="catalog-data" type="application/json">\n${catalogJsonStr}\n</script>`;
+    if (html.includes('<script id="catalog-data"')) {
+      html = html.replace(/<script id="catalog-data"[\s\S]*?<\/script>/i, catalogDataScript);
+    } else {
+      html = html.replace(/<\/body>/i, `  ${catalogDataScript}\n</body>`);
+    }
+
     fs.writeFileSync(INDEX_HTML_FILE, html, 'utf8');
-    console.log(`✅ Updated index.html stylesheet link to: ${brandSlug}.css`);
+    console.log(`✅ Updated index.html stylesheet link, titles, metadata & embedded catalog data for: "${brandMeta.title}" (${brandSlug}.css)`);
   }
 } catch (e) {
-  console.warn('⚠️ Could not update index.html link:', e);
+  console.warn('⚠️ Could not update index.html:', e);
 }
+

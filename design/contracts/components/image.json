@@ -1,0 +1,27 @@
+{
+  "name": "Image",
+  "className": "img",
+  "description": "レスポンシブ表示・アスペクト比固定対応の画像フレームコンポーネント",
+  "slots": ["container", "media", "caption"],
+  "allowedStates": [],
+  "base": {
+    "container": {
+      "overflow": { "$value": "hidden", "$type": "string" },
+      "borderRadius": { "$value": "{radius.container}", "$type": "dimension" }
+    },
+    "media": {
+      "maxWidth": { "$value": "100%", "$type": "dimension" }
+    },
+    "caption": {
+      "$mixin": "{typography.caption-sm}",
+      "color": { "$value": "{color.text.muted}", "$type": "color" }
+    }
+  },
+  "variants": {
+    "avatar": {
+      "container": {
+        "borderRadius": { "$value": "{radius.pill}", "$type": "dimension" }
+      }
+    }
+  }
+}
