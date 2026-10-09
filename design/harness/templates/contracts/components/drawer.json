@@ -3,7 +3,7 @@
   "className": "drawer",
   "description": "画面端からスライドイン表示されるサイドバーパネルコンテナ",
   "slots": ["container", "overlay", "header", "title", "content", "footer", "close-button"],
-  "allowedStates": ["open"],
+  "allowedStates": ["open", "closed"],
   "base": {
     "overlay": {
       "backgroundColor": { "$value": "{color.bg.overlay}", "$type": "color" }
@@ -51,12 +51,38 @@
       "container": {
         "boxShadow": { "$value": "{elevation.level-3}", "$type": "shadow" }
       }
+    },
+    "overlay": {
+      "container": {
+        "boxShadow": { "$value": "{elevation.level-3}", "$type": "shadow" }
+      }
+    },
+    "push": {
+      "container": {
+        "boxShadow": { "$value": "none", "$type": "string" },
+        "borderRight": { "$value": { "width": "{spacing.base.px}", "style": "solid", "color": "{color.border.base}" }, "$type": "border" }
+      }
+    },
+    "collapsible": {
+      "container": {
+        "transition": { "$value": "{transition.transform}", "$type": "transition" }
+      }
+    },
+    "fixed": {
+      "container": {
+        "boxShadow": { "$value": "none", "$type": "string" }
+      }
     }
   },
   "states": {
     "open": {
       "container": {
         "boxShadow": { "$value": "{elevation.level-3}", "$type": "shadow" }
+      }
+    },
+    "closed": {
+      "container": {
+        "boxShadow": { "$value": "none", "$type": "string" }
       }
     }
   },

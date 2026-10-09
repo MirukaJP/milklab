@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
 </head>
-<body>
+<body class="app-layout app-layout--push">
   <div class="bg-layer"></div>
   <div id="sidebar-backdrop" class="drawer__overlay"></div>
 
@@ -28,13 +28,31 @@
     <span class="badge badge--soft"><span class="badge__label">v1.0.0</span></span>
   </header>
 
-  <aside class="drawer drawer--left" id="sidebar">
+  <!-- Desktop Drawer Open Trigger (Visible when drawer is closed on desktop) -->
+  <button id="desktop-drawer-open" class="btn btn--outlined btn--sm desktop-drawer-toggle" aria-label="Open Sidebar">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+    <span>Sidebar</span>
+  </button>
+
+  <aside class="drawer drawer--left app-layout__sidebar" id="sidebar">
     <div class="drawer__header">
       <div class="heading heading--sm">
         <h2 id="sidebar-title" class="heading__title">Minimal Seed Brand System</h2>
       </div>
       <div class="stack stack--horizontal stack--gap-xs stack--align-center">
         <span class="badge badge--soft"><span class="badge__label">v1.0.0</span></span>
+        <!-- Desktop Collapse Button -->
+        <button id="drawer-collapse-btn" class="btn btn--plain drawer__collapse-button" aria-label="Collapse Sidebar" title="サイドバーを折りたたむ">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+        </button>
+        <!-- Mobile Close Button -->
         <button id="menu-close" class="btn btn--plain drawer__close-button" aria-label="Close Menu">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <line x1="18" y1="6" x2="6" y2="18"></line>
@@ -44,17 +62,49 @@
       </div>
     </div>
     <div class="drawer__content stack stack--gap-lg">
-      <div class="input width-full">
-        <label class="input__label" for="theme-select">Theme</label>
-        <div class="input__controls">
-          <select id="theme-select" class="input__field">
-            <option value="light">Light Mode</option>
-            <option value="dark">Dark Mode</option>
-          </select>
-          <div class="input__addon">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="m6 9 6 6 6-6"/>
-            </svg>
+      <div class="stack stack--gap-sm">
+        <div class="input width-full">
+          <label class="input__label" for="theme-select">Theme</label>
+          <div class="input__controls">
+            <select id="theme-select" class="input__field">
+              <option value="light">Light Mode</option>
+              <option value="dark">Dark Mode</option>
+            </select>
+            <div class="input__addon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m6 9 6 6 6-6"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="input width-full">
+          <label class="input__label" for="drawer-layout-select">Drawer Layout (重なり)</label>
+          <div class="input__controls">
+            <select id="drawer-layout-select" class="input__field">
+              <option value="push">Push (幅縮小・リフロー)</option>
+              <option value="overlay">Overlay (被る・浮遊)</option>
+            </select>
+            <div class="input__addon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m6 9 6 6 6-6"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="input width-full">
+          <label class="input__label" for="drawer-behavior-select">Desktop Behavior (開閉)</label>
+          <div class="input__controls">
+            <select id="drawer-behavior-select" class="input__field">
+              <option value="collapsible">Collapsible (開閉可能)</option>
+              <option value="fixed">Fixed (常時固定)</option>
+            </select>
+            <div class="input__addon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m6 9 6 6 6-6"/>
+              </svg>
+            </div>
           </div>
         </div>
       </div>
@@ -64,7 +114,7 @@
     </div>
   </aside>
 
-  <main class="content">
+  <main class="content app-layout__main">
     <div class="stack stack--gap-2xl">
       
       <!-- Overview -->

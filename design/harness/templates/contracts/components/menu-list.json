@@ -1,23 +1,33 @@
 {
-  "name": "MenuList",
+  "name": "Menu List",
   "className": "menu-list",
-  "description": "ドロップダウンやサイドバーで使われる縦型アクションメニューリスト",
+  "description": "ドロップダウンやポップオーバーメニュー等で使われる縦型アクションリスト",
   "slots": ["container", "item", "icon", "label", "divider"],
   "allowedStates": ["active", "disabled", "hover"],
   "base": {
     "container": {
       "layout": { "$value": { "direction": "vertical" }, "$type": "layout" },
-      "backgroundColor": { "$value": "{color.bg.surface}", "$type": "color" },
-      "border": { "$value": { "width": "{spacing.base.px}", "style": "solid", "color": "{color.border.base}" }, "$type": "border" },
-      "borderRadius": { "$value": "{radius.container}", "$type": "dimension" },
-      "padding": { "$value": { "paddingY": "{spacing.base.2}", "paddingX": "{spacing.base.0}" }, "$type": "dimension" },
-      "boxShadow": { "$value": "{elevation.level-2}", "$type": "shadow" }
+      "gap": { "$value": "{spacing.base.1}", "$type": "dimension" },
+      "padding": { "$value": { "paddingY": "{spacing.base.1}", "paddingX": "{spacing.base.0}" }, "$type": "dimension" },
+      "backgroundColor": { "$value": "transparent", "$type": "color" },
+      "border": { "$value": { "width": "{spacing.base.0}", "style": "none", "color": "transparent" }, "$type": "border" },
+      "borderRadius": { "$value": "{radius.sharp}", "$type": "dimension" },
+      "boxShadow": { "$value": "none", "$type": "string" }
     },
     "item": {
       "layout": { "$value": { "direction": "horizontal", "alignment": "center" }, "$type": "layout" },
       "gap": { "$value": "{spacing.base.3}", "$type": "dimension" },
-      "padding": { "$value": { "paddingY": "{spacing.base.3}", "paddingX": "{spacing.base.4}" }, "$type": "dimension" },
-      "color": { "$value": "{color.text.base}", "$type": "color" }
+      "padding": { "$value": { "paddingY": "{spacing.base.2}", "paddingX": "{spacing.base.3}" }, "$type": "dimension" },
+      "backgroundColor": { "$value": "transparent", "$type": "color" },
+      "color": { "$value": "{color.text.base}", "$type": "color" },
+      "border": { "$value": { "width": "{spacing.base.0}", "style": "none", "color": "transparent" }, "$type": "border" },
+      "borderRadius": { "$value": "{radius.element}", "$type": "dimension" },
+      "width": { "$value": "{layout.proportion.full}", "$type": "dimension" },
+      "transition": { "$value": "{transition.colors}", "$type": "transition" }
+    },
+    "icon": {
+      "color": { "$value": "{color.text.muted}", "$type": "color" },
+      "fontSize": { "$value": "{font.size.base}", "$type": "dimension" }
     },
     "label": {
       "$mixin": "{typography.body-sm}"
@@ -41,5 +51,12 @@
         "pointerEvents": { "$value": "none" }
       }
     }
-  }
+  },
+  "showcase": [
+    {
+      "title": "標準メニューリスト (Actions & Links)",
+      "description": "ボタンやリンクで構成される縦型アクションリストです。",
+      "html": "<div class=\"menu-list demo-container-sm\">\n  <a href=\"#dashboard\" class=\"menu-list__item menu-list__item--active\">\n    <span class=\"menu-list__icon\">\n      <svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"3\" width=\"7\" height=\"7\"></rect><rect x=\"14\" y=\"3\" width=\"7\" height=\"7\"></rect><rect x=\"14\" y=\"14\" width=\"7\" height=\"7\"></rect><rect x=\"3\" y=\"14\" width=\"7\" height=\"7\"></rect></svg>\n    </span>\n    <span class=\"menu-list__label\">ダッシュボード</span>\n  </a>\n  <a href=\"#projects\" class=\"menu-list__item\">\n    <span class=\"menu-list__icon\">\n      <svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z\"></path></svg>\n    </span>\n    <span class=\"menu-list__label\">プロジェクト一覧</span>\n  </a>\n  <button type=\"button\" class=\"menu-list__item\">\n    <span class=\"menu-list__icon\">\n      <svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"3\"></circle><path d=\"M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z\"></path></svg>\n    </span>\n    <span class=\"menu-list__label\">設定・アカウント</span>\n  </button>\n  <button type=\"button\" class=\"menu-list__item\" disabled>\n    <span class=\"menu-list__icon\">\n      <svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"11\" width=\"18\" height=\"11\" rx=\"2\" ry=\"2\"></rect><path d=\"M7 11V7a5 5 0 0 1 10 0v4\"></path></svg>\n    </span>\n    <span class=\"menu-list__label\">管理者設定 (無効)</span>\n  </button>\n</div>"
+    }
+  ]
 }

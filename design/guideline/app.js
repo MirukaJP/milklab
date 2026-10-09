@@ -64,6 +64,78 @@ document.addEventListener('DOMContentLoaded', async () => {
     });
   }
 
+  // 1.2 & 1.3 Drawer レイアウト & デスクトップ開閉挙動 連動制御
+  const drawerLayoutSelect = document.getElementById('drawer-layout-select');
+  const drawerBehaviorSelect = document.getElementById('drawer-behavior-select');
+
+  let savedLayout = localStorage.getItem('milklab-drawer-layout') || 'push';
+  let savedBehavior = localStorage.getItem('milklab-drawer-behavior') || 'collapsible';
+
+  // Overlay時はFixedを禁止（被るタイプの常時固定を排除）
+  if (savedLayout === 'overlay' && savedBehavior === 'fixed') {
+    savedBehavior = 'collapsible';
+    localStorage.setItem('milklab-drawer-behavior', 'collapsible');
+  }
+
+  const syncBehaviorOptions = (layout) => {
+    if (!drawerBehaviorSelect) return;
+    const fixedOption = drawerBehaviorSelect.querySelector('option[value="fixed"]');
+    if (layout === 'overlay') {
+      if (fixedOption) fixedOption.disabled = true;
+      if (drawerBehaviorSelect.value === 'fixed') {
+        drawerBehaviorSelect.value = 'collapsible';
+        document.body.classList.remove('drawer-mode--fixed');
+        document.body.classList.add('drawer-mode--collapsible');
+        localStorage.setItem('milklab-drawer-behavior', 'collapsible');
+      }
+    } else {
+      if (fixedOption) fixedOption.disabled = false;
+    }
+  };
+
+  document.body.classList.add('app-layout', `layout--${savedLayout}`, `app-layout--${savedLayout}`, `drawer-mode--${savedBehavior}`);
+
+  if (drawerLayoutSelect) {
+    drawerLayoutSelect.value = savedLayout;
+    drawerLayoutSelect.addEventListener('change', (e) => {
+      const mode = e.target.value;
+      document.body.classList.remove('layout--push', 'layout--overlay', 'app-layout--push', 'app-layout--overlay');
+      document.body.classList.add(`layout--${mode}`, `app-layout--${mode}`);
+      localStorage.setItem('milklab-drawer-layout', mode);
+      syncBehaviorOptions(mode);
+    });
+  }
+
+  if (drawerBehaviorSelect) {
+    drawerBehaviorSelect.value = savedBehavior;
+    syncBehaviorOptions(savedLayout);
+    drawerBehaviorSelect.addEventListener('change', (e) => {
+      const behavior = e.target.value;
+      document.body.classList.remove('drawer-mode--collapsible', 'drawer-mode--fixed');
+      document.body.classList.add(`drawer-mode--${behavior}`);
+      localStorage.setItem('milklab-drawer-behavior', behavior);
+      if (behavior === 'fixed') {
+        document.body.classList.remove('drawer-is-closed', 'app-layout--sidebar-closed');
+      }
+    });
+  }
+
+  // 1.4 デスクトップ開閉操作 (Collapse / Open)
+  const drawerCollapseBtn = document.getElementById('drawer-collapse-btn');
+  const desktopDrawerOpen = document.getElementById('desktop-drawer-open');
+
+  const collapseDesktopDrawer = () => {
+    if (document.body.classList.contains('drawer-mode--fixed')) return;
+    document.body.classList.add('drawer-is-closed', 'app-layout--sidebar-closed');
+  };
+
+  const expandDesktopDrawer = () => {
+    document.body.classList.remove('drawer-is-closed', 'app-layout--sidebar-closed');
+  };
+
+  if (drawerCollapseBtn) drawerCollapseBtn.addEventListener('click', collapseDesktopDrawer);
+  if (desktopDrawerOpen) desktopDrawerOpen.addEventListener('click', expandDesktopDrawer);
+
   // モバイルドロワーメニュー制御
   const sidebar = document.getElementById('sidebar');
   const sidebarBackdrop = document.getElementById('sidebar-backdrop');
@@ -73,13 +145,13 @@ document.addEventListener('DOMContentLoaded', async () => {
   const openDrawer = () => {
     if (sidebar) sidebar.classList.add('is-open');
     if (sidebarBackdrop) sidebarBackdrop.classList.add('is-open');
-    document.body.style.overflow = 'hidden';
+    document.body.classList.add('mobile-drawer-open');
   };
 
   const closeDrawer = () => {
     if (sidebar) sidebar.classList.remove('is-open');
     if (sidebarBackdrop) sidebarBackdrop.classList.remove('is-open');
-    document.body.style.overflow = '';
+    document.body.classList.remove('mobile-drawer-open');
   };
 
   if (menuToggle) menuToggle.addEventListener('click', openDrawer);
@@ -87,7 +159,20 @@ document.addEventListener('DOMContentLoaded', async () => {
   if (sidebarBackdrop) sidebarBackdrop.addEventListener('click', closeDrawer);
 
   window.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') closeDrawer();
+    if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.tagName === 'SELECT') return;
+    if (e.key === 'Escape') {
+      closeDrawer();
+      if (window.innerWidth > 900 && !document.body.classList.contains('drawer-mode--fixed')) {
+        collapseDesktopDrawer();
+      }
+    } else if (e.key === '[' && window.innerWidth > 900) {
+      if (document.body.classList.contains('drawer-mode--fixed')) return;
+      if (document.body.classList.contains('drawer-is-closed')) {
+        expandDesktopDrawer();
+      } else {
+        collapseDesktopDrawer();
+      }
+    }
   });
 
   // 2. サイドバーナビゲーションの動的構築
@@ -112,7 +197,8 @@ document.addEventListener('DOMContentLoaded', async () => {
         <div class="nav-group-title">Components</div>
     `;
     for (const compName of Object.keys(components || {})) {
-      const formattedName = compName.charAt(0).toUpperCase() + compName.slice(1);
+      const compData = components[compName];
+      const formattedName = compData?.name || (compName.charAt(0).toUpperCase() + compName.slice(1));
       navHtml += `<a href="#component-${compName.toLowerCase()}">${formattedName}</a>`;
     }
     navHtml += `
@@ -728,7 +814,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             ${compData.showcase.map(sc => `
               <div class="card card--bordered stack stack--gap-md swatch-card-content">
                 ${sc.title ? `<div class="heading"><h4 class="heading__title typography-title-sm">${sc.title}</h4></div>` : ''}
-                ${sc.description ? `<p class="typography-body-sm text-muted">${sc.description}</p>` : ''}
+                ${sc.description ? `<p class="typography-body-sm text-muted">${(sc.description || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')}</p>` : ''}
                 <div class="showcase-preview demo-stage width-full">
                   ${sc.html}
                 </div>
@@ -1548,20 +1634,75 @@ document.addEventListener('DOMContentLoaded', async () => {
       } else if (compName === 'alert') {
         compsHtml += `
           <div class="stack stack--gap-md">
-            <div class="alert alert--info alert--primary stack stack--horizontal stack--align-center stack--gap-md">
-              <div class="alert__icon">ℹ️</div>
-              <div class="stack stack--gap-2xs">
-                <div class="alert__title typography-title-sm">システム更新のお知らせ</div>
-                <div class="alert__description typography-body-xs">新機能が追加されました。ガイドラインを確認してください。</div>
+            <div class="alert alert--primary">
+              <div class="alert__icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <line x1="12" y1="16" x2="12" y2="12"></line>
+                  <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                </svg>
               </div>
-              <button class="alert__close-button btn btn--plain btn--sm">✕</button>
+              <div class="stack stack--gap-2xs">
+                <div class="alert__title typography-title-sm">アップデート完了 (Info)</div>
+                <div class="alert__description typography-body-xs">新しいデザインシステムトークンが正常に同期されました。</div>
+              </div>
             </div>
-            <div class="alert alert--success stack stack--horizontal stack--align-center stack--gap-md">
-              <div class="alert__icon">✅</div>
-              <div class="stack stack--gap-2xs">
-                <div class="alert__title typography-title-sm">保存が完了しました</div>
-                <div class="alert__description typography-body-xs">設定が正常に保存されました。</div>
+            <div class="alert alert--success">
+              <div class="alert__icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                  <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                </svg>
               </div>
+              <div class="stack stack--gap-2xs">
+                <div class="alert__title typography-title-sm">処理が成功しました (Success)</div>
+                <div class="alert__description typography-body-xs">変更内容が安全にローカル環境へ反映されました。</div>
+              </div>
+            </div>
+            <div class="alert alert--warning">
+              <div class="alert__icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                  <line x1="12" y1="9" x2="12" y2="13"></line>
+                  <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                </svg>
+              </div>
+              <div class="stack stack--gap-2xs">
+                <div class="alert__title typography-title-sm">設定の確認 (Warning)</div>
+                <div class="alert__description typography-body-xs">一部のコントラスト設定が検証待ちです。</div>
+              </div>
+            </div>
+            <div class="alert alert--danger">
+              <div class="alert__icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <line x1="15" y1="9" x2="9" y2="15"></line>
+                  <line x1="9" y1="9" x2="15" y2="15"></line>
+                </svg>
+              </div>
+              <div class="stack stack--gap-2xs">
+                <div class="alert__title typography-title-sm">エラーが発生しました (Danger)</div>
+                <div class="alert__description typography-body-xs">リクエストの処理中に接続がタイムアウトしました。</div>
+              </div>
+            </div>
+            <div class="alert alert--primary">
+              <div class="alert__icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <line x1="12" y1="16" x2="12" y2="12"></line>
+                  <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                </svg>
+              </div>
+              <div class="stack stack--gap-2xs">
+                <div class="alert__title typography-title-sm">閉じるボタン付きアラート (Dismissible)</div>
+                <div class="alert__description typography-body-xs">右上のボタンで閉じることができます。:has() により右側のパディングが自動拡張されます。</div>
+              </div>
+              <button class="alert__close-button btn btn--plain btn--sm" aria-label="閉じる">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="18" y1="6" x2="6" y2="18"></line>
+                  <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+              </button>
             </div>
           </div>
         `;
@@ -1674,8 +1815,10 @@ document.addEventListener('DOMContentLoaded', async () => {
       } else if (compName === 'callout') {
         compsHtml += `
           <div class="stack stack--gap-md">
-            <div class="callout callout--primary stack stack--horizontal stack--gap-md">
-              <div class="callout__icon">💡</div>
+            <div class="callout">
+              <div class="callout__icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"></path><path d="M9 18h6"></path><path d="M10 22h4"></path></svg>
+              </div>
               <div class="stack stack--gap-2xs">
                 <div class="callout__title typography-title-xs">ヒント: OKLCH 自動合成</div>
                 <div class="callout__content typography-body-xs">BRAND.md の primary カラー1色を指定するだけで、11段階の基底カラー全スケールが数理合成されます。</div>
@@ -1710,9 +1853,18 @@ document.addEventListener('DOMContentLoaded', async () => {
       } else if (compName === 'menu-list' || compName === 'menulist') {
         compsHtml += `
           <div class="menu-list stack stack--gap-2xs">
-            <div class="menu-list__item menu-list__item--active">ダッシュボード</div>
-            <div class="menu-list__item">プロジェクト一覧</div>
-            <div class="menu-list__item">設定アカウント</div>
+            <a href="#dashboard" class="menu-list__item menu-list__item--active">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+              <span>ダッシュボード</span>
+            </a>
+            <a href="#projects" class="menu-list__item">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+              <span>プロジェクト一覧</span>
+            </a>
+            <button type="button" class="menu-list__item">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+              <span>設定アカウント</span>
+            </button>
           </div>
         `;
       } else if (compName === 'drawer') {
@@ -1759,15 +1911,19 @@ document.addEventListener('DOMContentLoaded', async () => {
       } else if (compName === 'accordion') {
         compsHtml += `
           <div class="accordion stack stack--gap-xs">
-            <div class="accordion__item">
-              <div class="accordion__header">
-                <span>Q. デザインシステムの導入手順について</span>
-                <span>▼</span>
-              </div>
+            <details class="accordion__item" open>
+              <summary class="accordion__header">
+                <span class="accordion__icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                  </svg>
+                </span>
+                <span class="accordion__title">Q. デザインシステムの導入手順について</span>
+              </summary>
               <div class="accordion__content">
                 A. BRAND.md を定義し、npm run start を実行するだけで全コンポーネントが動的構築されます。
               </div>
-            </div>
+            </details>
           </div>
         `;
       } else if (compName === 'float-text' || compName === 'floattext') {

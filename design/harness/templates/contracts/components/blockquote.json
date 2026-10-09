@@ -7,9 +7,9 @@
   "base": {
     "container": {
       "padding": { "$value": { "paddingY": "{spacing.base.4}", "paddingX": "{spacing.base.5}" }, "$type": "dimension" },
-      "borderLeft": { "$value": { "width": "{spacing.base.1}", "style": "solid", "color": "{color.border.primary}" }, "$type": "border" },
+      "borderLeft": { "$value": { "width": "{spacing.base.1}", "style": "solid", "color": "{color.border.neutral}" }, "$type": "border" },
       "backgroundColor": { "$value": "{color.bg.muted}", "$type": "color" },
-      "borderRadius": { "$value": "{radius.element}", "$type": "dimension" },
+      "borderRadius": { "$value": "{radius.sharp}", "$type": "dimension" },
       "layout": { "$value": { "direction": "vertical" }, "$type": "layout" },
       "gap": { "$value": "{spacing.base.2}", "$type": "dimension" }
     },
@@ -33,7 +33,7 @@
     "accent-left": {
       "container": {
         "backgroundColor": { "$value": "{color.bg.muted}", "$type": "color" },
-        "borderLeft": { "$value": { "width": "{spacing.base.1}", "style": "solid", "color": "{color.border.primary}" }, "$type": "border" }
+        "borderLeft": { "$value": { "width": "{spacing.base.1}", "style": "solid", "color": "{color.border.neutral}" }, "$type": "border" }
       }
     },
     "card": {
@@ -90,7 +90,7 @@
     {
       "title": "標準引用ブロック (Blockquote with Citation)",
       "description": "論文や文献、ステートメントの引用文を著者・出典とともに表示します。",
-      "html": "<blockquote class=\"blockquote blockquote--accent-left blockquote--primary demo-container-lg\">\n  <p class=\"blockquote__quote\">「デザインとは、単なる視覚的装飾ではなく、物事がどのように機能するかという根本的な秩序である。」</p>\n  <footer class=\"blockquote__caption\">\n    — スティーブ・ジョブズ, <cite class=\"blockquote__cite\">The GigaOM Interview (2003)</cite>\n  </footer>\n</blockquote>"
+      "html": "<blockquote class=\"blockquote blockquote--accent-left demo-container-lg\">\n  <p class=\"blockquote__quote\">「デザインとは、単なる視覚的装飾ではなく、物事がどのように機能するかという根本的な秩序である。」</p>\n  <footer class=\"blockquote__caption\">\n    — スティーブ・ジョブズ, <cite class=\"blockquote__cite\">The GigaOM Interview (2003)</cite>\n  </footer>\n</blockquote>"
     }
   ]
 }

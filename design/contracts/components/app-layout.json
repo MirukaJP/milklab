@@ -1,0 +1,58 @@
+{
+  "name": "AppLayout",
+  "className": "app-layout",
+  "description": "サイドバー（Drawer）とメイン領域を統合管理する画面全体レイアウトコンテナ",
+  "slots": ["container", "sidebar", "main"],
+  "allowedStates": ["sidebar-open", "sidebar-closed"],
+  "base": {
+    "container": {
+      "layout": { "$value": { "direction": "horizontal" }, "$type": "layout" },
+      "minHeight": { "$value": "{layout.viewport.fullHeight}", "$type": "dimension" },
+      "width": { "$value": "{layout.proportion.full}", "$type": "dimension" }
+    },
+    "sidebar": {
+      "flexShrink": { "$value": "0", "$type": "string" },
+      "width": { "$value": "{layout.sidebar.width}", "$type": "dimension" },
+      "transition": { "$value": "{transition.transform}", "$type": "transition" }
+    },
+    "main": {
+      "flexGrow": { "$value": "1", "$type": "string" },
+      "minWidth": { "$value": "0", "$type": "string" }
+    }
+  },
+  "variants": {
+    "push": {
+      "sidebar": {
+        "position": { "$value": "relative", "$type": "string" }
+      },
+      "main": {
+        "flexGrow": { "$value": "1", "$type": "string" },
+        "minWidth": { "$value": "0", "$type": "string" }
+      }
+    },
+    "overlay": {
+      "sidebar": {
+        "position": { "$value": "fixed", "$type": "string" },
+        "zIndex": { "$value": "{zIndex.base.navigation}", "$type": "number" }
+      },
+      "main": {
+        "width": { "$value": "{layout.proportion.full}", "$type": "dimension" }
+      }
+    }
+  },
+  "modifiers": {
+    "sidebar-closed": {
+      "sidebar": {
+        "width": { "$value": "{spacing.base.0}", "$type": "dimension" },
+        "overflow": { "$value": "hidden", "$type": "string" }
+      }
+    }
+  },
+  "showcase": [
+    {
+      "title": "アプリケーションレイアウト (App Layout with Sidebar & Main)",
+      "description": "画面全体のサイドバーとメインコンテンツを統括するレイアウトフレームです。",
+      "html": "<div class=\"app-layout app-layout--push\">\n  <aside class=\"app-layout__sidebar drawer drawer--left\">\n    <div class=\"drawer__header\">\n      <div class=\"typography-label-md\">ナビゲーション</div>\n    </div>\n    <div class=\"drawer__content\">\n      <nav class=\"menu-list\">\n        <a href=\"#\" class=\"menu-list__item is-active\">ホーム</a>\n        <a href=\"#\" class=\"menu-list__item\">ダッシュボード</a>\n      </nav>\n    </div>\n  </aside>\n  <main class=\"app-layout__main content\">\n    <div class=\"card card--bordered\">\n      <div class=\"card__content\">\n        <h3 class=\"typography-heading-sm\">メインコンテンツ</h3>\n        <p class=\"typography-body-base\">ここにページ固有のコンテンツが配置されます。</p>\n      </div>\n    </div>\n  </main>\n</div>"
+    }
+  ]
+}
