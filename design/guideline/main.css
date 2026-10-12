@@ -382,7 +382,7 @@ body.drawer-is-closed .content {
 .swatch-preview {
   height: var(--spacing-base-12);
   border-radius: var(--borderRadius-base-sm);
-  border: var(--spacing-base-px) solid var(--color-border-base);
+  border: var(--spacing-base-px) solid color-mix(in srgb, var(--color-border-neutral) 20%, transparent);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -450,4 +450,41 @@ body.drawer-is-closed .content {
   height: var(--spacing-base-12);
 }
 
+/* Checkerboard Pattern for Alpha & Blur Preview (Zero-Hardcode, Token-Bound) */
+.checker-pattern,
+.checker-bg {
+  background-color: var(--color-bg-base);
+  background-image: repeating-conic-gradient(
+    var(--color-bg-muted) 0% 25%,
+    var(--color-bg-base) 0% 50%
+  );
+  background-size: var(--spacing-base-4) var(--spacing-base-4);
+  background-position: 0 0;
+}
+
+.checker-pattern--lg {
+  background-size: var(--spacing-base-10) var(--spacing-base-10);
+}
+
+/* Alpha & Opacity Showcase (Token-Bound, Zero-Hardcode) */
+.alpha-swatch-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--layout-column-dense)), 1fr));
+  gap: var(--spacing-base-4);
+}
+
+.alpha-swatch-item {
+  min-width: 0;
+}
+
+.alpha-swatch-fill {
+  width: var(--layout-proportion-full);
+  height: var(--layout-proportion-full);
+}
+
+.opacity-preview-stage {
+  padding: var(--spacing-base-4);
+  border-radius: var(--radius-element);
+  border: var(--spacing-base-px) solid var(--color-border-base);
+}
 

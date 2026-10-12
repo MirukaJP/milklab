@@ -20,6 +20,8 @@
     "gap-lg": { "container": { "gap": { "$value": "{spacing.base.8}", "$type": "dimension" } } },
     "gap-xl": { "container": { "gap": { "$value": "{spacing.base.12}", "$type": "dimension" } } },
     "gap-2xl": { "container": { "gap": { "$value": "{spacing.base.16}", "$type": "dimension" } } },
+    "gap-3xl": { "container": { "gap": { "$value": "{spacing.base.24}", "$type": "dimension" } } },
+    "gap-4xl": { "container": { "gap": { "$value": "{spacing.base.32}", "$type": "dimension" } } },
     "gap-0": { "container": { "gap": { "$value": "0", "$type": "dimension" } } },
     "justify-between": { "container": { "layout": { "$value": { "justify": "space-between" }, "$type": "layout" } } }
   }

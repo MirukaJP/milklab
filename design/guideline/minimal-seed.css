@@ -2446,6 +2446,12 @@
   .stack--gap-2xl {
     gap: var(--spacing-base-16);
   }
+  .stack--gap-3xl {
+    gap: var(--spacing-base-24);
+  }
+  .stack--gap-4xl {
+    gap: var(--spacing-base-32);
+  }
   .stack--gap-0 {
     gap: 0;
   }

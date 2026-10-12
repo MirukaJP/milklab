@@ -115,11 +115,11 @@
   </aside>
 
   <main class="content app-layout__main">
-    <div class="stack stack--gap-2xl">
+    <div class="stack stack--gap-3xl">
       
       <!-- Overview -->
       <section id="overview" class="stack stack--gap-xl">
-        <header class="heading heading--section heading--underlined">
+        <header class="heading heading--chapter heading--underlined">
           <h2 id="overview-heading" class="heading__title">Overview</h2>
         </header>
         
@@ -133,70 +133,67 @@
 
             <!-- Content Area: Hero Title & Narrative -->
             <div class="stack stack--gap-sm">
-              <h1 id="brand-heading" class="typography-display-lg">Minimal Seed Brand Guidelines</h1>
-              <p id="brand-desc" class="typography-body-base">
-                牛乳の持つなめらかさと香り豊かなコーヒーのコクを融合させたモダンデザインシステム。
-                「朝の爽やかな陽光」と「夜の静寂なひとり時間」の2つの情景を行き来しながら、温かみと秩序ある心地よいUI体験を紡ぎます。
-              </p>
+              <h1 id="brand-heading" class="heading heading--hero"><span class="heading__title">Minimal Seed Brand Guidelines</span></h1>
+              <p id="brand-desc" class="typography-body-base">OKLCH知覚均等スケールと自律展開パイプラインにより導出されたデザインシステムガイドライン</p>
             </div>
 
             <!-- Action Area: Quick Navigation Links -->
             <div class="stack stack--horizontal stack--gap-md stack--wrap">
-              <a href="#foundations" class="btn btn--filled">Foundations</a>
-              <a href="#components" class="btn btn--outlined">Components</a>
-              <a href="#primitives" class="btn btn--tinted">Primitives</a>
+              <a href="#foundations" class="btn btn--outlined btn--primary">Foundations</a>
+              <a href="#components" class="btn btn--outlined btn--primary">Components</a>
+              <a href="#primitives" class="btn btn--outlined btn--primary">Primitives</a>
             </div>
           </div>
         </div>
       </section>
 
       <!-- Foundations -->
-      <section id="foundations" class="stack stack--gap-2xl">
-        <header class="heading heading--section heading--underlined">
+      <section id="foundations" class="stack stack--gap-3xl">
+        <header class="heading heading--chapter heading--underlined">
           <h2 id="foundations-heading" class="heading__title">Foundations</h2>
         </header>
 
         <!-- Semantic Color -->
-        <div id="foundations-color" class="stack stack--gap-lg">
-          <div class="heading">
-            <h3 class="heading__title typography-title-lg">Color (Semantic)</h3>
+        <div id="foundations-color" class="stack stack--gap-md">
+          <div class="heading heading--section">
+            <h3 class="heading__title">Color (Semantic)</h3>
             <p class="heading__description typography-body-sm">役割や意味を持たせた色。UIの背景、テキスト、状態などを定義します。</p>
           </div>
           <div class="stack stack--gap-xl" id="semantic-list"></div>
         </div>
 
         <!-- Alpha (Color Translucency) -->
-        <div id="foundations-alpha" class="stack stack--gap-lg">
-          <div class="heading">
-            <h3 class="heading__title typography-title-lg">Alpha (Color Translucency)</h3>
+        <div id="foundations-alpha" class="stack stack--gap-md">
+          <div class="heading heading--section">
+            <h3 class="heading__title">Alpha (Color Translucency)</h3>
             <p class="heading__description typography-body-sm">色の透過度（アルファチャンネル）スケールです。<code>color-mix</code> やすりガラス、境界線などの背景色・着色時の透け感を制御します。</p>
           </div>
-          <div id="alpha-showcase" class="grid grid--gap-lg grid--cols-dense"></div>
+          <div id="alpha-showcase" class="stack stack--gap-lg"></div>
         </div>
 
         <!-- Opacity (Element States) -->
-        <div id="foundations-opacity" class="stack stack--gap-lg">
-          <div class="heading">
-            <h3 class="heading__title typography-title-lg">Opacity (Element States)</h3>
+        <div id="foundations-opacity" class="stack stack--gap-md">
+          <div class="heading heading--section">
+            <h3 class="heading__title">Opacity (Element States)</h3>
             <p class="heading__description typography-body-sm">UI要素全体の不透明度スケール（CSS <code>opacity</code>）です。ボタンや入力欄などの非活性・無効化状態（Disabled）や不可視化（Invisible）などの要素ステートを制御します。</p>
           </div>
-          <div id="opacity-showcase" class="grid grid--gap-lg grid--cols-dense"></div>
+          <div id="opacity-showcase" class="stack stack--gap-lg"></div>
         </div>
 
         <!-- Typography -->
-        <div id="foundations-typography" class="stack stack--gap-lg">
-          <div class="heading">
-            <h3 class="heading__title typography-title-lg">Typography (Composite Tokens)</h3>
+        <div id="foundations-typography" class="stack stack--gap-md">
+          <div class="heading heading--section">
+            <h3 class="heading__title">Typography (Composite Tokens)</h3>
             <p class="heading__description typography-body-sm">意味づけられたタイポグラフィ（複合トークン）。各コンポーネント内で <code>$mixin</code> を用いて継承されます。</p>
           </div>
-          <div id="composite-typography-showcase" class="grid grid--gap-lg grid--cols-wide"></div>
+          <div id="composite-typography-showcase" class="stack stack--gap-lg"></div>
         </div>
 
         <!-- Spacing -->
-        <div id="foundations-spacing" class="stack stack--gap-lg">
-          <div class="stack stack--gap-xs">
-            <div class="stack stack--horizontal stack--gap-sm">
-              <h3 class="heading__title typography-title-lg">Spacing</h3>
+        <div id="foundations-spacing" class="stack stack--gap-md">
+          <div class="heading heading--section">
+            <div class="stack stack--horizontal stack--gap-sm stack--align-center">
+              <h3 class="heading__title">Spacing</h3>
               <span class="badge badge--secondary badge--tinted"><span class="badge__label">Hybrid Space Scale</span></span>
             </div>
             <p class="heading__description typography-body-sm">
@@ -207,63 +204,71 @@
         </div>
 
         <!-- Shape -->
-        <div id="foundations-shape" class="stack stack--gap-lg">
-          <div class="heading">
-            <h3 class="heading__title typography-title-lg">Shape (Border Radius)</h3>
+        <div id="foundations-shape" class="stack stack--gap-md">
+          <div class="heading heading--section">
+            <h3 class="heading__title">Shape (Border Radius)</h3>
             <p class="heading__description typography-body-sm">要素の丸みと親密さを定義するトークンスケールです。</p>
           </div>
           <div id="border-showcase" class="grid grid--gap-lg grid--cols-dense"></div>
         </div>
 
         <!-- Elevation -->
-        <div id="foundations-elevation" class="stack stack--gap-xl">
-          <div class="heading">
-            <h3 class="heading__title typography-title-lg">Elevation & Depth</h3>
+        <div id="foundations-elevation" class="stack stack--gap-md">
+          <div class="heading heading--section">
+            <h3 class="heading__title">Elevation & Depth</h3>
             <p class="heading__description typography-body-sm">Z軸方向の空間と光の表現。Shadow、Blur、Z-indexを組み合わせて要素の前後関係を示します。</p>
           </div>
-          <div class="stack stack--gap-lg">
-            <h4 class="typography-title-sm">Shadow</h4>
-            <div id="shadow-showcase" class="grid grid--gap-lg grid--cols-dense"></div>
-          </div>
-          <div class="stack stack--gap-lg">
-            <h4 class="typography-title-sm">Blur (Glassmorphism)</h4>
-            <div id="blur-showcase" class="grid grid--gap-lg grid--cols-dense"></div>
-          </div>
-          <div class="stack stack--gap-lg">
-            <h4 class="typography-title-sm">Z-index</h4>
-            <div id="zindex-showcase" class="stack stack--gap-lg"></div>
+          <div class="stack stack--gap-xl">
+            <div class="stack stack--gap-sm">
+              <div class="heading heading--group">
+                <h4 class="heading__title">Shadow</h4>
+              </div>
+              <div id="shadow-showcase" class="grid grid--gap-lg grid--cols-dense"></div>
+            </div>
+            <div class="stack stack--gap-sm">
+              <div class="heading heading--group">
+                <h4 class="heading__title">Blur</h4>
+              </div>
+              <div id="blur-showcase" class="grid grid--gap-lg grid--cols-dense"></div>
+            </div>
+            <div class="stack stack--gap-sm">
+              <div class="heading heading--group">
+                <h4 class="heading__title">Z-index</h4>
+              </div>
+              <div id="zindex-showcase" class="stack stack--gap-lg"></div>
+            </div>
           </div>
         </div>
       </section>
 
       <!-- Components (Dynamic Catalog) -->
-      <section id="components" class="stack stack--gap-2xl">
-        <header class="heading heading--section heading--underlined">
+      <section id="components" class="stack stack--gap-xl">
+        <header class="heading heading--chapter heading--underlined">
           <h2 id="components-heading" class="heading__title">Components</h2>
+          <p class="heading__description">契約（Contracts JSON）から自動検出・動的生成されたコンポーネントカタログです。</p>
         </header>
-        <p class="typography-body-sm text-muted">契約（Contracts JSON）から自動検出・動的生成されたコンポーネントカタログです。</p>
 
         <!-- Components dynamically rendered by app.js -->
-        <div id="components-list" class="stack stack--gap-2xl"></div>
+        <div id="components-list" class="stack stack--gap-3xl"></div>
       </section>
 
       <!-- Primitives -->
-      <section id="primitives" class="stack stack--gap-2xl">
-        <header class="heading heading--section heading--underlined">
+      <section id="primitives" class="stack stack--gap-3xl">
+        <header class="heading heading--chapter heading--underlined">
           <h2 id="primitives-heading" class="heading__title">Primitives</h2>
         </header>
 
-        <div id="primitives-color" class="stack stack--gap-lg">
-          <div class="heading">
-            <h3 class="heading__title typography-title-lg">Color Palette</h3>
+        <div id="primitives-color" class="stack stack--gap-md">
+          <div class="heading heading--section">
+            <h3 class="heading__title">Color Palette</h3>
             <p class="heading__description typography-body-sm">システム内で利用可能な絶対値としての色定義です。</p>
           </div>
           <div id="palette-grid" class="stack stack--gap-xl"></div>
         </div>
 
-        <div id="primitives-typography" class="stack stack--gap-lg">
-          <div class="heading">
-            <h3 class="heading__title typography-title-lg">Typography Scales</h3>
+        <div id="primitives-typography" class="stack stack--gap-md">
+          <div class="heading heading--section">
+            <h3 class="heading__title">Typography Scales</h3>
             <p class="heading__description typography-body-sm">絶対値としての文字スケール、行間、ウェイトの定義です。</p>
           </div>
           <div id="typography-groups" class="stack stack--gap-xl"></div>

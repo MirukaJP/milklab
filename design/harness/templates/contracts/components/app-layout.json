@@ -52,7 +52,7 @@
     {
       "title": "アプリケーションレイアウト (App Layout with Sidebar & Main)",
       "description": "画面全体のサイドバーとメインコンテンツを統括するレイアウトフレームです。",
-      "html": "<div class=\"app-layout app-layout--push\">\n  <aside class=\"app-layout__sidebar drawer drawer--left\">\n    <div class=\"drawer__header\">\n      <div class=\"typography-label-md\">ナビゲーション</div>\n    </div>\n    <div class=\"drawer__content\">\n      <nav class=\"menu-list\">\n        <a href=\"#\" class=\"menu-list__item is-active\">ホーム</a>\n        <a href=\"#\" class=\"menu-list__item\">ダッシュボード</a>\n      </nav>\n    </div>\n  </aside>\n  <main class=\"app-layout__main content\">\n    <div class=\"card card--bordered\">\n      <div class=\"card__content\">\n        <h3 class=\"typography-heading-sm\">メインコンテンツ</h3>\n        <p class=\"typography-body-base\">ここにページ固有のコンテンツが配置されます。</p>\n      </div>\n    </div>\n  </main>\n</div>"
+      "html": "<div class=\"app-layout app-layout--push\">\n  <aside class=\"app-layout__sidebar\" style=\"background-color: var(--color-bg-muted); border-right: var(--spacing-base-px) solid var(--color-border-muted); padding: var(--spacing-base-4);\">\n    <div class=\"typography-label-md\">サイドバーエリア (Sidebar)</div>\n  </aside>\n  <main class=\"app-layout__main\" style=\"background-color: var(--color-bg-surface); padding: var(--spacing-base-4);\">\n    <div class=\"typography-body-base\">メインコンテンツエリア (Main Content)</div>\n  </main>\n</div>"
     }
   ]
 }
