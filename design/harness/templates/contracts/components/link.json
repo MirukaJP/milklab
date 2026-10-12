@@ -34,5 +34,12 @@
         "outlineOffset": { "$value": "{spacing.base.2px}", "$type": "dimension" }
       }
     }
-  }
+  },
+  "showcase": [
+    {
+      "title": "1. Link Variants (.link)",
+      "description": "プライマリリンク、下線のない控えめなリンク、および外部サイトリンクです。",
+      "html": "<div class=\"stack stack--horizontal stack--gap-lg\"><a href=\"#link\" class=\"link link--primary typography-body-base\">プライマリリンク</a><a href=\"#link\" class=\"link link--subtle typography-body-base\">控えめなリンク</a><a href=\"#link\" class=\"link link--external typography-body-base\">外部サイト ↗</a></div>"
+    }
+  ]
 }

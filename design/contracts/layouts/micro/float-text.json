@@ -27,5 +27,12 @@
         "paddingLeft": { "$value": "{spacing.base.5}", "$type": "dimension" }
       }
     }
-  }
+  },
+  "showcase": [
+    {
+      "title": "1. Float Text with Media",
+      "description": "メディア要素とテキストの美しい回り込み配置を実現するレイアウトです。",
+      "html": "<div class=\"float-text\"><div>Float Image</div><div class=\"float-text__content typography-body-sm\">FloatText はメディア要素とテキストの美しい回り込み配置を実現します。レスポンシブな長文コンテンツや解説カード内で自然な視線誘導をサポートします。</div><div></div></div>"
+    }
+  ]
 }

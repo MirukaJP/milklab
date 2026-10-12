@@ -53,18 +53,14 @@ function saveBrand(brandName: string) {
     console.log(`✅ Copied BRAND.md -> brands/${brandName}/BRAND.md`);
   }
 
-  const tokensSrc = path.join(CONTRACTS_DIR, 'tokens');
-  const tokensDest = path.join(targetContractsDir, 'tokens');
-  if (fs.existsSync(tokensSrc)) {
-    copyDirSync(tokensSrc, tokensDest);
-    console.log(`✅ Copied contracts/tokens -> brands/${brandName}/contracts/tokens`);
-  }
-
-  const componentsSrc = path.join(CONTRACTS_DIR, 'components');
-  const componentsDest = path.join(targetContractsDir, 'components');
-  if (fs.existsSync(componentsSrc)) {
-    copyDirSync(componentsSrc, componentsDest);
-    console.log(`✅ Copied contracts/components -> brands/${brandName}/contracts/components`);
+  const dirsToSync = ['primitives', 'foundations', 'layouts', 'components', 'tokens'];
+  for (const d of dirsToSync) {
+    const src = path.join(CONTRACTS_DIR, d);
+    const dest = path.join(targetContractsDir, d);
+    if (fs.existsSync(src)) {
+      copyDirSync(src, dest);
+      console.log(`✅ Copied contracts/${d} -> brands/${brandName}/contracts/${d}`);
+    }
   }
 
   console.log(`🎉 Successfully saved brand "${brandName}"!`);
@@ -88,18 +84,14 @@ function loadBrand(brandName: string) {
     console.log(`✅ Loaded brands/${brandName}/BRAND.md -> BRAND.md`);
   }
 
-  const tokensSrc = path.join(sourceDir, 'contracts/tokens');
-  const tokensDest = path.join(CONTRACTS_DIR, 'tokens');
-  if (fs.existsSync(tokensSrc)) {
-    copyDirSync(tokensSrc, tokensDest);
-    console.log(`✅ Loaded brands/${brandName}/contracts/tokens -> design/contracts/tokens`);
-  }
-
-  const componentsSrc = path.join(sourceDir, 'contracts/components');
-  const componentsDest = path.join(CONTRACTS_DIR, 'components');
-  if (fs.existsSync(componentsSrc)) {
-    copyDirSync(componentsSrc, componentsDest);
-    console.log(`✅ Loaded brands/${brandName}/contracts/components -> design/contracts/components`);
+  const dirsToSync = ['primitives', 'foundations', 'layouts', 'components', 'tokens'];
+  for (const d of dirsToSync) {
+    const src = path.join(sourceDir, 'contracts', d);
+    const dest = path.join(CONTRACTS_DIR, d);
+    if (fs.existsSync(src)) {
+      copyDirSync(src, dest);
+      console.log(`✅ Loaded brands/${brandName}/contracts/${d} -> design/contracts/${d}`);
+    }
   }
 
   console.log(`🎉 Successfully loaded and activated brand "${brandName}"! Run "npm run start" to build.`);

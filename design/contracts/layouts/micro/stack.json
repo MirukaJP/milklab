@@ -1,0 +1,50 @@
+{
+  "name": "Stack",
+  "description": "要素を一次元（縦または横）に並べるレイアウトコンテナ",
+  "slots": ["container"],
+  "base": {
+    "container": {
+      "layout": { "$value": { "direction": "vertical" }, "$type": "layout" },
+      "gap": { "$value": "{spacing.base.4}", "$type": "dimension" }
+    }
+  },
+  "variants": {
+    "horizontal": {
+      "container": {
+        "layout": { "$value": { "direction": "horizontal", "alignment": "center", "wrap": true }, "$type": "layout" }
+      }
+    }
+  },
+  "modifiers": {
+    "gap-sm": { "container": { "gap": { "$value": "{spacing.base.2}", "$type": "dimension" } } },
+    "gap-lg": { "container": { "gap": { "$value": "{spacing.base.8}", "$type": "dimension" } } },
+    "gap-xl": { "container": { "gap": { "$value": "{spacing.base.12}", "$type": "dimension" } } },
+    "gap-2xl": { "container": { "gap": { "$value": "{spacing.base.16}", "$type": "dimension" } } },
+    "gap-3xl": { "container": { "gap": { "$value": "{spacing.base.24}", "$type": "dimension" } } },
+    "gap-4xl": { "container": { "gap": { "$value": "{spacing.base.32}", "$type": "dimension" } } },
+    "gap-0": { "container": { "gap": { "$value": "0", "$type": "dimension" } } },
+    "justify-between": { "container": { "layout": { "$value": { "justify": "space-between" }, "$type": "layout" } } }
+  },
+  "showcase": [
+    {
+      "title": "1. Vertical Stack (Default)",
+      "description": "要素を等間隔で垂直方向に整列させるデフォルトのレイアウトです。",
+      "html": "<div class=\"stack stack--gap-md\">\n  <div>アイテム 1</div>\n  <div>アイテム 2</div>\n  <div>アイテム 3</div>\n</div>"
+    },
+    {
+      "title": "2. Horizontal Stack (.stack--horizontal)",
+      "description": "要素を水平方向に整列させるレイアウトです。",
+      "html": "<div class=\"stack stack--horizontal stack--gap-md\">\n  <div>アイテム A</div>\n  <div>アイテム B</div>\n  <div>アイテム C</div>\n</div>"
+    },
+    {
+      "title": "3. Justify & Align (.stack--justify-between, .stack--align-center)",
+      "description": "両端揃えと上下中央揃えを組み合わせた水平配置です。",
+      "html": "<div class=\"stack stack--horizontal stack--justify-between stack--align-center\">\n  <span class=\"badge badge--tinted\"><span class=\"badge__label\">左側バッジ</span></span>\n  <span class=\"badge badge--tinted badge--primary\"><span class=\"badge__label\">中央プライマリ</span></span>\n  <span class=\"badge badge--tinted badge--accent\"><span class=\"badge__label\">右側アクセント</span></span>\n</div>"
+    },
+    {
+      "title": "4. Flex Wrap (.stack--wrap)",
+      "description": "要素幅に応じて自動的に複数行へ折り返すレイアウトです。",
+      "html": "<div class=\"stack stack--horizontal stack--wrap stack--gap-sm\">\n  <span class=\"badge badge--tinted\"><span class=\"badge__label\">タグ A</span></span>\n  <span class=\"badge badge--tinted badge--primary\"><span class=\"badge__label\">タグ B</span></span>\n  <span class=\"badge badge--tinted badge--accent\"><span class=\"badge__label\">タグ C</span></span>\n  <span class=\"badge badge--tinted badge--success\"><span class=\"badge__label\">タグ D</span></span>\n  <span class=\"badge badge--tinted badge--warning\"><span class=\"badge__label\">タグ E</span></span>\n  <span class=\"badge badge--tinted badge--danger\"><span class=\"badge__label\">タグ F</span></span>\n  <span class=\"badge badge--tinted\"><span class=\"badge__label\">タグ G</span></span>\n  <span class=\"badge badge--tinted badge--primary\"><span class=\"badge__label\">タグ H</span></span>\n</div>"
+    }
+  ]
+}

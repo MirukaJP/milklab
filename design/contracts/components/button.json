@@ -156,5 +156,42 @@
         "pointerEvents": { "$value": "none" }
       }
     }
-  }
+  },
+  "showcase": [
+    {
+      "title": "1. Plain Variants (Default)",
+      "description": "背景を持たないプレーンな基本バリアントです。",
+      "html": "<div class=\"stack stack--horizontal stack--gap-md stack--wrap\"><button class=\"btn\">Default</button><button class=\"btn btn--primary\">Primary</button><button class=\"btn btn--accent\">Accent</button><button class=\"btn btn--success\">Success</button><button class=\"btn btn--warning\">Warning</button><button class=\"btn btn--danger\">Danger</button></div>"
+    },
+    {
+      "title": "2. Tinted Variants (.btn--tinted)",
+      "description": "淡い色合いの背景を持つ控えめなバリアントです。",
+      "html": "<div class=\"stack stack--horizontal stack--gap-md stack--wrap\"><button class=\"btn btn--tinted\">Default</button><button class=\"btn btn--tinted btn--primary\">Primary</button><button class=\"btn btn--tinted btn--accent\">Accent</button><button class=\"btn btn--tinted btn--success\">Success</button><button class=\"btn btn--tinted btn--warning\">Warning</button><button class=\"btn btn--tinted btn--danger\">Danger</button></div>"
+    },
+    {
+      "title": "3. Outlined Variants (.btn--outlined)",
+      "description": "境界線のみで構成されたセカンダリアクション向けバリアントです。",
+      "html": "<div class=\"stack stack--horizontal stack--gap-md stack--wrap\"><button class=\"btn btn--outlined\">Default</button><button class=\"btn btn--outlined btn--primary\">Primary</button><button class=\"btn btn--outlined btn--accent\">Accent</button><button class=\"btn btn--outlined btn--success\">Success</button><button class=\"btn btn--outlined btn--warning\">Warning</button><button class=\"btn btn--outlined btn--danger\">Danger</button></div>"
+    },
+    {
+      "title": "4. Filled Variants (.btn--filled)",
+      "description": "塗りつぶし背景と高コントラスト文字を持つ主要アクション向けバリアントです。※ステート系（Success / Warning / Danger）は主要アクションの視覚優先度を保護するため Filled を許可していません。",
+      "html": "<div class=\"stack stack--horizontal stack--gap-md stack--wrap\"><button class=\"btn btn--filled\">Default</button><button class=\"btn btn--filled btn--primary\">Primary</button><button class=\"btn btn--filled btn--accent\">Accent</button></div>"
+    },
+    {
+      "title": "5. Sizes Scale (5 Levels)",
+      "description": "5段階のサイズスケール（xs, sm, base, lg, xl）の展開です。",
+      "html": "<div class=\"stack stack--horizontal stack--gap-md stack--wrap\"><button class=\"btn btn--filled btn--primary btn--xs\">Extra Small</button><button class=\"btn btn--filled btn--primary btn--sm\">Small</button><button class=\"btn btn--filled btn--primary\">Base Medium</button><button class=\"btn btn--filled btn--primary btn--lg\">Large</button><button class=\"btn btn--filled btn--primary btn--xl\">Extra Large</button></div>"
+    },
+    {
+      "title": "6. States",
+      "description": "通常、無効化、読み込み中などの各種状態表現です。",
+      "html": "<div class=\"stack stack--horizontal stack--gap-md stack--wrap\"><button class=\"btn btn--filled btn--primary\">Normal State</button><button class=\"btn btn--filled btn--primary\" disabled>Disabled State</button><button class=\"btn btn--filled btn--primary\" data-loading=\"true\">Loading State</button><button class=\"btn btn--outlined btn--primary\" disabled>Disabled Outlined</button></div>"
+    },
+    {
+      "title": "7. Link Buttons (Anchor <a>)",
+      "description": "アンカー要素（<a>）に適用したボタンリンクです。不要な下線（text-decoration）は排除されボタンとして振る舞います。",
+      "html": "<div class=\"stack stack--horizontal stack--gap-md stack--wrap\"><a href=\"#overview\" class=\"btn btn--filled btn--primary\">Filled Link</a><a href=\"#components\" class=\"btn btn--outlined btn--primary\">Outlined Link</a><a href=\"#components\" class=\"btn btn--tinted btn--primary\">Tinted Link</a><a href=\"#overview\" class=\"btn btn--primary\">Plain Link</a></div>"
+    }
+  ]
 }

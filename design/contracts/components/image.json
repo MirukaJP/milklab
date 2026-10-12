@@ -23,5 +23,12 @@
         "borderRadius": { "$value": "{radius.pill}", "$type": "dimension" }
       }
     }
-  }
+  },
+  "showcase": [
+    {
+      "title": "1. Responsive Image with Caption (.image)",
+      "description": "キャプション付きのレスポンシブ画像フレーム構造です。",
+      "html": "<figure class=\"img image card card--bordered stack stack--gap-xs\"><div class=\"img__media card__body typography-body-sm text-muted\">Sample Media Preview</div><figcaption class=\"img__caption image__caption card__footer typography-caption-xs text-muted\">図1. レスポンシブ画像サンプル</figcaption></figure>"
+    }
+  ]
 }

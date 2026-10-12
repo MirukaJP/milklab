@@ -13,5 +13,12 @@
       "$mixin": "{typography.caption-sm}",
       "color": { "$value": "{color.text.muted}", "$type": "color" }
     }
-  }
+  },
+  "showcase": [
+    {
+      "title": "1. Copyright Notice (.copyright)",
+      "description": "フッター等に配置される著作権表記テキストです。",
+      "html": "<footer class=\"copyright\"><span class=\"copyright__text typography-caption-xs text-muted\">© 2026 Brand Design System. All rights reserved.</span></footer>"
+    }
+  ]
 }

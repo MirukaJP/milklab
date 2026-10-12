@@ -66,5 +66,12 @@
         "pointerEvents": { "$value": "none" }
       }
     }
-  }
+  },
+  "showcase": [
+    {
+      "title": "1. Standard Select (.select)",
+      "description": "ドロップダウン選択メニューの標準パターンです。ラベル、アイコン、ヒントを備えています。",
+      "html": "<div class=\"stack stack--gap-md\"><div class=\"select width-full\"><label class=\"select__label typography-title-xs\">都道府県を選択</label><div class=\"input__controls\"><select class=\"select__field input__field\"><option value=\"1\">東京都</option><option value=\"2\">大阪府</option><option value=\"3\">京都府</option></select><div class=\"select__icon input__addon\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"m6 9 6 6 6-6\"/></svg></div></div><div class=\"select__hint typography-caption-xs text-muted\">主要都市を選択してください。</div></div></div>"
+    }
+  ]
 }

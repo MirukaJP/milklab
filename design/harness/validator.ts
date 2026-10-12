@@ -7,6 +7,10 @@ console.log('🔍 Starting Strict JSON Schema Validation...');
 const ajv = new Ajv({ allErrors: true, strictTypes: false });
 const contractsDir = path.resolve(__dirname, '../contracts');
 const tokensDir = path.join(contractsDir, 'tokens');
+const primitivesDir = path.join(contractsDir, 'primitives');
+const foundationsDir = path.join(contractsDir, 'foundations');
+const layoutsDir = path.join(contractsDir, 'layouts');
+const layoutsTokensPath = path.join(layoutsDir, 'tokens.json');
 const componentsDir = path.join(contractsDir, 'components');
 
 // 1. Load schema
@@ -83,7 +87,15 @@ function buildTokenDictionary(dir: string) {
   }
 }
 
-buildTokenDictionary(tokensDir);
+if (fs.existsSync(tokensDir)) buildTokenDictionary(tokensDir);
+if (fs.existsSync(primitivesDir)) buildTokenDictionary(primitivesDir);
+if (fs.existsSync(foundationsDir)) buildTokenDictionary(foundationsDir);
+if (fs.existsSync(layoutsTokensPath)) {
+  try {
+    const data = JSON.parse(fs.readFileSync(layoutsTokensPath, 'utf8'));
+    collectTokenKeys(data);
+  } catch (e) {}
+}
 
 function validateReferences(node: any, pathStr: string, filePath: string) {
   if (typeof node !== 'object' || node === null) return;
@@ -175,6 +187,29 @@ function semanticLint(node: any, pathStr: string, filePath: string) {
   }
 }
 
+function validateTokenFile(fullPath: string) {
+  if (!fs.existsSync(fullPath)) return;
+  try {
+    const content = fs.readFileSync(fullPath, 'utf8');
+    const data = JSON.parse(content);
+    const relPath = path.relative(contractsDir, fullPath);
+    
+    const valid = validateTokens(data);
+    if (!valid) {
+      console.error(`❌ [Schema Violation] ${relPath}`);
+      console.error(ajv.errorsText(validateTokens.errors, { separator: '\n' }));
+      hasError = true;
+    } else {
+      semanticLint(data, '', relPath);
+      validateReferences(data, '', relPath);
+      console.log(`✅ [Pass] ${relPath} complies with schema and semantic rules.`);
+    }
+  } catch (err: any) {
+    console.error(`❌ [Parse Error] ${path.relative(contractsDir, fullPath)}: ${err.message}`);
+    hasError = true;
+  }
+}
+
 // 2. Validate token JSON files
 function validateJsonFilesInDir(dir: string) {
   if (!fs.existsSync(dir)) return;
@@ -187,26 +222,7 @@ function validateJsonFilesInDir(dir: string) {
     if (file.isDirectory()) {
       validateJsonFilesInDir(fullPath);
     } else if (file.name.endsWith('.json')) {
-      try {
-        const content = fs.readFileSync(fullPath, 'utf8');
-        const data = JSON.parse(content);
-        const relPath = path.relative(contractsDir, fullPath);
-        
-        const valid = validateTokens(data);
-        if (!valid) {
-          console.error(`❌ [Schema Violation] ${relPath}`);
-          console.error(ajv.errorsText(validateTokens.errors, { separator: '\n' }));
-          hasError = true;
-        } else {
-          // Run Semantic Linting and Reference Integrity Check
-          semanticLint(data, '', relPath);
-          validateReferences(data, '', relPath);
-          console.log(`✅ [Pass] ${relPath} complies with schema and semantic rules.`);
-        }
-      } catch (err: any) {
-        console.error(`❌ [Parse Error] ${path.relative(contractsDir, fullPath)}: ${err.message}`);
-        hasError = true;
-      }
+      validateTokenFile(fullPath);
     }
   }
 }
@@ -341,8 +357,14 @@ function validateComponentFilesInDir(dir: string) {
 }
 
 try {
-  validateJsonFilesInDir(tokensDir);
-  validateComponentFilesInDir(componentsDir);
+  if (fs.existsSync(tokensDir)) validateJsonFilesInDir(tokensDir);
+  if (fs.existsSync(primitivesDir)) validateJsonFilesInDir(primitivesDir);
+  if (fs.existsSync(foundationsDir)) validateJsonFilesInDir(foundationsDir);
+  if (fs.existsSync(layoutsTokensPath)) validateTokenFile(layoutsTokensPath);
+
+  if (fs.existsSync(componentsDir)) validateComponentFilesInDir(componentsDir);
+  if (fs.existsSync(path.join(layoutsDir, 'macro'))) validateComponentFilesInDir(path.join(layoutsDir, 'macro'));
+  if (fs.existsSync(path.join(layoutsDir, 'micro'))) validateComponentFilesInDir(path.join(layoutsDir, 'micro'));
 
   if (hasError) {
     console.error('🚨 Validation Failed! Harness blocked the build.');

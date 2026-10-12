@@ -1,0 +1,202 @@
+{
+  "$schema": "https://design-tokens.github.io/dtcg/1.0/schema.json",
+  "font": {
+    "family": {
+      "sans": {
+        "$value": "sans-serif",
+        "$type": "fontFamily",
+        "$description": "Primary sans font"
+      },
+      "mono": {
+        "$value": "'Fira Code', monospace",
+        "$type": "fontFamily",
+        "$description": "Code and monospace font"
+      }
+    },
+    "size": {
+      "xs": {
+        "$value": "0.75rem",
+        "$type": "dimension",
+        "$description": "12px: バッジ・注釈・補足用"
+      },
+      "sm": {
+        "$value": "0.875rem",
+        "$type": "dimension",
+        "$description": "14px: セカンダリ・サブ情報用"
+      },
+      "base": {
+        "$value": "1rem",
+        "$type": "dimension",
+        "$description": "16px: 本文・基準サイズ"
+      },
+      "lg": {
+        "$value": "1.125rem",
+        "$type": "dimension",
+        "$description": "18px: リード文・小見出し用"
+      },
+      "xl": {
+        "$value": "1.25rem",
+        "$type": "dimension",
+        "$description": "20px: セクションタイトル用"
+      },
+      "2xl": {
+        "$value": "1.5rem",
+        "$type": "dimension",
+        "$description": "24px: 中見出し用"
+      },
+      "3xl": {
+        "$value": "1.875rem",
+        "$type": "dimension",
+        "$description": "30px: ページ見出し用"
+      },
+      "4xl": {
+        "$value": "2.25rem",
+        "$type": "dimension",
+        "$description": "36px: ヒーロー・大見出し用"
+      },
+      "fluid-xs": {
+        "$value": {
+          "min": "0.75rem",
+          "base": "0.7rem",
+          "rate": "0.23vw",
+          "max": "0.875rem"
+        },
+        "$type": "dimension",
+        "$description": "Fluidバッジ・注釈 (12px ~ 14px)"
+      },
+      "fluid-sm": {
+        "$value": {
+          "min": "0.875rem",
+          "base": "0.825rem",
+          "rate": "0.23vw",
+          "max": "1rem"
+        },
+        "$type": "dimension",
+        "$description": "Fluidセカンダリ (14px ~ 16px)"
+      },
+      "fluid-base": {
+        "$value": {
+          "min": "1rem",
+          "base": "0.9rem",
+          "rate": "0.44vw",
+          "max": "1.25rem"
+        },
+        "$type": "dimension",
+        "$description": "Fluid本文 (16px ~ 20px / スクリーン拡大に応じて可視性を高める自動可変)"
+      },
+      "fluid-lg": {
+        "$value": {
+          "min": "1.125rem",
+          "base": "1.02rem",
+          "rate": "0.44vw",
+          "max": "1.375rem"
+        },
+        "$type": "dimension",
+        "$description": "Fluidリード文 (18px ~ 22px / 上品にスケールアップする少し大きめの文章・補足用)"
+      },
+      "fluid-xl": {
+        "$value": {
+          "min": "1.25rem",
+          "base": "0.975rem",
+          "rate": "1.36vw",
+          "max": "2rem"
+        },
+        "$type": "dimension",
+        "$description": "Fluidセクション見出し (20px ~ 32px / スマホでの折れを防ぎ、PCで輝く力強い見出し)"
+      },
+      "fluid-2xl": {
+        "$value": {
+          "min": "1.5rem",
+          "base": "0.95rem",
+          "rate": "2.73vw",
+          "max": "3rem"
+        },
+        "$type": "dimension",
+        "$description": "Fluidトップヒーロー見出し (24px ~ 48px / 画面を過剰に占有することなく品格を保ち抜く大見出し)"
+      },
+      "fluid-col15": {
+        "$value": {
+          "min": "1.25rem",
+          "rate": "5.33vw",
+          "max": "1.75rem"
+        },
+        "$type": "dimension",
+        "$description": "1行約15文字収容保証・80vw描画エリア基準 (20px ~ 28px / ショートキャッチコピー・タイトルカード用)"
+      },
+      "fluid-col20": {
+        "$value": {
+          "min": "1rem",
+          "rate": "4.0vw",
+          "max": "1.375rem"
+        },
+        "$type": "dimension",
+        "$description": "1行約20文字収容保証・80vw描画エリア基準 (16px ~ 22px / 美しく整理された読みやすいグリッド感の保証)"
+      },
+      "fluid-col30": {
+        "$value": {
+          "min": "0.875rem",
+          "rate": "2.67vw",
+          "max": "1.125rem"
+        },
+        "$type": "dimension",
+        "$description": "1行約30文字収容保証・80vw描画エリア基準 (14px ~ 18px / 説明文や長文パラグラフに最適な可読密度)"
+      }
+    },
+    "weight": {
+      "regular": {
+        "$value": 400,
+        "$type": "fontWeight",
+        "$description": "標準・本文"
+      },
+      "medium": {
+        "$value": 500,
+        "$type": "fontWeight",
+        "$description": "中太・ボタンやアクティブタブ用"
+      },
+      "semibold": {
+        "$value": 600,
+        "$type": "fontWeight",
+        "$description": "やや太・見出しや強調用"
+      },
+      "bold": {
+        "$value": 700,
+        "$type": "fontWeight",
+        "$description": "極太・大見出し・目立つラベル用"
+      }
+    },
+    "letterSpacing": {
+      "normal": {
+        "$value": "0em",
+        "$type": "dimension",
+        "$description": "標準文字間隔"
+      },
+      "wide": {
+        "$value": "0.08em",
+        "$type": "dimension",
+        "$description": "見出し・ナビゲーション用の広めの文字間隔"
+      }
+    },
+    "lineHeight": {
+      "tight": {
+        "$value": 1.25,
+        "$type": "lineHeight",
+        "$description": "見出し向け・タイトな行間"
+      },
+      "normal": {
+        "$value": 1.5,
+        "$type": "lineHeight",
+        "$description": "標準UI・短文向けの均整の取れた行間"
+      },
+      "relaxed": {
+        "$value": 1.75,
+        "$type": "lineHeight",
+        "$description": "長文ドキュメント・記事向けのゆったりした可読性行間"
+      },
+      "loose": {
+        "$value": 2,
+        "$type": "lineHeight",
+        "$description": "さらに行間の広い開放的・詩的な長文および広大スペース向けの行間"
+      }
+    }
+  }
+}

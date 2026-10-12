@@ -26,29 +26,114 @@ const BREAKPOINTS: Record<string, string> = {
   mobile: `(max-width: ${rules.breakpoints?.mobile || '768px'})`
 };
 
-const primitive = JSON.parse(fs.readFileSync(path.join(CONTRACTS_DIR, 'tokens/primitive.json'), 'utf8'));
-const semanticLight = JSON.parse(fs.readFileSync(path.join(CONTRACTS_DIR, 'tokens/semantic-light.json'), 'utf8'));
-const semanticDark = JSON.parse(fs.readFileSync(path.join(CONTRACTS_DIR, 'tokens/semantic-dark.json'), 'utf8'));
-const semanticTypography = JSON.parse(fs.readFileSync(path.join(CONTRACTS_DIR, 'tokens/semantic-typography.json'), 'utf8'));
-
-let semanticMaterial = {};
-try {
-  semanticMaterial = JSON.parse(fs.readFileSync(path.join(CONTRACTS_DIR, 'tokens/semantic-material.json'), 'utf8'));
-} catch (e) {}
-
-let semanticLayout = {};
-try {
-  semanticLayout = JSON.parse(fs.readFileSync(path.join(CONTRACTS_DIR, 'tokens/semantic-layout.json'), 'utf8'));
-} catch (e) {}
-
-// Load Components dynamically
-const componentsDir = path.join(CONTRACTS_DIR, 'components');
-const componentFiles = fs.readdirSync(componentsDir).filter(file => file.endsWith('.json'));
-const components: Record<string, any> = {};
-for (const file of componentFiles) {
-  const componentKey = path.basename(file, '.json');
-  components[componentKey] = JSON.parse(fs.readFileSync(path.join(componentsDir, file), 'utf8'));
+// Helper to merge all JSON token files in a directory
+function loadTokensFromDir(dir: string): Record<string, any> {
+  const result: Record<string, any> = {};
+  if (!fs.existsSync(dir)) return result;
+  for (const f of fs.readdirSync(dir).filter(x => x.endsWith('.json'))) {
+    try {
+      const data = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'));
+      for (const k of Object.keys(data)) {
+        if (k.startsWith('$')) continue;
+        result[k] = { ...result[k], ...data[k] };
+      }
+    } catch (e) {}
+  }
+  return result;
 }
+
+const primitivesDir = path.join(CONTRACTS_DIR, 'primitives');
+const foundationsDir = path.join(CONTRACTS_DIR, 'foundations');
+const layoutsDir = path.join(CONTRACTS_DIR, 'layouts');
+
+let primitive: Record<string, any> = {};
+if (fs.existsSync(primitivesDir) && fs.readdirSync(primitivesDir).some(f => f.endsWith('.json'))) {
+  primitive = loadTokensFromDir(primitivesDir);
+} else {
+  primitive = JSON.parse(fs.readFileSync(path.join(CONTRACTS_DIR, 'tokens/primitive.json'), 'utf8'));
+}
+
+let semanticLight: Record<string, any> = {};
+let semanticDark: Record<string, any> = {};
+let semanticTypography: Record<string, any> = {};
+let semanticMaterial: Record<string, any> = {};
+let semanticLayout: Record<string, any> = {};
+
+if (fs.existsSync(foundationsDir)) {
+  const lightColor = fs.existsSync(path.join(foundationsDir, 'color-light.json'))
+    ? JSON.parse(fs.readFileSync(path.join(foundationsDir, 'color-light.json'), 'utf8')) : {};
+  const darkColor = fs.existsSync(path.join(foundationsDir, 'color-dark.json'))
+    ? JSON.parse(fs.readFileSync(path.join(foundationsDir, 'color-dark.json'), 'utf8')) : {};
+  const shape = fs.existsSync(path.join(foundationsDir, 'shape.json'))
+    ? JSON.parse(fs.readFileSync(path.join(foundationsDir, 'shape.json'), 'utf8')) : {};
+  const elev = fs.existsSync(path.join(foundationsDir, 'elevation.json'))
+    ? JSON.parse(fs.readFileSync(path.join(foundationsDir, 'elevation.json'), 'utf8')) : {};
+
+  semanticLight = {
+    color: lightColor.color || {},
+    radius: shape.radius || {},
+    elevation: elev.elevation || {},
+    focusRing: elev.focusRing || {}
+  };
+  semanticDark = {
+    color: darkColor.color || {},
+    radius: shape.radius || {},
+    elevation: elev.elevation || {},
+    focusRing: elev.focusRing || {}
+  };
+
+  if (fs.existsSync(path.join(foundationsDir, 'typography.json'))) {
+    semanticTypography = JSON.parse(fs.readFileSync(path.join(foundationsDir, 'typography.json'), 'utf8'));
+  }
+  if (fs.existsSync(path.join(foundationsDir, 'material.json'))) {
+    semanticMaterial = JSON.parse(fs.readFileSync(path.join(foundationsDir, 'material.json'), 'utf8'));
+  }
+} else {
+  semanticLight = JSON.parse(fs.readFileSync(path.join(CONTRACTS_DIR, 'tokens/semantic-light.json'), 'utf8'));
+  semanticDark = JSON.parse(fs.readFileSync(path.join(CONTRACTS_DIR, 'tokens/semantic-dark.json'), 'utf8'));
+  semanticTypography = JSON.parse(fs.readFileSync(path.join(CONTRACTS_DIR, 'tokens/semantic-typography.json'), 'utf8'));
+  try {
+    semanticMaterial = JSON.parse(fs.readFileSync(path.join(CONTRACTS_DIR, 'tokens/semantic-material.json'), 'utf8'));
+  } catch (e) {}
+}
+
+const layoutsTokensPath = path.join(layoutsDir, 'tokens.json');
+if (fs.existsSync(layoutsTokensPath)) {
+  semanticLayout = JSON.parse(fs.readFileSync(layoutsTokensPath, 'utf8'));
+} else {
+  try {
+    semanticLayout = JSON.parse(fs.readFileSync(path.join(CONTRACTS_DIR, 'tokens/semantic-layout.json'), 'utf8'));
+  } catch (e) {}
+}
+
+// Load Components and Layouts
+const uiComponents: Record<string, any> = {};
+const macroLayouts: Record<string, any> = {};
+const microLayouts: Record<string, any> = {};
+
+const uiDir = path.join(CONTRACTS_DIR, 'components');
+if (fs.existsSync(uiDir)) {
+  for (const f of fs.readdirSync(uiDir).filter(x => x.endsWith('.json'))) {
+    uiComponents[path.basename(f, '.json')] = JSON.parse(fs.readFileSync(path.join(uiDir, f), 'utf8'));
+  }
+}
+
+const macroDir = path.join(CONTRACTS_DIR, 'layouts/macro');
+if (fs.existsSync(macroDir)) {
+  for (const f of fs.readdirSync(macroDir).filter(x => x.endsWith('.json'))) {
+    macroLayouts[path.basename(f, '.json')] = JSON.parse(fs.readFileSync(path.join(macroDir, f), 'utf8'));
+  }
+}
+
+const microDir = path.join(CONTRACTS_DIR, 'layouts/micro');
+if (fs.existsSync(microDir)) {
+  for (const f of fs.readdirSync(microDir).filter(x => x.endsWith('.json'))) {
+    microLayouts[path.basename(f, '.json')] = JSON.parse(fs.readFileSync(path.join(microDir, f), 'utf8'));
+  }
+}
+
+const layoutComponents: Record<string, any> = { ...macroLayouts, ...microLayouts };
+const components: Record<string, any> = { ...layoutComponents, ...uiComponents };
 
 function getAlphaPercent(alphaVal: any): string {
   if (typeof alphaVal === 'number') {
@@ -871,7 +956,14 @@ const catalogData = {
     semanticMaterial,
     semanticLayout
   },
-  components
+  layouts: {
+    tokens: semanticLayout,
+    macro: macroLayouts,
+    micro: microLayouts,
+    components: layoutComponents
+  },
+  components: uiComponents,
+  allComponents: components
 };
 
 const catalogJsonStr = JSON.stringify(catalogData, null, 2);

@@ -36,5 +36,12 @@
         "pointerEvents": { "$value": "none" }
       }
     }
-  }
+  },
+  "showcase": [
+    {
+      "title": "1. Tab Navigation (.tab)",
+      "description": "コンテンツ表示を切り替えるタブナビゲーションです。",
+      "html": "<div class=\"tab stack stack--horizontal stack--gap-md\"><button class=\"tab__item tab__item--active btn btn--plain\"><span class=\"tab__label\">概要 (Overview)</span></button><button class=\"tab__item btn btn--plain\"><span class=\"tab__label\">コンポーネント (Components)</span></button><button class=\"tab__item btn btn--plain\"><span class=\"tab__label\">トークン (Tokens)</span></button></div>"
+    }
+  ]
 }

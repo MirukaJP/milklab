@@ -50,5 +50,12 @@
         "pointerEvents": { "$value": "none" }
       }
     }
-  }
+  },
+  "showcase": [
+    {
+      "title": "1. Toggle Switch (.switch)",
+      "description": "二項状態（ON/OFF）を切り替えるトグルスイッチコントロールです。",
+      "html": "<div class=\"stack stack--gap-md\"><label class=\"switch stack stack--horizontal stack--align-center stack--gap-sm\"><span class=\"switch__slider\"><span></span></span><span class=\"switch__label typography-body-sm\">通知を受け取る (ON)</span></label><label class=\"switch stack stack--horizontal stack--align-center stack--gap-sm\"><span class=\"switch__slider\"><span></span></span><span class=\"switch__label typography-body-sm\">ダークモード自動切換 (OFF)</span></label></div>"
+    }
+  ]
 }

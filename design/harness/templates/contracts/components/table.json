@@ -39,5 +39,12 @@
         "backgroundColor": { "$value": "{color.tint.primary}", "$type": "color" }
       }
     }
-  }
+  },
+  "showcase": [
+    {
+      "title": "1. Standard Data Table (.table)",
+      "description": "ヘッダー、行、バッジ付きステータスセルを含む標準的なデータテーブルです。",
+      "html": "<div class=\"width-full\"><table class=\"table width-full\"><thead><tr><th class=\"table__header-cell\">ID</th><th class=\"table__header-cell\">コンポーネント</th><th class=\"table__header-cell\">カテゴリ</th><th class=\"table__header-cell\">ステータス</th></tr></thead><tbody><tr><td class=\"table__cell\">#01</td><td class=\"table__cell\">Button</td><td class=\"table__cell\">Action</td><td class=\"table__cell\"><span class=\"badge badge--tinted badge--success\"><span class=\"badge__label\">Ready</span></span></td></tr><tr><td class=\"table__cell\">#02</td><td class=\"table__cell\">Table</td><td class=\"table__cell\">Data Display</td><td class=\"table__cell\"><span class=\"badge badge--tinted badge--primary\"><span class=\"badge__label\">Active</span></span></td></tr><tr><td class=\"table__cell\">#03</td><td class=\"table__cell\">Modal</td><td class=\"table__cell\">Feedback</td><td class=\"table__cell\"><span class=\"badge badge--tinted badge--warning\"><span class=\"badge__label\">Pending</span></span></td></tr></tbody></table></div>"
+    }
+  ]
 }

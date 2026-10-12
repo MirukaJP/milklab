@@ -1,0 +1,401 @@
+{
+  "$schema": "https://design-tokens.github.io/dtcg/1.0/schema.json",
+  "color": {
+    "base": {
+      "primary": {
+        "50": {
+          "$value": "#f0f5fe",
+          "$type": "color"
+        },
+        "100": {
+          "$value": "#dce9fd",
+          "$type": "color"
+        },
+        "200": {
+          "$value": "#b8d2fd",
+          "$type": "color"
+        },
+        "300": {
+          "$value": "#8bb5fa",
+          "$type": "color"
+        },
+        "400": {
+          "$value": "#4d8ffb",
+          "$type": "color"
+        },
+        "500": {
+          "$value": "#246bdc",
+          "$type": "color"
+        },
+        "600": {
+          "$value": "#0e4eb0",
+          "$type": "color"
+        },
+        "700": {
+          "$value": "#013686",
+          "$type": "color"
+        },
+        "800": {
+          "$value": "#022258",
+          "$type": "color"
+        },
+        "900": {
+          "$value": "#000f30",
+          "$type": "color"
+        },
+        "950": {
+          "$value": "#000414",
+          "$type": "color"
+        }
+      },
+      "neutral": {
+        "50": {
+          "$value": "#f1f5fc",
+          "$type": "color"
+        },
+        "100": {
+          "$value": "#e3e8f0",
+          "$type": "color"
+        },
+        "200": {
+          "$value": "#cbd1db",
+          "$type": "color"
+        },
+        "300": {
+          "$value": "#aeb5c0",
+          "$type": "color"
+        },
+        "400": {
+          "$value": "#8b939f",
+          "$type": "color"
+        },
+        "500": {
+          "$value": "#6a727f",
+          "$type": "color"
+        },
+        "600": {
+          "$value": "#4e5662",
+          "$type": "color"
+        },
+        "700": {
+          "$value": "#373d48",
+          "$type": "color"
+        },
+        "800": {
+          "$value": "#212730",
+          "$type": "color"
+        },
+        "900": {
+          "$value": "#0d1219",
+          "$type": "color"
+        },
+        "950": {
+          "$value": "#030408",
+          "$type": "color"
+        }
+      },
+      "secondary": {
+        "50": {
+          "$value": "#f7f3fe",
+          "$type": "color"
+        },
+        "100": {
+          "$value": "#eee2fd",
+          "$type": "color"
+        },
+        "200": {
+          "$value": "#ddc4fc",
+          "$type": "color"
+        },
+        "300": {
+          "$value": "#c89df9",
+          "$type": "color"
+        },
+        "400": {
+          "$value": "#ab72e6",
+          "$type": "color"
+        },
+        "500": {
+          "$value": "#8c4bc7",
+          "$type": "color"
+        },
+        "600": {
+          "$value": "#6e2ba6",
+          "$type": "color"
+        },
+        "700": {
+          "$value": "#540b85",
+          "$type": "color"
+        },
+        "800": {
+          "$value": "#360757",
+          "$type": "color"
+        },
+        "900": {
+          "$value": "#1b0130",
+          "$type": "color"
+        },
+        "950": {
+          "$value": "#080013",
+          "$type": "color"
+        }
+      },
+      "tertiary": {
+        "50": {
+          "$value": "#fef4e2",
+          "$type": "color"
+        },
+        "100": {
+          "$value": "#fee4ba",
+          "$type": "color"
+        },
+        "200": {
+          "$value": "#eccc98",
+          "$type": "color"
+        },
+        "300": {
+          "$value": "#d4ae6e",
+          "$type": "color"
+        },
+        "400": {
+          "$value": "#b58a3c",
+          "$type": "color"
+        },
+        "500": {
+          "$value": "#916a1a",
+          "$type": "color"
+        },
+        "600": {
+          "$value": "#6e4f12",
+          "$type": "color"
+        },
+        "700": {
+          "$value": "#513803",
+          "$type": "color"
+        },
+        "800": {
+          "$value": "#342303",
+          "$type": "color"
+        },
+        "900": {
+          "$value": "#1a0f00",
+          "$type": "color"
+        },
+        "950": {
+          "$value": "#080400",
+          "$type": "color"
+        }
+      },
+      "success": {
+        "50": {
+          "$value": "#e1ffe1",
+          "$type": "color"
+        },
+        "100": {
+          "$value": "#befabf",
+          "$type": "color"
+        },
+        "200": {
+          "$value": "#9ce79e",
+          "$type": "color"
+        },
+        "300": {
+          "$value": "#71cd76",
+          "$type": "color"
+        },
+        "400": {
+          "$value": "#3bad47",
+          "$type": "color"
+        },
+        "500": {
+          "$value": "#0d8927",
+          "$type": "color"
+        },
+        "600": {
+          "$value": "#0a681c",
+          "$type": "color"
+        },
+        "700": {
+          "$value": "#0a4b14",
+          "$type": "color"
+        },
+        "800": {
+          "$value": "#06300b",
+          "$type": "color"
+        },
+        "900": {
+          "$value": "#011703",
+          "$type": "color"
+        },
+        "950": {
+          "$value": "#000701",
+          "$type": "color"
+        }
+      },
+      "warning": {
+        "50": {
+          "$value": "#fef3e5",
+          "$type": "color"
+        },
+        "100": {
+          "$value": "#fde4c1",
+          "$type": "color"
+        },
+        "200": {
+          "$value": "#f0ca95",
+          "$type": "color"
+        },
+        "300": {
+          "$value": "#d9ab6b",
+          "$type": "color"
+        },
+        "400": {
+          "$value": "#bb8737",
+          "$type": "color"
+        },
+        "500": {
+          "$value": "#966712",
+          "$type": "color"
+        },
+        "600": {
+          "$value": "#724d0d",
+          "$type": "color"
+        },
+        "700": {
+          "$value": "#52370b",
+          "$type": "color"
+        },
+        "800": {
+          "$value": "#362201",
+          "$type": "color"
+        },
+        "900": {
+          "$value": "#1a0f01",
+          "$type": "color"
+        },
+        "950": {
+          "$value": "#080400",
+          "$type": "color"
+        }
+      },
+      "danger": {
+        "50": {
+          "$value": "#fff2f0",
+          "$type": "color"
+        },
+        "100": {
+          "$value": "#ffe0dc",
+          "$type": "color"
+        },
+        "200": {
+          "$value": "#fdbfb9",
+          "$type": "color"
+        },
+        "300": {
+          "$value": "#ff9088",
+          "$type": "color"
+        },
+        "400": {
+          "$value": "#e95e59",
+          "$type": "color"
+        },
+        "500": {
+          "$value": "#c73234",
+          "$type": "color"
+        },
+        "600": {
+          "$value": "#9d171f",
+          "$type": "color"
+        },
+        "700": {
+          "$value": "#770310",
+          "$type": "color"
+        },
+        "800": {
+          "$value": "#4e0308",
+          "$type": "color"
+        },
+        "900": {
+          "$value": "#2a0002",
+          "$type": "color"
+        },
+        "950": {
+          "$value": "#100000",
+          "$type": "color"
+        }
+      },
+      "white": {
+        "$value": "#ffffff",
+        "$type": "color"
+      },
+      "black": {
+        "$value": "#000000",
+        "$type": "color"
+      }
+    }
+  },
+  "alpha": {
+    "transparent": {
+      "$value": 0,
+      "$type": "alpha",
+      "$description": "完全透明 (0%)"
+    },
+    "lowest": {
+      "$value": 0.04,
+      "$type": "alpha",
+      "$description": "極微細なベール・最小透過度 (4%)"
+    },
+    "lower": {
+      "$value": 0.08,
+      "$type": "alpha",
+      "$description": "ホバー等の微細ベール (8%)"
+    },
+    "low": {
+      "$value": 0.16,
+      "$type": "alpha",
+      "$description": "アクティブ・枠線等の弱透過 (16%)"
+    },
+    "light": {
+      "$value": 0.2,
+      "$type": "alpha",
+      "$description": "ボタンシャドウ等の軽やかな透過 (20%)"
+    },
+    "high": {
+      "$value": 0.3,
+      "$type": "alpha",
+      "$description": "装飾面・インジケーター等のハイ透過 (30%)"
+    },
+    "higher": {
+      "$value": 0.6,
+      "$type": "alpha",
+      "$description": "補助テキスト・Tint背景等のしっかりした透過 (60%)"
+    },
+    "highest": {
+      "$value": 0.88,
+      "$type": "alpha",
+      "$description": "強い遮蔽・最上位透過ベール (88%)"
+    },
+    "solid": {
+      "$value": 1,
+      "$type": "alpha",
+      "$description": "完全不透明 (100%)"
+    }
+  },
+  "opacity": {
+    "invisible": {
+      "$value": 0,
+      "$type": "opacity",
+      "$description": "要素の完全透明化"
+    },
+    "disabled": {
+      "$value": 0.45,
+      "$type": "opacity",
+      "$description": "要素の非活性・無効化状態 (45%透過)"
+    },
+    "solid": {
+      "$value": 1,
+      "$type": "opacity",
+      "$description": "要素の通常不透明状態"
+    }
+  }
+}

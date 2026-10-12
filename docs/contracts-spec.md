@@ -161,31 +161,41 @@ $$C_{\text{target}} = C_{\text{seed}} \times (0.4 + 0.6 \times \sin(L_{\text{tar
 
 ## 4. 契約構造とフォーマット仕様 (`design/contracts/`)
 
-### 4.1 ディレクトリ構造
+### 4.1 ディレクトリ構造 (4層ドメイン分離アーキテクチャ)
 ```
 design/contracts/
 ├── rules.json                   # システム全体の絶対制約 (WCAG比, BP)
 ├── tokens.schema.json           # W3C DTCG Token JSON Schema
 ├── components.schema.json       # Component Contract JSON Schema
-├── tokens/
-│   ├── primitive.json           # ベース数値・カラースケール
-│   ├── semantic-light.json      # Lightテーマ用抽象バインディング
-│   ├── semantic-dark.json       # Darkテーマ用抽象バインディング
-│   ├── semantic-typography.json # タイポグラフィ Mixin
-│   ├── semantic-material.json   # すりガラス・マテリアル Mixin
-│   └── semantic-layout.json     # レイアウトプリミティブ
-└── components/                  # コンポーネント契約ファイル群 (標準コアおよび任意コンポーネント)
-    ├── button.json
-    ├── badge.json
-    ├── card.json
-    ├── input.json
-    ├── heading.json
-    ├── divider.json
-    ├── grid.json
-    └── stack.json
+├── primitives/                  # 【Tier 1: Primitives】生の知覚スケール・基礎物理値
+│   ├── colors.json              # OKLCH 11段階パレット (neutral, primary 等) & alpha / opacity
+│   ├── typography.json          # フォントファミリー、サイズ、ウェイト、行高スケール
+│   ├── spacing.json             # 4px基準スペーシング (base, em, fluid)
+│   ├── shape.json               # 角丸物理スケール (none, sm, md, lg, xl, full)
+│   ├── elevation.json           # シャドウ・ブラー・Z-Index スケール
+│   └── motion.json              # duration, easing, transition
+├── foundations/                 # 【Tier 2: Foundations】文脈・意味論・デザイン決定
+│   ├── color-light.json         # Lightテーマ意味論カラー (bg, text, border, tint)
+│   ├── color-dark.json          # Darkテーマ意味論カラー (bg, text, border, tint)
+│   ├── typography.json          # 複合タイポグラフィ Mixin (display, heading, body, label)
+│   ├── shape.json               # 意味論的角丸 (control, container, pill)
+│   ├── elevation.json           # 深度レベル (level-0〜4) & focusRing
+│   └── material.json            # サーフェス・すりガラス Mixin
+├── layouts/                     # 【Tier 3: Layouts】空間秩序・骨格構造
+│   ├── tokens.json              # レイアウト寸法 (container.max, column.width, ch/lh 単位)
+│   ├── macro/                   # 画面全体の構造フレーム
+│   │   ├── app-layout.json      # サイドバーとメインコンテンツの統合シェル
+│   │   └── header-container.json# 画面上部固定ヘッダー枠
+│   └── micro/                   # 要素配置・整列プリミティブ
+│       ├── stack.json           # 1次元配置 (vertical / horizontal, gap, align)
+│       ├── grid.json            # 2次元自動展開グリッド (auto-fill, column-width)
+│       ├── divider.json         # 水平・垂直セパレーター
+│       └── float-text.json      # メディア回り込み配置
+└── components/                  # 【Tier 4: Components】純粋なUI対話・表示部品 (全 29 種)
+    ├── button.json, badge.json, card.json, input.json, ...
 ```
 
-### 4.2 セマンティックトークン仕様 (`semantic-light.json` / `semantic-dark.json`)
+### 4.2 セマンティックトークン仕様 (`foundations/color-light.json` / `color-dark.json`)
 画面・コンポーネント全体で利用される意図（Intent）に応じた汎用 8 大役割キー構造を定義します。
 
 * **`color.bg`**: `base`, `surface`, `muted`, `primary`, `secondary`, `tertiary`, `success`, `warning`, `danger`, `inverse`

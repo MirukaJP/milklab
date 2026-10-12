@@ -1,0 +1,109 @@
+{
+  "$schema": "https://design-tokens.github.io/dtcg/1.0/schema.json",
+  "shadow": {
+    "base": {
+      "sm": {
+        "$value": {
+          "offsetX": "0px",
+          "offsetY": "2px",
+          "blur": "8px",
+          "spread": "0px",
+          "color": "rgba(25, 42, 70, 0.08)"
+        },
+        "$type": "shadow",
+        "$description": "カードなどの静的で自然な薄い青み影"
+      },
+      "md": {
+        "$value": {
+          "offsetX": "0px",
+          "offsetY": "4px",
+          "blur": "16px",
+          "spread": "-1px",
+          "color": "rgba(25, 42, 70, 0.12)"
+        },
+        "$type": "shadow",
+        "$description": "ドロップダウンなどの少し浮いた青み影"
+      },
+      "lg": {
+        "$value": {
+          "offsetX": "0px",
+          "offsetY": "8px",
+          "blur": "24px",
+          "spread": "-2px",
+          "color": "rgba(25, 42, 70, 0.16)"
+        },
+        "$type": "shadow",
+        "$description": "ホバー時やダイアログの強い浮遊感"
+      },
+      "xl": {
+        "$value": {
+          "offsetX": "0px",
+          "offsetY": "16px",
+          "blur": "36px",
+          "spread": "-4px",
+          "color": "rgba(25, 42, 70, 0.20)"
+        },
+        "$type": "shadow",
+        "$description": "モーダル等の最前面の深いリッチな影"
+      }
+    }
+  },
+  "blur": {
+    "base": {
+      "sm": {
+        "$value": "2px",
+        "$type": "dimension",
+        "$description": "すりガラス(極弱)"
+      },
+      "md": {
+        "$value": "4px",
+        "$type": "dimension",
+        "$description": "すりガラス(弱)"
+      },
+      "lg": {
+        "$value": "6px",
+        "$type": "dimension",
+        "$description": "すりガラス(中)"
+      },
+      "xl": {
+        "$value": "8px",
+        "$type": "dimension",
+        "$description": "すりガラス(強)"
+      }
+    }
+  },
+  "zIndex": {
+    "base": {
+      "base": {
+        "$value": 0,
+        "$type": "number",
+        "$description": "標準のレイヤー"
+      },
+      "content": {
+        "$value": 10,
+        "$type": "number",
+        "$description": "コンテンツレイヤー（内部浮き要素等）"
+      },
+      "navigation": {
+        "$value": 50,
+        "$type": "number",
+        "$description": "ヘッダーやナビゲーションバー"
+      },
+      "overlay": {
+        "$value": 100,
+        "$type": "number",
+        "$description": "ドロップダウン、ポップオーバー等のオーバーレイ"
+      },
+      "modal": {
+        "$value": 1000,
+        "$type": "number",
+        "$description": "画面を覆うモーダル"
+      },
+      "toast": {
+        "$value": 9999,
+        "$type": "number",
+        "$description": "最前面の通知（トースト）"
+      }
+    }
+  }
+}

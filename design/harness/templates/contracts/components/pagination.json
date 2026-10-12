@@ -30,5 +30,12 @@
         "pointerEvents": { "$value": "none" }
       }
     }
-  }
+  },
+  "showcase": [
+    {
+      "title": "1. Pagination Controls (.pagination)",
+      "description": "多ページコンテンツのページ切り替えコントロールです。",
+      "html": "<div class=\"pagination stack stack--horizontal stack--align-center stack--gap-xs\"><button class=\"pagination__item btn btn--outlined btn--sm\">‹ 前へ</button><button class=\"pagination__item btn btn--outlined btn--sm\">1</button><button class=\"pagination__item pagination__item--active btn btn--filled btn--primary btn--sm\">2</button><button class=\"pagination__item btn btn--outlined btn--sm\">3</button><button class=\"pagination__item btn btn--outlined btn--sm\">次へ ›</button></div>"
+    }
+  ]
 }

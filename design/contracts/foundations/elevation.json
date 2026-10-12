@@ -1,0 +1,37 @@
+{
+  "$schema": "https://design-tokens.github.io/dtcg/1.0/schema.json",
+  "elevation": {
+    "level-1": {
+      "$value": "{shadow.base.sm}",
+      "$type": "shadow",
+      "$description": "下層の浮き上がり（カード等）"
+    },
+    "level-2": {
+      "$value": "{shadow.base.md}",
+      "$type": "shadow",
+      "$description": "中層の浮き上がり（ドロップダウン等）"
+    },
+    "level-3": {
+      "$value": "{shadow.base.xl}",
+      "$type": "shadow",
+      "$description": "上層の最上位階層（モーダル等）"
+    }
+  },
+  "focusRing": {
+    "width": {
+      "$value": "{spacing.base.2px}",
+      "$type": "dimension",
+      "$description": "フォーカスリングの太さ"
+    },
+    "offset": {
+      "$value": "{spacing.base.2px}",
+      "$type": "dimension",
+      "$description": "フォーカスリングのオフセット"
+    },
+    "color": {
+      "$value": "{color.border.focus}",
+      "$type": "color",
+      "$description": "フォーカスリングの色"
+    }
+  }
+}

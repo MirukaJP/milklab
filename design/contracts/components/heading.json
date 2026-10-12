@@ -60,5 +60,37 @@
         "$mixin": "{typography.display-sm}"
       }
     }
-  }
+  },
+  "showcase": [
+    {
+      "title": "1. Hero Heading (.heading--hero)",
+      "description": "最上位のヒーローセクション見出しです。",
+      "html": "<div class=\"heading heading--hero\">\n  <div class=\"heading__title\">Hero Heading</div>\n  <div class=\"heading__description\">最上位のヒーローセクション見出しです。</div>\n</div>"
+    },
+    {
+      "title": "2. Document Heading (.heading--document)",
+      "description": "ドキュメントや主要ページのメインタイトルです。",
+      "html": "<div class=\"heading heading--document\">\n  <div class=\"heading__title\">Document Heading</div>\n  <div class=\"heading__description\">ドキュメントや主要ページのメインタイトルです。</div>\n</div>"
+    },
+    {
+      "title": "3. Chapter Heading Underlined (.heading--chapter.heading--underlined)",
+      "description": "章や主要セクションを区切る下線付きの見出しです。",
+      "html": "<div class=\"heading heading--chapter heading--underlined\">\n  <div class=\"heading__title\">Chapter Heading Underlined</div>\n  <div class=\"heading__description\">章や主要セクションを区切る下線付きの見出しです。</div>\n</div>"
+    },
+    {
+      "title": "4. Section Heading (.heading--section)",
+      "description": "各セクション内のコンテンツ見出しです。",
+      "html": "<div class=\"heading heading--section\">\n  <div class=\"heading__title\">Section Heading</div>\n  <div class=\"heading__description\">各セクション内のコンテンツ見出しです。</div>\n</div>"
+    },
+    {
+      "title": "5. Group Heading (.heading--group)",
+      "description": "フォームやカード内のグループ見出しです。",
+      "html": "<div class=\"heading heading--group\">\n  <div class=\"heading__title\">Group Heading</div>\n  <div class=\"heading__description\">フォームやカード内のグループ見出しです。</div>\n</div>"
+    },
+    {
+      "title": "6. Small Heading (.heading--small)",
+      "description": "補助的な極小見出しです。",
+      "html": "<div class=\"heading heading--small\">\n  <div class=\"heading__title\">Small Heading</div>\n  <div class=\"heading__description\">補助的な極小見出しです。</div>\n</div>"
+    }
+  ]
 }

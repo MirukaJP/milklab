@@ -24,5 +24,17 @@
         "paddingLeft": { "$value": "{spacing.base.0}", "$type": "dimension" }
       }
     }
-  }
+  },
+  "showcase": [
+    {
+      "title": "1. Unordered List (.list)",
+      "description": "順序なし箇条書きリスト表示です。",
+      "html": "<ul class=\"list stack stack--gap-xs\"><li class=\"list__item typography-body-sm\"><span class=\"list__bullet\">・</span> アイテム A</li><li class=\"list__item typography-body-sm\"><span class=\"list__bullet\">・</span> アイテム B</li><li class=\"list__item typography-body-sm\"><span class=\"list__bullet\">・</span> アイテム C</li></ul>"
+    },
+    {
+      "title": "2. Ordered List (.list--ordered)",
+      "description": "番号付きの順序リスト表示です。",
+      "html": "<ol class=\"list list--ordered stack stack--gap-xs\"><li class=\"list__item typography-body-sm\">ステップ 1: 要件定義</li><li class=\"list__item typography-body-sm\">ステップ 2: 設計と実装</li><li class=\"list__item typography-body-sm\">ステップ 3: 検証とリリース</li></ol>"
+    }
+  ]
 }

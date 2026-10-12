@@ -30,11 +30,12 @@ description: >-
 目的とする変更に応じて、以下のファイルを編集します。
 
 * **新トークンの追加**:
-  - `design/contracts/tokens/primitive.json` (知覚スケール・基礎値)
-  - `design/contracts/tokens/semantic-light.json` / `semantic-dark.json` (意味論トークン)
-  - `design/contracts/tokens/semantic-layout.json` (レイアウト寸法トークン)
-* **新コンポーネントの追加**:
-  - `design/contracts/components/<name>.json` (7大構造パターンに基づきスロット設計)
+  - `design/contracts/primitives/*.json` (知覚スケール・基礎物理値)
+  - `design/contracts/foundations/*.json` (意味論トークン)
+  - `design/contracts/layouts/tokens.json` (レイアウト寸法トークン)
+* **新レイアウト・コンポーネントの追加**:
+  - `design/contracts/layouts/macro/<name>.json`, `micro/<name>.json` (画面骨格・整列プリミティブ)
+  - `design/contracts/components/<name>.json` (UI対話・表示コンポーネント)
   - ※ サンプルHTML内のインラインスタイルにはハードコードを書かず、セマンティッククラスまたはトークン変数を使用すること。
 * **単位・制約の追加**:
   - `design/contracts/rules.json` (例: `allowedUnits.spacing` への新規単位追加)

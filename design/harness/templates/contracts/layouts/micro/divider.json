@@ -1,0 +1,40 @@
+{
+  "name": "Divider",
+  "description": "コンテンツ間の境界を明示するセパレーターコンポーネント",
+  "slots": ["container"],
+  "base": {
+    "container": {
+      "border": { "$value": { "width": "0", "style": "none", "color": "transparent" }, "$type": "border" },
+      "backgroundColor": { "$value": "{color.border.base}", "$type": "color" },
+      "height": { "$value": "{spacing.base.px}", "$type": "dimension" },
+      "width": { "$value": "{size.proportion.full}", "$type": "dimension" }
+    }
+  },
+  "variants": {
+    "vertical": {
+      "container": {
+        "height": { "$value": "{size.proportion.full}", "$type": "dimension" },
+        "width": { "$value": "{spacing.base.px}", "$type": "dimension" }
+      }
+    }
+  },
+  "modifiers": {
+    "muted": {
+      "container": {
+        "backgroundColor": { "$value": "{color.border.muted}", "$type": "color" }
+      }
+    }
+  },
+  "showcase": [
+    {
+      "title": "1. Horizontal Dividers (Default & Muted)",
+      "description": "コンテンツ間の境界を明示する水平セパレーターです。",
+      "html": "<div class=\"stack stack--gap-md\">\n  <div class=\"typography-body-sm\">コンテンツ上部</div>\n  <div class=\"divider\"></div>\n  <div class=\"typography-body-sm\">コンテンツ中間（Muted Divider）</div>\n  <div class=\"divider divider--muted\"></div>\n  <div class=\"typography-body-sm\">コンテンツ下部</div>\n</div>"
+    },
+    {
+      "title": "2. Vertical Dividers (.divider--vertical)",
+      "description": "横並びの要素間を区切る垂直セパレーターです。",
+      "html": "<div class=\"stack stack--horizontal stack--gap-md\">\n  <div class=\"typography-body-sm\">左側セクション</div>\n  <div class=\"divider divider--vertical\"></div>\n  <div class=\"typography-body-sm\">中央セクション</div>\n  <div class=\"divider divider--vertical divider--muted\"></div>\n  <div class=\"typography-body-sm\">右側セクション</div>\n</div>"
+    }
+  ]
+}

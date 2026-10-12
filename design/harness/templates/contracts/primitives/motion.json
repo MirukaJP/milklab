@@ -1,0 +1,59 @@
+{
+  "$schema": "https://design-tokens.github.io/dtcg/1.0/schema.json",
+  "duration": {
+    "instant": {
+      "$value": "50ms",
+      "$type": "duration",
+      "$description": "即時反応 (50ms)"
+    },
+    "fast": {
+      "$value": "150ms",
+      "$type": "duration",
+      "$description": "ホバー・色変化などの微細な反応 (150ms)"
+    },
+    "normal": {
+      "$value": "200ms",
+      "$type": "duration",
+      "$description": "標準的な開閉・状態遷移 (200ms)"
+    },
+    "slow": {
+      "$value": "300ms",
+      "$type": "duration",
+      "$description": "モーダル・ドロワー等の大きな移動 (300ms)"
+    }
+  },
+  "easing": {
+    "standard": {
+      "$value": "cubic-bezier(0.2, 0, 0, 1)",
+      "$type": "cubicBezier",
+      "$description": "標準的な加減速"
+    },
+    "ease-out": {
+      "$value": "cubic-bezier(0, 0, 0.2, 1)",
+      "$type": "cubicBezier",
+      "$description": "滑らかな減速"
+    },
+    "ease-in": {
+      "$value": "cubic-bezier(0.4, 0, 1, 1)",
+      "$type": "cubicBezier",
+      "$description": "滑らかな加速"
+    }
+  },
+  "transition": {
+    "colors": {
+      "$value": "background-color 150ms cubic-bezier(0.2, 0, 0, 1), border-color 150ms cubic-bezier(0.2, 0, 0, 1), color 150ms cubic-bezier(0.2, 0, 0, 1), filter 150ms cubic-bezier(0.2, 0, 0, 1), box-shadow 150ms cubic-bezier(0.2, 0, 0, 1)",
+      "$type": "transition",
+      "$description": "カラー・フィルター・シャドウの滑らかな遷移"
+    },
+    "transform": {
+      "$value": "transform 150ms cubic-bezier(0.2, 0, 0, 1), box-shadow 150ms cubic-bezier(0.2, 0, 0, 1)",
+      "$type": "transition",
+      "$description": "インタラクティブ浮遊・変形アニメーション"
+    },
+    "fade": {
+      "$value": "opacity 150ms cubic-bezier(0.2, 0, 0, 1)",
+      "$type": "transition",
+      "$description": "フェードイン・フェードアウト"
+    }
+  }
+}

@@ -10,9 +10,34 @@ const TOKENS_DIR = path.join(CONTRACTS_DIR, 'tokens');
 
 // 1. Load Rules & Tokens
 const rules = JSON.parse(fs.readFileSync(path.join(CONTRACTS_DIR, 'rules.json'), 'utf8'));
-const primitive = JSON.parse(fs.readFileSync(path.join(TOKENS_DIR, 'primitive.json'), 'utf8'));
-const semanticLight = JSON.parse(fs.readFileSync(path.join(TOKENS_DIR, 'semantic-light.json'), 'utf8'));
-const semanticDark = JSON.parse(fs.readFileSync(path.join(TOKENS_DIR, 'semantic-dark.json'), 'utf8'));
+
+let primitive: any = {};
+const primColorsPath = path.join(CONTRACTS_DIR, 'primitives/colors.json');
+if (fs.existsSync(primColorsPath)) {
+  const primColors = JSON.parse(fs.readFileSync(primColorsPath, 'utf8'));
+  primitive.color = primColors.color;
+  primitive.alpha = primColors.alpha;
+  primitive.opacity = primColors.opacity;
+} else if (fs.existsSync(path.join(TOKENS_DIR, 'primitive.json'))) {
+  primitive = JSON.parse(fs.readFileSync(path.join(TOKENS_DIR, 'primitive.json'), 'utf8'));
+}
+
+let semanticLight: any = {};
+let semanticDark: any = {};
+const colorLightPath = path.join(CONTRACTS_DIR, 'foundations/color-light.json');
+const colorDarkPath = path.join(CONTRACTS_DIR, 'foundations/color-dark.json');
+
+if (fs.existsSync(colorLightPath)) {
+  semanticLight = JSON.parse(fs.readFileSync(colorLightPath, 'utf8'));
+} else if (fs.existsSync(path.join(TOKENS_DIR, 'semantic-light.json'))) {
+  semanticLight = JSON.parse(fs.readFileSync(path.join(TOKENS_DIR, 'semantic-light.json'), 'utf8'));
+}
+
+if (fs.existsSync(colorDarkPath)) {
+  semanticDark = JSON.parse(fs.readFileSync(colorDarkPath, 'utf8'));
+} else if (fs.existsSync(path.join(TOKENS_DIR, 'semantic-dark.json'))) {
+  semanticDark = JSON.parse(fs.readFileSync(path.join(TOKENS_DIR, 'semantic-dark.json'), 'utf8'));
+}
 
 const minContrastRatio = rules.a11y?.minimumContrastRatio || 4.5;
 console.log(`ℹ️ Required Minimum Contrast Ratio: ${minContrastRatio}:1`);
@@ -165,15 +190,33 @@ function extractColorPairsFromComponent(compName: string, compData: any): ColorP
 }
 
 // 3. Scan all components
-const compFiles = fs.readdirSync(COMPONENTS_DIR).filter(f => f.endsWith('.json'));
+function getAllComponentContracts(): { file: string; data: any }[] {
+  const result: { file: string; data: any }[] = [];
+  const searchDirs = [
+    COMPONENTS_DIR,
+    path.join(CONTRACTS_DIR, 'layouts/macro'),
+    path.join(CONTRACTS_DIR, 'layouts/micro')
+  ];
+  for (const dir of searchDirs) {
+    if (!fs.existsSync(dir)) continue;
+    for (const f of fs.readdirSync(dir).filter(x => x.endsWith('.json'))) {
+      result.push({
+        file: f,
+        data: JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'))
+      });
+    }
+  }
+  return result;
+}
+
+const allComponents = getAllComponentContracts();
 
 for (const mode of ['light', 'dark'] as const) {
   console.log(`\n--- Validating Mode: ${mode.toUpperCase()} ---`);
   const currentTokenMap = mode === 'light' ? lightTokenMap : darkTokenMap;
   const baseSurfaceHex = mode === 'light' ? '#ffffff' : '#140e0b';
 
-  for (const file of compFiles) {
-    const compData = JSON.parse(fs.readFileSync(path.join(COMPONENTS_DIR, file), 'utf8'));
+  for (const { file, data: compData } of allComponents) {
     const compName = compData.name || path.basename(file, '.json');
 
     if (rules.a11y?.requireFocusVisible) {

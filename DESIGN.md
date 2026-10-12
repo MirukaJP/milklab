@@ -25,10 +25,11 @@
                                        │ generator.ts / brand-validator.ts
                                        ▼
 ┌─────────────────────────────────────────────────────────────────────────────┐
-│ Layer 2: 契約仕様 (Contracts: W3C DTCG Tokens & Component Schemas)           │
-│   - Primitive Tokens: primitive.json (OKLCH知覚スケール)                    │
-│   - Semantic Tokens: semantic-light.json, semantic-dark.json, etc.          │
-│   - Component Contracts: components/*.json (7大構造パターン)                 │
+│ Layer 2: 契約仕様 (Contracts: 4層ドメイン分離アーキテクチャ)                  │
+│   - Primitives: primitives/*.json (OKLCH知覚スケール・基礎物理値)            │
+│   - Foundations: foundations/*.json (セマンティクス・意図・Mixin)             │
+│   - Layouts: layouts/ (空間寸法 tokens.json, macro/ 画面シェル, micro/ 整列)  │
+│   - Components: components/*.json (純粋なUI対話・表示コンポーネント)          │
 │   - Validation Rules: rules.json, tokens.schema.json, components.schema     │
 └──────────────────────────────────────┬──────────────────────────────────────┘
                                        │ validator.ts / a11y-validator.ts

@@ -49,10 +49,16 @@ function copyRecursiveSync(src: string, dest: string) {
   }
 }
 
-const isComponentsEmpty = !fs.existsSync(COMPONENTS_DIR) ||
-  fs.readdirSync(COMPONENTS_DIR).filter(f => f.endsWith('.json')).length === 0;
+const PRIMITIVES_DIR = path.join(CONTRACTS_DIR, 'primitives');
+const FOUNDATIONS_DIR = path.join(CONTRACTS_DIR, 'foundations');
+const LAYOUTS_DIR = path.join(CONTRACTS_DIR, 'layouts');
 
-const isSemanticTokensMissing = !fs.existsSync(path.join(TOKENS_DIR, 'semantic-light.json'));
+const isComponentsEmpty = (!fs.existsSync(COMPONENTS_DIR) ||
+  fs.readdirSync(COMPONENTS_DIR).filter(f => f.endsWith('.json')).length === 0) &&
+  (!fs.existsSync(path.join(LAYOUTS_DIR, 'micro')));
+
+const isSemanticTokensMissing = !fs.existsSync(path.join(TOKENS_DIR, 'semantic-light.json')) &&
+  !fs.existsSync(path.join(FOUNDATIONS_DIR, 'color-light.json'));
 
 if (isComponentsEmpty || isSemanticTokensMissing) {
   console.log('ℹ️ Blank or incomplete contracts detected. Auto-seeding standard contracts & tokens from harness templates...');
@@ -220,53 +226,96 @@ function generateScale(baseHex: string, _lightSurface = '#ffffff', _darkSurface 
   return result;
 }
 
-// 2.1 Generate primitive.json if not exists or merge seeds
-const primitivePath = path.join(TOKENS_DIR, 'primitive.json');
-let primitiveJson: any = {};
-if (fs.existsSync(primitivePath)) {
-  primitiveJson = JSON.parse(fs.readFileSync(primitivePath, 'utf8'));
-}
-
-// Update color base with seeds (reset base to eliminate stale brand keys)
-if (!primitiveJson.color) primitiveJson.color = {};
-primitiveJson.color.base = {};
-
-for (const [colorKey, hexVal] of Object.entries(seeds.colors)) {
-  if (hexVal && typeof hexVal === 'string' && hexVal.startsWith('#')) {
-    primitiveJson.color.base[colorKey] = generateScale(hexVal);
+// 2.1 Synthesize primitives/colors.json
+const colorsPath = path.join(PRIMITIVES_DIR, 'colors.json');
+if (fs.existsSync(colorsPath)) {
+  const colorsJson = JSON.parse(fs.readFileSync(colorsPath, 'utf8'));
+  if (!colorsJson.color) colorsJson.color = {};
+  colorsJson.color.base = {};
+  for (const [colorKey, hexVal] of Object.entries(seeds.colors)) {
+    if (hexVal && typeof hexVal === 'string' && hexVal.startsWith('#')) {
+      colorsJson.color.base[colorKey] = generateScale(hexVal);
+    }
   }
+  colorsJson.color.base.white = { "$value": "#ffffff", "$type": "color" };
+  colorsJson.color.base.black = { "$value": "#000000", "$type": "color" };
+  fs.writeFileSync(colorsPath, JSON.stringify(colorsJson, null, 2), 'utf8');
+  console.log(`✅ Synthesized colors at: ${colorsPath}`);
 }
-primitiveJson.color.base.white = { "$value": "#ffffff", "$type": "color" };
-primitiveJson.color.base.black = { "$value": "#000000", "$type": "color" };
 
-// Update typography seeds
-if (seeds.typography) {
-  if (!primitiveJson.font) primitiveJson.font = {};
-  if (!primitiveJson.font.family) primitiveJson.font.family = {};
+// 2.2 Synthesize primitives/typography.json
+const typoPath = path.join(PRIMITIVES_DIR, 'typography.json');
+if (fs.existsSync(typoPath) && seeds.typography) {
+  const typoJson = JSON.parse(fs.readFileSync(typoPath, 'utf8'));
+  if (!typoJson.font) typoJson.font = {};
+  if (!typoJson.font.family) typoJson.font.family = {};
   if (seeds.typography.sans) {
-    primitiveJson.font.family.sans = { "$value": seeds.typography.sans, "$type": "fontFamily", "$description": "Primary sans font" };
+    typoJson.font.family.sans = { "$value": seeds.typography.sans, "$type": "fontFamily", "$description": "Primary sans font" };
   }
   if (seeds.typography.mono) {
-    primitiveJson.font.family.mono = { "$value": seeds.typography.mono, "$type": "fontFamily", "$description": "Code and monospace font" };
+    typoJson.font.family.mono = { "$value": seeds.typography.mono, "$type": "fontFamily", "$description": "Code and monospace font" };
   }
+  fs.writeFileSync(typoPath, JSON.stringify(typoJson, null, 2), 'utf8');
+  console.log(`✅ Synthesized typography at: ${typoPath}`);
 }
 
-// Update shape seeds
-if (seeds.shape) {
-  if (!primitiveJson.borderRadius) primitiveJson.borderRadius = { base: {} };
-  if (!primitiveJson.borderRadius.base) primitiveJson.borderRadius.base = {};
+// 2.3 Synthesize primitives/shape.json
+const shapePath = path.join(PRIMITIVES_DIR, 'shape.json');
+if (fs.existsSync(shapePath) && seeds.shape) {
+  const shapeJson = JSON.parse(fs.readFileSync(shapePath, 'utf8'));
+  if (!shapeJson.borderRadius) shapeJson.borderRadius = { base: {} };
+  if (!shapeJson.borderRadius.base) shapeJson.borderRadius.base = {};
   if (seeds.shape.base_radius_px !== undefined) {
-    primitiveJson.borderRadius.base.md = { "$value": `${seeds.shape.base_radius_px}px`, "$type": "dimension" };
+    shapeJson.borderRadius.base.md = { "$value": `${seeds.shape.base_radius_px}px`, "$type": "dimension" };
   }
   if (seeds.shape.container_radius_px !== undefined) {
-    primitiveJson.borderRadius.base.lg = { "$value": `${seeds.shape.container_radius_px}px`, "$type": "dimension" };
+    shapeJson.borderRadius.base.lg = { "$value": `${seeds.shape.container_radius_px}px`, "$type": "dimension" };
   }
   if (seeds.shape.capsule_radius_px !== undefined) {
-    primitiveJson.borderRadius.base.full = { "$value": `${seeds.shape.capsule_radius_px}px`, "$type": "dimension" };
+    shapeJson.borderRadius.base.full = { "$value": `${seeds.shape.capsule_radius_px}px`, "$type": "dimension" };
   }
+  fs.writeFileSync(shapePath, JSON.stringify(shapeJson, null, 2), 'utf8');
+  console.log(`✅ Synthesized shape at: ${shapePath}`);
 }
 
-fs.writeFileSync(primitivePath, JSON.stringify(primitiveJson, null, 2), 'utf8');
-console.log(`✅ Synthesized tokens at: ${primitivePath}`);
+// 2.4 Backward-compatible primitive.json if present
+const primitivePath = path.join(TOKENS_DIR, 'primitive.json');
+if (fs.existsSync(primitivePath)) {
+  const primitiveJson = JSON.parse(fs.readFileSync(primitivePath, 'utf8'));
+  if (!primitiveJson.color) primitiveJson.color = {};
+  primitiveJson.color.base = {};
+  for (const [colorKey, hexVal] of Object.entries(seeds.colors)) {
+    if (hexVal && typeof hexVal === 'string' && hexVal.startsWith('#')) {
+      primitiveJson.color.base[colorKey] = generateScale(hexVal);
+    }
+  }
+  primitiveJson.color.base.white = { "$value": "#ffffff", "$type": "color" };
+  primitiveJson.color.base.black = { "$value": "#000000", "$type": "color" };
+  if (seeds.typography) {
+    if (!primitiveJson.font) primitiveJson.font = {};
+    if (!primitiveJson.font.family) primitiveJson.font.family = {};
+    if (seeds.typography.sans) {
+      primitiveJson.font.family.sans = { "$value": seeds.typography.sans, "$type": "fontFamily", "$description": "Primary sans font" };
+    }
+    if (seeds.typography.mono) {
+      primitiveJson.font.family.mono = { "$value": seeds.typography.mono, "$type": "fontFamily", "$description": "Code and monospace font" };
+    }
+  }
+  if (seeds.shape) {
+    if (!primitiveJson.borderRadius) primitiveJson.borderRadius = { base: {} };
+    if (!primitiveJson.borderRadius.base) primitiveJson.borderRadius.base = {};
+    if (seeds.shape.base_radius_px !== undefined) {
+      primitiveJson.borderRadius.base.md = { "$value": `${seeds.shape.base_radius_px}px`, "$type": "dimension" };
+    }
+    if (seeds.shape.container_radius_px !== undefined) {
+      primitiveJson.borderRadius.base.lg = { "$value": `${seeds.shape.container_radius_px}px`, "$type": "dimension" };
+    }
+    if (seeds.shape.capsule_radius_px !== undefined) {
+      primitiveJson.borderRadius.base.full = { "$value": `${seeds.shape.capsule_radius_px}px`, "$type": "dimension" };
+    }
+  }
+  fs.writeFileSync(primitivePath, JSON.stringify(primitiveJson, null, 2), 'utf8');
+  console.log(`✅ Synthesized tokens at: ${primitivePath}`);
+}
 
 console.log('🎉 Generation Engine successfully synthesized all contracts from BRAND.md!');

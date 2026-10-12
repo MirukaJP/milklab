@@ -47,14 +47,30 @@ function loadTokensRecursively(node: any, prefix = '') {
   }
 }
 
-if (fs.existsSync(TOKENS_DIR)) {
-  const tokenFiles = fs.readdirSync(TOKENS_DIR).filter(f => f.endsWith('.json'));
-  for (const f of tokenFiles) {
-    try {
-      const data = JSON.parse(fs.readFileSync(path.join(TOKENS_DIR, f), 'utf8'));
-      loadTokensRecursively(data);
-    } catch (e) {}
+function loadTokensFromDirectory(dir: string) {
+  if (!fs.existsSync(dir)) return;
+  const files = fs.readdirSync(dir, { withFileTypes: true });
+  for (const file of files) {
+    const fullPath = path.join(dir, file.name);
+    if (file.isDirectory()) {
+      loadTokensFromDirectory(fullPath);
+    } else if (file.name.endsWith('.json')) {
+      try {
+        const data = JSON.parse(fs.readFileSync(fullPath, 'utf8'));
+        loadTokensRecursively(data);
+      } catch (e) {}
+    }
   }
+}
+
+if (fs.existsSync(TOKENS_DIR)) loadTokensFromDirectory(TOKENS_DIR);
+loadTokensFromDirectory(path.join(CONTRACTS_DIR, 'primitives'));
+loadTokensFromDirectory(path.join(CONTRACTS_DIR, 'foundations'));
+const layoutsTokensFile = path.join(CONTRACTS_DIR, 'layouts/tokens.json');
+if (fs.existsSync(layoutsTokensFile)) {
+  try {
+    loadTokensRecursively(JSON.parse(fs.readFileSync(layoutsTokensFile, 'utf8')));
+  } catch (e) {}
 }
 
 // 2. Suggest Token or Provide Addition Guidance
@@ -93,7 +109,7 @@ function generateTokenGuidance(val: string, propertyContext: string): { suggeste
     return {
       notice: `【トークンの追加が必要です (Missing Color Token)】\n` +
               `   値 "${val}" に該当するカラートークンが存在しません。\n` +
-              `   1. \`design/contracts/tokens/primitive.json\` または \`semantic-light.json\` に新しいカラートークンを追加してください。\n` +
+              `   1. \`design/contracts/primitives/colors.json\` または \`foundations/color-light.json\` に新しいカラートークンを追加してください。\n` +
               `      例:\n` +
               `      "color": { "custom": { "$value": "${val}", "$type": "color" } }\n` +
               `   2. トークン参照として使用してください: var(--color-custom)`
@@ -104,8 +120,8 @@ function generateTokenGuidance(val: string, propertyContext: string): { suggeste
     return {
       notice: `【トークンの追加が必要です (Missing Spacing/Layout Token)】\n` +
               `   寸法 "${val}" (${valPx}px) に該当する設計トークンが存在しません。\n` +
-              `   1. \`design/contracts/tokens/semantic-layout.json\` または \`primitive.json\` に追加してください。\n` +
-              `      例 (\`semantic-layout.json\`):\n` +
+              `   1. \`design/contracts/layouts/tokens.json\` または \`primitives/spacing.json\` に追加してください。\n` +
+              `      例 (\`tokens.json\`):\n` +
               `      "layout": {\n` +
               `        "custom": { "$value": "${val}", "$type": "dimension", "$description": "${propertyContext}用カスタム幅/余白" }\n` +
               `      }\n` +
@@ -116,7 +132,7 @@ function generateTokenGuidance(val: string, propertyContext: string): { suggeste
   return {
     notice: `【トークンの追加が必要です】\n` +
             `   値 "${val}" に対応するトークンが契約（Contracts）に存在しません。\n` +
-            `   \`design/contracts/tokens/\` 以下の適切なトークンファイルに定義を追加し、トークン経由で参照してください。`
+            `   \`design/contracts/primitives/\` または \`foundations/\` 以下の適切なトークンファイルに定義を追加し、トークン経由で参照してください。`
   };
 }
 
@@ -264,13 +280,23 @@ if (fs.existsSync(GUIDELINE_DIR)) {
   });
 }
 
-// Scan component contracts
-const componentsDir = path.join(CONTRACTS_DIR, 'components');
-if (fs.existsSync(componentsDir)) {
-  fs.readdirSync(componentsDir).filter(f => f.endsWith('.json')).forEach(f => {
-    scanFile(path.join(componentsDir, f));
-  });
+// Scan component contracts across components/ and layouts/
+function scanContractsRecursively(dir: string) {
+  if (!fs.existsSync(dir)) return;
+  const entries = fs.readdirSync(dir, { withFileTypes: true });
+  for (const entry of entries) {
+    const fullPath = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      scanContractsRecursively(fullPath);
+    } else if (entry.name.endsWith('.json')) {
+      scanFile(fullPath);
+    }
+  }
 }
+
+scanContractsRecursively(path.join(CONTRACTS_DIR, 'components'));
+scanContractsRecursively(path.join(CONTRACTS_DIR, 'layouts/macro'));
+scanContractsRecursively(path.join(CONTRACTS_DIR, 'layouts/micro'));
 
 // Scan guideline app.js
 scanFile(path.join(GUIDELINE_DIR, 'app.js'));

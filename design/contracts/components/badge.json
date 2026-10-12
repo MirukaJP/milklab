@@ -82,5 +82,22 @@
         "border": { "$value": { "width": "{spacing.base.px}", "style": "solid", "color": "{color.border.danger}" }, "$type": "border" }
       }
     }
-  }
+  },
+  "showcase": [
+    {
+      "title": "1. Tinted Variants (.badge--tinted)",
+      "description": "淡い色合いの背景を持つ標準のステータスバッジです。",
+      "html": "<div class=\"stack stack--horizontal stack--gap-sm stack--wrap\"><span class=\"badge badge--tinted\"><span class=\"badge__label\">Default</span></span><span class=\"badge badge--tinted badge--primary\"><span class=\"badge__label\">Primary</span></span><span class=\"badge badge--tinted badge--accent\"><span class=\"badge__label\">Accent</span></span><span class=\"badge badge--tinted badge--success\"><span class=\"badge__label\">Success</span></span><span class=\"badge badge--tinted badge--warning\"><span class=\"badge__label\">Warning</span></span><span class=\"badge badge--tinted badge--danger\"><span class=\"badge__label\">Danger</span></span></div>"
+    },
+    {
+      "title": "2. Outlined Variants (.badge--outlined)",
+      "description": "境界線のみで構成された軽量なバッジです。",
+      "html": "<div class=\"stack stack--horizontal stack--gap-sm stack--wrap\"><span class=\"badge badge--outlined\"><span class=\"badge__label\">Default</span></span><span class=\"badge badge--outlined badge--primary\"><span class=\"badge__label\">Primary</span></span><span class=\"badge badge--outlined badge--accent\"><span class=\"badge__label\">Accent</span></span><span class=\"badge badge--outlined badge--success\"><span class=\"badge__label\">Success</span></span><span class=\"badge badge--outlined badge--warning\"><span class=\"badge__label\">Warning</span></span><span class=\"badge badge--outlined badge--danger\"><span class=\"badge__label\">Danger</span></span></div>"
+    },
+    {
+      "title": "3. Filled Variants (.badge--filled)",
+      "description": "高コントラストな面塗り背景を持つバッジです。",
+      "html": "<div class=\"stack stack--horizontal stack--gap-sm stack--wrap\"><span class=\"badge badge--filled\"><span class=\"badge__label\">Default</span></span><span class=\"badge badge--filled badge--primary\"><span class=\"badge__label\">Primary</span></span><span class=\"badge badge--filled badge--accent\"><span class=\"badge__label\">Accent</span></span><span class=\"badge badge--filled badge--success\"><span class=\"badge__label\">Success</span></span><span class=\"badge badge--filled badge--warning\"><span class=\"badge__label\">Warning</span></span><span class=\"badge badge--filled badge--danger\"><span class=\"badge__label\">Danger</span></span></div>"
+    }
+  ]
 }

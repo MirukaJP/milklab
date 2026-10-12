@@ -17,5 +17,12 @@
       "backgroundColor": { "$value": "{color.bg.inverse}", "$type": "color" },
       "color": { "$value": "{color.text.inverse}", "$type": "color" }
     }
-  }
+  },
+  "showcase": [
+    {
+      "title": "1. Tooltip (.tooltip)",
+      "description": "補足情報を表示するツールチップコンポーネントです。",
+      "html": "<div class=\"stack stack--horizontal stack--align-center stack--gap-md\"><div><button class=\"btn btn--outlined btn--sm\">Hover Preview</button><div class=\"tooltip tooltip__content stack stack--gap-xs\"><span class=\"typography-caption-xs\">補足用ツールチップです</span></div></div></div>"
+    }
+  ]
 }

@@ -57,5 +57,12 @@
         "pointerEvents": { "$value": "none" }
       }
     }
-  }
+  },
+  "showcase": [
+    {
+      "title": "1. Interactive Chips (.chip)",
+      "description": "タグ付けやフィルター条件の選択・削除が可能なチップ要素です。",
+      "html": "<div class=\"stack stack--horizontal stack--wrap stack--gap-sm\"><div class=\"chip chip--primary stack stack--horizontal stack--align-center stack--gap-xs\"><span class=\"chip__label typography-body-xs\">UI/UX Design</span><button class=\"chip__delete-button\" aria-label=\"削除\">✕</button></div><div class=\"chip chip--secondary stack stack--horizontal stack--align-center stack--gap-xs\"><span class=\"chip__label typography-body-xs\">TypeScript</span><button class=\"chip__delete-button\" aria-label=\"削除\">✕</button></div><div class=\"chip stack stack--horizontal stack--align-center stack--gap-xs\"><span class=\"chip__label typography-body-xs\">Design System</span></div></div>"
+    }
+  ]
 }

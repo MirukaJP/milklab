@@ -49,56 +49,43 @@ if (fs.existsSync(RULES_FILE)) {
   }
 }
 
-// 2. Synchronize Tokens with templates/contracts/tokens/
-const activeTokensDir = path.join(CONTRACTS_DIR, 'tokens');
-const templateTokensDir = path.join(TEMPLATES_DIR, 'tokens');
+// Helper to sync directories recursively
+function syncDirectory(activeDir: string, templateDir: string, label: string) {
+  if (!fs.existsSync(activeDir)) return;
+  if (!fs.existsSync(templateDir)) fs.mkdirSync(templateDir, { recursive: true });
 
-if (fs.existsSync(activeTokensDir) && fs.existsSync(templateTokensDir)) {
-  const activeTokenFiles = fs.readdirSync(activeTokensDir).filter(f => f.endsWith('.json'));
-  for (const file of activeTokenFiles) {
-    const activeFilePath = path.join(activeTokensDir, file);
-    const templateFilePath = path.join(templateTokensDir, file);
+  const entries = fs.readdirSync(activeDir, { withFileTypes: true });
+  for (const entry of entries) {
+    const activePath = path.join(activeDir, entry.name);
+    const templatePath = path.join(templateDir, entry.name);
 
-    if (!fs.existsSync(templateFilePath)) {
-      fs.copyFileSync(activeFilePath, templateFilePath);
-      console.log(`  ✅ Added new token contract to templates: ${file}`);
-      syncCount++;
-    } else {
-      const activeContent = fs.readFileSync(activeFilePath, 'utf8');
-      const templateContent = fs.readFileSync(templateFilePath, 'utf8');
-      if (activeContent !== templateContent) {
-        fs.copyFileSync(activeFilePath, templateFilePath);
-        console.log(`  ✅ Synchronized token contract -> templates: ${file}`);
+    if (entry.isDirectory()) {
+      syncDirectory(activePath, templatePath, label);
+    } else if (entry.name.endsWith('.json')) {
+      if (!fs.existsSync(templatePath)) {
+        fs.copyFileSync(activePath, templatePath);
+        console.log(`  ✅ Added new ${label} contract to templates: ${path.relative(CONTRACTS_DIR, activePath)}`);
         syncCount++;
+      } else {
+        const activeContent = fs.readFileSync(activePath, 'utf8');
+        const templateContent = fs.readFileSync(templatePath, 'utf8');
+        if (activeContent !== templateContent) {
+          fs.copyFileSync(activePath, templatePath);
+          console.log(`  ✅ Synchronized ${label} contract -> templates: ${path.relative(CONTRACTS_DIR, activePath)}`);
+          syncCount++;
+        }
       }
     }
   }
 }
 
-// 3. Synchronize Components with templates/contracts/components/
-const activeComponentsDir = path.join(CONTRACTS_DIR, 'components');
-const templateComponentsDir = path.join(TEMPLATES_DIR, 'components');
-
-if (fs.existsSync(activeComponentsDir) && fs.existsSync(templateComponentsDir)) {
-  const activeCompFiles = fs.readdirSync(activeComponentsDir).filter(f => f.endsWith('.json'));
-  for (const file of activeCompFiles) {
-    const activeFilePath = path.join(activeComponentsDir, file);
-    const templateFilePath = path.join(templateComponentsDir, file);
-
-    if (!fs.existsSync(templateFilePath)) {
-      fs.copyFileSync(activeFilePath, templateFilePath);
-      console.log(`  ✅ Added new component contract to templates: ${file}`);
-      syncCount++;
-    } else {
-      const activeContent = fs.readFileSync(activeFilePath, 'utf8');
-      const templateContent = fs.readFileSync(templateFilePath, 'utf8');
-      if (activeContent !== templateContent) {
-        fs.copyFileSync(activeFilePath, templateFilePath);
-        console.log(`  ✅ Synchronized component contract -> templates: ${file}`);
-        syncCount++;
-      }
-    }
-  }
+// 2. Synchronize Active Contracts with Templates
+syncDirectory(path.join(CONTRACTS_DIR, 'primitives'), path.join(TEMPLATES_DIR, 'primitives'), 'primitives');
+syncDirectory(path.join(CONTRACTS_DIR, 'foundations'), path.join(TEMPLATES_DIR, 'foundations'), 'foundations');
+syncDirectory(path.join(CONTRACTS_DIR, 'layouts'), path.join(TEMPLATES_DIR, 'layouts'), 'layouts');
+syncDirectory(path.join(CONTRACTS_DIR, 'components'), path.join(TEMPLATES_DIR, 'components'), 'components');
+if (fs.existsSync(path.join(CONTRACTS_DIR, 'tokens'))) {
+  syncDirectory(path.join(CONTRACTS_DIR, 'tokens'), path.join(TEMPLATES_DIR, 'tokens'), 'tokens');
 }
 
 // 4. Verify Sentinel Guard Boundary & Allowed Units Integrity

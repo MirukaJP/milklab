@@ -17,5 +17,12 @@
       "$mixin": "{typography.caption-sm}",
       "color": { "$value": "{color.text.muted}", "$type": "color" }
     }
-  }
+  },
+  "showcase": [
+    {
+      "title": "1. Annotation with Card",
+      "description": "カードコンテナ内に配置された脚注・補足注釈テキストです。",
+      "html": "<div class=\"card card--bordered\"><div class=\"card__content\"><div class=\"annotation\"><span class=\"annotation__mark\">※1</span><span class=\"annotation__content\">人間の視覚特性に合わせて明度と彩度が均一に制御されたOKLCH色空間。</span></div></div></div>"
+    }
+  ]
 }
