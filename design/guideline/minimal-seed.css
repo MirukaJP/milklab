@@ -688,7 +688,12 @@
     overflow: hidden;
   }
   .float-text__media {
+    float: left;
+    width: var(--layout-column-dense);
+    height: auto;
     margin-bottom: var(--spacing-base-4);
+    border-radius: var(--radius-element);
+    object-fit: cover;
   }
   .float-text__content {
     font-size: var(--font-size-base);
@@ -698,9 +703,11 @@
   }
   /* FloatText Modifiers */
   .float-text--left .float-text__media {
+    float: left;
     padding-right: var(--spacing-base-5);
   }
   .float-text--right .float-text__media {
+    float: right;
     padding-left: var(--spacing-base-5);
   }
 
@@ -1576,46 +1583,182 @@
 
   /* Chip Base */
   .chip {
+    --chip-bg: var(--chip-tint-bg);
+    --chip-color: var(--color-text-base);
+    --chip-border-color: transparent;
+    --chip-border-width: var(--spacing-base-px);
+    --chip-shadow: none;
+    --chip-accent-bg: var(--color-bg-inverse, var(--color-bg-primary));
+    --chip-accent-color: var(--color-text-inverse, var(--color-text-on-primary));
+    --chip-accent-border: var(--color-border-neutral, var(--color-border-base));
+    --chip-tint-bg: var(--color-tint-neutral, var(--color-bg-muted));
+    --chip-accent-text: var(--color-text-base);
+    --chip-filled-shadow: var(--elevation-level-1, none);
     display: inline-flex;
     flex-direction: row;
     align-items: center;
-    gap: var(--spacing-base-2);
+    justify-content: center;
+    gap: var(--spacing-base-1);
     padding-top: var(--spacing-base-1);
     padding-bottom: var(--spacing-base-1);
     padding-left: var(--spacing-base-3);
     padding-right: var(--spacing-base-3);
-    background-color: var(--color-tint-neutral);
-    color: var(--color-text-base);
-    border: var(--spacing-base-px) solid transparent;
+    background-color: var(--chip-bg);
+    color: var(--chip-color);
+    border: var(--chip-border-width) solid var(--chip-border-color);
     border-radius: var(--radius-pill);
+    line-height: var(--font-lineHeight-tight);
+    text-decoration: none;
+    transition: var(--transition-colors);
   }
   .chip__label {
-    font-size: var(--font-size-base);
+    font-size: var(--font-size-xs);
     font-weight: var(--font-weight-medium);
-    line-height: var(--font-lineHeight-normal);
-    color: var(--color-text-base);
+    line-height: var(--font-lineHeight-tight);
   }
   .chip__delete-button {
+    display: inline-flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    width: var(--spacing-base-4);
+    height: var(--spacing-base-4);
+    background: transparent;
+    border: var(--spacing-base-px) solid transparent;
+    border-radius: var(--radius-pill);
+    padding-top: var(--spacing-base-0);
+    padding-bottom: var(--spacing-base-0);
+    padding-left: var(--spacing-base-0);
+    padding-right: var(--spacing-base-0);
     color: var(--color-text-muted);
+    font-size: var(--font-size-xs);
+    line-height: var(--font-lineHeight-tight);
+    transition: var(--transition-colors);
   }
   /* Chip Modifiers */
   .chip--primary {
-    color: var(--color-text-primary);
-    border: var(--spacing-base-px) solid var(--color-border-primary);
+    --chip-accent-text: var(--color-text-primary);
+    --chip-accent-border: var(--color-border-primary);
+    --chip-tint-bg: var(--color-tint-primary);
+    --chip-accent-bg: var(--color-bg-primary);
+    --chip-accent-color: var(--color-text-on-primary);
+    --chip-filled-shadow: var(--elevation-level-1, var(--shadow-base-sm));
+    --chip-color: var(--color-text-primary);
   }
   .chip--secondary {
-    color: var(--color-text-secondary);
-    border: var(--spacing-base-px) solid var(--color-border-secondary);
+    --chip-accent-text: var(--color-text-secondary);
+    --chip-accent-border: var(--color-border-secondary);
+    --chip-tint-bg: var(--color-tint-secondary);
+    --chip-accent-bg: var(--color-bg-secondary);
+    --chip-accent-color: var(--color-text-on-secondary);
+    --chip-filled-shadow: var(--elevation-level-1, var(--shadow-base-sm));
+    --chip-color: var(--color-text-secondary);
+  }
+  .chip--tertiary {
+    --chip-accent-text: var(--color-text-tertiary);
+    --chip-accent-border: var(--color-border-tertiary);
+    --chip-tint-bg: var(--color-tint-tertiary);
+    --chip-accent-bg: var(--color-bg-tertiary);
+    --chip-accent-color: var(--color-text-on-tertiary);
+    --chip-filled-shadow: var(--elevation-level-1, var(--shadow-base-sm));
+    --chip-color: var(--color-text-tertiary);
+  }
+  .chip--success {
+    --chip-accent-text: var(--color-text-success);
+    --chip-accent-border: var(--color-border-success);
+    --chip-tint-bg: var(--color-tint-success);
+    --chip-accent-bg: var(--color-bg-success);
+    --chip-accent-color: var(--color-text-on-success);
+    --chip-color: var(--color-text-success);
+  }
+  .chip--warning {
+    --chip-accent-text: var(--color-text-warning);
+    --chip-accent-border: var(--color-border-warning);
+    --chip-tint-bg: var(--color-tint-warning);
+    --chip-accent-bg: var(--color-bg-warning);
+    --chip-accent-color: var(--color-text-on-warning);
+    --chip-color: var(--color-text-warning);
+  }
+  .chip--danger {
+    --chip-accent-text: var(--color-text-danger);
+    --chip-accent-border: var(--color-border-danger);
+    --chip-tint-bg: var(--color-tint-danger);
+    --chip-accent-bg: var(--color-bg-danger);
+    --chip-accent-color: var(--color-text-on-danger);
+    --chip-color: var(--color-text-danger);
+  }
+  .chip--sm {
+    padding-top: var(--spacing-base-2px);
+    padding-bottom: var(--spacing-base-2px);
+    padding-left: var(--spacing-base-2);
+    padding-right: var(--spacing-base-2);
+    gap: var(--spacing-base-1);
+  }
+  .chip--sm .chip__label {
+    font-size: var(--font-size-xs);
+  }
+  .chip--sm .chip__delete-button {
+    width: var(--spacing-base-3);
+    height: var(--spacing-base-3);
   }
   /* Chip Variants */
+  .chip--tinted {
+    --chip-bg: var(--chip-tint-bg);
+    --chip-border-color: transparent;
+    --chip-color: var(--chip-accent-text);
+    --chip-shadow: none;
+    background-image: none;
+  }
   .chip--outlined {
-    background-color: transparent;
-    border: var(--spacing-base-px) solid var(--color-border-base);
+    --chip-bg: transparent;
+    --chip-border-color: var(--chip-accent-border);
+    --chip-color: var(--chip-accent-text);
+    --chip-shadow: none;
+    background-image: none;
+  }
+  /* Chip Contexts */
+  .chip:has(.chip__delete-button) {
+    padding-right: var(--spacing-base-1);
+  }
+  .chip[aria-pressed="true"] .chip__delete-button {
+    color: var(--color-text-inverse);
+  }
+  .chip[aria-selected="true"] .chip__delete-button {
+    color: var(--color-text-inverse);
+  }
+  .chip .chip__delete-button:hover {
+    color: var(--color-text-base);
   }
   /* Chip States */
-  .chip:selected {
-    background-color: var(--color-bg-inverse);
-    color: var(--color-text-inverse);
+  .chip:hover:not(:disabled):not([aria-disabled="true"]):not([data-loading="true"]) {
+    filter: brightness(0.95);
+  }
+  .chip:active:not(:disabled):not([aria-disabled="true"]):not([data-loading="true"]) {
+    transform: scale(0.98);
+  }
+  .chip:focus-visible {
+    outline: var(--spacing-base-2px) solid var(--color-border-focus);
+    outline-offset: var(--spacing-base-2px);
+  }
+  .chip[aria-selected="true"] {
+    --chip-bg: var(--chip-accent-bg);
+    --chip-color: var(--chip-accent-color);
+    --chip-border-color: transparent;
+  }
+  .chip[aria-pressed="true"] {
+    --chip-bg: var(--chip-accent-bg);
+    --chip-color: var(--chip-accent-color);
+    --chip-border-color: transparent;
+  }
+  .chip[data-selected="true"] {
+    --chip-bg: var(--chip-accent-bg);
+    --chip-color: var(--chip-accent-color);
+    --chip-border-color: transparent;
+  }
+  .chip.is-selected {
+    --chip-bg: var(--chip-accent-bg);
+    --chip-color: var(--chip-accent-color);
+    --chip-border-color: transparent;
   }
   .chip:disabled {
     opacity: var(--opacity-disabled);
@@ -2595,7 +2738,16 @@
   .table__row:hover:not(:disabled):not([aria-disabled="true"]):not([data-loading="true"]) {
     background-color: var(--color-bg-muted);
   }
-  .table__row:selected {
+  .table__row[aria-selected="true"] {
+    background-color: var(--color-tint-primary);
+  }
+  .table__row[aria-pressed="true"] {
+    background-color: var(--color-tint-primary);
+  }
+  .table__row[data-selected="true"] {
+    background-color: var(--color-tint-primary);
+  }
+  .table__row.is-selected {
     background-color: var(--color-tint-primary);
   }
 

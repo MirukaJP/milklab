@@ -16,19 +16,19 @@
   },
   "showcase": [
     {
-      "title": "1. Standard Grid (Default / min-width: 240px, gap-md)",
+      "title": "1. Standard Grid (Default / min-width: 280px, gap-md)",
       "description": "コンテナ幅に応じて自動的に列数が調整される標準グリッドです。",
-      "html": "<div class=\"grid\">\n  <div>グリッド項目 1</div>\n  <div>グリッド項目 2</div>\n  <div>グリッド項目 3</div>\n  <div>グリッド項目 4</div>\n</div>"
+      "html": "<div class=\"grid\"><div class=\"card card--bordered\" style=\"padding: var(--spacing-base-6); text-align: center;\"><div class=\"typography-title-sm\">Grid Tile 1</div><div class=\"typography-caption-xs text-muted\" style=\"margin-top: var(--spacing-base-1);\">min-width: 280px</div></div><div class=\"card card--bordered\" style=\"padding: var(--spacing-base-6); text-align: center;\"><div class=\"typography-title-sm\">Grid Tile 2</div><div class=\"typography-caption-xs text-muted\" style=\"margin-top: var(--spacing-base-1);\">min-width: 280px</div></div><div class=\"card card--bordered\" style=\"padding: var(--spacing-base-6); text-align: center;\"><div class=\"typography-title-sm\">Grid Tile 3</div><div class=\"typography-caption-xs text-muted\" style=\"margin-top: var(--spacing-base-1);\">min-width: 280px</div></div><div class=\"card card--bordered\" style=\"padding: var(--spacing-base-6); text-align: center;\"><div class=\"typography-title-sm\">Grid Tile 4</div><div class=\"typography-caption-xs text-muted\" style=\"margin-top: var(--spacing-base-1);\">min-width: 280px</div></div></div>"
     },
     {
       "title": "2. Dense Grid (.grid--cols-dense, .grid--gap-sm)",
       "description": "狭小な要素を高密度に並べるグリッドレイアウトです。",
-      "html": "<div class=\"grid grid--cols-dense grid--gap-sm\">\n  <div>項目 1</div>\n  <div>項目 2</div>\n  <div>項目 3</div>\n  <div>項目 4</div>\n  <div>項目 5</div>\n  <div>項目 6</div>\n</div>"
+      "html": "<div class=\"grid grid--cols-dense grid--gap-sm\"><div class=\"card card--bordered\" style=\"padding: var(--spacing-base-3); text-align: center;\"><div class=\"typography-label-sm\">Dense 1</div><div class=\"typography-caption-xs text-muted\">gap-sm (8px)</div></div><div class=\"card card--bordered\" style=\"padding: var(--spacing-base-3); text-align: center;\"><div class=\"typography-label-sm\">Dense 2</div><div class=\"typography-caption-xs text-muted\">gap-sm (8px)</div></div><div class=\"card card--bordered\" style=\"padding: var(--spacing-base-3); text-align: center;\"><div class=\"typography-label-sm\">Dense 3</div><div class=\"typography-caption-xs text-muted\">gap-sm (8px)</div></div><div class=\"card card--bordered\" style=\"padding: var(--spacing-base-3); text-align: center;\"><div class=\"typography-label-sm\">Dense 4</div><div class=\"typography-caption-xs text-muted\">gap-sm (8px)</div></div><div class=\"card card--bordered\" style=\"padding: var(--spacing-base-3); text-align: center;\"><div class=\"typography-label-sm\">Dense 5</div><div class=\"typography-caption-xs text-muted\">gap-sm (8px)</div></div><div class=\"card card--bordered\" style=\"padding: var(--spacing-base-3); text-align: center;\"><div class=\"typography-label-sm\">Dense 6</div><div class=\"typography-caption-xs text-muted\">gap-sm (8px)</div></div></div>"
     },
     {
       "title": "3. Wide Grid (.grid--cols-wide, .grid--gap-lg)",
       "description": "主要コンテンツや幅広カードを並べるワイドグリッドレイアウトです。",
-      "html": "<div class=\"grid grid--cols-wide grid--gap-lg\">\n  <div>ワイド項目 A</div>\n  <div>ワイド項目 B</div>\n  <div>ワイド項目 C</div>\n</div>"
+      "html": "<div class=\"grid grid--cols-wide grid--gap-lg\"><div class=\"card card--bordered\" style=\"padding: var(--spacing-base-6); text-align: center;\"><div class=\"typography-title-sm\">Wide Block A</div><div class=\"typography-caption-xs text-muted\" style=\"margin-top: var(--spacing-base-1);\">min-width: 360px / gap-lg (32px)</div></div><div class=\"card card--bordered\" style=\"padding: var(--spacing-base-6); text-align: center;\"><div class=\"typography-title-sm\">Wide Block B</div><div class=\"typography-caption-xs text-muted\" style=\"margin-top: var(--spacing-base-1);\">min-width: 360px / gap-lg (32px)</div></div><div class=\"card card--bordered\" style=\"padding: var(--spacing-base-6); text-align: center;\"><div class=\"typography-title-sm\">Wide Block C</div><div class=\"typography-caption-xs text-muted\" style=\"margin-top: var(--spacing-base-1);\">min-width: 360px / gap-lg (32px)</div></div></div>"
     }
   ]
 }

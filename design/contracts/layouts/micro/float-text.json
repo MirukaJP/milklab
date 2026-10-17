@@ -9,7 +9,12 @@
       "overflow": { "$value": "hidden", "$type": "string" }
     },
     "media": {
-      "marginBottom": { "$value": "{spacing.base.4}", "$type": "dimension" }
+      "layout": { "$value": { "float": "left" }, "$type": "layout" },
+      "width": { "$value": "{layout.column.dense}", "$type": "dimension" },
+      "height": { "$value": "auto", "$type": "string" },
+      "marginBottom": { "$value": "{spacing.base.4}", "$type": "dimension" },
+      "borderRadius": { "$value": "{radius.element}", "$type": "dimension" },
+      "objectFit": { "$value": "cover", "$type": "string" }
     },
     "content": {
       "$mixin": "{typography.body-base}",
@@ -19,20 +24,27 @@
   "modifiers": {
     "left": {
       "media": {
+        "layout": { "$value": { "float": "left" }, "$type": "layout" },
         "paddingRight": { "$value": "{spacing.base.5}", "$type": "dimension" }
       }
     },
     "right": {
       "media": {
+        "layout": { "$value": { "float": "right" }, "$type": "layout" },
         "paddingLeft": { "$value": "{spacing.base.5}", "$type": "dimension" }
       }
     }
   },
   "showcase": [
     {
-      "title": "1. Float Text with Media",
-      "description": "メディア要素とテキストの美しい回り込み配置を実現するレイアウトです。",
-      "html": "<div class=\"float-text\"><div>Float Image</div><div class=\"float-text__content typography-body-sm\">FloatText はメディア要素とテキストの美しい回り込み配置を実現します。レスポンシブな長文コンテンツや解説カード内で自然な視線誘導をサポートします。</div><div></div></div>"
+      "title": "1. Left Float with Image (.float-text--left)",
+      "description": "左側に配置されたメディア要素の周囲をテキストが美しく自然に回り込むレイアウトです。",
+      "html": "<div class=\"float-text float-text--left\"><img src=\"../../assets/images/_dummy_image.jpeg\" alt=\"ダミー画像\" class=\"float-text__media\" style=\"width: var(--layout-column-dense); height: auto;\"><div class=\"float-text__content\"><p>FloatText は、画像や図表などのメディア要素に対してテキストを流し込み、雑誌や記事のような自然な視線誘導を実現するレイアウトコンポーネントです。レスポンシブな長文コンテンツや解説カードにおいて、テキストがメディアの右側から下部へとシームレスに回り込みます。</p><p style=\"margin-top: var(--spacing-base-3);\">デザインシステムの厳格な余白トークンとタイポグラフィに基づき、メディア周囲のマージンとパディングを適切にコントロールし、破綻のない可読性を提供します。</p></div></div>"
+    },
+    {
+      "title": "2. Right Float with Image (.float-text--right)",
+      "description": "右側に配置されたメディア要素の周囲をテキストが回り込むレイアウトです。",
+      "html": "<div class=\"float-text float-text--right\"><img src=\"../../assets/images/_dummy_image.jpeg\" alt=\"ダミー画像\" class=\"float-text__media\" style=\"width: var(--layout-column-dense); height: auto;\"><div class=\"float-text__content\"><p>右寄せ配置（.float-text--right）では、メディア要素が文章ブロックの右端に回り込み配置されます。アイキャッチや補足図版を本文の流れを妨げずにレイアウトするのに適しています。</p><p style=\"margin-top: var(--spacing-base-3);\">左右どちらの配置でも、親要素（.float-text）が自動的にオーバーフローを包括するため、後続のレイアウト要素との干渉を防ぎます。</p></div></div>"
     }
   ]
 }

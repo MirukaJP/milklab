@@ -2825,9 +2825,31 @@
             }
           },
           "media": {
+            "layout": {
+              "$value": {
+                "float": "left"
+              },
+              "$type": "layout"
+            },
+            "width": {
+              "$value": "{layout.column.dense}",
+              "$type": "dimension"
+            },
+            "height": {
+              "$value": "auto",
+              "$type": "string"
+            },
             "marginBottom": {
               "$value": "{spacing.base.4}",
               "$type": "dimension"
+            },
+            "borderRadius": {
+              "$value": "{radius.element}",
+              "$type": "dimension"
+            },
+            "objectFit": {
+              "$value": "cover",
+              "$type": "string"
             }
           },
           "content": {
@@ -2841,6 +2863,12 @@
         "modifiers": {
           "left": {
             "media": {
+              "layout": {
+                "$value": {
+                  "float": "left"
+                },
+                "$type": "layout"
+              },
               "paddingRight": {
                 "$value": "{spacing.base.5}",
                 "$type": "dimension"
@@ -2849,6 +2877,12 @@
           },
           "right": {
             "media": {
+              "layout": {
+                "$value": {
+                  "float": "right"
+                },
+                "$type": "layout"
+              },
               "paddingLeft": {
                 "$value": "{spacing.base.5}",
                 "$type": "dimension"
@@ -2858,9 +2892,14 @@
         },
         "showcase": [
           {
-            "title": "1. Float Text with Media",
-            "description": "メディア要素とテキストの美しい回り込み配置を実現するレイアウトです。",
-            "html": "<div class=\"float-text\"><div>Float Image</div><div class=\"float-text__content typography-body-sm\">FloatText はメディア要素とテキストの美しい回り込み配置を実現します。レスポンシブな長文コンテンツや解説カード内で自然な視線誘導をサポートします。</div><div></div></div>"
+            "title": "1. Left Float with Image (.float-text--left)",
+            "description": "左側に配置されたメディア要素の周囲をテキストが美しく自然に回り込むレイアウトです。",
+            "html": "<div class=\"float-text float-text--left\"><img src=\"../../assets/images/_dummy_image.jpeg\" alt=\"ダミー画像\" class=\"float-text__media\" style=\"width: var(--layout-column-dense); height: auto;\"><div class=\"float-text__content\"><p>FloatText は、画像や図表などのメディア要素に対してテキストを流し込み、雑誌や記事のような自然な視線誘導を実現するレイアウトコンポーネントです。レスポンシブな長文コンテンツや解説カードにおいて、テキストがメディアの右側から下部へとシームレスに回り込みます。</p><p style=\"margin-top: var(--spacing-base-3);\">デザインシステムの厳格な余白トークンとタイポグラフィに基づき、メディア周囲のマージンとパディングを適切にコントロールし、破綻のない可読性を提供します。</p></div></div>"
+          },
+          {
+            "title": "2. Right Float with Image (.float-text--right)",
+            "description": "右側に配置されたメディア要素の周囲をテキストが回り込むレイアウトです。",
+            "html": "<div class=\"float-text float-text--right\"><img src=\"../../assets/images/_dummy_image.jpeg\" alt=\"ダミー画像\" class=\"float-text__media\" style=\"width: var(--layout-column-dense); height: auto;\"><div class=\"float-text__content\"><p>右寄せ配置（.float-text--right）では、メディア要素が文章ブロックの右端に回り込み配置されます。アイキャッチや補足図版を本文の流れを妨げずにレイアウトするのに適しています。</p><p style=\"margin-top: var(--spacing-base-3);\">左右どちらの配置でも、親要素（.float-text）が自動的にオーバーフローを包括するため、後続のレイアウト要素との干渉を防ぎます。</p></div></div>"
           }
         ]
       },
@@ -2927,19 +2966,19 @@
         },
         "showcase": [
           {
-            "title": "1. Standard Grid (Default / min-width: 240px, gap-md)",
+            "title": "1. Standard Grid (Default / min-width: 280px, gap-md)",
             "description": "コンテナ幅に応じて自動的に列数が調整される標準グリッドです。",
-            "html": "<div class=\"grid\">\n  <div>グリッド項目 1</div>\n  <div>グリッド項目 2</div>\n  <div>グリッド項目 3</div>\n  <div>グリッド項目 4</div>\n</div>"
+            "html": "<div class=\"grid\"><div class=\"card card--bordered\" style=\"padding: var(--spacing-base-6); text-align: center;\"><div class=\"typography-title-sm\">Grid Tile 1</div><div class=\"typography-caption-xs text-muted\" style=\"margin-top: var(--spacing-base-1);\">min-width: 280px</div></div><div class=\"card card--bordered\" style=\"padding: var(--spacing-base-6); text-align: center;\"><div class=\"typography-title-sm\">Grid Tile 2</div><div class=\"typography-caption-xs text-muted\" style=\"margin-top: var(--spacing-base-1);\">min-width: 280px</div></div><div class=\"card card--bordered\" style=\"padding: var(--spacing-base-6); text-align: center;\"><div class=\"typography-title-sm\">Grid Tile 3</div><div class=\"typography-caption-xs text-muted\" style=\"margin-top: var(--spacing-base-1);\">min-width: 280px</div></div><div class=\"card card--bordered\" style=\"padding: var(--spacing-base-6); text-align: center;\"><div class=\"typography-title-sm\">Grid Tile 4</div><div class=\"typography-caption-xs text-muted\" style=\"margin-top: var(--spacing-base-1);\">min-width: 280px</div></div></div>"
           },
           {
             "title": "2. Dense Grid (.grid--cols-dense, .grid--gap-sm)",
             "description": "狭小な要素を高密度に並べるグリッドレイアウトです。",
-            "html": "<div class=\"grid grid--cols-dense grid--gap-sm\">\n  <div>項目 1</div>\n  <div>項目 2</div>\n  <div>項目 3</div>\n  <div>項目 4</div>\n  <div>項目 5</div>\n  <div>項目 6</div>\n</div>"
+            "html": "<div class=\"grid grid--cols-dense grid--gap-sm\"><div class=\"card card--bordered\" style=\"padding: var(--spacing-base-3); text-align: center;\"><div class=\"typography-label-sm\">Dense 1</div><div class=\"typography-caption-xs text-muted\">gap-sm (8px)</div></div><div class=\"card card--bordered\" style=\"padding: var(--spacing-base-3); text-align: center;\"><div class=\"typography-label-sm\">Dense 2</div><div class=\"typography-caption-xs text-muted\">gap-sm (8px)</div></div><div class=\"card card--bordered\" style=\"padding: var(--spacing-base-3); text-align: center;\"><div class=\"typography-label-sm\">Dense 3</div><div class=\"typography-caption-xs text-muted\">gap-sm (8px)</div></div><div class=\"card card--bordered\" style=\"padding: var(--spacing-base-3); text-align: center;\"><div class=\"typography-label-sm\">Dense 4</div><div class=\"typography-caption-xs text-muted\">gap-sm (8px)</div></div><div class=\"card card--bordered\" style=\"padding: var(--spacing-base-3); text-align: center;\"><div class=\"typography-label-sm\">Dense 5</div><div class=\"typography-caption-xs text-muted\">gap-sm (8px)</div></div><div class=\"card card--bordered\" style=\"padding: var(--spacing-base-3); text-align: center;\"><div class=\"typography-label-sm\">Dense 6</div><div class=\"typography-caption-xs text-muted\">gap-sm (8px)</div></div></div>"
           },
           {
             "title": "3. Wide Grid (.grid--cols-wide, .grid--gap-lg)",
             "description": "主要コンテンツや幅広カードを並べるワイドグリッドレイアウトです。",
-            "html": "<div class=\"grid grid--cols-wide grid--gap-lg\">\n  <div>ワイド項目 A</div>\n  <div>ワイド項目 B</div>\n  <div>ワイド項目 C</div>\n</div>"
+            "html": "<div class=\"grid grid--cols-wide grid--gap-lg\"><div class=\"card card--bordered\" style=\"padding: var(--spacing-base-6); text-align: center;\"><div class=\"typography-title-sm\">Wide Block A</div><div class=\"typography-caption-xs text-muted\" style=\"margin-top: var(--spacing-base-1);\">min-width: 360px / gap-lg (32px)</div></div><div class=\"card card--bordered\" style=\"padding: var(--spacing-base-6); text-align: center;\"><div class=\"typography-title-sm\">Wide Block B</div><div class=\"typography-caption-xs text-muted\" style=\"margin-top: var(--spacing-base-1);\">min-width: 360px / gap-lg (32px)</div></div><div class=\"card card--bordered\" style=\"padding: var(--spacing-base-6); text-align: center;\"><div class=\"typography-title-sm\">Wide Block C</div><div class=\"typography-caption-xs text-muted\" style=\"margin-top: var(--spacing-base-1);\">min-width: 360px / gap-lg (32px)</div></div></div>"
           }
         ]
       },
@@ -3047,24 +3086,24 @@
         },
         "showcase": [
           {
-            "title": "1. Vertical Stack (Default)",
-            "description": "要素を等間隔で垂直方向に整列させるデフォルトのレイアウトです。",
-            "html": "<div class=\"stack stack--gap-md\">\n  <div>アイテム 1</div>\n  <div>アイテム 2</div>\n  <div>アイテム 3</div>\n</div>"
+            "title": "1. Vertical Stack (Default / 縦並び)",
+            "description": "ブロック要素を垂直方向に等間隔（Gap）で整列させるデフォルトのレイアウトです。",
+            "html": "<div class=\"stack stack--gap-md\"><div class=\"card card--bordered\" style=\"padding: var(--spacing-base-4); text-align: center;\"><span class=\"typography-label-sm\">Vertical Block 1</span></div><div class=\"card card--bordered\" style=\"padding: var(--spacing-base-4); text-align: center;\"><span class=\"typography-label-sm\">Vertical Block 2</span></div><div class=\"card card--bordered\" style=\"padding: var(--spacing-base-4); text-align: center;\"><span class=\"typography-label-sm\">Vertical Block 3</span></div></div>"
           },
           {
-            "title": "2. Horizontal Stack (.stack--horizontal)",
-            "description": "要素を水平方向に整列させるレイアウトです。",
-            "html": "<div class=\"stack stack--horizontal stack--gap-md\">\n  <div>アイテム A</div>\n  <div>アイテム B</div>\n  <div>アイテム C</div>\n</div>"
+            "title": "2. Horizontal Stack (.stack--horizontal / 横並び)",
+            "description": "ブロック要素を水平方向に等間隔（Gap）で整列させるレイアウトです。",
+            "html": "<div class=\"stack stack--horizontal stack--gap-md\"><div class=\"card card--bordered\" style=\"padding: var(--spacing-base-4); text-align: center; flex: 1;\"><span class=\"typography-label-sm\">Horizontal Block A</span></div><div class=\"card card--bordered\" style=\"padding: var(--spacing-base-4); text-align: center; flex: 1;\"><span class=\"typography-label-sm\">Horizontal Block B</span></div><div class=\"card card--bordered\" style=\"padding: var(--spacing-base-4); text-align: center; flex: 1;\"><span class=\"typography-label-sm\">Horizontal Block C</span></div></div>"
           },
           {
             "title": "3. Justify & Align (.stack--justify-between, .stack--align-center)",
-            "description": "両端揃えと上下中央揃えを組み合わせた水平配置です。",
-            "html": "<div class=\"stack stack--horizontal stack--justify-between stack--align-center\">\n  <span class=\"badge badge--tinted\"><span class=\"badge__label\">左側バッジ</span></span>\n  <span class=\"badge badge--tinted badge--primary\"><span class=\"badge__label\">中央プライマリ</span></span>\n  <span class=\"badge badge--tinted badge--accent\"><span class=\"badge__label\">右側アクセント</span></span>\n</div>"
+            "description": "両端揃えと上下中央揃えを組み合わせた水平配置です。コンテナ内の余白配分が明確に可視化されます。",
+            "html": "<div class=\"stack stack--horizontal stack--justify-between stack--align-center\" style=\"background-color: var(--color-bg-muted); border-radius: var(--radius-element); padding: var(--spacing-base-4);\"><div class=\"card card--bordered\" style=\"padding: var(--spacing-base-3) var(--spacing-base-5);\"><span class=\"typography-label-sm\">Left Block</span></div><div class=\"card card--bordered\" style=\"padding: var(--spacing-base-3) var(--spacing-base-5);\"><span class=\"typography-label-sm\">Center Block</span></div><div class=\"card card--bordered\" style=\"padding: var(--spacing-base-3) var(--spacing-base-5);\"><span class=\"typography-label-sm\">Right Block</span></div></div>"
           },
           {
             "title": "4. Flex Wrap (.stack--wrap)",
-            "description": "要素幅に応じて自動的に複数行へ折り返すレイアウトです。",
-            "html": "<div class=\"stack stack--horizontal stack--wrap stack--gap-sm\">\n  <span class=\"badge badge--tinted\"><span class=\"badge__label\">タグ A</span></span>\n  <span class=\"badge badge--tinted badge--primary\"><span class=\"badge__label\">タグ B</span></span>\n  <span class=\"badge badge--tinted badge--accent\"><span class=\"badge__label\">タグ C</span></span>\n  <span class=\"badge badge--tinted badge--success\"><span class=\"badge__label\">タグ D</span></span>\n  <span class=\"badge badge--tinted badge--warning\"><span class=\"badge__label\">タグ E</span></span>\n  <span class=\"badge badge--tinted badge--danger\"><span class=\"badge__label\">タグ F</span></span>\n  <span class=\"badge badge--tinted\"><span class=\"badge__label\">タグ G</span></span>\n  <span class=\"badge badge--tinted badge--primary\"><span class=\"badge__label\">タグ H</span></span>\n</div>"
+            "description": "ブロック要素がコンテナ幅に応じて自動的に複数行へ折り返されるレイアウトです。",
+            "html": "<div class=\"stack stack--horizontal stack--wrap stack--gap-md\"><div class=\"card card--bordered\" style=\"padding: var(--spacing-base-3) var(--spacing-base-6); min-width: var(--layout-column-dense); text-align: center;\"><span class=\"typography-label-sm\">Wrap Block 1</span></div><div class=\"card card--bordered\" style=\"padding: var(--spacing-base-3) var(--spacing-base-6); min-width: var(--layout-column-dense); text-align: center;\"><span class=\"typography-label-sm\">Wrap Block 2</span></div><div class=\"card card--bordered\" style=\"padding: var(--spacing-base-3) var(--spacing-base-6); min-width: var(--layout-column-dense); text-align: center;\"><span class=\"typography-label-sm\">Wrap Block 3</span></div><div class=\"card card--bordered\" style=\"padding: var(--spacing-base-3) var(--spacing-base-6); min-width: var(--layout-column-dense); text-align: center;\"><span class=\"typography-label-sm\">Wrap Block 4</span></div><div class=\"card card--bordered\" style=\"padding: var(--spacing-base-3) var(--spacing-base-6); min-width: var(--layout-column-dense); text-align: center;\"><span class=\"typography-label-sm\">Wrap Block 5</span></div></div>"
           }
         ]
       }
@@ -3441,9 +3480,31 @@
             }
           },
           "media": {
+            "layout": {
+              "$value": {
+                "float": "left"
+              },
+              "$type": "layout"
+            },
+            "width": {
+              "$value": "{layout.column.dense}",
+              "$type": "dimension"
+            },
+            "height": {
+              "$value": "auto",
+              "$type": "string"
+            },
             "marginBottom": {
               "$value": "{spacing.base.4}",
               "$type": "dimension"
+            },
+            "borderRadius": {
+              "$value": "{radius.element}",
+              "$type": "dimension"
+            },
+            "objectFit": {
+              "$value": "cover",
+              "$type": "string"
             }
           },
           "content": {
@@ -3457,6 +3518,12 @@
         "modifiers": {
           "left": {
             "media": {
+              "layout": {
+                "$value": {
+                  "float": "left"
+                },
+                "$type": "layout"
+              },
               "paddingRight": {
                 "$value": "{spacing.base.5}",
                 "$type": "dimension"
@@ -3465,6 +3532,12 @@
           },
           "right": {
             "media": {
+              "layout": {
+                "$value": {
+                  "float": "right"
+                },
+                "$type": "layout"
+              },
               "paddingLeft": {
                 "$value": "{spacing.base.5}",
                 "$type": "dimension"
@@ -3474,9 +3547,14 @@
         },
         "showcase": [
           {
-            "title": "1. Float Text with Media",
-            "description": "メディア要素とテキストの美しい回り込み配置を実現するレイアウトです。",
-            "html": "<div class=\"float-text\"><div>Float Image</div><div class=\"float-text__content typography-body-sm\">FloatText はメディア要素とテキストの美しい回り込み配置を実現します。レスポンシブな長文コンテンツや解説カード内で自然な視線誘導をサポートします。</div><div></div></div>"
+            "title": "1. Left Float with Image (.float-text--left)",
+            "description": "左側に配置されたメディア要素の周囲をテキストが美しく自然に回り込むレイアウトです。",
+            "html": "<div class=\"float-text float-text--left\"><img src=\"../../assets/images/_dummy_image.jpeg\" alt=\"ダミー画像\" class=\"float-text__media\" style=\"width: var(--layout-column-dense); height: auto;\"><div class=\"float-text__content\"><p>FloatText は、画像や図表などのメディア要素に対してテキストを流し込み、雑誌や記事のような自然な視線誘導を実現するレイアウトコンポーネントです。レスポンシブな長文コンテンツや解説カードにおいて、テキストがメディアの右側から下部へとシームレスに回り込みます。</p><p style=\"margin-top: var(--spacing-base-3);\">デザインシステムの厳格な余白トークンとタイポグラフィに基づき、メディア周囲のマージンとパディングを適切にコントロールし、破綻のない可読性を提供します。</p></div></div>"
+          },
+          {
+            "title": "2. Right Float with Image (.float-text--right)",
+            "description": "右側に配置されたメディア要素の周囲をテキストが回り込むレイアウトです。",
+            "html": "<div class=\"float-text float-text--right\"><img src=\"../../assets/images/_dummy_image.jpeg\" alt=\"ダミー画像\" class=\"float-text__media\" style=\"width: var(--layout-column-dense); height: auto;\"><div class=\"float-text__content\"><p>右寄せ配置（.float-text--right）では、メディア要素が文章ブロックの右端に回り込み配置されます。アイキャッチや補足図版を本文の流れを妨げずにレイアウトするのに適しています。</p><p style=\"margin-top: var(--spacing-base-3);\">左右どちらの配置でも、親要素（.float-text）が自動的にオーバーフローを包括するため、後続のレイアウト要素との干渉を防ぎます。</p></div></div>"
           }
         ]
       },
@@ -3543,19 +3621,19 @@
         },
         "showcase": [
           {
-            "title": "1. Standard Grid (Default / min-width: 240px, gap-md)",
+            "title": "1. Standard Grid (Default / min-width: 280px, gap-md)",
             "description": "コンテナ幅に応じて自動的に列数が調整される標準グリッドです。",
-            "html": "<div class=\"grid\">\n  <div>グリッド項目 1</div>\n  <div>グリッド項目 2</div>\n  <div>グリッド項目 3</div>\n  <div>グリッド項目 4</div>\n</div>"
+            "html": "<div class=\"grid\"><div class=\"card card--bordered\" style=\"padding: var(--spacing-base-6); text-align: center;\"><div class=\"typography-title-sm\">Grid Tile 1</div><div class=\"typography-caption-xs text-muted\" style=\"margin-top: var(--spacing-base-1);\">min-width: 280px</div></div><div class=\"card card--bordered\" style=\"padding: var(--spacing-base-6); text-align: center;\"><div class=\"typography-title-sm\">Grid Tile 2</div><div class=\"typography-caption-xs text-muted\" style=\"margin-top: var(--spacing-base-1);\">min-width: 280px</div></div><div class=\"card card--bordered\" style=\"padding: var(--spacing-base-6); text-align: center;\"><div class=\"typography-title-sm\">Grid Tile 3</div><div class=\"typography-caption-xs text-muted\" style=\"margin-top: var(--spacing-base-1);\">min-width: 280px</div></div><div class=\"card card--bordered\" style=\"padding: var(--spacing-base-6); text-align: center;\"><div class=\"typography-title-sm\">Grid Tile 4</div><div class=\"typography-caption-xs text-muted\" style=\"margin-top: var(--spacing-base-1);\">min-width: 280px</div></div></div>"
           },
           {
             "title": "2. Dense Grid (.grid--cols-dense, .grid--gap-sm)",
             "description": "狭小な要素を高密度に並べるグリッドレイアウトです。",
-            "html": "<div class=\"grid grid--cols-dense grid--gap-sm\">\n  <div>項目 1</div>\n  <div>項目 2</div>\n  <div>項目 3</div>\n  <div>項目 4</div>\n  <div>項目 5</div>\n  <div>項目 6</div>\n</div>"
+            "html": "<div class=\"grid grid--cols-dense grid--gap-sm\"><div class=\"card card--bordered\" style=\"padding: var(--spacing-base-3); text-align: center;\"><div class=\"typography-label-sm\">Dense 1</div><div class=\"typography-caption-xs text-muted\">gap-sm (8px)</div></div><div class=\"card card--bordered\" style=\"padding: var(--spacing-base-3); text-align: center;\"><div class=\"typography-label-sm\">Dense 2</div><div class=\"typography-caption-xs text-muted\">gap-sm (8px)</div></div><div class=\"card card--bordered\" style=\"padding: var(--spacing-base-3); text-align: center;\"><div class=\"typography-label-sm\">Dense 3</div><div class=\"typography-caption-xs text-muted\">gap-sm (8px)</div></div><div class=\"card card--bordered\" style=\"padding: var(--spacing-base-3); text-align: center;\"><div class=\"typography-label-sm\">Dense 4</div><div class=\"typography-caption-xs text-muted\">gap-sm (8px)</div></div><div class=\"card card--bordered\" style=\"padding: var(--spacing-base-3); text-align: center;\"><div class=\"typography-label-sm\">Dense 5</div><div class=\"typography-caption-xs text-muted\">gap-sm (8px)</div></div><div class=\"card card--bordered\" style=\"padding: var(--spacing-base-3); text-align: center;\"><div class=\"typography-label-sm\">Dense 6</div><div class=\"typography-caption-xs text-muted\">gap-sm (8px)</div></div></div>"
           },
           {
             "title": "3. Wide Grid (.grid--cols-wide, .grid--gap-lg)",
             "description": "主要コンテンツや幅広カードを並べるワイドグリッドレイアウトです。",
-            "html": "<div class=\"grid grid--cols-wide grid--gap-lg\">\n  <div>ワイド項目 A</div>\n  <div>ワイド項目 B</div>\n  <div>ワイド項目 C</div>\n</div>"
+            "html": "<div class=\"grid grid--cols-wide grid--gap-lg\"><div class=\"card card--bordered\" style=\"padding: var(--spacing-base-6); text-align: center;\"><div class=\"typography-title-sm\">Wide Block A</div><div class=\"typography-caption-xs text-muted\" style=\"margin-top: var(--spacing-base-1);\">min-width: 360px / gap-lg (32px)</div></div><div class=\"card card--bordered\" style=\"padding: var(--spacing-base-6); text-align: center;\"><div class=\"typography-title-sm\">Wide Block B</div><div class=\"typography-caption-xs text-muted\" style=\"margin-top: var(--spacing-base-1);\">min-width: 360px / gap-lg (32px)</div></div><div class=\"card card--bordered\" style=\"padding: var(--spacing-base-6); text-align: center;\"><div class=\"typography-title-sm\">Wide Block C</div><div class=\"typography-caption-xs text-muted\" style=\"margin-top: var(--spacing-base-1);\">min-width: 360px / gap-lg (32px)</div></div></div>"
           }
         ]
       },
@@ -3663,24 +3741,24 @@
         },
         "showcase": [
           {
-            "title": "1. Vertical Stack (Default)",
-            "description": "要素を等間隔で垂直方向に整列させるデフォルトのレイアウトです。",
-            "html": "<div class=\"stack stack--gap-md\">\n  <div>アイテム 1</div>\n  <div>アイテム 2</div>\n  <div>アイテム 3</div>\n</div>"
+            "title": "1. Vertical Stack (Default / 縦並び)",
+            "description": "ブロック要素を垂直方向に等間隔（Gap）で整列させるデフォルトのレイアウトです。",
+            "html": "<div class=\"stack stack--gap-md\"><div class=\"card card--bordered\" style=\"padding: var(--spacing-base-4); text-align: center;\"><span class=\"typography-label-sm\">Vertical Block 1</span></div><div class=\"card card--bordered\" style=\"padding: var(--spacing-base-4); text-align: center;\"><span class=\"typography-label-sm\">Vertical Block 2</span></div><div class=\"card card--bordered\" style=\"padding: var(--spacing-base-4); text-align: center;\"><span class=\"typography-label-sm\">Vertical Block 3</span></div></div>"
           },
           {
-            "title": "2. Horizontal Stack (.stack--horizontal)",
-            "description": "要素を水平方向に整列させるレイアウトです。",
-            "html": "<div class=\"stack stack--horizontal stack--gap-md\">\n  <div>アイテム A</div>\n  <div>アイテム B</div>\n  <div>アイテム C</div>\n</div>"
+            "title": "2. Horizontal Stack (.stack--horizontal / 横並び)",
+            "description": "ブロック要素を水平方向に等間隔（Gap）で整列させるレイアウトです。",
+            "html": "<div class=\"stack stack--horizontal stack--gap-md\"><div class=\"card card--bordered\" style=\"padding: var(--spacing-base-4); text-align: center; flex: 1;\"><span class=\"typography-label-sm\">Horizontal Block A</span></div><div class=\"card card--bordered\" style=\"padding: var(--spacing-base-4); text-align: center; flex: 1;\"><span class=\"typography-label-sm\">Horizontal Block B</span></div><div class=\"card card--bordered\" style=\"padding: var(--spacing-base-4); text-align: center; flex: 1;\"><span class=\"typography-label-sm\">Horizontal Block C</span></div></div>"
           },
           {
             "title": "3. Justify & Align (.stack--justify-between, .stack--align-center)",
-            "description": "両端揃えと上下中央揃えを組み合わせた水平配置です。",
-            "html": "<div class=\"stack stack--horizontal stack--justify-between stack--align-center\">\n  <span class=\"badge badge--tinted\"><span class=\"badge__label\">左側バッジ</span></span>\n  <span class=\"badge badge--tinted badge--primary\"><span class=\"badge__label\">中央プライマリ</span></span>\n  <span class=\"badge badge--tinted badge--accent\"><span class=\"badge__label\">右側アクセント</span></span>\n</div>"
+            "description": "両端揃えと上下中央揃えを組み合わせた水平配置です。コンテナ内の余白配分が明確に可視化されます。",
+            "html": "<div class=\"stack stack--horizontal stack--justify-between stack--align-center\" style=\"background-color: var(--color-bg-muted); border-radius: var(--radius-element); padding: var(--spacing-base-4);\"><div class=\"card card--bordered\" style=\"padding: var(--spacing-base-3) var(--spacing-base-5);\"><span class=\"typography-label-sm\">Left Block</span></div><div class=\"card card--bordered\" style=\"padding: var(--spacing-base-3) var(--spacing-base-5);\"><span class=\"typography-label-sm\">Center Block</span></div><div class=\"card card--bordered\" style=\"padding: var(--spacing-base-3) var(--spacing-base-5);\"><span class=\"typography-label-sm\">Right Block</span></div></div>"
           },
           {
             "title": "4. Flex Wrap (.stack--wrap)",
-            "description": "要素幅に応じて自動的に複数行へ折り返すレイアウトです。",
-            "html": "<div class=\"stack stack--horizontal stack--wrap stack--gap-sm\">\n  <span class=\"badge badge--tinted\"><span class=\"badge__label\">タグ A</span></span>\n  <span class=\"badge badge--tinted badge--primary\"><span class=\"badge__label\">タグ B</span></span>\n  <span class=\"badge badge--tinted badge--accent\"><span class=\"badge__label\">タグ C</span></span>\n  <span class=\"badge badge--tinted badge--success\"><span class=\"badge__label\">タグ D</span></span>\n  <span class=\"badge badge--tinted badge--warning\"><span class=\"badge__label\">タグ E</span></span>\n  <span class=\"badge badge--tinted badge--danger\"><span class=\"badge__label\">タグ F</span></span>\n  <span class=\"badge badge--tinted\"><span class=\"badge__label\">タグ G</span></span>\n  <span class=\"badge badge--tinted badge--primary\"><span class=\"badge__label\">タグ H</span></span>\n</div>"
+            "description": "ブロック要素がコンテナ幅に応じて自動的に複数行へ折り返されるレイアウトです。",
+            "html": "<div class=\"stack stack--horizontal stack--wrap stack--gap-md\"><div class=\"card card--bordered\" style=\"padding: var(--spacing-base-3) var(--spacing-base-6); min-width: var(--layout-column-dense); text-align: center;\"><span class=\"typography-label-sm\">Wrap Block 1</span></div><div class=\"card card--bordered\" style=\"padding: var(--spacing-base-3) var(--spacing-base-6); min-width: var(--layout-column-dense); text-align: center;\"><span class=\"typography-label-sm\">Wrap Block 2</span></div><div class=\"card card--bordered\" style=\"padding: var(--spacing-base-3) var(--spacing-base-6); min-width: var(--layout-column-dense); text-align: center;\"><span class=\"typography-label-sm\">Wrap Block 3</span></div><div class=\"card card--bordered\" style=\"padding: var(--spacing-base-3) var(--spacing-base-6); min-width: var(--layout-column-dense); text-align: center;\"><span class=\"typography-label-sm\">Wrap Block 4</span></div><div class=\"card card--bordered\" style=\"padding: var(--spacing-base-3) var(--spacing-base-6); min-width: var(--layout-column-dense); text-align: center;\"><span class=\"typography-label-sm\">Wrap Block 5</span></div></div>"
           }
         ]
       }
@@ -6008,14 +6086,16 @@
     "chip": {
       "name": "Chip",
       "className": "chip",
-      "description": "タグ付けやフィルター条件の表示・選択用要素コンポーネント",
+      "description": "タグ付けやフィルター条件の表示・選択・削除が可能な対話型UIコンポーネント",
       "slots": [
         "container",
-        "avatar",
         "label",
         "delete-button"
       ],
       "allowedStates": [
+        "hover",
+        "active",
+        "focus-visible",
         "selected",
         "disabled"
       ],
@@ -6025,12 +6105,13 @@
             "$value": {
               "direction": "horizontal",
               "alignment": "center",
+              "justify": "center",
               "inline": true
             },
             "$type": "layout"
           },
           "gap": {
-            "$value": "{spacing.base.2}",
+            "$value": "{spacing.base.1}",
             "$type": "dimension"
           },
           "padding": {
@@ -6040,7 +6121,7 @@
             },
             "$type": "dimension"
           },
-          "backgroundColor": {
+          "background": {
             "$value": "{color.tint.neutral}",
             "$type": "color"
           },
@@ -6059,26 +6140,113 @@
           "borderRadius": {
             "$value": "{radius.pill}",
             "$type": "dimension"
+          },
+          "lineHeight": {
+            "$value": "{font.lineHeight.tight}",
+            "$type": "lineHeight"
+          },
+          "textDecoration": {
+            "$value": "none",
+            "$type": "string"
+          },
+          "transition": {
+            "$value": "{transition.colors}",
+            "$type": "transition"
           }
         },
         "label": {
-          "$mixin": "{typography.caption-base}",
-          "color": {
-            "$value": "{color.text.base}",
-            "$type": "color"
+          "fontSize": {
+            "$value": "{font.size.xs}",
+            "$type": "dimension"
+          },
+          "fontWeight": {
+            "$value": "{font.weight.medium}",
+            "$type": "fontWeight"
+          },
+          "lineHeight": {
+            "$value": "{font.lineHeight.tight}",
+            "$type": "lineHeight"
           }
         },
         "delete-button": {
+          "layout": {
+            "$value": {
+              "direction": "horizontal",
+              "alignment": "center",
+              "justify": "center",
+              "inline": true
+            },
+            "$type": "layout"
+          },
+          "width": {
+            "$value": "{spacing.base.4}",
+            "$type": "dimension"
+          },
+          "height": {
+            "$value": "{spacing.base.4}",
+            "$type": "dimension"
+          },
+          "background": {
+            "$value": "transparent",
+            "$type": "color"
+          },
+          "border": {
+            "$value": {
+              "width": "{spacing.base.px}",
+              "style": "solid",
+              "color": "transparent"
+            },
+            "$type": "border"
+          },
+          "borderRadius": {
+            "$value": "{radius.pill}",
+            "$type": "dimension"
+          },
+          "padding": {
+            "$value": {
+              "paddingY": "{spacing.base.0}",
+              "paddingX": "{spacing.base.0}"
+            },
+            "$type": "dimension"
+          },
           "color": {
             "$value": "{color.text.muted}",
             "$type": "color"
+          },
+          "fontSize": {
+            "$value": "{font.size.xs}",
+            "$type": "dimension"
+          },
+          "lineHeight": {
+            "$value": "{font.lineHeight.tight}",
+            "$type": "lineHeight"
+          },
+          "transition": {
+            "$value": "{transition.colors}",
+            "$type": "transition"
           }
         }
       },
       "variants": {
+        "tinted": {
+          "container": {
+            "background": {
+              "$value": "{color.tint.neutral}",
+              "$type": "color"
+            },
+            "border": {
+              "$value": {
+                "width": "{spacing.base.px}",
+                "style": "solid",
+                "color": "transparent"
+              },
+              "$type": "border"
+            }
+          }
+        },
         "outlined": {
           "container": {
-            "backgroundColor": {
+            "background": {
               "$value": "transparent",
               "$type": "color"
             },
@@ -6086,7 +6254,7 @@
               "$value": {
                 "width": "{spacing.base.px}",
                 "style": "solid",
-                "color": "{color.border.base}"
+                "color": "{color.border.neutral}"
               },
               "$type": "border"
             }
@@ -6125,18 +6293,151 @@
               "$type": "border"
             }
           }
+        },
+        "tertiary": {
+          "container": {
+            "color": {
+              "$value": "{color.text.tertiary}",
+              "$type": "color"
+            },
+            "border": {
+              "$value": {
+                "width": "{spacing.base.px}",
+                "style": "solid",
+                "color": "{color.border.tertiary}"
+              },
+              "$type": "border"
+            }
+          }
+        },
+        "success": {
+          "container": {
+            "color": {
+              "$value": "{color.text.success}",
+              "$type": "color"
+            },
+            "border": {
+              "$value": {
+                "width": "{spacing.base.px}",
+                "style": "solid",
+                "color": "{color.border.success}"
+              },
+              "$type": "border"
+            }
+          }
+        },
+        "warning": {
+          "container": {
+            "color": {
+              "$value": "{color.text.warning}",
+              "$type": "color"
+            },
+            "border": {
+              "$value": {
+                "width": "{spacing.base.px}",
+                "style": "solid",
+                "color": "{color.border.warning}"
+              },
+              "$type": "border"
+            }
+          }
+        },
+        "danger": {
+          "container": {
+            "color": {
+              "$value": "{color.text.danger}",
+              "$type": "color"
+            },
+            "border": {
+              "$value": {
+                "width": "{spacing.base.px}",
+                "style": "solid",
+                "color": "{color.border.danger}"
+              },
+              "$type": "border"
+            }
+          }
+        },
+        "sm": {
+          "container": {
+            "padding": {
+              "$value": {
+                "paddingY": "{spacing.base.2px}",
+                "paddingX": "{spacing.base.2}"
+              },
+              "$type": "dimension"
+            },
+            "gap": {
+              "$value": "{spacing.base.1}",
+              "$type": "dimension"
+            }
+          },
+          "label": {
+            "fontSize": {
+              "$value": "{font.size.xs}",
+              "$type": "dimension"
+            }
+          },
+          "delete-button": {
+            "width": {
+              "$value": "{spacing.base.3}",
+              "$type": "dimension"
+            },
+            "height": {
+              "$value": "{spacing.base.3}",
+              "$type": "dimension"
+            }
+          }
         }
       },
       "states": {
+        "hover": {
+          "container": {
+            "filter": {
+              "$value": "brightness(0.95)"
+            }
+          }
+        },
+        "active": {
+          "container": {
+            "transform": {
+              "$value": "scale(0.98)"
+            }
+          }
+        },
+        "focus-visible": {
+          "container": {
+            "outline": {
+              "$value": {
+                "width": "{spacing.base.2px}",
+                "style": "solid",
+                "color": "{color.border.focus}"
+              },
+              "$type": "border"
+            },
+            "outlineOffset": {
+              "$value": "{spacing.base.2px}",
+              "$type": "dimension"
+            }
+          }
+        },
         "selected": {
           "container": {
-            "backgroundColor": {
-              "$value": "{color.bg.inverse}",
+            "background": {
+              "$value": "{color.bg.primary}",
               "$type": "color"
             },
             "color": {
-              "$value": "{color.text.inverse}",
+              "$value": "{color.text.on-primary}",
               "$type": "color"
+            },
+            "border": {
+              "$value": {
+                "width": "{spacing.base.px}",
+                "style": "solid",
+                "color": "transparent"
+              },
+              "$type": "border"
             }
           }
         },
@@ -6152,11 +6453,65 @@
           }
         }
       },
+      "contexts": {
+        "&:has(.chip__delete-button)": {
+          "container": {
+            "paddingRight": {
+              "$value": "{spacing.base.1}",
+              "$type": "dimension"
+            }
+          }
+        },
+        "&[aria-pressed=\"true\"]": {
+          "delete-button": {
+            "color": {
+              "$value": "{color.text.inverse}",
+              "$type": "color"
+            }
+          }
+        },
+        "&[aria-selected=\"true\"]": {
+          "delete-button": {
+            "color": {
+              "$value": "{color.text.inverse}",
+              "$type": "color"
+            }
+          }
+        },
+        "& .chip__delete-button:hover": {
+          "container": {
+            "color": {
+              "$value": "{color.text.base}",
+              "$type": "color"
+            }
+          }
+        }
+      },
       "showcase": [
         {
-          "title": "1. Interactive Chips (.chip)",
-          "description": "タグ付けやフィルター条件の選択・削除が可能なチップ要素です。",
-          "html": "<div class=\"stack stack--horizontal stack--wrap stack--gap-sm\"><div class=\"chip chip--primary stack stack--horizontal stack--align-center stack--gap-xs\"><span class=\"chip__label typography-body-xs\">UI/UX Design</span><button class=\"chip__delete-button\" aria-label=\"削除\">✕</button></div><div class=\"chip chip--secondary stack stack--horizontal stack--align-center stack--gap-xs\"><span class=\"chip__label typography-body-xs\">TypeScript</span><button class=\"chip__delete-button\" aria-label=\"削除\">✕</button></div><div class=\"chip stack stack--horizontal stack--align-center stack--gap-xs\"><span class=\"chip__label typography-body-xs\">Design System</span></div></div>"
+          "title": "1. Interactive Filter Chips (.chip)",
+          "description": "トグル選択が可能なインタラクティブなフィルターチップです。初期状態はすべて未選択（デフォルト）で表示されます。",
+          "html": "<div class=\"stack stack--horizontal stack--wrap stack--gap-sm\"><button type=\"button\" class=\"chip chip--tinted\"><span class=\"chip__label\">すべて</span></button><button type=\"button\" class=\"chip chip--tinted chip--primary\"><span class=\"chip__label\">デザインシステム</span></button><button type=\"button\" class=\"chip chip--tinted chip--secondary\"><span class=\"chip__label\">コンポーネント</span></button><button type=\"button\" class=\"chip chip--tinted chip--tertiary\"><span class=\"chip__label\">トークン</span></button><button type=\"button\" class=\"chip chip--tinted chip--success\"><span class=\"chip__label\">完了済み</span></button></div>"
+        },
+        {
+          "title": "2. Deletable Input Chips (.chip__delete-button)",
+          "description": "タグ付けや入力値の削除が可能なチップです。専用の極小削除ボタンスロット（.chip__delete-button）を内包し、右端余白が自然に補正されます。",
+          "html": "<div class=\"stack stack--horizontal stack--wrap stack--gap-sm\"><span class=\"chip chip--tinted\"><span class=\"chip__label\">UI/UX</span><button type=\"button\" class=\"chip__delete-button\" aria-label=\"UI/UX を削除\">✕</button></span><span class=\"chip chip--tinted chip--primary\"><span class=\"chip__label\">TypeScript</span><button type=\"button\" class=\"chip__delete-button\" aria-label=\"TypeScript を削除\">✕</button></span><span class=\"chip chip--tinted chip--secondary\"><span class=\"chip__label\">Design Token</span><button type=\"button\" class=\"chip__delete-button\" aria-label=\"Design Token を削除\">✕</button></span><span class=\"chip chip--tinted chip--success\"><span class=\"chip__label\">アクセシビリティ</span><button type=\"button\" class=\"chip__delete-button\" aria-label=\"アクセシビリティ を削除\">✕</button></span><span class=\"chip chip--tinted chip--danger\"><span class=\"chip__label\">非推奨</span><button type=\"button\" class=\"chip__delete-button\" aria-label=\"非推奨 を削除\">✕</button></span></div>"
+        },
+        {
+          "title": "3. Outlined Interactive Chips (.chip--outlined)",
+          "description": "境界線のみで構成された軽量な対話型チップです。ホバー時や選択時に自然なフィードバックを提供します。",
+          "html": "<div class=\"stack stack--horizontal stack--wrap stack--gap-sm\"><button type=\"button\" class=\"chip chip--outlined\"><span class=\"chip__label\">Default</span></button><button type=\"button\" class=\"chip chip--outlined chip--primary\"><span class=\"chip__label\">Primary</span></button><button type=\"button\" class=\"chip chip--outlined chip--secondary\"><span class=\"chip__label\">Secondary</span></button><button type=\"button\" class=\"chip chip--outlined chip--tertiary\"><span class=\"chip__label\">Tertiary</span></button><button type=\"button\" class=\"chip chip--outlined chip--success\"><span class=\"chip__label\">Success</span></button><button type=\"button\" class=\"chip chip--outlined chip--warning\"><span class=\"chip__label\">Warning</span></button><button type=\"button\" class=\"chip chip--outlined chip--danger\"><span class=\"chip__label\">Danger</span></button></div>"
+        },
+        {
+          "title": "4. Size Variations (.chip--sm)",
+          "description": "Base（標準）と Small（コンパクト）の2段階サイズスケール展開です。",
+          "html": "<div class=\"stack stack--horizontal stack--align-center stack--wrap stack--gap-sm\"><span class=\"chip chip--tinted chip--primary chip--sm\"><span class=\"chip__label\">Small Chip</span><button type=\"button\" class=\"chip__delete-button\" aria-label=\"削除\">✕</button></span><span class=\"chip chip--tinted chip--primary\"><span class=\"chip__label\">Base Medium</span><button type=\"button\" class=\"chip__delete-button\" aria-label=\"削除\">✕</button></span><button type=\"button\" class=\"chip chip--outlined chip--primary chip--sm\"><span class=\"chip__label\">Small Outlined</span></button><button type=\"button\" class=\"chip chip--outlined chip--primary\"><span class=\"chip__label\">Base Outlined</span></button></div>"
+        },
+        {
+          "title": "5. States (Selected & Disabled)",
+          "description": "選択済み（Selected）状態および非活性（Disabled）状態の対話表現です。各カラーモディファイアと連動して鮮やかにハイライトされます。",
+          "html": "<div class=\"stack stack--horizontal stack--wrap stack--gap-sm\"><button type=\"button\" class=\"chip chip--tinted chip--primary\" aria-pressed=\"true\"><span class=\"chip__label\">Selected Primary</span></button><button type=\"button\" class=\"chip chip--tinted chip--secondary\" aria-pressed=\"true\"><span class=\"chip__label\">Selected Secondary</span></button><button type=\"button\" class=\"chip chip--tinted chip--success\" aria-pressed=\"true\"><span class=\"chip__label\">Selected Success</span></button><button type=\"button\" class=\"chip chip--outlined chip--primary\" aria-pressed=\"true\"><span class=\"chip__label\">Selected Outlined</span></button><button type=\"button\" class=\"chip chip--tinted\" disabled><span class=\"chip__label\">Disabled Chip</span></button><span class=\"chip chip--tinted\" aria-disabled=\"true\"><span class=\"chip__label\">Disabled Deletable</span><button type=\"button\" class=\"chip__delete-button\" disabled aria-label=\"削除\">✕</button></span></div>"
         }
       ]
     },
@@ -9105,9 +9460,31 @@
           }
         },
         "media": {
+          "layout": {
+            "$value": {
+              "float": "left"
+            },
+            "$type": "layout"
+          },
+          "width": {
+            "$value": "{layout.column.dense}",
+            "$type": "dimension"
+          },
+          "height": {
+            "$value": "auto",
+            "$type": "string"
+          },
           "marginBottom": {
             "$value": "{spacing.base.4}",
             "$type": "dimension"
+          },
+          "borderRadius": {
+            "$value": "{radius.element}",
+            "$type": "dimension"
+          },
+          "objectFit": {
+            "$value": "cover",
+            "$type": "string"
           }
         },
         "content": {
@@ -9121,6 +9498,12 @@
       "modifiers": {
         "left": {
           "media": {
+            "layout": {
+              "$value": {
+                "float": "left"
+              },
+              "$type": "layout"
+            },
             "paddingRight": {
               "$value": "{spacing.base.5}",
               "$type": "dimension"
@@ -9129,6 +9512,12 @@
         },
         "right": {
           "media": {
+            "layout": {
+              "$value": {
+                "float": "right"
+              },
+              "$type": "layout"
+            },
             "paddingLeft": {
               "$value": "{spacing.base.5}",
               "$type": "dimension"
@@ -9138,9 +9527,14 @@
       },
       "showcase": [
         {
-          "title": "1. Float Text with Media",
-          "description": "メディア要素とテキストの美しい回り込み配置を実現するレイアウトです。",
-          "html": "<div class=\"float-text\"><div>Float Image</div><div class=\"float-text__content typography-body-sm\">FloatText はメディア要素とテキストの美しい回り込み配置を実現します。レスポンシブな長文コンテンツや解説カード内で自然な視線誘導をサポートします。</div><div></div></div>"
+          "title": "1. Left Float with Image (.float-text--left)",
+          "description": "左側に配置されたメディア要素の周囲をテキストが美しく自然に回り込むレイアウトです。",
+          "html": "<div class=\"float-text float-text--left\"><img src=\"../../assets/images/_dummy_image.jpeg\" alt=\"ダミー画像\" class=\"float-text__media\" style=\"width: var(--layout-column-dense); height: auto;\"><div class=\"float-text__content\"><p>FloatText は、画像や図表などのメディア要素に対してテキストを流し込み、雑誌や記事のような自然な視線誘導を実現するレイアウトコンポーネントです。レスポンシブな長文コンテンツや解説カードにおいて、テキストがメディアの右側から下部へとシームレスに回り込みます。</p><p style=\"margin-top: var(--spacing-base-3);\">デザインシステムの厳格な余白トークンとタイポグラフィに基づき、メディア周囲のマージンとパディングを適切にコントロールし、破綻のない可読性を提供します。</p></div></div>"
+        },
+        {
+          "title": "2. Right Float with Image (.float-text--right)",
+          "description": "右側に配置されたメディア要素の周囲をテキストが回り込むレイアウトです。",
+          "html": "<div class=\"float-text float-text--right\"><img src=\"../../assets/images/_dummy_image.jpeg\" alt=\"ダミー画像\" class=\"float-text__media\" style=\"width: var(--layout-column-dense); height: auto;\"><div class=\"float-text__content\"><p>右寄せ配置（.float-text--right）では、メディア要素が文章ブロックの右端に回り込み配置されます。アイキャッチや補足図版を本文の流れを妨げずにレイアウトするのに適しています。</p><p style=\"margin-top: var(--spacing-base-3);\">左右どちらの配置でも、親要素（.float-text）が自動的にオーバーフローを包括するため、後続のレイアウト要素との干渉を防ぎます。</p></div></div>"
         }
       ]
     },
@@ -9207,19 +9601,19 @@
       },
       "showcase": [
         {
-          "title": "1. Standard Grid (Default / min-width: 240px, gap-md)",
+          "title": "1. Standard Grid (Default / min-width: 280px, gap-md)",
           "description": "コンテナ幅に応じて自動的に列数が調整される標準グリッドです。",
-          "html": "<div class=\"grid\">\n  <div>グリッド項目 1</div>\n  <div>グリッド項目 2</div>\n  <div>グリッド項目 3</div>\n  <div>グリッド項目 4</div>\n</div>"
+          "html": "<div class=\"grid\"><div class=\"card card--bordered\" style=\"padding: var(--spacing-base-6); text-align: center;\"><div class=\"typography-title-sm\">Grid Tile 1</div><div class=\"typography-caption-xs text-muted\" style=\"margin-top: var(--spacing-base-1);\">min-width: 280px</div></div><div class=\"card card--bordered\" style=\"padding: var(--spacing-base-6); text-align: center;\"><div class=\"typography-title-sm\">Grid Tile 2</div><div class=\"typography-caption-xs text-muted\" style=\"margin-top: var(--spacing-base-1);\">min-width: 280px</div></div><div class=\"card card--bordered\" style=\"padding: var(--spacing-base-6); text-align: center;\"><div class=\"typography-title-sm\">Grid Tile 3</div><div class=\"typography-caption-xs text-muted\" style=\"margin-top: var(--spacing-base-1);\">min-width: 280px</div></div><div class=\"card card--bordered\" style=\"padding: var(--spacing-base-6); text-align: center;\"><div class=\"typography-title-sm\">Grid Tile 4</div><div class=\"typography-caption-xs text-muted\" style=\"margin-top: var(--spacing-base-1);\">min-width: 280px</div></div></div>"
         },
         {
           "title": "2. Dense Grid (.grid--cols-dense, .grid--gap-sm)",
           "description": "狭小な要素を高密度に並べるグリッドレイアウトです。",
-          "html": "<div class=\"grid grid--cols-dense grid--gap-sm\">\n  <div>項目 1</div>\n  <div>項目 2</div>\n  <div>項目 3</div>\n  <div>項目 4</div>\n  <div>項目 5</div>\n  <div>項目 6</div>\n</div>"
+          "html": "<div class=\"grid grid--cols-dense grid--gap-sm\"><div class=\"card card--bordered\" style=\"padding: var(--spacing-base-3); text-align: center;\"><div class=\"typography-label-sm\">Dense 1</div><div class=\"typography-caption-xs text-muted\">gap-sm (8px)</div></div><div class=\"card card--bordered\" style=\"padding: var(--spacing-base-3); text-align: center;\"><div class=\"typography-label-sm\">Dense 2</div><div class=\"typography-caption-xs text-muted\">gap-sm (8px)</div></div><div class=\"card card--bordered\" style=\"padding: var(--spacing-base-3); text-align: center;\"><div class=\"typography-label-sm\">Dense 3</div><div class=\"typography-caption-xs text-muted\">gap-sm (8px)</div></div><div class=\"card card--bordered\" style=\"padding: var(--spacing-base-3); text-align: center;\"><div class=\"typography-label-sm\">Dense 4</div><div class=\"typography-caption-xs text-muted\">gap-sm (8px)</div></div><div class=\"card card--bordered\" style=\"padding: var(--spacing-base-3); text-align: center;\"><div class=\"typography-label-sm\">Dense 5</div><div class=\"typography-caption-xs text-muted\">gap-sm (8px)</div></div><div class=\"card card--bordered\" style=\"padding: var(--spacing-base-3); text-align: center;\"><div class=\"typography-label-sm\">Dense 6</div><div class=\"typography-caption-xs text-muted\">gap-sm (8px)</div></div></div>"
         },
         {
           "title": "3. Wide Grid (.grid--cols-wide, .grid--gap-lg)",
           "description": "主要コンテンツや幅広カードを並べるワイドグリッドレイアウトです。",
-          "html": "<div class=\"grid grid--cols-wide grid--gap-lg\">\n  <div>ワイド項目 A</div>\n  <div>ワイド項目 B</div>\n  <div>ワイド項目 C</div>\n</div>"
+          "html": "<div class=\"grid grid--cols-wide grid--gap-lg\"><div class=\"card card--bordered\" style=\"padding: var(--spacing-base-6); text-align: center;\"><div class=\"typography-title-sm\">Wide Block A</div><div class=\"typography-caption-xs text-muted\" style=\"margin-top: var(--spacing-base-1);\">min-width: 360px / gap-lg (32px)</div></div><div class=\"card card--bordered\" style=\"padding: var(--spacing-base-6); text-align: center;\"><div class=\"typography-title-sm\">Wide Block B</div><div class=\"typography-caption-xs text-muted\" style=\"margin-top: var(--spacing-base-1);\">min-width: 360px / gap-lg (32px)</div></div><div class=\"card card--bordered\" style=\"padding: var(--spacing-base-6); text-align: center;\"><div class=\"typography-title-sm\">Wide Block C</div><div class=\"typography-caption-xs text-muted\" style=\"margin-top: var(--spacing-base-1);\">min-width: 360px / gap-lg (32px)</div></div></div>"
         }
       ]
     },
@@ -9327,24 +9721,24 @@
       },
       "showcase": [
         {
-          "title": "1. Vertical Stack (Default)",
-          "description": "要素を等間隔で垂直方向に整列させるデフォルトのレイアウトです。",
-          "html": "<div class=\"stack stack--gap-md\">\n  <div>アイテム 1</div>\n  <div>アイテム 2</div>\n  <div>アイテム 3</div>\n</div>"
+          "title": "1. Vertical Stack (Default / 縦並び)",
+          "description": "ブロック要素を垂直方向に等間隔（Gap）で整列させるデフォルトのレイアウトです。",
+          "html": "<div class=\"stack stack--gap-md\"><div class=\"card card--bordered\" style=\"padding: var(--spacing-base-4); text-align: center;\"><span class=\"typography-label-sm\">Vertical Block 1</span></div><div class=\"card card--bordered\" style=\"padding: var(--spacing-base-4); text-align: center;\"><span class=\"typography-label-sm\">Vertical Block 2</span></div><div class=\"card card--bordered\" style=\"padding: var(--spacing-base-4); text-align: center;\"><span class=\"typography-label-sm\">Vertical Block 3</span></div></div>"
         },
         {
-          "title": "2. Horizontal Stack (.stack--horizontal)",
-          "description": "要素を水平方向に整列させるレイアウトです。",
-          "html": "<div class=\"stack stack--horizontal stack--gap-md\">\n  <div>アイテム A</div>\n  <div>アイテム B</div>\n  <div>アイテム C</div>\n</div>"
+          "title": "2. Horizontal Stack (.stack--horizontal / 横並び)",
+          "description": "ブロック要素を水平方向に等間隔（Gap）で整列させるレイアウトです。",
+          "html": "<div class=\"stack stack--horizontal stack--gap-md\"><div class=\"card card--bordered\" style=\"padding: var(--spacing-base-4); text-align: center; flex: 1;\"><span class=\"typography-label-sm\">Horizontal Block A</span></div><div class=\"card card--bordered\" style=\"padding: var(--spacing-base-4); text-align: center; flex: 1;\"><span class=\"typography-label-sm\">Horizontal Block B</span></div><div class=\"card card--bordered\" style=\"padding: var(--spacing-base-4); text-align: center; flex: 1;\"><span class=\"typography-label-sm\">Horizontal Block C</span></div></div>"
         },
         {
           "title": "3. Justify & Align (.stack--justify-between, .stack--align-center)",
-          "description": "両端揃えと上下中央揃えを組み合わせた水平配置です。",
-          "html": "<div class=\"stack stack--horizontal stack--justify-between stack--align-center\">\n  <span class=\"badge badge--tinted\"><span class=\"badge__label\">左側バッジ</span></span>\n  <span class=\"badge badge--tinted badge--primary\"><span class=\"badge__label\">中央プライマリ</span></span>\n  <span class=\"badge badge--tinted badge--accent\"><span class=\"badge__label\">右側アクセント</span></span>\n</div>"
+          "description": "両端揃えと上下中央揃えを組み合わせた水平配置です。コンテナ内の余白配分が明確に可視化されます。",
+          "html": "<div class=\"stack stack--horizontal stack--justify-between stack--align-center\" style=\"background-color: var(--color-bg-muted); border-radius: var(--radius-element); padding: var(--spacing-base-4);\"><div class=\"card card--bordered\" style=\"padding: var(--spacing-base-3) var(--spacing-base-5);\"><span class=\"typography-label-sm\">Left Block</span></div><div class=\"card card--bordered\" style=\"padding: var(--spacing-base-3) var(--spacing-base-5);\"><span class=\"typography-label-sm\">Center Block</span></div><div class=\"card card--bordered\" style=\"padding: var(--spacing-base-3) var(--spacing-base-5);\"><span class=\"typography-label-sm\">Right Block</span></div></div>"
         },
         {
           "title": "4. Flex Wrap (.stack--wrap)",
-          "description": "要素幅に応じて自動的に複数行へ折り返すレイアウトです。",
-          "html": "<div class=\"stack stack--horizontal stack--wrap stack--gap-sm\">\n  <span class=\"badge badge--tinted\"><span class=\"badge__label\">タグ A</span></span>\n  <span class=\"badge badge--tinted badge--primary\"><span class=\"badge__label\">タグ B</span></span>\n  <span class=\"badge badge--tinted badge--accent\"><span class=\"badge__label\">タグ C</span></span>\n  <span class=\"badge badge--tinted badge--success\"><span class=\"badge__label\">タグ D</span></span>\n  <span class=\"badge badge--tinted badge--warning\"><span class=\"badge__label\">タグ E</span></span>\n  <span class=\"badge badge--tinted badge--danger\"><span class=\"badge__label\">タグ F</span></span>\n  <span class=\"badge badge--tinted\"><span class=\"badge__label\">タグ G</span></span>\n  <span class=\"badge badge--tinted badge--primary\"><span class=\"badge__label\">タグ H</span></span>\n</div>"
+          "description": "ブロック要素がコンテナ幅に応じて自動的に複数行へ折り返されるレイアウトです。",
+          "html": "<div class=\"stack stack--horizontal stack--wrap stack--gap-md\"><div class=\"card card--bordered\" style=\"padding: var(--spacing-base-3) var(--spacing-base-6); min-width: var(--layout-column-dense); text-align: center;\"><span class=\"typography-label-sm\">Wrap Block 1</span></div><div class=\"card card--bordered\" style=\"padding: var(--spacing-base-3) var(--spacing-base-6); min-width: var(--layout-column-dense); text-align: center;\"><span class=\"typography-label-sm\">Wrap Block 2</span></div><div class=\"card card--bordered\" style=\"padding: var(--spacing-base-3) var(--spacing-base-6); min-width: var(--layout-column-dense); text-align: center;\"><span class=\"typography-label-sm\">Wrap Block 3</span></div><div class=\"card card--bordered\" style=\"padding: var(--spacing-base-3) var(--spacing-base-6); min-width: var(--layout-column-dense); text-align: center;\"><span class=\"typography-label-sm\">Wrap Block 4</span></div><div class=\"card card--bordered\" style=\"padding: var(--spacing-base-3) var(--spacing-base-6); min-width: var(--layout-column-dense); text-align: center;\"><span class=\"typography-label-sm\">Wrap Block 5</span></div></div>"
         }
       ]
     },
@@ -11669,14 +12063,16 @@
     "chip": {
       "name": "Chip",
       "className": "chip",
-      "description": "タグ付けやフィルター条件の表示・選択用要素コンポーネント",
+      "description": "タグ付けやフィルター条件の表示・選択・削除が可能な対話型UIコンポーネント",
       "slots": [
         "container",
-        "avatar",
         "label",
         "delete-button"
       ],
       "allowedStates": [
+        "hover",
+        "active",
+        "focus-visible",
         "selected",
         "disabled"
       ],
@@ -11686,12 +12082,13 @@
             "$value": {
               "direction": "horizontal",
               "alignment": "center",
+              "justify": "center",
               "inline": true
             },
             "$type": "layout"
           },
           "gap": {
-            "$value": "{spacing.base.2}",
+            "$value": "{spacing.base.1}",
             "$type": "dimension"
           },
           "padding": {
@@ -11701,7 +12098,7 @@
             },
             "$type": "dimension"
           },
-          "backgroundColor": {
+          "background": {
             "$value": "{color.tint.neutral}",
             "$type": "color"
           },
@@ -11720,26 +12117,113 @@
           "borderRadius": {
             "$value": "{radius.pill}",
             "$type": "dimension"
+          },
+          "lineHeight": {
+            "$value": "{font.lineHeight.tight}",
+            "$type": "lineHeight"
+          },
+          "textDecoration": {
+            "$value": "none",
+            "$type": "string"
+          },
+          "transition": {
+            "$value": "{transition.colors}",
+            "$type": "transition"
           }
         },
         "label": {
-          "$mixin": "{typography.caption-base}",
-          "color": {
-            "$value": "{color.text.base}",
-            "$type": "color"
+          "fontSize": {
+            "$value": "{font.size.xs}",
+            "$type": "dimension"
+          },
+          "fontWeight": {
+            "$value": "{font.weight.medium}",
+            "$type": "fontWeight"
+          },
+          "lineHeight": {
+            "$value": "{font.lineHeight.tight}",
+            "$type": "lineHeight"
           }
         },
         "delete-button": {
+          "layout": {
+            "$value": {
+              "direction": "horizontal",
+              "alignment": "center",
+              "justify": "center",
+              "inline": true
+            },
+            "$type": "layout"
+          },
+          "width": {
+            "$value": "{spacing.base.4}",
+            "$type": "dimension"
+          },
+          "height": {
+            "$value": "{spacing.base.4}",
+            "$type": "dimension"
+          },
+          "background": {
+            "$value": "transparent",
+            "$type": "color"
+          },
+          "border": {
+            "$value": {
+              "width": "{spacing.base.px}",
+              "style": "solid",
+              "color": "transparent"
+            },
+            "$type": "border"
+          },
+          "borderRadius": {
+            "$value": "{radius.pill}",
+            "$type": "dimension"
+          },
+          "padding": {
+            "$value": {
+              "paddingY": "{spacing.base.0}",
+              "paddingX": "{spacing.base.0}"
+            },
+            "$type": "dimension"
+          },
           "color": {
             "$value": "{color.text.muted}",
             "$type": "color"
+          },
+          "fontSize": {
+            "$value": "{font.size.xs}",
+            "$type": "dimension"
+          },
+          "lineHeight": {
+            "$value": "{font.lineHeight.tight}",
+            "$type": "lineHeight"
+          },
+          "transition": {
+            "$value": "{transition.colors}",
+            "$type": "transition"
           }
         }
       },
       "variants": {
+        "tinted": {
+          "container": {
+            "background": {
+              "$value": "{color.tint.neutral}",
+              "$type": "color"
+            },
+            "border": {
+              "$value": {
+                "width": "{spacing.base.px}",
+                "style": "solid",
+                "color": "transparent"
+              },
+              "$type": "border"
+            }
+          }
+        },
         "outlined": {
           "container": {
-            "backgroundColor": {
+            "background": {
               "$value": "transparent",
               "$type": "color"
             },
@@ -11747,7 +12231,7 @@
               "$value": {
                 "width": "{spacing.base.px}",
                 "style": "solid",
-                "color": "{color.border.base}"
+                "color": "{color.border.neutral}"
               },
               "$type": "border"
             }
@@ -11786,18 +12270,151 @@
               "$type": "border"
             }
           }
+        },
+        "tertiary": {
+          "container": {
+            "color": {
+              "$value": "{color.text.tertiary}",
+              "$type": "color"
+            },
+            "border": {
+              "$value": {
+                "width": "{spacing.base.px}",
+                "style": "solid",
+                "color": "{color.border.tertiary}"
+              },
+              "$type": "border"
+            }
+          }
+        },
+        "success": {
+          "container": {
+            "color": {
+              "$value": "{color.text.success}",
+              "$type": "color"
+            },
+            "border": {
+              "$value": {
+                "width": "{spacing.base.px}",
+                "style": "solid",
+                "color": "{color.border.success}"
+              },
+              "$type": "border"
+            }
+          }
+        },
+        "warning": {
+          "container": {
+            "color": {
+              "$value": "{color.text.warning}",
+              "$type": "color"
+            },
+            "border": {
+              "$value": {
+                "width": "{spacing.base.px}",
+                "style": "solid",
+                "color": "{color.border.warning}"
+              },
+              "$type": "border"
+            }
+          }
+        },
+        "danger": {
+          "container": {
+            "color": {
+              "$value": "{color.text.danger}",
+              "$type": "color"
+            },
+            "border": {
+              "$value": {
+                "width": "{spacing.base.px}",
+                "style": "solid",
+                "color": "{color.border.danger}"
+              },
+              "$type": "border"
+            }
+          }
+        },
+        "sm": {
+          "container": {
+            "padding": {
+              "$value": {
+                "paddingY": "{spacing.base.2px}",
+                "paddingX": "{spacing.base.2}"
+              },
+              "$type": "dimension"
+            },
+            "gap": {
+              "$value": "{spacing.base.1}",
+              "$type": "dimension"
+            }
+          },
+          "label": {
+            "fontSize": {
+              "$value": "{font.size.xs}",
+              "$type": "dimension"
+            }
+          },
+          "delete-button": {
+            "width": {
+              "$value": "{spacing.base.3}",
+              "$type": "dimension"
+            },
+            "height": {
+              "$value": "{spacing.base.3}",
+              "$type": "dimension"
+            }
+          }
         }
       },
       "states": {
+        "hover": {
+          "container": {
+            "filter": {
+              "$value": "brightness(0.95)"
+            }
+          }
+        },
+        "active": {
+          "container": {
+            "transform": {
+              "$value": "scale(0.98)"
+            }
+          }
+        },
+        "focus-visible": {
+          "container": {
+            "outline": {
+              "$value": {
+                "width": "{spacing.base.2px}",
+                "style": "solid",
+                "color": "{color.border.focus}"
+              },
+              "$type": "border"
+            },
+            "outlineOffset": {
+              "$value": "{spacing.base.2px}",
+              "$type": "dimension"
+            }
+          }
+        },
         "selected": {
           "container": {
-            "backgroundColor": {
-              "$value": "{color.bg.inverse}",
+            "background": {
+              "$value": "{color.bg.primary}",
               "$type": "color"
             },
             "color": {
-              "$value": "{color.text.inverse}",
+              "$value": "{color.text.on-primary}",
               "$type": "color"
+            },
+            "border": {
+              "$value": {
+                "width": "{spacing.base.px}",
+                "style": "solid",
+                "color": "transparent"
+              },
+              "$type": "border"
             }
           }
         },
@@ -11813,11 +12430,65 @@
           }
         }
       },
+      "contexts": {
+        "&:has(.chip__delete-button)": {
+          "container": {
+            "paddingRight": {
+              "$value": "{spacing.base.1}",
+              "$type": "dimension"
+            }
+          }
+        },
+        "&[aria-pressed=\"true\"]": {
+          "delete-button": {
+            "color": {
+              "$value": "{color.text.inverse}",
+              "$type": "color"
+            }
+          }
+        },
+        "&[aria-selected=\"true\"]": {
+          "delete-button": {
+            "color": {
+              "$value": "{color.text.inverse}",
+              "$type": "color"
+            }
+          }
+        },
+        "& .chip__delete-button:hover": {
+          "container": {
+            "color": {
+              "$value": "{color.text.base}",
+              "$type": "color"
+            }
+          }
+        }
+      },
       "showcase": [
         {
-          "title": "1. Interactive Chips (.chip)",
-          "description": "タグ付けやフィルター条件の選択・削除が可能なチップ要素です。",
-          "html": "<div class=\"stack stack--horizontal stack--wrap stack--gap-sm\"><div class=\"chip chip--primary stack stack--horizontal stack--align-center stack--gap-xs\"><span class=\"chip__label typography-body-xs\">UI/UX Design</span><button class=\"chip__delete-button\" aria-label=\"削除\">✕</button></div><div class=\"chip chip--secondary stack stack--horizontal stack--align-center stack--gap-xs\"><span class=\"chip__label typography-body-xs\">TypeScript</span><button class=\"chip__delete-button\" aria-label=\"削除\">✕</button></div><div class=\"chip stack stack--horizontal stack--align-center stack--gap-xs\"><span class=\"chip__label typography-body-xs\">Design System</span></div></div>"
+          "title": "1. Interactive Filter Chips (.chip)",
+          "description": "トグル選択が可能なインタラクティブなフィルターチップです。初期状態はすべて未選択（デフォルト）で表示されます。",
+          "html": "<div class=\"stack stack--horizontal stack--wrap stack--gap-sm\"><button type=\"button\" class=\"chip chip--tinted\"><span class=\"chip__label\">すべて</span></button><button type=\"button\" class=\"chip chip--tinted chip--primary\"><span class=\"chip__label\">デザインシステム</span></button><button type=\"button\" class=\"chip chip--tinted chip--secondary\"><span class=\"chip__label\">コンポーネント</span></button><button type=\"button\" class=\"chip chip--tinted chip--tertiary\"><span class=\"chip__label\">トークン</span></button><button type=\"button\" class=\"chip chip--tinted chip--success\"><span class=\"chip__label\">完了済み</span></button></div>"
+        },
+        {
+          "title": "2. Deletable Input Chips (.chip__delete-button)",
+          "description": "タグ付けや入力値の削除が可能なチップです。専用の極小削除ボタンスロット（.chip__delete-button）を内包し、右端余白が自然に補正されます。",
+          "html": "<div class=\"stack stack--horizontal stack--wrap stack--gap-sm\"><span class=\"chip chip--tinted\"><span class=\"chip__label\">UI/UX</span><button type=\"button\" class=\"chip__delete-button\" aria-label=\"UI/UX を削除\">✕</button></span><span class=\"chip chip--tinted chip--primary\"><span class=\"chip__label\">TypeScript</span><button type=\"button\" class=\"chip__delete-button\" aria-label=\"TypeScript を削除\">✕</button></span><span class=\"chip chip--tinted chip--secondary\"><span class=\"chip__label\">Design Token</span><button type=\"button\" class=\"chip__delete-button\" aria-label=\"Design Token を削除\">✕</button></span><span class=\"chip chip--tinted chip--success\"><span class=\"chip__label\">アクセシビリティ</span><button type=\"button\" class=\"chip__delete-button\" aria-label=\"アクセシビリティ を削除\">✕</button></span><span class=\"chip chip--tinted chip--danger\"><span class=\"chip__label\">非推奨</span><button type=\"button\" class=\"chip__delete-button\" aria-label=\"非推奨 を削除\">✕</button></span></div>"
+        },
+        {
+          "title": "3. Outlined Interactive Chips (.chip--outlined)",
+          "description": "境界線のみで構成された軽量な対話型チップです。ホバー時や選択時に自然なフィードバックを提供します。",
+          "html": "<div class=\"stack stack--horizontal stack--wrap stack--gap-sm\"><button type=\"button\" class=\"chip chip--outlined\"><span class=\"chip__label\">Default</span></button><button type=\"button\" class=\"chip chip--outlined chip--primary\"><span class=\"chip__label\">Primary</span></button><button type=\"button\" class=\"chip chip--outlined chip--secondary\"><span class=\"chip__label\">Secondary</span></button><button type=\"button\" class=\"chip chip--outlined chip--tertiary\"><span class=\"chip__label\">Tertiary</span></button><button type=\"button\" class=\"chip chip--outlined chip--success\"><span class=\"chip__label\">Success</span></button><button type=\"button\" class=\"chip chip--outlined chip--warning\"><span class=\"chip__label\">Warning</span></button><button type=\"button\" class=\"chip chip--outlined chip--danger\"><span class=\"chip__label\">Danger</span></button></div>"
+        },
+        {
+          "title": "4. Size Variations (.chip--sm)",
+          "description": "Base（標準）と Small（コンパクト）の2段階サイズスケール展開です。",
+          "html": "<div class=\"stack stack--horizontal stack--align-center stack--wrap stack--gap-sm\"><span class=\"chip chip--tinted chip--primary chip--sm\"><span class=\"chip__label\">Small Chip</span><button type=\"button\" class=\"chip__delete-button\" aria-label=\"削除\">✕</button></span><span class=\"chip chip--tinted chip--primary\"><span class=\"chip__label\">Base Medium</span><button type=\"button\" class=\"chip__delete-button\" aria-label=\"削除\">✕</button></span><button type=\"button\" class=\"chip chip--outlined chip--primary chip--sm\"><span class=\"chip__label\">Small Outlined</span></button><button type=\"button\" class=\"chip chip--outlined chip--primary\"><span class=\"chip__label\">Base Outlined</span></button></div>"
+        },
+        {
+          "title": "5. States (Selected & Disabled)",
+          "description": "選択済み（Selected）状態および非活性（Disabled）状態の対話表現です。各カラーモディファイアと連動して鮮やかにハイライトされます。",
+          "html": "<div class=\"stack stack--horizontal stack--wrap stack--gap-sm\"><button type=\"button\" class=\"chip chip--tinted chip--primary\" aria-pressed=\"true\"><span class=\"chip__label\">Selected Primary</span></button><button type=\"button\" class=\"chip chip--tinted chip--secondary\" aria-pressed=\"true\"><span class=\"chip__label\">Selected Secondary</span></button><button type=\"button\" class=\"chip chip--tinted chip--success\" aria-pressed=\"true\"><span class=\"chip__label\">Selected Success</span></button><button type=\"button\" class=\"chip chip--outlined chip--primary\" aria-pressed=\"true\"><span class=\"chip__label\">Selected Outlined</span></button><button type=\"button\" class=\"chip chip--tinted\" disabled><span class=\"chip__label\">Disabled Chip</span></button><span class=\"chip chip--tinted\" aria-disabled=\"true\"><span class=\"chip__label\">Disabled Deletable</span><button type=\"button\" class=\"chip__delete-button\" disabled aria-label=\"削除\">✕</button></span></div>"
         }
       ]
     },

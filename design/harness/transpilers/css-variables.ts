@@ -372,6 +372,7 @@ function processStyleMap(styleMap: any): { default: Record<string, string>; resp
       if (layoutObj.wrap) props['flex-wrap'] = 'wrap';
       if (layoutObj.alignment) props['align-items'] = layoutObj.alignment;
       if (layoutObj.justify) props['justify-content'] = layoutObj.justify;
+      if (layoutObj.float) props['float'] = layoutObj.float;
       return props;
     }
 
@@ -541,7 +542,7 @@ for (const [key, data] of Object.entries(components)) {
   }
 
   // Check component categorization
-  const isOrthogonalComponent = componentName === 'btn' || componentName === 'badge';
+  const isOrthogonalComponent = componentName === 'btn' || componentName === 'badge' || componentName === 'chip';
   const isCardComponent = componentName === 'card';
 
   function processSlotMap(slotMap: any, baseClass: string, isBaseRoot = false, pseudo = '') {
@@ -555,8 +556,9 @@ for (const [key, data] of Object.entries(components)) {
       const finalStyles: Record<string, string> = {};
 
       if (isOrthogonalComponent && isRoot && isBaseRoot) {
-        // 1. Orthogonal Component (Button, Badge) Root Base
-        finalStyles[`--${componentName}-bg`] = 'transparent';
+        // 1. Orthogonal Component (Button, Badge, Chip) Root Base
+        const defaultBg = componentName === 'chip' ? `var(--${componentName}-tint-bg)` : 'transparent';
+        finalStyles[`--${componentName}-bg`] = defaultBg;
         finalStyles[`--${componentName}-color`] = 'var(--color-text-base)';
         finalStyles[`--${componentName}-border-color`] = 'transparent';
         finalStyles[`--${componentName}-border-width`] = 'var(--spacing-base-px)';
@@ -850,6 +852,28 @@ for (const [key, data] of Object.entries(components)) {
           componentClassesCss += processSlotMap(slotMap, `.${componentName}`, false, '[data-invalid="true"]');
         } else if (state === 'interactive-hover') {
           componentClassesCss += processSlotMap(slotMap, `.${componentName}[data-interactive="true"]`, false, ':hover');
+        } else if (state === 'selected') {
+          if (componentName === 'chip') {
+            const selectedStyles: Record<string, string> = {
+              [`--${componentName}-bg`]: `var(--${componentName}-accent-bg)`,
+              [`--${componentName}-color`]: `var(--${componentName}-accent-color)`,
+              [`--${componentName}-border-color`]: 'transparent'
+            };
+            const selectors = [
+              `[aria-selected="true"]`,
+              `[aria-pressed="true"]`,
+              `[data-selected="true"]`,
+              `.is-selected`
+            ];
+            for (const sel of selectors) {
+              componentClassesCss += buildCssRule(`.${componentName}${sel}`, selectedStyles, '  ');
+            }
+          } else {
+            componentClassesCss += processSlotMap(slotMap, `.${componentName}`, false, '[aria-selected="true"]');
+            componentClassesCss += processSlotMap(slotMap, `.${componentName}`, false, '[aria-pressed="true"]');
+            componentClassesCss += processSlotMap(slotMap, `.${componentName}`, false, '[data-selected="true"]');
+            componentClassesCss += processSlotMap(slotMap, `.${componentName}`, false, '.is-selected');
+          }
         } else {
           componentClassesCss += processSlotMap(slotMap, `.${componentName}`, false, `:${state}`);
         }

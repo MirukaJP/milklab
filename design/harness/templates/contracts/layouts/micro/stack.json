@@ -27,24 +27,24 @@
   },
   "showcase": [
     {
-      "title": "1. Vertical Stack (Default)",
-      "description": "要素を等間隔で垂直方向に整列させるデフォルトのレイアウトです。",
-      "html": "<div class=\"stack stack--gap-md\">\n  <div>アイテム 1</div>\n  <div>アイテム 2</div>\n  <div>アイテム 3</div>\n</div>"
+      "title": "1. Vertical Stack (Default / 縦並び)",
+      "description": "ブロック要素を垂直方向に等間隔（Gap）で整列させるデフォルトのレイアウトです。",
+      "html": "<div class=\"stack stack--gap-md\"><div class=\"card card--bordered\" style=\"padding: var(--spacing-base-4); text-align: center;\"><span class=\"typography-label-sm\">Vertical Block 1</span></div><div class=\"card card--bordered\" style=\"padding: var(--spacing-base-4); text-align: center;\"><span class=\"typography-label-sm\">Vertical Block 2</span></div><div class=\"card card--bordered\" style=\"padding: var(--spacing-base-4); text-align: center;\"><span class=\"typography-label-sm\">Vertical Block 3</span></div></div>"
     },
     {
-      "title": "2. Horizontal Stack (.stack--horizontal)",
-      "description": "要素を水平方向に整列させるレイアウトです。",
-      "html": "<div class=\"stack stack--horizontal stack--gap-md\">\n  <div>アイテム A</div>\n  <div>アイテム B</div>\n  <div>アイテム C</div>\n</div>"
+      "title": "2. Horizontal Stack (.stack--horizontal / 横並び)",
+      "description": "ブロック要素を水平方向に等間隔（Gap）で整列させるレイアウトです。",
+      "html": "<div class=\"stack stack--horizontal stack--gap-md\"><div class=\"card card--bordered\" style=\"padding: var(--spacing-base-4); text-align: center; flex: 1;\"><span class=\"typography-label-sm\">Horizontal Block A</span></div><div class=\"card card--bordered\" style=\"padding: var(--spacing-base-4); text-align: center; flex: 1;\"><span class=\"typography-label-sm\">Horizontal Block B</span></div><div class=\"card card--bordered\" style=\"padding: var(--spacing-base-4); text-align: center; flex: 1;\"><span class=\"typography-label-sm\">Horizontal Block C</span></div></div>"
     },
     {
       "title": "3. Justify & Align (.stack--justify-between, .stack--align-center)",
-      "description": "両端揃えと上下中央揃えを組み合わせた水平配置です。",
-      "html": "<div class=\"stack stack--horizontal stack--justify-between stack--align-center\">\n  <span class=\"badge badge--tinted\"><span class=\"badge__label\">左側バッジ</span></span>\n  <span class=\"badge badge--tinted badge--primary\"><span class=\"badge__label\">中央プライマリ</span></span>\n  <span class=\"badge badge--tinted badge--accent\"><span class=\"badge__label\">右側アクセント</span></span>\n</div>"
+      "description": "両端揃えと上下中央揃えを組み合わせた水平配置です。コンテナ内の余白配分が明確に可視化されます。",
+      "html": "<div class=\"stack stack--horizontal stack--justify-between stack--align-center\" style=\"background-color: var(--color-bg-muted); border-radius: var(--radius-element); padding: var(--spacing-base-4);\"><div class=\"card card--bordered\" style=\"padding: var(--spacing-base-3) var(--spacing-base-5);\"><span class=\"typography-label-sm\">Left Block</span></div><div class=\"card card--bordered\" style=\"padding: var(--spacing-base-3) var(--spacing-base-5);\"><span class=\"typography-label-sm\">Center Block</span></div><div class=\"card card--bordered\" style=\"padding: var(--spacing-base-3) var(--spacing-base-5);\"><span class=\"typography-label-sm\">Right Block</span></div></div>"
     },
     {
       "title": "4. Flex Wrap (.stack--wrap)",
-      "description": "要素幅に応じて自動的に複数行へ折り返すレイアウトです。",
-      "html": "<div class=\"stack stack--horizontal stack--wrap stack--gap-sm\">\n  <span class=\"badge badge--tinted\"><span class=\"badge__label\">タグ A</span></span>\n  <span class=\"badge badge--tinted badge--primary\"><span class=\"badge__label\">タグ B</span></span>\n  <span class=\"badge badge--tinted badge--accent\"><span class=\"badge__label\">タグ C</span></span>\n  <span class=\"badge badge--tinted badge--success\"><span class=\"badge__label\">タグ D</span></span>\n  <span class=\"badge badge--tinted badge--warning\"><span class=\"badge__label\">タグ E</span></span>\n  <span class=\"badge badge--tinted badge--danger\"><span class=\"badge__label\">タグ F</span></span>\n  <span class=\"badge badge--tinted\"><span class=\"badge__label\">タグ G</span></span>\n  <span class=\"badge badge--tinted badge--primary\"><span class=\"badge__label\">タグ H</span></span>\n</div>"
+      "description": "ブロック要素がコンテナ幅に応じて自動的に複数行へ折り返されるレイアウトです。",
+      "html": "<div class=\"stack stack--horizontal stack--wrap stack--gap-md\"><div class=\"card card--bordered\" style=\"padding: var(--spacing-base-3) var(--spacing-base-6); min-width: var(--layout-column-dense); text-align: center;\"><span class=\"typography-label-sm\">Wrap Block 1</span></div><div class=\"card card--bordered\" style=\"padding: var(--spacing-base-3) var(--spacing-base-6); min-width: var(--layout-column-dense); text-align: center;\"><span class=\"typography-label-sm\">Wrap Block 2</span></div><div class=\"card card--bordered\" style=\"padding: var(--spacing-base-3) var(--spacing-base-6); min-width: var(--layout-column-dense); text-align: center;\"><span class=\"typography-label-sm\">Wrap Block 3</span></div><div class=\"card card--bordered\" style=\"padding: var(--spacing-base-3) var(--spacing-base-6); min-width: var(--layout-column-dense); text-align: center;\"><span class=\"typography-label-sm\">Wrap Block 4</span></div><div class=\"card card--bordered\" style=\"padding: var(--spacing-base-3) var(--spacing-base-6); min-width: var(--layout-column-dense); text-align: center;\"><span class=\"typography-label-sm\">Wrap Block 5</span></div></div>"
     }
   ]
 }
