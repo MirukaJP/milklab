@@ -1114,11 +1114,13 @@ document.addEventListener('click', (e) => {
     const tabContainer = tabItem.closest('.tab');
     if (tabContainer) {
       tabContainer.querySelectorAll('.tab__item').forEach((item) => {
-        item.classList.remove('tab__item--active', 'is-active');
+        item.classList.remove('tab__item--active', 'is-active', 'is-selected');
         item.setAttribute('aria-selected', 'false');
+        item.setAttribute('tabindex', '-1');
       });
       tabItem.classList.add('tab__item--active', 'is-active');
       tabItem.setAttribute('aria-selected', 'true');
+      tabItem.setAttribute('tabindex', '0');
     }
     return;
   }
