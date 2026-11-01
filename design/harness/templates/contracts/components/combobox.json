@@ -1,9 +1,9 @@
 {
   "name": "Combobox",
   "className": "combobox",
-  "description": "検索入力補完機能を備えた選択コンポーネント",
-  "slots": ["container", "label", "field", "dropdown", "option", "hint"],
-  "allowedStates": ["focus", "disabled"],
+  "description": "検索入力補完機能・クリアボタン・候補ドロップダウンを備えた選択コンポーネント",
+  "slots": ["container", "label", "controls", "field", "clear-button", "icon", "dropdown", "option", "hint"],
+  "allowedStates": ["focus-within", "invalid", "disabled"],
   "base": {
     "container": {
       "layout": { "$value": { "direction": "vertical" }, "$type": "layout" },
@@ -14,24 +14,48 @@
       "fontWeight": { "$value": "{font.weight.medium}", "$type": "fontWeight" },
       "color": { "$value": "{color.text.base}", "$type": "color" }
     },
-    "field": {
-      "$mixin": "{typography.body-base}",
+    "controls": {
+      "layout": { "$value": { "direction": "horizontal", "alignment": "center" }, "$type": "layout" },
+      "gap": { "$value": "{spacing.base.2}", "$type": "dimension" },
       "backgroundColor": { "$value": "{color.bg.surface}", "$type": "color" },
-      "color": { "$value": "{color.text.base}", "$type": "color" },
       "padding": { "$value": { "paddingY": "{spacing.base.3}", "paddingX": "{spacing.base.4}" }, "$type": "dimension" },
       "border": { "$value": { "width": "{spacing.base.px}", "style": "solid", "color": "{color.border.base}" }, "$type": "border" },
       "borderRadius": { "$value": "{radius.element}", "$type": "dimension" },
       "transition": { "$value": "{transition.colors}", "$type": "transition" }
     },
+    "field": {
+      "$mixin": "{typography.body-base}",
+      "color": { "$value": "{color.text.base}", "$type": "color" },
+      "lineHeight": { "$value": "{font.lineHeight.tight}", "$type": "lineHeight" },
+      "border": { "$value": { "width": "{spacing.base.0}", "style": "none", "color": "transparent" }, "$type": "border" },
+      "outline": { "$value": "none" }
+    },
+    "clear-button": {
+      "layout": { "$value": { "direction": "horizontal", "alignment": "center", "justify": "center", "inline": true }, "$type": "layout" },
+      "width": { "$value": "{spacing.base.5}", "$type": "dimension" },
+      "height": { "$value": "{spacing.base.5}", "$type": "dimension" },
+      "color": { "$value": "{color.text.muted}", "$type": "color" },
+      "borderRadius": { "$value": "{radius.pill}", "$type": "dimension" },
+      "transition": { "$value": "{transition.colors}", "$type": "transition" }
+    },
+    "icon": {
+      "layout": { "$value": { "direction": "horizontal", "alignment": "center", "justify": "center", "inline": true }, "$type": "layout" },
+      "width": { "$value": "{spacing.base.5}", "$type": "dimension" },
+      "height": { "$value": "{spacing.base.5}", "$type": "dimension" },
+      "color": { "$value": "{color.text.muted}", "$type": "color" }
+    },
     "dropdown": {
+      "layout": { "$value": { "direction": "vertical" }, "$type": "layout" },
+      "gap": { "$value": "{spacing.base.2px}", "$type": "dimension" },
       "backgroundColor": { "$value": "{color.bg.surface}", "$type": "color" },
       "border": { "$value": { "width": "{spacing.base.px}", "style": "solid", "color": "{color.border.base}" }, "$type": "border" },
-      "borderRadius": { "$value": "{radius.container}", "$type": "dimension" },
+      "borderRadius": { "$value": "{radius.element}", "$type": "dimension" },
       "boxShadow": { "$value": "{elevation.level-2}", "$type": "shadow" },
-      "padding": { "$value": { "paddingY": "{spacing.base.2}", "paddingX": "{spacing.base.1}" }, "$type": "dimension" },
+      "padding": { "$value": { "paddingY": "{spacing.base.1}", "paddingX": "{spacing.base.1}" }, "$type": "dimension" },
       "overflow": { "$value": "auto", "$type": "string" }
     },
     "option": {
+      "layout": { "$value": { "direction": "horizontal", "alignment": "center", "justify": "between" }, "$type": "layout" },
       "$mixin": "{typography.body-sm}",
       "padding": { "$value": { "paddingY": "{spacing.base.2}", "paddingX": "{spacing.base.3}" }, "$type": "dimension" },
       "color": { "$value": "{color.text.base}", "$type": "color" },
@@ -43,25 +67,108 @@
       "color": { "$value": "{color.text.muted}", "$type": "color" }
     }
   },
-  "states": {
-    "focus": {
+  "modifiers": {
+    "sm": {
+      "controls": {
+        "padding": { "$value": { "paddingY": "{spacing.base.2}", "paddingX": "{spacing.base.3}" }, "$type": "dimension" }
+      },
       "field": {
+        "fontSize": { "$value": "{font.size.sm}", "$type": "dimension" }
+      },
+      "label": {
+        "fontSize": { "$value": "{font.size.xs}", "$type": "dimension" }
+      },
+      "option": {
+        "padding": { "$value": { "paddingY": "{spacing.base.1}", "paddingX": "{spacing.base.2}" }, "$type": "dimension" },
+        "fontSize": { "$value": "{font.size.xs}", "$type": "dimension" }
+      }
+    },
+    "lg": {
+      "controls": {
+        "padding": { "$value": { "paddingY": "{spacing.base.4}", "paddingX": "{spacing.base.5}" }, "$type": "dimension" }
+      },
+      "field": {
+        "fontSize": { "$value": "{font.size.lg}", "$type": "dimension" }
+      },
+      "label": {
+        "fontSize": { "$value": "{font.size.sm}", "$type": "dimension" }
+      },
+      "option": {
+        "padding": { "$value": { "paddingY": "{spacing.base.3}", "paddingX": "{spacing.base.4}" }, "$type": "dimension" },
+        "fontSize": { "$value": "{font.size.base}", "$type": "dimension" }
+      }
+    }
+  },
+  "states": {
+    "focus-within": {
+      "controls": {
         "border": { "$value": { "width": "{spacing.base.px}", "style": "solid", "color": "{color.border.focus}" }, "$type": "border" },
-        "boxShadow": { "$value": "{elevation.level-1}", "$type": "shadow" }
+        "outline": { "$value": { "width": "{spacing.base.2px}", "style": "solid", "color": "{color.border.focus}" }, "$type": "border" },
+        "outlineOffset": { "$value": "{spacing.base.px}", "$type": "dimension" }
+      }
+    },
+    "invalid": {
+      "controls": {
+        "border": { "$value": { "width": "{spacing.base.px}", "style": "solid", "color": "{color.border.danger}" }, "$type": "border" },
+        "outline": { "$value": { "width": "{spacing.base.2px}", "style": "solid", "color": "{color.border.danger}" }, "$type": "border" },
+        "outlineOffset": { "$value": "{spacing.base.px}", "$type": "dimension" }
+      },
+      "hint": {
+        "color": { "$value": "{color.text.danger}", "$type": "color" }
       }
     },
     "disabled": {
       "container": {
         "opacity": { "$value": "{opacity.disabled}", "$type": "opacity" },
+        "filter": {
+          "$type": "filter",
+          "$value": {
+            "grayscale": 0.8
+          }
+        },
         "pointerEvents": { "$value": "none", "$type": "string" }
+      }
+    }
+  },
+  "contexts": {
+    "& .combobox__option:hover": {
+      "container": {
+        "backgroundColor": { "$value": "{color.bg.muted}", "$type": "color" }
+      }
+    },
+    "& .combobox__option[aria-selected=\"true\"]": {
+      "container": {
+        "backgroundColor": { "$value": "{color.tint.primary}", "$type": "color" },
+        "color": { "$value": "{color.text.primary}", "$type": "color" },
+        "fontWeight": { "$value": "{font.weight.medium}", "$type": "fontWeight" }
+      }
+    },
+    "& .combobox__clear-button:hover": {
+      "container": {
+        "color": { "$value": "{color.text.base}", "$type": "color" }
+      }
+    },
+    "& .combobox__icon:hover": {
+      "container": {
+        "color": { "$value": "{color.text.base}", "$type": "color" }
       }
     }
   },
   "showcase": [
     {
-      "title": "コンボボックス（オートコンプリート選択）",
-      "description": "文字入力によるリアルタイム絞り込みと選択候補のドロップダウン表示です。",
-      "html": "<div class=\"combobox demo-container-sm\">\n  <label class=\"combobox__label\">デザインシステム</label>\n  <input type=\"text\" class=\"combobox__field\" value=\"OKLCH\" placeholder=\"キーワードを入力...\">\n  <div class=\"combobox__dropdown\">\n    <div class=\"combobox__option\">✓ OKLCH 知覚均等カラースケール</div>\n    <div class=\"combobox__option\">W3C DTCG トークン</div>\n    <div class=\"combobox__option\">SwiftUI 等価セマンティクス</div>\n  </div>\n  <div class=\"combobox__hint\">候補から矢印キーまたはクリックで選択</div>\n</div>"
+      "title": "1. Standard Combobox (.combobox)",
+      "description": "未選択状態（クリアボタン非表示）と選択済み状態（クリアボタン表示）の標準コンボボックスです。フォーカスまたはアイコンクリックで候補リストが開閉します。",
+      "html": "<div class=\"stack stack--gap-md demo-container-sm\"><div class=\"combobox\"><label class=\"combobox__label\">未選択状態（Placeholder）</label><div class=\"combobox__controls\"><input type=\"text\" class=\"combobox__field\" value=\"\" placeholder=\"仕様を検索または選択...\" role=\"combobox\" aria-expanded=\"false\" aria-autocomplete=\"list\"><button type=\"button\" class=\"combobox__clear-button\" aria-label=\"入力をクリア\" aria-hidden=\"true\">✕</button><button type=\"button\" class=\"combobox__icon\" aria-label=\"候補リストを開閉\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m6 9 6 6 6-6\"/></svg></button></div><div class=\"combobox__dropdown\" role=\"listbox\"><div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span>OKLCH 知覚均等カラースケール</span></div><div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span>W3C DTCG トークン仕様</span></div><div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span>WCAG 2.1 AA コントラスト検証</span></div><div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span>SwiftUI / Compose 等価抽象</span></div></div><div class=\"combobox__hint\">未選択時はクリアボタンが非表示になります</div></div><div class=\"combobox\"><label class=\"combobox__label\">選択済み状態（Selected Value）</label><div class=\"combobox__controls\"><input type=\"text\" class=\"combobox__field\" value=\"OKLCH 知覚均等カラースケール\" placeholder=\"仕様を検索または選択...\" role=\"combobox\" aria-expanded=\"false\" aria-autocomplete=\"list\"><button type=\"button\" class=\"combobox__clear-button\" aria-label=\"入力をクリア\">✕</button><button type=\"button\" class=\"combobox__icon\" aria-label=\"候補リストを開閉\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m6 9 6 6 6-6\"/></svg></button></div><div class=\"combobox__dropdown\" role=\"listbox\"><div class=\"combobox__option\" role=\"option\" aria-selected=\"true\"><span>OKLCH 知覚均等カラースケール</span></div><div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span>W3C DTCG トークン仕様</span></div><div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span>WCAG 2.1 AA コントラスト検証</span></div><div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span>SwiftUI / Compose 等価抽象</span></div></div><div class=\"combobox__hint\">選択済みの場合はクリアボタン（✕）でリセット可能です</div></div></div>"
+    },
+    {
+      "title": "2. Size Variations (.combobox--sm, .combobox--lg)",
+      "description": "Small（.combobox--sm）、Base（標準）、Large（.combobox--lg）の3段階サイズ展開です。",
+      "html": "<div class=\"stack stack--gap-md demo-container-sm\"><div class=\"combobox combobox--sm\"><label class=\"combobox__label\">Small Size (.combobox--sm)</label><div class=\"combobox__controls\"><input type=\"text\" class=\"combobox__field\" value=\"Compact Token\" placeholder=\"選択...\"><button type=\"button\" class=\"combobox__clear-button\" aria-label=\"入力をクリア\">✕</button><button type=\"button\" class=\"combobox__icon\" aria-label=\"候補リストを開閉\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m6 9 6 6 6-6\"/></svg></button></div><div class=\"combobox__dropdown\" role=\"listbox\"><div class=\"combobox__option\" role=\"option\" aria-selected=\"true\"><span>Compact Token</span></div><div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span>Dense Grid</span></div></div></div><div class=\"combobox\"><label class=\"combobox__label\">Base Size (.combobox)</label><div class=\"combobox__controls\"><input type=\"text\" class=\"combobox__field\" value=\"Standard Token\" placeholder=\"選択...\"><button type=\"button\" class=\"combobox__clear-button\" aria-label=\"入力をクリア\">✕</button><button type=\"button\" class=\"combobox__icon\" aria-label=\"候補リストを開閉\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m6 9 6 6 6-6\"/></svg></button></div><div class=\"combobox__dropdown\" role=\"listbox\"><div class=\"combobox__option\" role=\"option\" aria-selected=\"true\"><span>Standard Token</span></div><div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span>Default Grid</span></div></div></div><div class=\"combobox combobox--lg\"><label class=\"combobox__label\">Large Size (.combobox--lg)</label><div class=\"combobox__controls\"><input type=\"text\" class=\"combobox__field\" value=\"Spacious Token\" placeholder=\"選択...\"><button type=\"button\" class=\"combobox__clear-button\" aria-label=\"入力をクリア\">✕</button><button type=\"button\" class=\"combobox__icon\" aria-label=\"候補リストを開閉\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m6 9 6 6 6-6\"/></svg></button></div><div class=\"combobox__dropdown\" role=\"listbox\"><div class=\"combobox__option\" role=\"option\" aria-selected=\"true\"><span>Spacious Token</span></div><div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span>Wide Grid</span></div></div></div></div>"
+    },
+    {
+      "title": "3. States (Invalid & Disabled)",
+      "description": "バリデーションエラー状態（data-invalid=\"true\"）および非活性状態（disabled）の表現です。",
+      "html": "<div class=\"stack stack--gap-md demo-container-sm\"><div class=\"combobox\" data-invalid=\"true\"><label class=\"combobox__label\">必須項目（エラー状態）</label><div class=\"combobox__controls\"><input type=\"text\" class=\"combobox__field\" value=\"\" placeholder=\"選択してください...\"><button type=\"button\" class=\"combobox__clear-button\" aria-label=\"入力をクリア\" aria-hidden=\"true\">✕</button><button type=\"button\" class=\"combobox__icon\" aria-label=\"候補リストを開閉\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m6 9 6 6 6-6\"/></svg></button></div><div class=\"combobox__dropdown\" role=\"listbox\"><div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span>Primary Token</span></div><div class=\"combobox__option\" role=\"option\" aria-selected=\"false\"><span>Secondary Token</span></div></div><div class=\"combobox__hint\">有効なトークン候補をリストから選択してください。</div></div><div class=\"combobox\" aria-disabled=\"true\"><label class=\"combobox__label\">非活性状態（Disabled）</label><div class=\"combobox__controls\"><input type=\"text\" class=\"combobox__field\" value=\"変更不可の項目\" disabled placeholder=\"選択...\"><button type=\"button\" class=\"combobox__clear-button\" disabled aria-label=\"入力をクリア\">✕</button><button type=\"button\" class=\"combobox__icon\" disabled aria-label=\"候補リストを開閉\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m6 9 6 6 6-6\"/></svg></button></div><div class=\"combobox__hint\">この項目は現在ロックされています。</div></div></div>"
     }
   ]
 }

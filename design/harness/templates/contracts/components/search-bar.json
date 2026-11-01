@@ -3,7 +3,7 @@
   "className": "search-bar",
   "description": "検索アイコン・入力フィールド・クリアボタンを備えた検索コンポーネント",
   "slots": ["container", "icon", "field", "clear-button"],
-  "allowedStates": ["focus", "disabled"],
+  "allowedStates": ["focus-within", "disabled"],
   "base": {
     "container": {
       "layout": { "$value": { "direction": "horizontal", "alignment": "center" }, "$type": "layout" },
@@ -11,9 +11,11 @@
       "border": { "$value": { "width": "{spacing.base.px}", "style": "solid", "color": "{color.border.base}" }, "$type": "border" },
       "borderRadius": { "$value": "{radius.pill}", "$type": "dimension" },
       "padding": { "$value": { "paddingY": "{spacing.base.2}", "paddingX": "{spacing.base.4}" }, "$type": "dimension" },
-      "gap": { "$value": "{spacing.base.2}", "$type": "dimension" }
+      "gap": { "$value": "{spacing.base.2}", "$type": "dimension" },
+      "transition": { "$value": "{transition.colors}", "$type": "transition" }
     },
     "icon": {
+      "layout": { "$value": { "direction": "horizontal", "alignment": "center", "justify": "center" }, "$type": "layout" },
       "color": { "$value": "{color.text.muted}", "$type": "color" }
     },
     "field": {
@@ -26,8 +28,15 @@
       "color": { "$value": "{color.text.muted}", "$type": "color" }
     }
   },
+  "variants": {
+    "rounded": {
+      "container": {
+        "borderRadius": { "$value": "{radius.element}", "$type": "dimension" }
+      }
+    }
+  },
   "states": {
-    "focus": {
+    "focus-within": {
       "container": {
         "border": { "$value": { "width": "{spacing.base.px}", "style": "solid", "color": "{color.border.focus}" }, "$type": "border" },
         "outline": { "$value": { "width": "{spacing.base.2px}", "style": "solid", "color": "{color.border.focus}" }, "$type": "border" }
@@ -42,9 +51,19 @@
   },
   "showcase": [
     {
-      "title": "1. Search Bar with Clear Button",
-      "description": "検索アイコン、入力フィールド、クリアボタンが一体となった検索バーです。",
-      "html": "<div class=\"stack stack--gap-md\"><div class=\"search-bar stack stack--horizontal stack--align-center\"><div class=\"search-bar__icon\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><circle cx=\"11\" cy=\"11\" r=\"8\"/><path d=\"m21 21-4.3-4.3\"/></svg></div><input type=\"text\" class=\"search-bar__field input__field\" value=\"デザインシステム\"><button class=\"search-bar__clear-button btn btn--plain btn--sm\" aria-label=\"Clear\">✕</button></div></div>"
+      "title": "1. Standard Search Bar (.search-bar)",
+      "description": "検索アイコン、入力フィールド、クリアボタンが横一直線に一体となった標準の検索バーです。",
+      "html": "<div class=\"stack stack--gap-md\"><div class=\"search-bar\"><span class=\"search-bar__icon\" aria-hidden=\"true\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"11\" cy=\"11\" r=\"8\"></circle><line x1=\"21\" y1=\"21\" x2=\"16.65\" y2=\"16.65\"></line></svg></span><input type=\"search\" class=\"search-bar__field\" placeholder=\"コンポーネントやトークンを検索...\" value=\"デザインシステム\" aria-label=\"検索\"><button type=\"button\" class=\"search-bar__clear-button\" aria-label=\"検索ワードをクリア\">✕</button></div></div>"
+    },
+    {
+      "title": "2. Rounded Variant (.search-bar--rounded)",
+      "description": "標準角丸（radius.element）を採用した検索バーです。",
+      "html": "<div class=\"stack stack--gap-md\"><div class=\"search-bar search-bar--rounded\"><span class=\"search-bar__icon\" aria-hidden=\"true\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"11\" cy=\"11\" r=\"8\"></circle><line x1=\"21\" y1=\"21\" x2=\"16.65\" y2=\"16.65\"></line></svg></span><input type=\"search\" class=\"search-bar__field\" placeholder=\"キーワードを入力...\" aria-label=\"検索\"><button type=\"button\" class=\"search-bar__clear-button\" aria-label=\"検索ワードをクリア\" aria-hidden=\"true\">✕</button></div></div>"
+    },
+    {
+      "title": "3. States (Disabled)",
+      "description": "非活性化された検索バーです。",
+      "html": "<div class=\"stack stack--gap-md\"><div class=\"search-bar\" aria-disabled=\"true\"><span class=\"search-bar__icon\" aria-hidden=\"true\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"11\" cy=\"11\" r=\"8\"></circle><line x1=\"21\" y1=\"21\" x2=\"16.65\" y2=\"16.65\"></line></svg></span><input type=\"search\" class=\"search-bar__field\" placeholder=\"検索機能は現在利用できません\" disabled aria-label=\"検索\"><button type=\"button\" class=\"search-bar__clear-button\" disabled aria-label=\"検索ワードをクリア\" aria-hidden=\"true\">✕</button></div></div>"
     }
   ]
 }

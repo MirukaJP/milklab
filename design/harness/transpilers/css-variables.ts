@@ -317,8 +317,20 @@ finalCss += `  .input[data-invalid="true"] .input__controls {\n    border-color:
 finalCss += `  .input:has(input.input__field[readonly], textarea.input__field[readonly]) .input__controls {\n    background-color: var(--color-bg-muted);\n  }\n\n`;
 
 finalCss += `  /* Input Field Resets */\n`;
-finalCss += `  .input__field {\n    border: none !important;\n    background: transparent !important;\n    outline: none !important;\n    flex: 1 1 auto;\n    min-width: 0;\n    width: 100%;\n    color: var(--color-text-base);\n    box-sizing: border-box;\n  }\n`;
+finalCss += `  .input__field,\n  .search-bar__field,\n  .combobox__field {\n    border: none !important;\n    background: transparent !important;\n    outline: none !important;\n    flex: 1 1 auto;\n    min-width: 0;\n    width: 100%;\n    color: var(--color-text-base);\n    box-sizing: border-box;\n  }\n`;
 finalCss += `  select.input__field {\n    appearance: none;\n    -webkit-appearance: none;\n    -moz-appearance: none;\n    cursor: pointer;\n  }\n\n`;
+finalCss += `  /* SearchBar Web Adapters */\n`;
+finalCss += `  .search-bar__field::-webkit-search-cancel-button,\n  .search-bar__field::-webkit-search-decoration,\n  .search-bar__field::-webkit-search-results-button,\n  .search-bar__field::-webkit-search-results-decoration {\n    -webkit-appearance: none;\n    appearance: none;\n    display: none;\n  }\n`;
+finalCss += `  .search-bar__field::-ms-clear {\n    display: none;\n  }\n`;
+finalCss += `  .search-bar__icon {\n    display: inline-flex;\n    align-items: center;\n    justify-content: center;\n    flex-shrink: 0;\n  }\n`;
+finalCss += `  .search-bar__clear-button {\n    display: inline-flex;\n    align-items: center;\n    justify-content: center;\n    border: none;\n    background: transparent;\n    padding: 0;\n    cursor: pointer;\n    flex-shrink: 0;\n    border-radius: var(--radius-pill);\n    transition: var(--transition-colors);\n  }\n`;
+finalCss += `  .search-bar__clear-button:hover {\n    color: var(--color-text-base);\n  }\n  .search-bar:has(.search-bar__field:placeholder-shown) .search-bar__clear-button,\n  .search-bar__clear-button[hidden],\n  .search-bar__clear-button[aria-hidden="true"] {\n    display: none !important;\n  }\n\n`;
+finalCss += `  /* Combobox Web Adapters */\n`;
+finalCss += `  .combobox__clear-button,\n  .combobox__icon {\n    display: inline-flex;\n    align-items: center;\n    justify-content: center;\n    border: none;\n    background: transparent;\n    padding: 0;\n    cursor: pointer;\n    flex-shrink: 0;\n  }\n`;
+finalCss += `  .combobox__controls:has(.combobox__field:placeholder-shown) .combobox__clear-button,\n  .combobox__clear-button[hidden],\n  .combobox__clear-button[aria-hidden="true"] {\n    display: none !important;\n  }\n`;
+finalCss += `  .combobox:not([data-open="true"]) .combobox__dropdown {\n    display: none !important;\n  }\n`;
+finalCss += `  .combobox__option {\n    cursor: pointer;\n    user-select: none;\n  }\n`;
+finalCss += `  .combobox__option[aria-selected="true"]::after {\n    content: "✓";\n    font-weight: var(--font-weight-bold);\n  }\n\n`;
 
 finalCss += `  /* Input Addon */\n`;
 finalCss += `  .input__addon.btn,\n  .input__addon {\n    display: inline-flex;\n    align-items: center;\n    justify-content: center;\n    border: none;\n    background: transparent;\n    box-shadow: none;\n    padding: 0 var(--spacing-base-3);\n    color: var(--color-text-muted);\n    height: auto;\n    min-height: 100%;\n    cursor: pointer;\n    transition: var(--transition-colors);\n    border-radius: 0;\n  }\n`;
@@ -536,6 +548,9 @@ for (const [key, data] of Object.entries(components)) {
       return `${baseClass}${pseudo}`;
     }
     if (baseClass === `.${componentName}`) {
+      if (pseudo && pseudo.startsWith('[')) {
+        return `.${componentName}${pseudo} .${componentName}__${slot}, .${componentName}__${slot}${pseudo}`;
+      }
       return `.${componentName}__${slot}${pseudo}`;
     }
     return `${baseClass} .${componentName}__${slot}${pseudo}`;

@@ -1044,6 +1044,7 @@ const EYE_ICON_SVG = `<svg class="icon-eye" width="20" height="20" viewBox="0 0 
 const EYE_OFF_ICON_SVG = `<svg class="icon-eye-off" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" x2="22" y1="2" y2="22"/></svg>`;
 
 document.addEventListener('click', (e) => {
+  // 1. パスワード表示・非表示切替
   const toggleBtn = e.target.closest('[data-password-toggle]');
   if (toggleBtn) {
     const controls = toggleBtn.closest('.input__controls');
@@ -1055,6 +1056,211 @@ document.addEventListener('click', (e) => {
         toggleBtn.innerHTML = isPassword ? EYE_OFF_ICON_SVG : EYE_ICON_SVG;
         toggleBtn.setAttribute('aria-label', isPassword ? 'パスワードを隠す' : 'パスワードを表示する');
       }
+    }
+    return;
+  }
+
+  // 2. SearchBar クリアボタン操作
+  const searchClearBtn = e.target.closest('.search-bar__clear-button');
+  if (searchClearBtn) {
+    if (searchClearBtn.disabled || searchClearBtn.closest('[aria-disabled="true"]')) return;
+    const searchBar = searchClearBtn.closest('.search-bar');
+    if (searchBar) {
+      const field = searchBar.querySelector('.search-bar__field');
+      if (field && !field.disabled) {
+        field.value = '';
+        field.focus();
+        field.dispatchEvent(new Event('input', { bubbles: true }));
+      }
+    }
+    return;
+  }
+
+  // 3. Chip 削除ボタン操作 (.chip__delete-button)
+  const chipDeleteBtn = e.target.closest('.chip__delete-button');
+  if (chipDeleteBtn) {
+    e.stopPropagation();
+    if (chipDeleteBtn.disabled || chipDeleteBtn.closest('[aria-disabled="true"]')) return;
+    const chip = chipDeleteBtn.closest('.chip');
+    if (chip) {
+      chip.remove();
+    }
+    return;
+  }
+
+  // 4. Chip 選択トグル操作 (button.chip)
+  const interactiveChip = e.target.closest('button.chip');
+  if (interactiveChip) {
+    if (interactiveChip.disabled || interactiveChip.getAttribute('aria-disabled') === 'true') return;
+    const currentPressed = interactiveChip.getAttribute('aria-pressed') === 'true';
+    interactiveChip.setAttribute('aria-pressed', String(!currentPressed));
+    return;
+  }
+
+  // 5. Alert 閉じるボタン操作 (.alert__close-button)
+  const alertCloseBtn = e.target.closest('.alert__close-button');
+  if (alertCloseBtn) {
+    const alertEl = alertCloseBtn.closest('.alert');
+    if (alertEl) {
+      alertEl.remove();
+    }
+    return;
+  }
+
+  // 6. Tab 切り替え操作 (.tab__item)
+  const tabItem = e.target.closest('.tab__item');
+  if (tabItem) {
+    if (tabItem.disabled || tabItem.getAttribute('aria-disabled') === 'true') return;
+    const tabContainer = tabItem.closest('.tab');
+    if (tabContainer) {
+      tabContainer.querySelectorAll('.tab__item').forEach((item) => {
+        item.classList.remove('tab__item--active', 'is-active');
+        item.setAttribute('aria-selected', 'false');
+      });
+      tabItem.classList.add('tab__item--active', 'is-active');
+      tabItem.setAttribute('aria-selected', 'true');
+    }
+    return;
+  }
+
+  // 7. Switch トグル操作 (.switch)
+  const switchEl = e.target.closest('.switch');
+  if (switchEl && !e.target.closest('input')) {
+    if (switchEl.hasAttribute('disabled') || switchEl.getAttribute('aria-disabled') === 'true') return;
+    const currentChecked = switchEl.getAttribute('aria-checked') === 'true';
+    switchEl.setAttribute('aria-checked', String(!currentChecked));
+    return;
+  }
+
+  // 8. Combobox クリアボタン操作 (.combobox__clear-button)
+  const comboboxClearBtn = e.target.closest('.combobox__clear-button');
+  if (comboboxClearBtn) {
+    if (comboboxClearBtn.disabled || comboboxClearBtn.closest('[aria-disabled="true"]')) return;
+    const combobox = comboboxClearBtn.closest('.combobox');
+    if (combobox) {
+      const field = combobox.querySelector('.combobox__field');
+      if (field && !field.disabled) {
+        field.value = '';
+        comboboxClearBtn.setAttribute('aria-hidden', 'true');
+        combobox.querySelectorAll('.combobox__option').forEach((opt) => {
+          opt.setAttribute('aria-selected', 'false');
+          opt.hidden = false;
+        });
+        combobox.setAttribute('data-open', 'true');
+        field.setAttribute('aria-expanded', 'true');
+        field.focus();
+      }
+    }
+    return;
+  }
+
+  // 9. Combobox 開閉ボタン操作 (.combobox__icon)
+  const comboboxIconBtn = e.target.closest('.combobox__icon');
+  if (comboboxIconBtn) {
+    if (comboboxIconBtn.disabled || comboboxIconBtn.closest('[aria-disabled="true"]')) return;
+    const combobox = comboboxIconBtn.closest('.combobox');
+    if (combobox) {
+      const isOpen = combobox.getAttribute('data-open') === 'true';
+      const field = combobox.querySelector('.combobox__field');
+      if (isOpen) {
+        combobox.removeAttribute('data-open');
+        if (field) field.setAttribute('aria-expanded', 'false');
+      } else {
+        combobox.querySelectorAll('.combobox__option').forEach((opt) => {
+          opt.hidden = false;
+        });
+        combobox.setAttribute('data-open', 'true');
+        if (field) field.setAttribute('aria-expanded', 'true');
+      }
+    }
+    return;
+  }
+
+  // 10. Combobox 候補選択操作 (.combobox__option)
+  const comboboxOption = e.target.closest('.combobox__option');
+  if (comboboxOption) {
+    const combobox = comboboxOption.closest('.combobox');
+    if (combobox && combobox.getAttribute('aria-disabled') !== 'true') {
+      const field = combobox.querySelector('.combobox__field');
+      const clearBtn = combobox.querySelector('.combobox__clear-button');
+      const labelText = comboboxOption.textContent.trim();
+      combobox.querySelectorAll('.combobox__option').forEach((opt) => {
+        opt.setAttribute('aria-selected', String(opt === comboboxOption));
+        opt.hidden = false;
+      });
+      if (field && !field.disabled) {
+        field.value = labelText;
+        field.setAttribute('aria-expanded', 'false');
+      }
+      if (clearBtn) {
+        clearBtn.setAttribute('aria-hidden', String(labelText.length === 0));
+      }
+      combobox.removeAttribute('data-open');
+    }
+    return;
+  }
+
+  // 11. Combobox 外側クリック時に開いているドロップダウンを閉じる
+  const activeCombobox = e.target.closest('.combobox');
+  document.querySelectorAll('.combobox[data-open="true"]').forEach((openBox) => {
+    if (openBox !== activeCombobox) {
+      openBox.removeAttribute('data-open');
+      const field = openBox.querySelector('.combobox__field');
+      if (field) field.setAttribute('aria-expanded', 'false');
+    }
+  });
+});
+
+// Combobox フォーカス時ドロップダウン展開
+document.addEventListener('focusin', (e) => {
+  const comboboxField = e.target.closest('.combobox__field');
+  if (comboboxField && !comboboxField.disabled) {
+    const combobox = comboboxField.closest('.combobox');
+    if (combobox && combobox.getAttribute('aria-disabled') !== 'true') {
+      document.querySelectorAll('.combobox[data-open="true"]').forEach((openBox) => {
+        if (openBox !== combobox) {
+          openBox.removeAttribute('data-open');
+          const f = openBox.querySelector('.combobox__field');
+          if (f) f.setAttribute('aria-expanded', 'false');
+        }
+      });
+      combobox.setAttribute('data-open', 'true');
+      comboboxField.setAttribute('aria-expanded', 'true');
+    }
+  }
+});
+
+// SearchBar & Combobox 入力連動
+document.addEventListener('input', (e) => {
+  const searchField = e.target.closest('.search-bar__field');
+  if (searchField) {
+    const searchBar = searchField.closest('.search-bar');
+    if (searchBar) {
+      const clearBtn = searchBar.querySelector('.search-bar__clear-button');
+      if (clearBtn) {
+        const hasValue = searchField.value.length > 0;
+        clearBtn.disabled = !hasValue;
+        clearBtn.setAttribute('aria-hidden', String(!hasValue));
+      }
+    }
+    return;
+  }
+
+  const comboboxField = e.target.closest('.combobox__field');
+  if (comboboxField) {
+    const combobox = comboboxField.closest('.combobox');
+    if (combobox) {
+      combobox.setAttribute('data-open', 'true');
+      comboboxField.setAttribute('aria-expanded', 'true');
+      const clearBtn = combobox.querySelector('.combobox__clear-button');
+      if (clearBtn) {
+        clearBtn.setAttribute('aria-hidden', String(comboboxField.value.length === 0));
+      }
+      const query = comboboxField.value.trim().toLowerCase();
+      combobox.querySelectorAll('.combobox__option').forEach((opt) => {
+        const text = opt.textContent.trim().toLowerCase();
+        opt.hidden = query.length > 0 && !text.includes(query);
+      });
     }
   }
 });
