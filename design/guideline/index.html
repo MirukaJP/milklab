@@ -3283,6 +3283,69 @@
           }
         ]
       },
+      "scroll-container": {
+        "name": "ScrollContainer",
+        "className": "scroll-container",
+        "description": "画面幅・高さを超えるコンテンツを安全にスクロール表示させる汎用レイアウトコンテナ",
+        "slots": [
+          "container"
+        ],
+        "base": {
+          "container": {
+            "overflow": {
+              "$value": "auto",
+              "$type": "string"
+            },
+            "maxWidth": {
+              "$value": "{layout.proportion.full}",
+              "$type": "dimension"
+            }
+          }
+        },
+        "variants": {
+          "x": {
+            "container": {
+              "overflowX": {
+                "$value": "auto",
+                "$type": "string"
+              },
+              "overflowY": {
+                "$value": "hidden",
+                "$type": "string"
+              }
+            }
+          },
+          "y": {
+            "container": {
+              "overflowX": {
+                "$value": "hidden",
+                "$type": "string"
+              },
+              "overflowY": {
+                "$value": "auto",
+                "$type": "string"
+              }
+            }
+          }
+        },
+        "showcase": [
+          {
+            "title": "1. Both Directions (Default / .scroll-container)",
+            "description": "縦横両方向のスクロールコンテナです。内容がコンテナの幅・高さを超えた軸に自動的にスクロールが有効化されます。",
+            "html": "<div class=\"scroll-container demo-container-sm\"><div class=\"card card--bordered\"><div class=\"card__body\"><div class=\"stack stack--gap-sm\"><span class=\"typography-title-xs\">横スクロールおよび縦スクロール対応</span><p class=\"typography-body-sm text-muted\">画面幅が狭い場合でもレイアウト破壊を起こさず安全に閲覧できます。テーブル、チャート、大きな画像、コードブロック等に最適です。</p><p class=\"typography-caption-xs text-muted\">スクロール領域の終端です。</p></div></div></div></div>"
+          },
+          {
+            "title": "2. Horizontal Only (.scroll-container--x)",
+            "description": "水平方向（横）のみスクロールを許可するコンテナです。データテーブルやタブバー、横スクロールカードリストに最適です。",
+            "html": "<div class=\"scroll-container scroll-container--x\"><div class=\"stack stack--horizontal stack--gap-md\"><div class=\"card card--bordered demo-card\"><div class=\"card__body\"><span class=\"typography-title-xs\">Card Item 1</span><p class=\"typography-caption-xs text-muted\">Horizontal Content</p></div></div><div class=\"card card--bordered demo-card\"><div class=\"card__body\"><span class=\"typography-title-xs\">Card Item 2</span><p class=\"typography-caption-xs text-muted\">Horizontal Content</p></div></div><div class=\"card card--bordered demo-card\"><div class=\"card__body\"><span class=\"typography-title-xs\">Card Item 3</span><p class=\"typography-caption-xs text-muted\">Horizontal Content</p></div></div><div class=\"card card--bordered demo-card\"><div class=\"card__body\"><span class=\"typography-title-xs\">Card Item 4</span><p class=\"typography-caption-xs text-muted\">Horizontal Content</p></div></div><div class=\"card card--bordered demo-card\"><div class=\"card__body\"><span class=\"typography-title-xs\">Card Item 5</span><p class=\"typography-caption-xs text-muted\">Horizontal Content</p></div></div></div></div>"
+          },
+          {
+            "title": "3. Vertical Only (.scroll-container--y)",
+            "description": "垂直方向（縦）のみスクロールを許可するコンテナです。サイドバーメニュー、モーダルダイアログ本文、長文テキストに最適です。",
+            "html": "<div class=\"scroll-container scroll-container--y demo-container-sm\"><div class=\"card card--bordered\"><div class=\"card__body\"><ul class=\"list\"><li class=\"list__item\"><span class=\"typography-body-sm\">1. デザイン原則の策定</span></li><li class=\"list__item\"><span class=\"typography-body-sm\">2. トークン体系の自動展開</span></li><li class=\"list__item\"><span class=\"typography-body-sm\">3. コンポーネント契約の同期</span></li><li class=\"list__item\"><span class=\"typography-body-sm\">4. アクセシビリティコントラスト監査</span></li><li class=\"list__item\"><span class=\"typography-body-sm\">5. プラットフォームアダプター出力</span></li><li class=\"list__item\"><span class=\"typography-body-sm\">6. ガイドライン自律更新</span></li></ul></div></div></div>"
+          }
+        ]
+      },
       "stack": {
         "name": "Stack",
         "description": "要素を一次元（縦または横）に並べるレイアウトコンテナ",
@@ -3935,6 +3998,69 @@
             "title": "3. Wide Grid (.grid--cols-wide, .grid--gap-lg)",
             "description": "主要コンテンツや幅広カードを並べるワイドグリッドレイアウトです。",
             "html": "<div class=\"grid grid--cols-wide grid--gap-lg\"><div class=\"card card--bordered\" style=\"padding: var(--spacing-base-6); text-align: center;\"><div class=\"typography-title-sm\">Wide Block A</div><div class=\"typography-caption-xs text-muted\" style=\"margin-top: var(--spacing-base-1);\">min-width: 360px / gap-lg (32px)</div></div><div class=\"card card--bordered\" style=\"padding: var(--spacing-base-6); text-align: center;\"><div class=\"typography-title-sm\">Wide Block B</div><div class=\"typography-caption-xs text-muted\" style=\"margin-top: var(--spacing-base-1);\">min-width: 360px / gap-lg (32px)</div></div><div class=\"card card--bordered\" style=\"padding: var(--spacing-base-6); text-align: center;\"><div class=\"typography-title-sm\">Wide Block C</div><div class=\"typography-caption-xs text-muted\" style=\"margin-top: var(--spacing-base-1);\">min-width: 360px / gap-lg (32px)</div></div></div>"
+          }
+        ]
+      },
+      "scroll-container": {
+        "name": "ScrollContainer",
+        "className": "scroll-container",
+        "description": "画面幅・高さを超えるコンテンツを安全にスクロール表示させる汎用レイアウトコンテナ",
+        "slots": [
+          "container"
+        ],
+        "base": {
+          "container": {
+            "overflow": {
+              "$value": "auto",
+              "$type": "string"
+            },
+            "maxWidth": {
+              "$value": "{layout.proportion.full}",
+              "$type": "dimension"
+            }
+          }
+        },
+        "variants": {
+          "x": {
+            "container": {
+              "overflowX": {
+                "$value": "auto",
+                "$type": "string"
+              },
+              "overflowY": {
+                "$value": "hidden",
+                "$type": "string"
+              }
+            }
+          },
+          "y": {
+            "container": {
+              "overflowX": {
+                "$value": "hidden",
+                "$type": "string"
+              },
+              "overflowY": {
+                "$value": "auto",
+                "$type": "string"
+              }
+            }
+          }
+        },
+        "showcase": [
+          {
+            "title": "1. Both Directions (Default / .scroll-container)",
+            "description": "縦横両方向のスクロールコンテナです。内容がコンテナの幅・高さを超えた軸に自動的にスクロールが有効化されます。",
+            "html": "<div class=\"scroll-container demo-container-sm\"><div class=\"card card--bordered\"><div class=\"card__body\"><div class=\"stack stack--gap-sm\"><span class=\"typography-title-xs\">横スクロールおよび縦スクロール対応</span><p class=\"typography-body-sm text-muted\">画面幅が狭い場合でもレイアウト破壊を起こさず安全に閲覧できます。テーブル、チャート、大きな画像、コードブロック等に最適です。</p><p class=\"typography-caption-xs text-muted\">スクロール領域の終端です。</p></div></div></div></div>"
+          },
+          {
+            "title": "2. Horizontal Only (.scroll-container--x)",
+            "description": "水平方向（横）のみスクロールを許可するコンテナです。データテーブルやタブバー、横スクロールカードリストに最適です。",
+            "html": "<div class=\"scroll-container scroll-container--x\"><div class=\"stack stack--horizontal stack--gap-md\"><div class=\"card card--bordered demo-card\"><div class=\"card__body\"><span class=\"typography-title-xs\">Card Item 1</span><p class=\"typography-caption-xs text-muted\">Horizontal Content</p></div></div><div class=\"card card--bordered demo-card\"><div class=\"card__body\"><span class=\"typography-title-xs\">Card Item 2</span><p class=\"typography-caption-xs text-muted\">Horizontal Content</p></div></div><div class=\"card card--bordered demo-card\"><div class=\"card__body\"><span class=\"typography-title-xs\">Card Item 3</span><p class=\"typography-caption-xs text-muted\">Horizontal Content</p></div></div><div class=\"card card--bordered demo-card\"><div class=\"card__body\"><span class=\"typography-title-xs\">Card Item 4</span><p class=\"typography-caption-xs text-muted\">Horizontal Content</p></div></div><div class=\"card card--bordered demo-card\"><div class=\"card__body\"><span class=\"typography-title-xs\">Card Item 5</span><p class=\"typography-caption-xs text-muted\">Horizontal Content</p></div></div></div></div>"
+          },
+          {
+            "title": "3. Vertical Only (.scroll-container--y)",
+            "description": "垂直方向（縦）のみスクロールを許可するコンテナです。サイドバーメニュー、モーダルダイアログ本文、長文テキストに最適です。",
+            "html": "<div class=\"scroll-container scroll-container--y demo-container-sm\"><div class=\"card card--bordered\"><div class=\"card__body\"><ul class=\"list\"><li class=\"list__item\"><span class=\"typography-body-sm\">1. デザイン原則の策定</span></li><li class=\"list__item\"><span class=\"typography-body-sm\">2. トークン体系の自動展開</span></li><li class=\"list__item\"><span class=\"typography-body-sm\">3. コンポーネント契約の同期</span></li><li class=\"list__item\"><span class=\"typography-body-sm\">4. アクセシビリティコントラスト監査</span></li><li class=\"list__item\"><span class=\"typography-body-sm\">5. プラットフォームアダプター出力</span></li><li class=\"list__item\"><span class=\"typography-body-sm\">6. ガイドライン自律更新</span></li></ul></div></div></div>"
           }
         ]
       },
@@ -9745,7 +9871,7 @@
     "table": {
       "name": "Table",
       "className": "table",
-      "description": "構造化データを列・行の表形式で一覧表示するコンポーネント",
+      "description": "構造化データを列・行の表形式で一覧表示するコンポーネント（角丸なしソリッド仕様）",
       "slots": [
         "container",
         "head",
@@ -9771,14 +9897,6 @@
               "color": "{color.border.base}"
             },
             "$type": "border"
-          },
-          "borderRadius": {
-            "$value": "{radius.element}",
-            "$type": "dimension"
-          },
-          "overflow": {
-            "$value": "hidden",
-            "$type": "string"
           }
         },
         "head": {
@@ -9836,6 +9954,96 @@
           }
         }
       },
+      "modifiers": {
+        "sm": {
+          "header-cell": {
+            "padding": {
+              "$value": {
+                "paddingY": "{spacing.base.2}",
+                "paddingX": "{spacing.base.3}"
+              },
+              "$type": "dimension"
+            },
+            "fontSize": {
+              "$value": "{font.size.xs}",
+              "$type": "dimension"
+            }
+          },
+          "cell": {
+            "padding": {
+              "$value": {
+                "paddingY": "{spacing.base.2}",
+                "paddingX": "{spacing.base.3}"
+              },
+              "$type": "dimension"
+            },
+            "fontSize": {
+              "$value": "{font.size.xs}",
+              "$type": "dimension"
+            }
+          }
+        },
+        "lg": {
+          "header-cell": {
+            "padding": {
+              "$value": {
+                "paddingY": "{spacing.base.4}",
+                "paddingX": "{spacing.base.5}"
+              },
+              "$type": "dimension"
+            },
+            "fontSize": {
+              "$value": "{font.size.base}",
+              "$type": "dimension"
+            }
+          },
+          "cell": {
+            "padding": {
+              "$value": {
+                "paddingY": "{spacing.base.4}",
+                "paddingX": "{spacing.base.5}"
+              },
+              "$type": "dimension"
+            },
+            "fontSize": {
+              "$value": "{font.size.base}",
+              "$type": "dimension"
+            }
+          }
+        }
+      },
+      "variants": {
+        "striped": {
+          "row": {
+            "backgroundColor": {
+              "$value": "{color.bg.surface}",
+              "$type": "color"
+            }
+          }
+        },
+        "bordered": {
+          "header-cell": {
+            "borderRight": {
+              "$value": {
+                "width": "{spacing.base.px}",
+                "style": "solid",
+                "color": "{color.border.base}"
+              },
+              "$type": "border"
+            }
+          },
+          "cell": {
+            "borderRight": {
+              "$value": {
+                "width": "{spacing.base.px}",
+                "style": "solid",
+                "color": "{color.border.muted}"
+              },
+              "$type": "border"
+            }
+          }
+        }
+      },
       "states": {
         "hover": {
           "row": {
@@ -9857,15 +10065,30 @@
       "showcase": [
         {
           "title": "1. Standard Data Table (.table)",
-          "description": "ヘッダー、行、バッジ付きステータスセルを含む標準的なデータテーブルです。",
-          "html": "<div class=\"width-full\"><table class=\"table width-full\"><thead><tr><th class=\"table__header-cell\">ID</th><th class=\"table__header-cell\">コンポーネント</th><th class=\"table__header-cell\">カテゴリ</th><th class=\"table__header-cell\">ステータス</th></tr></thead><tbody><tr><td class=\"table__cell\">#01</td><td class=\"table__cell\">Button</td><td class=\"table__cell\">Action</td><td class=\"table__cell\"><span class=\"badge badge--tinted badge--success\"><span class=\"badge__label\">Ready</span></span></td></tr><tr><td class=\"table__cell\">#02</td><td class=\"table__cell\">Table</td><td class=\"table__cell\">Data Display</td><td class=\"table__cell\"><span class=\"badge badge--tinted badge--primary\"><span class=\"badge__label\">Active</span></span></td></tr><tr><td class=\"table__cell\">#03</td><td class=\"table__cell\">Modal</td><td class=\"table__cell\">Feedback</td><td class=\"table__cell\"><span class=\"badge badge--tinted badge--warning\"><span class=\"badge__label\">Pending</span></span></td></tr></tbody></table></div>"
+          "description": "行ホバー、選択中行（aria-selected=\"true\"）、バッジ付きステータスセルを含む標準的なデータテーブルです。角丸のないソリッドな外枠を持ちます。",
+          "html": "<div class=\"width-full\"><table class=\"table width-full\"><thead class=\"table__head\"><tr class=\"table__row\"><th class=\"table__header-cell\">ID</th><th class=\"table__header-cell\">コンポーネント</th><th class=\"table__header-cell\">カテゴリ</th><th class=\"table__header-cell\">更新日</th><th class=\"table__header-cell\">ステータス</th></tr></thead><tbody class=\"table__body\"><tr class=\"table__row\"><td class=\"table__cell font-mono\">#01</td><td class=\"table__cell\">Button</td><td class=\"table__cell\">Action</td><td class=\"table__cell text-muted\">2026-10-28</td><td class=\"table__cell\"><span class=\"badge badge--tinted badge--success\"><span class=\"badge__label\">Ready</span></span></td></tr><tr class=\"table__row\" aria-selected=\"true\"><td class=\"table__cell font-mono\">#02</td><td class=\"table__cell font-bold\">Table (Selected)</td><td class=\"table__cell\">Data Display</td><td class=\"table__cell text-muted\">2026-11-02</td><td class=\"table__cell\"><span class=\"badge badge--tinted badge--primary\"><span class=\"badge__label\">Active</span></span></td></tr><tr class=\"table__row\"><td class=\"table__cell font-mono\">#03</td><td class=\"table__cell\">Modal</td><td class=\"table__cell\">Feedback</td><td class=\"table__cell text-muted\">2026-10-15</td><td class=\"table__cell\"><span class=\"badge badge--tinted badge--warning\"><span class=\"badge__label\">Pending</span></span></td></tr><tr class=\"table__row\"><td class=\"table__cell font-mono\">#04</td><td class=\"table__cell\">Combobox</td><td class=\"table__cell\">Form Controls</td><td class=\"table__cell text-muted\">2026-11-01</td><td class=\"table__cell\"><span class=\"badge badge--tinted badge--success\"><span class=\"badge__label\">Ready</span></span></td></tr></tbody></table></div>"
+        },
+        {
+          "title": "2. Striped & Bordered (.table--striped, .table--bordered)",
+          "description": "偶数行に背景色がつくゼブラ縞模様（.table--striped）と、列間の縦罫線を持つグリッドスタイル（.table--bordered）です。",
+          "html": "<div class=\"stack stack--gap-md width-full\"><table class=\"table table--striped width-full\"><thead class=\"table__head\"><tr class=\"table__row\"><th class=\"table__header-cell\">トークン</th><th class=\"table__header-cell\">値</th><th class=\"table__header-cell\">用途</th></tr></thead><tbody class=\"table__body\"><tr class=\"table__row\"><td class=\"table__cell font-mono\">spacing.base.1</td><td class=\"table__cell font-mono\">0.25rem</td><td class=\"table__cell\">グリッド起点 (4px)</td></tr><tr class=\"table__row\"><td class=\"table__cell font-mono\">spacing.base.2</td><td class=\"table__cell font-mono\">0.5rem</td><td class=\"table__cell\">基準ミニマージン (8px)</td></tr><tr class=\"table__row\"><td class=\"table__cell font-mono\">spacing.base.3</td><td class=\"table__cell font-mono\">0.75rem</td><td class=\"table__cell\">内部パディング (12px)</td></tr><tr class=\"table__row\"><td class=\"table__cell font-mono\">spacing.base.4</td><td class=\"table__cell font-mono\">1rem</td><td class=\"table__cell\">王道コンポーネント余白 (16px)</td></tr></tbody></table><table class=\"table table--bordered width-full\"><thead class=\"table__head\"><tr class=\"table__row\"><th class=\"table__header-cell\">機能</th><th class=\"table__header-cell\">サポート環境</th><th class=\"table__header-cell\">準拠基準</th></tr></thead><tbody class=\"table__body\"><tr class=\"table__row\"><td class=\"table__cell\">カラー知覚均等性</td><td class=\"table__cell\">OKLCH / P3 Display</td><td class=\"table__cell\">W3C CSS Color 4</td></tr><tr class=\"table__row\"><td class=\"table__cell\">コントラスト検証</td><td class=\"table__cell\">Light / Dark Mode</td><td class=\"table__cell\">WCAG 2.1 AA (4.5:1 / 3:1)</td></tr><tr class=\"table__row\"><td class=\"table__cell\">ゼロハードコード</td><td class=\"table__cell\">Design Tokens Engine</td><td class=\"table__cell\">Sentinel Automated Guard</td></tr></tbody></table></div>"
+        },
+        {
+          "title": "3. Size Variations (.table--sm, .table--lg)",
+          "description": "データ密度の高い管理画面向けのコンパクト（.table--sm）と、ゆったりと読みやすいラージ（.table--lg）です。",
+          "html": "<div class=\"stack stack--gap-md width-full\"><table class=\"table table--sm width-full\"><thead class=\"table__head\"><tr class=\"table__row\"><th class=\"table__header-cell\">Compact Table (.table--sm)</th><th class=\"table__header-cell\">Type</th><th class=\"table__header-cell\">Status</th></tr></thead><tbody class=\"table__body\"><tr class=\"table__row\"><td class=\"table__cell\">Dense Record Alpha</td><td class=\"table__cell\">Numeric Metric</td><td class=\"table__cell\"><span class=\"badge badge--tinted badge--success\"><span class=\"badge__label\">OK</span></span></td></tr><tr class=\"table__row\"><td class=\"table__cell\">Dense Record Beta</td><td class=\"table__cell\">String Literal</td><td class=\"table__cell\"><span class=\"badge badge--tinted badge--primary\"><span class=\"badge__label\">Sync</span></span></td></tr></tbody></table><table class=\"table table--lg width-full\"><thead class=\"table__head\"><tr class=\"table__row\"><th class=\"table__header-cell\">Large Table (.table--lg)</th><th class=\"table__header-cell\">Type</th><th class=\"table__header-cell\">Status</th></tr></thead><tbody class=\"table__body\"><tr class=\"table__row\"><td class=\"table__cell font-bold\">Spacious Record Alpha</td><td class=\"table__cell\">High Priority Task</td><td class=\"table__cell\"><span class=\"badge badge--tinted badge--success\"><span class=\"badge__label\">Completed</span></span></td></tr><tr class=\"table__row\"><td class=\"table__cell font-bold\">Spacious Record Beta</td><td class=\"table__cell\">Strategic Initiative</td><td class=\"table__cell\"><span class=\"badge badge--tinted badge--primary\"><span class=\"badge__label\">In Progress</span></span></td></tr></tbody></table></div>"
+        },
+        {
+          "title": "4. Responsive Table with ScrollContainer (.scroll-container--x)",
+          "description": "多数の列を持つ横長テーブルを汎用の .scroll-container--x で包むことで、画面幅に収まらない場合でも親レイアウトを破壊せず安全に横スクロールできます。",
+          "html": "<div class=\"scroll-container scroll-container--x\"><table class=\"table\"><thead class=\"table__head\"><tr class=\"table__row\"><th class=\"table__header-cell\">ID</th><th class=\"table__header-cell\">プロジェクト</th><th class=\"table__header-cell\">担当者</th><th class=\"table__header-cell\">スコープ</th><th class=\"table__header-cell\">予算配分</th><th class=\"table__header-cell\">開始日</th><th class=\"table__header-cell\">完了目標</th><th class=\"table__header-cell\">進捗状況</th></tr></thead><tbody class=\"table__body\"><tr class=\"table__row\"><td class=\"table__cell font-mono\">PRJ-001</td><td class=\"table__cell font-bold\">次世代デザイン基盤</td><td class=\"table__cell\">デザインシステム室</td><td class=\"table__cell\">Core Tokens & Contracts</td><td class=\"table__cell font-mono\">¥4,800,000</td><td class=\"table__cell text-muted\">2026-04-01</td><td class=\"table__cell text-muted\">2026-12-31</td><td class=\"table__cell\"><span class=\"badge badge--tinted badge--success\"><span class=\"badge__label\">順調 (85%)</span></span></td></tr><tr class=\"table__row\"><td class=\"table__cell font-mono\">PRJ-002</td><td class=\"table__cell font-bold\">WCAG 2.1 監査自動化</td><td class=\"table__cell\">QAエンジニアリング</td><td class=\"table__cell\">a11y-validator & CI</td><td class=\"table__cell font-mono\">¥2,400,000</td><td class=\"table__cell text-muted\">2026-06-15</td><td class=\"table__cell text-muted\">2026-10-31</td><td class=\"table__cell\"><span class=\"badge badge--tinted badge--success\"><span class=\"badge__label\">完了 (100%)</span></span></td></tr><tr class=\"table__row\"><td class=\"table__cell font-mono\">PRJ-003</td><td class=\"table__cell font-bold\">マルチプラットフォーム出力</td><td class=\"table__cell\">クライアント開発チーム</td><td class=\"table__cell\">Compose & SwiftUI Adapters</td><td class=\"table__cell font-mono\">¥6,200,000</td><td class=\"table__cell text-muted\">2026-08-01</td><td class=\"table__cell text-muted\">2027-03-31</td><td class=\"table__cell\"><span class=\"badge badge--tinted badge--primary\"><span class=\"badge__label\">進行中 (45%)</span></span></td></tr></tbody></table></div>"
         }
       ]
     },
     "tooltip": {
       "name": "Tooltip",
       "className": "tooltip",
-      "description": "ホバー時などに補足テキストを表示するオーバーレイ表示コンポーネント",
+      "description": "ホバー時やフォーカス時に補足テキストを表示するオーバーレイ表示コンポーネント",
       "slots": [
         "container",
         "content",
@@ -9884,8 +10107,8 @@
           },
           "padding": {
             "$value": {
-              "paddingY": "{spacing.base.2}",
-              "paddingX": "{spacing.base.3}"
+              "paddingY": "{spacing.base.1}",
+              "paddingX": "{spacing.base.2}"
             },
             "$type": "dimension"
           },
@@ -9908,13 +10131,68 @@
             "$value": "{color.text.inverse}",
             "$type": "color"
           }
+        },
+        "arrow": {
+          "backgroundColor": {
+            "$value": "{color.bg.inverse}",
+            "$type": "color"
+          }
+        }
+      },
+      "modifiers": {
+        "top": {
+          "container": {
+            "boxShadow": {
+              "$value": "{elevation.level-2}",
+              "$type": "shadow"
+            }
+          }
+        },
+        "bottom": {
+          "container": {
+            "boxShadow": {
+              "$value": "{elevation.level-2}",
+              "$type": "shadow"
+            }
+          }
+        },
+        "left": {
+          "container": {
+            "boxShadow": {
+              "$value": "{elevation.level-2}",
+              "$type": "shadow"
+            }
+          }
+        },
+        "right": {
+          "container": {
+            "boxShadow": {
+              "$value": "{elevation.level-2}",
+              "$type": "shadow"
+            }
+          }
         }
       },
       "showcase": [
         {
-          "title": "1. Tooltip (.tooltip)",
-          "description": "補足情報を表示するツールチップコンポーネントです。",
-          "html": "<div class=\"stack stack--horizontal stack--align-center stack--gap-md\"><div><button class=\"btn btn--outlined btn--sm\">Hover Preview</button><div class=\"tooltip tooltip__content stack stack--gap-xs\"><span class=\"typography-caption-xs\">補足用ツールチップです</span></div></div></div>"
+          "title": "標準ツールチップ (Hover & Focus)",
+          "description": "対象要素（.tooltip-trigger）へのホバーおよびキーボードフォーカス時に表示される基本的なツールチップです。",
+          "html": "<div class=\"stack stack--horizontal stack--align-center stack--gap-lg\"><div class=\"tooltip-trigger\"><button class=\"btn btn--outlined btn--sm\" aria-describedby=\"tooltip-default\">ボタンをホバー</button><div id=\"tooltip-default\" class=\"tooltip tooltip--top\" role=\"tooltip\"><span class=\"tooltip__content\">標準のツールチップです</span></div></div><div class=\"tooltip-trigger\"><button class=\"btn btn--filled btn--sm\" aria-describedby=\"tooltip-default-2\">キーボードフォーカス</button><div id=\"tooltip-default-2\" class=\"tooltip tooltip--top\" role=\"tooltip\"><span class=\"tooltip__content\">Tabキー操作でも表示されます</span></div></div></div>"
+        },
+        {
+          "title": "4方向の配置 (Top, Bottom, Left, Right)",
+          "description": "トリガー要素に対して上下左右の指定位置に展開するツールチップです。",
+          "html": "<div class=\"grid grid--cols-4 grid--gap-lg\"><div class=\"tooltip-trigger\"><button class=\"btn btn--outlined btn--sm\" aria-describedby=\"tooltip-pos-top\">Top</button><div id=\"tooltip-pos-top\" class=\"tooltip tooltip--top\" role=\"tooltip\"><span class=\"tooltip__content\">上側に表示</span></div></div><div class=\"tooltip-trigger\"><button class=\"btn btn--outlined btn--sm\" aria-describedby=\"tooltip-pos-bottom\">Bottom</button><div id=\"tooltip-pos-bottom\" class=\"tooltip tooltip--bottom\" role=\"tooltip\"><span class=\"tooltip__content\">下側に表示</span></div></div><div class=\"tooltip-trigger\"><button class=\"btn btn--outlined btn--sm\" aria-describedby=\"tooltip-pos-left\">Left</button><div id=\"tooltip-pos-left\" class=\"tooltip tooltip--left\" role=\"tooltip\"><span class=\"tooltip__content\">左側に表示</span></div></div><div class=\"tooltip-trigger\"><button class=\"btn btn--outlined btn--sm\" aria-describedby=\"tooltip-pos-right\">Right</button><div id=\"tooltip-pos-right\" class=\"tooltip tooltip--right\" role=\"tooltip\"><span class=\"tooltip__content\">右側に表示</span></div></div></div>"
+        },
+        {
+          "title": "矢印付きツールチップ (With Arrow)",
+          "description": "オプションの .tooltip__arrow スロット要素を配置することで、対象要素を指し示す矢印を表示します。",
+          "html": "<div class=\"grid grid--cols-4 grid--gap-lg\"><div class=\"tooltip-trigger\"><button class=\"btn btn--outlined btn--sm\" aria-describedby=\"tooltip-arr-top\">Top (Arrow)</button><div id=\"tooltip-arr-top\" class=\"tooltip tooltip--top\" role=\"tooltip\"><span class=\"tooltip__content\">上側矢印付き</span><span class=\"tooltip__arrow\"></span></div></div><div class=\"tooltip-trigger\"><button class=\"btn btn--outlined btn--sm\" aria-describedby=\"tooltip-arr-bottom\">Bottom (Arrow)</button><div id=\"tooltip-arr-bottom\" class=\"tooltip tooltip--bottom\" role=\"tooltip\"><span class=\"tooltip__content\">下側矢印付き</span><span class=\"tooltip__arrow\"></span></div></div><div class=\"tooltip-trigger\"><button class=\"btn btn--outlined btn--sm\" aria-describedby=\"tooltip-arr-left\">Left (Arrow)</button><div id=\"tooltip-arr-left\" class=\"tooltip tooltip--left\" role=\"tooltip\"><span class=\"tooltip__content\">左側矢印付き</span><span class=\"tooltip__arrow\"></span></div></div><div class=\"tooltip-trigger\"><button class=\"btn btn--outlined btn--sm\" aria-describedby=\"tooltip-arr-right\">Right (Arrow)</button><div id=\"tooltip-arr-right\" class=\"tooltip tooltip--right\" role=\"tooltip\"><span class=\"tooltip__content\">右側矢印付き</span><span class=\"tooltip__arrow\"></span></div></div></div>"
+        },
+        {
+          "title": "アイコンボタン連携 (a11y Tooltip Pattern)",
+          "description": "アイコンのみのボタンに aria-describedby と role=\"tooltip\" を設定し、支援技術と視覚的案内の双方に対応したパターンです。",
+          "html": "<div class=\"stack stack--horizontal stack--align-center stack--gap-md\"><div class=\"tooltip-trigger\"><button class=\"btn btn--outlined btn--sm\" aria-label=\"環境設定\" aria-describedby=\"tooltip-icon-settings\"><span class=\"btn__icon\">⚙</span></button><div id=\"tooltip-icon-settings\" class=\"tooltip tooltip--top\" role=\"tooltip\"><span class=\"tooltip__content\">環境設定</span><span class=\"tooltip__arrow\"></span></div></div><div class=\"tooltip-trigger\"><button class=\"btn btn--outlined btn--sm\" aria-label=\"クリップボードにコピー\" aria-describedby=\"tooltip-icon-copy\"><span class=\"btn__icon\">📋</span></button><div id=\"tooltip-icon-copy\" class=\"tooltip tooltip--top\" role=\"tooltip\"><span class=\"tooltip__content\">URLをコピー</span><span class=\"tooltip__arrow\"></span></div></div></div>"
         }
       ]
     }
@@ -10445,6 +10723,69 @@
           "title": "3. Wide Grid (.grid--cols-wide, .grid--gap-lg)",
           "description": "主要コンテンツや幅広カードを並べるワイドグリッドレイアウトです。",
           "html": "<div class=\"grid grid--cols-wide grid--gap-lg\"><div class=\"card card--bordered\" style=\"padding: var(--spacing-base-6); text-align: center;\"><div class=\"typography-title-sm\">Wide Block A</div><div class=\"typography-caption-xs text-muted\" style=\"margin-top: var(--spacing-base-1);\">min-width: 360px / gap-lg (32px)</div></div><div class=\"card card--bordered\" style=\"padding: var(--spacing-base-6); text-align: center;\"><div class=\"typography-title-sm\">Wide Block B</div><div class=\"typography-caption-xs text-muted\" style=\"margin-top: var(--spacing-base-1);\">min-width: 360px / gap-lg (32px)</div></div><div class=\"card card--bordered\" style=\"padding: var(--spacing-base-6); text-align: center;\"><div class=\"typography-title-sm\">Wide Block C</div><div class=\"typography-caption-xs text-muted\" style=\"margin-top: var(--spacing-base-1);\">min-width: 360px / gap-lg (32px)</div></div></div>"
+        }
+      ]
+    },
+    "scroll-container": {
+      "name": "ScrollContainer",
+      "className": "scroll-container",
+      "description": "画面幅・高さを超えるコンテンツを安全にスクロール表示させる汎用レイアウトコンテナ",
+      "slots": [
+        "container"
+      ],
+      "base": {
+        "container": {
+          "overflow": {
+            "$value": "auto",
+            "$type": "string"
+          },
+          "maxWidth": {
+            "$value": "{layout.proportion.full}",
+            "$type": "dimension"
+          }
+        }
+      },
+      "variants": {
+        "x": {
+          "container": {
+            "overflowX": {
+              "$value": "auto",
+              "$type": "string"
+            },
+            "overflowY": {
+              "$value": "hidden",
+              "$type": "string"
+            }
+          }
+        },
+        "y": {
+          "container": {
+            "overflowX": {
+              "$value": "hidden",
+              "$type": "string"
+            },
+            "overflowY": {
+              "$value": "auto",
+              "$type": "string"
+            }
+          }
+        }
+      },
+      "showcase": [
+        {
+          "title": "1. Both Directions (Default / .scroll-container)",
+          "description": "縦横両方向のスクロールコンテナです。内容がコンテナの幅・高さを超えた軸に自動的にスクロールが有効化されます。",
+          "html": "<div class=\"scroll-container demo-container-sm\"><div class=\"card card--bordered\"><div class=\"card__body\"><div class=\"stack stack--gap-sm\"><span class=\"typography-title-xs\">横スクロールおよび縦スクロール対応</span><p class=\"typography-body-sm text-muted\">画面幅が狭い場合でもレイアウト破壊を起こさず安全に閲覧できます。テーブル、チャート、大きな画像、コードブロック等に最適です。</p><p class=\"typography-caption-xs text-muted\">スクロール領域の終端です。</p></div></div></div></div>"
+        },
+        {
+          "title": "2. Horizontal Only (.scroll-container--x)",
+          "description": "水平方向（横）のみスクロールを許可するコンテナです。データテーブルやタブバー、横スクロールカードリストに最適です。",
+          "html": "<div class=\"scroll-container scroll-container--x\"><div class=\"stack stack--horizontal stack--gap-md\"><div class=\"card card--bordered demo-card\"><div class=\"card__body\"><span class=\"typography-title-xs\">Card Item 1</span><p class=\"typography-caption-xs text-muted\">Horizontal Content</p></div></div><div class=\"card card--bordered demo-card\"><div class=\"card__body\"><span class=\"typography-title-xs\">Card Item 2</span><p class=\"typography-caption-xs text-muted\">Horizontal Content</p></div></div><div class=\"card card--bordered demo-card\"><div class=\"card__body\"><span class=\"typography-title-xs\">Card Item 3</span><p class=\"typography-caption-xs text-muted\">Horizontal Content</p></div></div><div class=\"card card--bordered demo-card\"><div class=\"card__body\"><span class=\"typography-title-xs\">Card Item 4</span><p class=\"typography-caption-xs text-muted\">Horizontal Content</p></div></div><div class=\"card card--bordered demo-card\"><div class=\"card__body\"><span class=\"typography-title-xs\">Card Item 5</span><p class=\"typography-caption-xs text-muted\">Horizontal Content</p></div></div></div></div>"
+        },
+        {
+          "title": "3. Vertical Only (.scroll-container--y)",
+          "description": "垂直方向（縦）のみスクロールを許可するコンテナです。サイドバーメニュー、モーダルダイアログ本文、長文テキストに最適です。",
+          "html": "<div class=\"scroll-container scroll-container--y demo-container-sm\"><div class=\"card card--bordered\"><div class=\"card__body\"><ul class=\"list\"><li class=\"list__item\"><span class=\"typography-body-sm\">1. デザイン原則の策定</span></li><li class=\"list__item\"><span class=\"typography-body-sm\">2. トークン体系の自動展開</span></li><li class=\"list__item\"><span class=\"typography-body-sm\">3. コンポーネント契約の同期</span></li><li class=\"list__item\"><span class=\"typography-body-sm\">4. アクセシビリティコントラスト監査</span></li><li class=\"list__item\"><span class=\"typography-body-sm\">5. プラットフォームアダプター出力</span></li><li class=\"list__item\"><span class=\"typography-body-sm\">6. ガイドライン自律更新</span></li></ul></div></div></div>"
         }
       ]
     },
@@ -16252,7 +16593,7 @@
     "table": {
       "name": "Table",
       "className": "table",
-      "description": "構造化データを列・行の表形式で一覧表示するコンポーネント",
+      "description": "構造化データを列・行の表形式で一覧表示するコンポーネント（角丸なしソリッド仕様）",
       "slots": [
         "container",
         "head",
@@ -16278,14 +16619,6 @@
               "color": "{color.border.base}"
             },
             "$type": "border"
-          },
-          "borderRadius": {
-            "$value": "{radius.element}",
-            "$type": "dimension"
-          },
-          "overflow": {
-            "$value": "hidden",
-            "$type": "string"
           }
         },
         "head": {
@@ -16343,6 +16676,96 @@
           }
         }
       },
+      "modifiers": {
+        "sm": {
+          "header-cell": {
+            "padding": {
+              "$value": {
+                "paddingY": "{spacing.base.2}",
+                "paddingX": "{spacing.base.3}"
+              },
+              "$type": "dimension"
+            },
+            "fontSize": {
+              "$value": "{font.size.xs}",
+              "$type": "dimension"
+            }
+          },
+          "cell": {
+            "padding": {
+              "$value": {
+                "paddingY": "{spacing.base.2}",
+                "paddingX": "{spacing.base.3}"
+              },
+              "$type": "dimension"
+            },
+            "fontSize": {
+              "$value": "{font.size.xs}",
+              "$type": "dimension"
+            }
+          }
+        },
+        "lg": {
+          "header-cell": {
+            "padding": {
+              "$value": {
+                "paddingY": "{spacing.base.4}",
+                "paddingX": "{spacing.base.5}"
+              },
+              "$type": "dimension"
+            },
+            "fontSize": {
+              "$value": "{font.size.base}",
+              "$type": "dimension"
+            }
+          },
+          "cell": {
+            "padding": {
+              "$value": {
+                "paddingY": "{spacing.base.4}",
+                "paddingX": "{spacing.base.5}"
+              },
+              "$type": "dimension"
+            },
+            "fontSize": {
+              "$value": "{font.size.base}",
+              "$type": "dimension"
+            }
+          }
+        }
+      },
+      "variants": {
+        "striped": {
+          "row": {
+            "backgroundColor": {
+              "$value": "{color.bg.surface}",
+              "$type": "color"
+            }
+          }
+        },
+        "bordered": {
+          "header-cell": {
+            "borderRight": {
+              "$value": {
+                "width": "{spacing.base.px}",
+                "style": "solid",
+                "color": "{color.border.base}"
+              },
+              "$type": "border"
+            }
+          },
+          "cell": {
+            "borderRight": {
+              "$value": {
+                "width": "{spacing.base.px}",
+                "style": "solid",
+                "color": "{color.border.muted}"
+              },
+              "$type": "border"
+            }
+          }
+        }
+      },
       "states": {
         "hover": {
           "row": {
@@ -16364,15 +16787,30 @@
       "showcase": [
         {
           "title": "1. Standard Data Table (.table)",
-          "description": "ヘッダー、行、バッジ付きステータスセルを含む標準的なデータテーブルです。",
-          "html": "<div class=\"width-full\"><table class=\"table width-full\"><thead><tr><th class=\"table__header-cell\">ID</th><th class=\"table__header-cell\">コンポーネント</th><th class=\"table__header-cell\">カテゴリ</th><th class=\"table__header-cell\">ステータス</th></tr></thead><tbody><tr><td class=\"table__cell\">#01</td><td class=\"table__cell\">Button</td><td class=\"table__cell\">Action</td><td class=\"table__cell\"><span class=\"badge badge--tinted badge--success\"><span class=\"badge__label\">Ready</span></span></td></tr><tr><td class=\"table__cell\">#02</td><td class=\"table__cell\">Table</td><td class=\"table__cell\">Data Display</td><td class=\"table__cell\"><span class=\"badge badge--tinted badge--primary\"><span class=\"badge__label\">Active</span></span></td></tr><tr><td class=\"table__cell\">#03</td><td class=\"table__cell\">Modal</td><td class=\"table__cell\">Feedback</td><td class=\"table__cell\"><span class=\"badge badge--tinted badge--warning\"><span class=\"badge__label\">Pending</span></span></td></tr></tbody></table></div>"
+          "description": "行ホバー、選択中行（aria-selected=\"true\"）、バッジ付きステータスセルを含む標準的なデータテーブルです。角丸のないソリッドな外枠を持ちます。",
+          "html": "<div class=\"width-full\"><table class=\"table width-full\"><thead class=\"table__head\"><tr class=\"table__row\"><th class=\"table__header-cell\">ID</th><th class=\"table__header-cell\">コンポーネント</th><th class=\"table__header-cell\">カテゴリ</th><th class=\"table__header-cell\">更新日</th><th class=\"table__header-cell\">ステータス</th></tr></thead><tbody class=\"table__body\"><tr class=\"table__row\"><td class=\"table__cell font-mono\">#01</td><td class=\"table__cell\">Button</td><td class=\"table__cell\">Action</td><td class=\"table__cell text-muted\">2026-10-28</td><td class=\"table__cell\"><span class=\"badge badge--tinted badge--success\"><span class=\"badge__label\">Ready</span></span></td></tr><tr class=\"table__row\" aria-selected=\"true\"><td class=\"table__cell font-mono\">#02</td><td class=\"table__cell font-bold\">Table (Selected)</td><td class=\"table__cell\">Data Display</td><td class=\"table__cell text-muted\">2026-11-02</td><td class=\"table__cell\"><span class=\"badge badge--tinted badge--primary\"><span class=\"badge__label\">Active</span></span></td></tr><tr class=\"table__row\"><td class=\"table__cell font-mono\">#03</td><td class=\"table__cell\">Modal</td><td class=\"table__cell\">Feedback</td><td class=\"table__cell text-muted\">2026-10-15</td><td class=\"table__cell\"><span class=\"badge badge--tinted badge--warning\"><span class=\"badge__label\">Pending</span></span></td></tr><tr class=\"table__row\"><td class=\"table__cell font-mono\">#04</td><td class=\"table__cell\">Combobox</td><td class=\"table__cell\">Form Controls</td><td class=\"table__cell text-muted\">2026-11-01</td><td class=\"table__cell\"><span class=\"badge badge--tinted badge--success\"><span class=\"badge__label\">Ready</span></span></td></tr></tbody></table></div>"
+        },
+        {
+          "title": "2. Striped & Bordered (.table--striped, .table--bordered)",
+          "description": "偶数行に背景色がつくゼブラ縞模様（.table--striped）と、列間の縦罫線を持つグリッドスタイル（.table--bordered）です。",
+          "html": "<div class=\"stack stack--gap-md width-full\"><table class=\"table table--striped width-full\"><thead class=\"table__head\"><tr class=\"table__row\"><th class=\"table__header-cell\">トークン</th><th class=\"table__header-cell\">値</th><th class=\"table__header-cell\">用途</th></tr></thead><tbody class=\"table__body\"><tr class=\"table__row\"><td class=\"table__cell font-mono\">spacing.base.1</td><td class=\"table__cell font-mono\">0.25rem</td><td class=\"table__cell\">グリッド起点 (4px)</td></tr><tr class=\"table__row\"><td class=\"table__cell font-mono\">spacing.base.2</td><td class=\"table__cell font-mono\">0.5rem</td><td class=\"table__cell\">基準ミニマージン (8px)</td></tr><tr class=\"table__row\"><td class=\"table__cell font-mono\">spacing.base.3</td><td class=\"table__cell font-mono\">0.75rem</td><td class=\"table__cell\">内部パディング (12px)</td></tr><tr class=\"table__row\"><td class=\"table__cell font-mono\">spacing.base.4</td><td class=\"table__cell font-mono\">1rem</td><td class=\"table__cell\">王道コンポーネント余白 (16px)</td></tr></tbody></table><table class=\"table table--bordered width-full\"><thead class=\"table__head\"><tr class=\"table__row\"><th class=\"table__header-cell\">機能</th><th class=\"table__header-cell\">サポート環境</th><th class=\"table__header-cell\">準拠基準</th></tr></thead><tbody class=\"table__body\"><tr class=\"table__row\"><td class=\"table__cell\">カラー知覚均等性</td><td class=\"table__cell\">OKLCH / P3 Display</td><td class=\"table__cell\">W3C CSS Color 4</td></tr><tr class=\"table__row\"><td class=\"table__cell\">コントラスト検証</td><td class=\"table__cell\">Light / Dark Mode</td><td class=\"table__cell\">WCAG 2.1 AA (4.5:1 / 3:1)</td></tr><tr class=\"table__row\"><td class=\"table__cell\">ゼロハードコード</td><td class=\"table__cell\">Design Tokens Engine</td><td class=\"table__cell\">Sentinel Automated Guard</td></tr></tbody></table></div>"
+        },
+        {
+          "title": "3. Size Variations (.table--sm, .table--lg)",
+          "description": "データ密度の高い管理画面向けのコンパクト（.table--sm）と、ゆったりと読みやすいラージ（.table--lg）です。",
+          "html": "<div class=\"stack stack--gap-md width-full\"><table class=\"table table--sm width-full\"><thead class=\"table__head\"><tr class=\"table__row\"><th class=\"table__header-cell\">Compact Table (.table--sm)</th><th class=\"table__header-cell\">Type</th><th class=\"table__header-cell\">Status</th></tr></thead><tbody class=\"table__body\"><tr class=\"table__row\"><td class=\"table__cell\">Dense Record Alpha</td><td class=\"table__cell\">Numeric Metric</td><td class=\"table__cell\"><span class=\"badge badge--tinted badge--success\"><span class=\"badge__label\">OK</span></span></td></tr><tr class=\"table__row\"><td class=\"table__cell\">Dense Record Beta</td><td class=\"table__cell\">String Literal</td><td class=\"table__cell\"><span class=\"badge badge--tinted badge--primary\"><span class=\"badge__label\">Sync</span></span></td></tr></tbody></table><table class=\"table table--lg width-full\"><thead class=\"table__head\"><tr class=\"table__row\"><th class=\"table__header-cell\">Large Table (.table--lg)</th><th class=\"table__header-cell\">Type</th><th class=\"table__header-cell\">Status</th></tr></thead><tbody class=\"table__body\"><tr class=\"table__row\"><td class=\"table__cell font-bold\">Spacious Record Alpha</td><td class=\"table__cell\">High Priority Task</td><td class=\"table__cell\"><span class=\"badge badge--tinted badge--success\"><span class=\"badge__label\">Completed</span></span></td></tr><tr class=\"table__row\"><td class=\"table__cell font-bold\">Spacious Record Beta</td><td class=\"table__cell\">Strategic Initiative</td><td class=\"table__cell\"><span class=\"badge badge--tinted badge--primary\"><span class=\"badge__label\">In Progress</span></span></td></tr></tbody></table></div>"
+        },
+        {
+          "title": "4. Responsive Table with ScrollContainer (.scroll-container--x)",
+          "description": "多数の列を持つ横長テーブルを汎用の .scroll-container--x で包むことで、画面幅に収まらない場合でも親レイアウトを破壊せず安全に横スクロールできます。",
+          "html": "<div class=\"scroll-container scroll-container--x\"><table class=\"table\"><thead class=\"table__head\"><tr class=\"table__row\"><th class=\"table__header-cell\">ID</th><th class=\"table__header-cell\">プロジェクト</th><th class=\"table__header-cell\">担当者</th><th class=\"table__header-cell\">スコープ</th><th class=\"table__header-cell\">予算配分</th><th class=\"table__header-cell\">開始日</th><th class=\"table__header-cell\">完了目標</th><th class=\"table__header-cell\">進捗状況</th></tr></thead><tbody class=\"table__body\"><tr class=\"table__row\"><td class=\"table__cell font-mono\">PRJ-001</td><td class=\"table__cell font-bold\">次世代デザイン基盤</td><td class=\"table__cell\">デザインシステム室</td><td class=\"table__cell\">Core Tokens & Contracts</td><td class=\"table__cell font-mono\">¥4,800,000</td><td class=\"table__cell text-muted\">2026-04-01</td><td class=\"table__cell text-muted\">2026-12-31</td><td class=\"table__cell\"><span class=\"badge badge--tinted badge--success\"><span class=\"badge__label\">順調 (85%)</span></span></td></tr><tr class=\"table__row\"><td class=\"table__cell font-mono\">PRJ-002</td><td class=\"table__cell font-bold\">WCAG 2.1 監査自動化</td><td class=\"table__cell\">QAエンジニアリング</td><td class=\"table__cell\">a11y-validator & CI</td><td class=\"table__cell font-mono\">¥2,400,000</td><td class=\"table__cell text-muted\">2026-06-15</td><td class=\"table__cell text-muted\">2026-10-31</td><td class=\"table__cell\"><span class=\"badge badge--tinted badge--success\"><span class=\"badge__label\">完了 (100%)</span></span></td></tr><tr class=\"table__row\"><td class=\"table__cell font-mono\">PRJ-003</td><td class=\"table__cell font-bold\">マルチプラットフォーム出力</td><td class=\"table__cell\">クライアント開発チーム</td><td class=\"table__cell\">Compose & SwiftUI Adapters</td><td class=\"table__cell font-mono\">¥6,200,000</td><td class=\"table__cell text-muted\">2026-08-01</td><td class=\"table__cell text-muted\">2027-03-31</td><td class=\"table__cell\"><span class=\"badge badge--tinted badge--primary\"><span class=\"badge__label\">進行中 (45%)</span></span></td></tr></tbody></table></div>"
         }
       ]
     },
     "tooltip": {
       "name": "Tooltip",
       "className": "tooltip",
-      "description": "ホバー時などに補足テキストを表示するオーバーレイ表示コンポーネント",
+      "description": "ホバー時やフォーカス時に補足テキストを表示するオーバーレイ表示コンポーネント",
       "slots": [
         "container",
         "content",
@@ -16391,8 +16829,8 @@
           },
           "padding": {
             "$value": {
-              "paddingY": "{spacing.base.2}",
-              "paddingX": "{spacing.base.3}"
+              "paddingY": "{spacing.base.1}",
+              "paddingX": "{spacing.base.2}"
             },
             "$type": "dimension"
           },
@@ -16415,13 +16853,68 @@
             "$value": "{color.text.inverse}",
             "$type": "color"
           }
+        },
+        "arrow": {
+          "backgroundColor": {
+            "$value": "{color.bg.inverse}",
+            "$type": "color"
+          }
+        }
+      },
+      "modifiers": {
+        "top": {
+          "container": {
+            "boxShadow": {
+              "$value": "{elevation.level-2}",
+              "$type": "shadow"
+            }
+          }
+        },
+        "bottom": {
+          "container": {
+            "boxShadow": {
+              "$value": "{elevation.level-2}",
+              "$type": "shadow"
+            }
+          }
+        },
+        "left": {
+          "container": {
+            "boxShadow": {
+              "$value": "{elevation.level-2}",
+              "$type": "shadow"
+            }
+          }
+        },
+        "right": {
+          "container": {
+            "boxShadow": {
+              "$value": "{elevation.level-2}",
+              "$type": "shadow"
+            }
+          }
         }
       },
       "showcase": [
         {
-          "title": "1. Tooltip (.tooltip)",
-          "description": "補足情報を表示するツールチップコンポーネントです。",
-          "html": "<div class=\"stack stack--horizontal stack--align-center stack--gap-md\"><div><button class=\"btn btn--outlined btn--sm\">Hover Preview</button><div class=\"tooltip tooltip__content stack stack--gap-xs\"><span class=\"typography-caption-xs\">補足用ツールチップです</span></div></div></div>"
+          "title": "標準ツールチップ (Hover & Focus)",
+          "description": "対象要素（.tooltip-trigger）へのホバーおよびキーボードフォーカス時に表示される基本的なツールチップです。",
+          "html": "<div class=\"stack stack--horizontal stack--align-center stack--gap-lg\"><div class=\"tooltip-trigger\"><button class=\"btn btn--outlined btn--sm\" aria-describedby=\"tooltip-default\">ボタンをホバー</button><div id=\"tooltip-default\" class=\"tooltip tooltip--top\" role=\"tooltip\"><span class=\"tooltip__content\">標準のツールチップです</span></div></div><div class=\"tooltip-trigger\"><button class=\"btn btn--filled btn--sm\" aria-describedby=\"tooltip-default-2\">キーボードフォーカス</button><div id=\"tooltip-default-2\" class=\"tooltip tooltip--top\" role=\"tooltip\"><span class=\"tooltip__content\">Tabキー操作でも表示されます</span></div></div></div>"
+        },
+        {
+          "title": "4方向の配置 (Top, Bottom, Left, Right)",
+          "description": "トリガー要素に対して上下左右の指定位置に展開するツールチップです。",
+          "html": "<div class=\"grid grid--cols-4 grid--gap-lg\"><div class=\"tooltip-trigger\"><button class=\"btn btn--outlined btn--sm\" aria-describedby=\"tooltip-pos-top\">Top</button><div id=\"tooltip-pos-top\" class=\"tooltip tooltip--top\" role=\"tooltip\"><span class=\"tooltip__content\">上側に表示</span></div></div><div class=\"tooltip-trigger\"><button class=\"btn btn--outlined btn--sm\" aria-describedby=\"tooltip-pos-bottom\">Bottom</button><div id=\"tooltip-pos-bottom\" class=\"tooltip tooltip--bottom\" role=\"tooltip\"><span class=\"tooltip__content\">下側に表示</span></div></div><div class=\"tooltip-trigger\"><button class=\"btn btn--outlined btn--sm\" aria-describedby=\"tooltip-pos-left\">Left</button><div id=\"tooltip-pos-left\" class=\"tooltip tooltip--left\" role=\"tooltip\"><span class=\"tooltip__content\">左側に表示</span></div></div><div class=\"tooltip-trigger\"><button class=\"btn btn--outlined btn--sm\" aria-describedby=\"tooltip-pos-right\">Right</button><div id=\"tooltip-pos-right\" class=\"tooltip tooltip--right\" role=\"tooltip\"><span class=\"tooltip__content\">右側に表示</span></div></div></div>"
+        },
+        {
+          "title": "矢印付きツールチップ (With Arrow)",
+          "description": "オプションの .tooltip__arrow スロット要素を配置することで、対象要素を指し示す矢印を表示します。",
+          "html": "<div class=\"grid grid--cols-4 grid--gap-lg\"><div class=\"tooltip-trigger\"><button class=\"btn btn--outlined btn--sm\" aria-describedby=\"tooltip-arr-top\">Top (Arrow)</button><div id=\"tooltip-arr-top\" class=\"tooltip tooltip--top\" role=\"tooltip\"><span class=\"tooltip__content\">上側矢印付き</span><span class=\"tooltip__arrow\"></span></div></div><div class=\"tooltip-trigger\"><button class=\"btn btn--outlined btn--sm\" aria-describedby=\"tooltip-arr-bottom\">Bottom (Arrow)</button><div id=\"tooltip-arr-bottom\" class=\"tooltip tooltip--bottom\" role=\"tooltip\"><span class=\"tooltip__content\">下側矢印付き</span><span class=\"tooltip__arrow\"></span></div></div><div class=\"tooltip-trigger\"><button class=\"btn btn--outlined btn--sm\" aria-describedby=\"tooltip-arr-left\">Left (Arrow)</button><div id=\"tooltip-arr-left\" class=\"tooltip tooltip--left\" role=\"tooltip\"><span class=\"tooltip__content\">左側矢印付き</span><span class=\"tooltip__arrow\"></span></div></div><div class=\"tooltip-trigger\"><button class=\"btn btn--outlined btn--sm\" aria-describedby=\"tooltip-arr-right\">Right (Arrow)</button><div id=\"tooltip-arr-right\" class=\"tooltip tooltip--right\" role=\"tooltip\"><span class=\"tooltip__content\">右側矢印付き</span><span class=\"tooltip__arrow\"></span></div></div></div>"
+        },
+        {
+          "title": "アイコンボタン連携 (a11y Tooltip Pattern)",
+          "description": "アイコンのみのボタンに aria-describedby と role=\"tooltip\" を設定し、支援技術と視覚的案内の双方に対応したパターンです。",
+          "html": "<div class=\"stack stack--horizontal stack--align-center stack--gap-md\"><div class=\"tooltip-trigger\"><button class=\"btn btn--outlined btn--sm\" aria-label=\"環境設定\" aria-describedby=\"tooltip-icon-settings\"><span class=\"btn__icon\">⚙</span></button><div id=\"tooltip-icon-settings\" class=\"tooltip tooltip--top\" role=\"tooltip\"><span class=\"tooltip__content\">環境設定</span><span class=\"tooltip__arrow\"></span></div></div><div class=\"tooltip-trigger\"><button class=\"btn btn--outlined btn--sm\" aria-label=\"クリップボードにコピー\" aria-describedby=\"tooltip-icon-copy\"><span class=\"btn__icon\">📋</span></button><div id=\"tooltip-icon-copy\" class=\"tooltip tooltip--top\" role=\"tooltip\"><span class=\"tooltip__content\">URLをコピー</span><span class=\"tooltip__arrow\"></span></div></div></div>"
         }
       ]
     }

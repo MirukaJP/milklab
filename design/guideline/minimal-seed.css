@@ -685,6 +685,171 @@
   .tab__icon svg[fill=""] {
     fill: currentColor;
   }
+
+  /* ScrollContainer Web Adapters */
+  .scroll-container {
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Table Web Adapters */
+  table.table {
+    border-collapse: collapse;
+    width: 100%;
+    text-align: left;
+  }
+  .table__header-cell {
+    text-align: left;
+    vertical-align: middle;
+  }
+  .table__cell {
+    vertical-align: middle;
+  }
+  .table tbody tr:last-child .table__cell {
+    border-bottom: none;
+  }
+  .table--striped tbody tr:nth-child(even) {
+    background-color: var(--color-bg-muted);
+  }
+  .table--bordered .table__header-cell:last-child,
+  .table--bordered .table__cell:last-child {
+    border-right: none;
+  }
+
+  /* Tooltip Web Adapters */
+  .tooltip-trigger {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: fit-content;
+    max-width: fit-content;
+    justify-self: center;
+    align-self: center;
+  }
+  .tooltip {
+    position: absolute;
+    z-index: 100;
+    pointer-events: none;
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity var(--duration-fast) ease, transform var(--duration-fast) ease, visibility var(--duration-fast) ease;
+  }
+  .tooltip-trigger:hover .tooltip,
+  .tooltip-trigger:focus-within .tooltip,
+  .tooltip[data-open="true"] {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  /* Top (Default) */
+  .tooltip,
+  .tooltip--top {
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%) translateY(var(--spacing-base-2px));
+    margin-bottom: var(--spacing-base-1);
+  }
+  .tooltip-trigger:hover .tooltip--top,
+  .tooltip-trigger:focus-within .tooltip--top,
+  .tooltip-trigger:hover .tooltip:not([class*="tooltip--bottom"]):not([class*="tooltip--left"]):not([class*="tooltip--right"]),
+  .tooltip-trigger:focus-within .tooltip:not([class*="tooltip--bottom"]):not([class*="tooltip--left"]):not([class*="tooltip--right"]),
+  .tooltip--top[data-open="true"] {
+    transform: translateX(-50%) translateY(0);
+  }
+
+  /* Bottom */
+  .tooltip--bottom {
+    bottom: auto;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%) translateY(calc(var(--spacing-base-2px) * -1));
+    margin-top: var(--spacing-base-1);
+    margin-bottom: 0;
+  }
+  .tooltip-trigger:hover .tooltip--bottom,
+  .tooltip-trigger:focus-within .tooltip--bottom,
+  .tooltip--bottom[data-open="true"] {
+    transform: translateX(-50%) translateY(0);
+  }
+
+  /* Left */
+  .tooltip--left {
+    bottom: auto;
+    left: auto;
+    right: 100%;
+    top: 50%;
+    transform: translateY(-50%) translateX(var(--spacing-base-2px));
+    margin-right: var(--spacing-base-1);
+    margin-bottom: 0;
+  }
+  .tooltip-trigger:hover .tooltip--left,
+  .tooltip-trigger:focus-within .tooltip--left,
+  .tooltip--left[data-open="true"] {
+    transform: translateY(-50%) translateX(0);
+  }
+
+  /* Right */
+  .tooltip--right {
+    bottom: auto;
+    right: auto;
+    left: 100%;
+    top: 50%;
+    transform: translateY(-50%) translateX(calc(var(--spacing-base-2px) * -1));
+    margin-left: var(--spacing-base-1);
+    margin-bottom: 0;
+  }
+  .tooltip-trigger:hover .tooltip--right,
+  .tooltip-trigger:focus-within .tooltip--right,
+  .tooltip--right[data-open="true"] {
+    transform: translateY(-50%) translateX(0);
+  }
+
+  /* Arrow (Optional Slot & Spacing Adjustment) */
+  .tooltip:has(.tooltip__arrow).tooltip--top,
+  .tooltip:has(.tooltip__arrow):not([class*="tooltip--bottom"]):not([class*="tooltip--left"]):not([class*="tooltip--right"]) {
+    margin-bottom: calc(var(--spacing-base-1) + var(--spacing-base-2px));
+  }
+  .tooltip:has(.tooltip__arrow).tooltip--bottom {
+    margin-top: calc(var(--spacing-base-1) + var(--spacing-base-2px));
+  }
+  .tooltip:has(.tooltip__arrow).tooltip--left {
+    margin-right: calc(var(--spacing-base-1) + var(--spacing-base-2px));
+  }
+  .tooltip:has(.tooltip__arrow).tooltip--right {
+    margin-left: calc(var(--spacing-base-1) + var(--spacing-base-2px));
+  }
+
+  .tooltip__arrow {
+    position: absolute;
+    width: var(--spacing-base-2);
+    height: var(--spacing-base-2);
+    background-color: var(--color-bg-inverse);
+    transform: rotate(45deg);
+    pointer-events: none;
+    border-radius: var(--spacing-base-2px);
+  }
+  .tooltip--top .tooltip__arrow,
+  .tooltip:not([class*="tooltip--bottom"]):not([class*="tooltip--left"]):not([class*="tooltip--right"]) .tooltip__arrow {
+    bottom: calc(var(--spacing-base-1) * -1);
+    left: 50%;
+    margin-left: calc(var(--spacing-base-1) * -1);
+  }
+  .tooltip--bottom .tooltip__arrow {
+    top: calc(var(--spacing-base-1) * -1);
+    left: 50%;
+    margin-left: calc(var(--spacing-base-1) * -1);
+  }
+  .tooltip--left .tooltip__arrow {
+    right: calc(var(--spacing-base-1) * -1);
+    top: 50%;
+    margin-top: calc(var(--spacing-base-1) * -1);
+  }
+  .tooltip--right .tooltip__arrow {
+    left: calc(var(--spacing-base-1) * -1);
+    top: 50%;
+    margin-top: calc(var(--spacing-base-1) * -1);
+  }
 }
 
 @layer components {
@@ -845,6 +1010,21 @@
   .grid--cols-wide {
     grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--layout-column-wide)), 1fr));
     display: grid;
+  }
+
+  /* ScrollContainer Base */
+  .scroll-container {
+    overflow: auto;
+    max-width: var(--layout-proportion-full);
+  }
+  /* ScrollContainer Variants */
+  .scroll-container--x {
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+  .scroll-container--y {
+    overflow-x: hidden;
+    overflow-y: auto;
   }
 
   /* Stack Base */
@@ -3006,8 +3186,6 @@
   .table {
     background-color: var(--color-bg-surface);
     border: var(--spacing-base-px) solid var(--color-border-base);
-    border-radius: var(--radius-element);
-    overflow: hidden;
   }
   .table__head {
     background-color: var(--color-bg-muted);
@@ -3034,6 +3212,45 @@
     padding-right: var(--spacing-base-4);
     border-bottom: var(--spacing-base-px) solid var(--color-border-muted);
   }
+  /* Table Modifiers */
+  .table--sm .table__header-cell {
+    padding-top: var(--spacing-base-2);
+    padding-bottom: var(--spacing-base-2);
+    padding-left: var(--spacing-base-3);
+    padding-right: var(--spacing-base-3);
+    font-size: var(--font-size-xs);
+  }
+  .table--sm .table__cell {
+    padding-top: var(--spacing-base-2);
+    padding-bottom: var(--spacing-base-2);
+    padding-left: var(--spacing-base-3);
+    padding-right: var(--spacing-base-3);
+    font-size: var(--font-size-xs);
+  }
+  .table--lg .table__header-cell {
+    padding-top: var(--spacing-base-4);
+    padding-bottom: var(--spacing-base-4);
+    padding-left: var(--spacing-base-5);
+    padding-right: var(--spacing-base-5);
+    font-size: var(--font-size-base);
+  }
+  .table--lg .table__cell {
+    padding-top: var(--spacing-base-4);
+    padding-bottom: var(--spacing-base-4);
+    padding-left: var(--spacing-base-5);
+    padding-right: var(--spacing-base-5);
+    font-size: var(--font-size-base);
+  }
+  /* Table Variants */
+  .table--striped .table__row {
+    background-color: var(--color-bg-surface);
+  }
+  .table--bordered .table__header-cell {
+    border-right: var(--spacing-base-px) solid var(--color-border-base);
+  }
+  .table--bordered .table__cell {
+    border-right: var(--spacing-base-px) solid var(--color-border-muted);
+  }
   /* Table States */
   .table__row:hover:not(:disabled):not([aria-disabled="true"]):not([data-loading="true"]) {
     background-color: var(--color-bg-muted);
@@ -3055,10 +3272,10 @@
   .tooltip {
     background-color: var(--color-bg-inverse);
     color: var(--color-text-inverse);
-    padding-top: var(--spacing-base-2);
-    padding-bottom: var(--spacing-base-2);
-    padding-left: var(--spacing-base-3);
-    padding-right: var(--spacing-base-3);
+    padding-top: var(--spacing-base-1);
+    padding-bottom: var(--spacing-base-1);
+    padding-left: var(--spacing-base-2);
+    padding-right: var(--spacing-base-2);
     border-radius: var(--radius-element);
     box-shadow: var(--elevation-level-2);
   }
@@ -3068,6 +3285,22 @@
     line-height: var(--font-lineHeight-normal);
     background-color: var(--color-bg-inverse);
     color: var(--color-text-inverse);
+  }
+  .tooltip__arrow {
+    background-color: var(--color-bg-inverse);
+  }
+  /* Tooltip Modifiers */
+  .tooltip--top {
+    box-shadow: var(--elevation-level-2);
+  }
+  .tooltip--bottom {
+    box-shadow: var(--elevation-level-2);
+  }
+  .tooltip--left {
+    box-shadow: var(--elevation-level-2);
+  }
+  .tooltip--right {
+    box-shadow: var(--elevation-level-2);
   }
 
 }
