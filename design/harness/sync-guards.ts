@@ -49,13 +49,32 @@ if (fs.existsSync(RULES_FILE)) {
   }
 }
 
-// Helper to sync directories recursively
+// Helper to sync directories recursively (including pruning removed files/dirs)
 function syncDirectory(activeDir: string, templateDir: string, label: string) {
-  if (!fs.existsSync(activeDir)) return;
+  if (!fs.existsSync(activeDir)) {
+    if (fs.existsSync(templateDir)) {
+      fs.rmSync(templateDir, { recursive: true, force: true });
+      console.log(`  🗑️  Removed obsolete template directory: ${path.relative(TEMPLATES_DIR, templateDir)}`);
+      syncCount++;
+    }
+    return;
+  }
   if (!fs.existsSync(templateDir)) fs.mkdirSync(templateDir, { recursive: true });
 
-  const entries = fs.readdirSync(activeDir, { withFileTypes: true });
-  for (const entry of entries) {
+  const activeEntries = fs.readdirSync(activeDir, { withFileTypes: true });
+  const activeNames = new Set(activeEntries.map(e => e.name));
+
+  // Prune removed files/directories from templates
+  for (const tEntry of fs.readdirSync(templateDir, { withFileTypes: true })) {
+    if (!activeNames.has(tEntry.name)) {
+      const stalePath = path.join(templateDir, tEntry.name);
+      fs.rmSync(stalePath, { recursive: true, force: true });
+      console.log(`  🗑️  Pruned removed ${label} template: ${path.relative(TEMPLATES_DIR, stalePath)}`);
+      syncCount++;
+    }
+  }
+
+  for (const entry of activeEntries) {
     const activePath = path.join(activeDir, entry.name);
     const templatePath = path.join(templateDir, entry.name);
 
@@ -79,14 +98,26 @@ function syncDirectory(activeDir: string, templateDir: string, label: string) {
   }
 }
 
-// 2. Synchronize Active Contracts with Templates
+// 2. Synchronize Schema files & Active Contracts with Templates
+for (const schemaFile of ['components.schema.json', 'tokens.schema.json']) {
+  const activeSchema = path.join(CONTRACTS_DIR, schemaFile);
+  const templateSchema = path.join(TEMPLATES_DIR, schemaFile);
+  if (fs.existsSync(activeSchema)) {
+    const activeContent = fs.readFileSync(activeSchema, 'utf8');
+    const templateContent = fs.existsSync(templateSchema) ? fs.readFileSync(templateSchema, 'utf8') : '';
+    if (activeContent !== templateContent) {
+      fs.copyFileSync(activeSchema, templateSchema);
+      console.log(`  ✅ Synchronized schema -> templates: ${schemaFile}`);
+      syncCount++;
+    }
+  }
+}
+
 syncDirectory(path.join(CONTRACTS_DIR, 'primitives'), path.join(TEMPLATES_DIR, 'primitives'), 'primitives');
 syncDirectory(path.join(CONTRACTS_DIR, 'foundations'), path.join(TEMPLATES_DIR, 'foundations'), 'foundations');
 syncDirectory(path.join(CONTRACTS_DIR, 'layouts'), path.join(TEMPLATES_DIR, 'layouts'), 'layouts');
 syncDirectory(path.join(CONTRACTS_DIR, 'components'), path.join(TEMPLATES_DIR, 'components'), 'components');
-if (fs.existsSync(path.join(CONTRACTS_DIR, 'tokens'))) {
-  syncDirectory(path.join(CONTRACTS_DIR, 'tokens'), path.join(TEMPLATES_DIR, 'tokens'), 'tokens');
-}
+syncDirectory(path.join(CONTRACTS_DIR, 'tokens'), path.join(TEMPLATES_DIR, 'tokens'), 'tokens');
 
 // 4. Verify Sentinel Guard Boundary & Allowed Units Integrity
 if (fs.existsSync(RULES_FILE)) {

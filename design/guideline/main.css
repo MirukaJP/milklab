@@ -51,6 +51,30 @@ h1, h2, h3, h4, h5, h6, p {
   margin: 0;
 }
 
+/* Portal App Layout Shell (Migrated from AppLayout contract to Portal-only CSS) */
+.app-layout {
+  display: flex;
+  flex-direction: row;
+  min-height: var(--layout-viewport-fullHeight);
+  width: var(--layout-proportion-full);
+}
+
+.app-layout__sidebar {
+  flex-shrink: 0;
+  width: var(--layout-sidebar-width);
+  transition: var(--transition-transform);
+}
+
+.app-layout__main {
+  flex-grow: 1;
+  min-width: 0;
+}
+
+.app-layout--sidebar-closed .app-layout__sidebar {
+  width: var(--spacing-base-0);
+  overflow: hidden;
+}
+
 /* Sidebar (Drawer Component Integration) */
 .drawer#sidebar {
   width: var(--layout-sidebar-width);
@@ -94,6 +118,16 @@ h1, h2, h3, h4, h5, h6, p {
   margin-top: var(--spacing-base-5);
   margin-bottom: var(--spacing-base-2);
   padding-left: var(--spacing-base-2);
+}
+
+.drawer#sidebar .nav-category-title {
+  font-size: var(--font-size-xs);
+  color: var(--text-sub);
+  font-weight: var(--font-weight-semibold);
+  margin-top: var(--spacing-base-3);
+  margin-bottom: var(--spacing-base-1);
+  padding-left: var(--spacing-base-2);
+  opacity: var(--alpha-higher);
 }
 
 .drawer#sidebar .nav-list {

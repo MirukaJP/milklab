@@ -1,8 +1,6 @@
 import * as fs from 'fs';
 import * as path from 'path';
-import { deriveHarmonizedSeeds } from './utils/color';
-
-console.log('🔍 Starting Brand Specification (Layer 1) Validation...');
+import { deriveHarmonizedSeeds } from './core/color-engine';
 
 const rootDir = path.resolve(__dirname, '../../');
 export function getBrandMdPath(root = rootDir): string {
@@ -48,6 +46,7 @@ export interface BrandMetadata {
   name: string;
   title: string;
   version: string;
+  description?: string;
   seeds: BrandSeeds;
   body: string;
 }
@@ -105,7 +104,7 @@ export function parseBrandMd(filePath: string = getBrandMdPath()): BrandMetadata
           try {
             val = JSON.parse(valStr);
           } catch {
-            val = valStr.slice(1, -1).split(',').map(s => Number(s.trim()) || s.trim());
+            val = valStr.slice(1, -1).split(',').map((s: string) => Number(s.trim()) || s.trim());
           }
         }
         currentObj[key] = val;
@@ -138,6 +137,7 @@ export function parseBrandMd(filePath: string = getBrandMdPath()): BrandMetadata
     name: result.name || '',
     title: result.title || result.name || 'Untitled Brand',
     version: result.version || '1.0.0',
+    description: result.description,
     seeds: result.seeds || { colors: { primary: '' } },
     body
   };
@@ -212,25 +212,28 @@ export function validateAndEnrichBrand(brand: BrandMetadata): { valid: boolean; 
   };
 }
 
-// Standalone execution
-try {
-  const parsed = parseBrandMd(brandMdPath);
-  const result = validateAndEnrichBrand(parsed);
+// Standalone CLI execution (guarded against side-effects on import)
+if (require.main === module) {
+  console.log('🔍 Starting Brand Specification (Layer 1) Validation...');
+  try {
+    const parsed = parseBrandMd(brandMdPath);
+    const result = validateAndEnrichBrand(parsed);
 
-  for (const w of result.warnings) {
-    console.log(w);
-  }
-
-  if (!result.valid) {
-    for (const e of result.errors) {
-      console.error(e);
+    for (const w of result.warnings) {
+      console.log(w);
     }
-    console.error('🚨 Brand Validation Failed! Please resolve required fields in BRAND.md.');
+
+    if (!result.valid) {
+      for (const e of result.errors) {
+        console.error(e);
+      }
+      console.error('🚨 Brand Validation Failed! Please resolve required fields in BRAND.md.');
+      process.exit(1);
+    }
+
+    console.log(`✅ [Pass] BRAND.md is valid. Brand: "${result.brand.title}" (${result.brand.name} v${result.brand.version})`);
+  } catch (err: any) {
+    console.error(`❌ [Parse Error] ${err.message}`);
     process.exit(1);
   }
-
-  console.log(`✅ [Pass] BRAND.md is valid. Brand: "${result.brand.title}" (${result.brand.name} v${result.brand.version})`);
-} catch (err: any) {
-  console.error(`❌ [Parse Error] ${err.message}`);
-  process.exit(1);
 }

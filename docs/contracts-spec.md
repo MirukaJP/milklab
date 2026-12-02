@@ -37,7 +37,7 @@ Layer 1 である `BRAND.md`（ブランド憲法・数理シード）を入力�
 4. **標準コアコンポーネントの定義とハーネス組み込み**: どのようなブランドであっても必須となる基本コンポーネント群を「標準コアコンポーネント」として定義し、ハーネス（`harness`）が標準対応・最適化します。
 5. **宣言型パターンによる任意コンポーネント拡張**: 必須コア以外の任意コンポーネント（直交型・コンテナ型等）が追加された場合でも、個別コード修正を行わずスキームのパターン宣言（`pattern: "orthogonal"` 等）のみで自動合成・描画できる構造とします。
 6. **自動バリデーション保証**: 合成・生成されたすべての契約は、DTCG JSON スキーマ検証および WCAG 2.1 AA (4.5:1) コントラスト判定をパスすることを必須条件とします。
-7. **ブランク契約からの自動初期化・自律復元**: `design/contracts/` 内が空（ブランク状態）であっても、ハーネス内のマスターテンプレート（`design/harness/templates/contracts/`）から全 34 コンポーネント契約およびセマンティックトークン仕様が全自動で復元・初期化され、`BRAND.md` の入力から単一コマンドで完全ビルドされます。
+7. **ブランク契約からの自動初期化・自律復元**: `design/contracts/` 内が空（ブランク状態）であっても、ハーネス内のマスターテンプレート（`design/harness/templates/contracts/`）から全 32 コンポーネント契約およびセマンティックトークン仕様が全自動で復元・初期化され、`BRAND.md` の入力から単一コマンドで完全ビルドされます。
 
 
 ### 1.3 標準コアコンポーネント（Mandatory Core Components）定型一覧
@@ -51,7 +51,6 @@ Layer 1 である `BRAND.md`（ブランド憲法・数理シード）を入力�
 | | `Combobox` (コンボボックス) | コントロール型 (`control`) | 検索補完付き選択要素 |
 | | `Switch` (スイッチ / トグル) | コントロール型 (`control`) | ON/OFF トグルスイッチ |
 | | `SearchBar` (検索バー) | コントロール型 (`control`) | アイコン・クリア機能付き検索 |
-| | `FileUploader` (ファイルアップローダー) | コントロール型 (`control`) | ファイル選択・ドロップエリア |
 | **データ表示 & バッジ** | `Badge` (バッジ) | 直交型 (`orthogonal`) | ステータス・カウント通知バッジ |
 | | `Chip` (チップ) | 直交型 (`orthogonal`) | 削除可能タグ・フィルターチップ |
 | | `Card` (カード / パネル) | コンテナ型 (`container`) | 情報コンテナ・カードレイヤー |
@@ -59,7 +58,6 @@ Layer 1 である `BRAND.md`（ブランド憲法・数理シード）を入力�
 | | `Tooltip` (ツールチップ) | オーバーレイ型 (`overlay`) | ホバー時補足テキスト表示 |
 | | `Table` (テーブル) | 表形式型 (`table`) | データグリッド・表組み |
 | | `Loading` (ローディングインジケーター) | ステート型 (`state`) | スピナー・プログレス・スケルトン |
-| | `Image` (画像 / メディア) | メディア型 (`media`) | 回り込み・レスポンシブ画像 |
 | **タイポグラフィ & 文書コンテンツ** | `Heading` (見出し) | タイポグラフィ型 (`typography`) | タイトル・セクション見出し |
 | | `Link` (リンク / アンカー) | インライン型 (`inline`) | ハイパーリンク・インラインアクション |
 | | `List` (箇条書き・番号付きリスト) | リスト型 (`list`) | bullet / ordered リスト表示 |
@@ -67,18 +65,19 @@ Layer 1 である `BRAND.md`（ブランド憲法・数理シード）を入力�
 | | `Annotation` (注釈 / キャプション) | インライン型 (`inline`) | 脚注・補足注釈テキスト |
 | | `Callout` (注釈ブロック) | コンテナ型 (`container`) | 強調注意・ヒントコンテナ |
 | | `Copyright` (コピーライト / 権利表記) | インライン型 (`inline`) | フッター著作権表記 |
-| **ナビゲーション & 構造** | `Tab` (タブナビゲーション) | ナビゲーション型 (`nav`) | 切り替えタブバー |
+| **ナビゲーション (`navigation`)** | `TopBar` (トップバー) | ナビゲーション型 (`nav`) | ブランドロゴ・ナビ・アクション統合ヘッダー |
+| | `Tab` (タブナビゲーション) | ナビゲーション型 (`nav`) | 切り替えタブバー |
 | | `Pagination` (ページネーション) | ナビゲーション型 (`nav`) | ページ送りコントロール |
 | | `MenuList` (メニューリスト) | ナビゲーション型 (`nav`) | ドロップダウン/サイドメニューリスト |
-| | `Drawer` (ドロワーメニュー / サイドバー) | コンテナ型 (`container`) | 画面端から出現するスライドメニュー |
-| | `HeaderContainer` (ヘッダーコンテナ) | コンテナ型 (`container`) | ナビゲーションヘッダー枠 |
-| | `Carousel` (カルーセルスライダー) | メディア型 (`media`) | スライド表示エリア |
-| **フィードバック & オーバーレイ** | `Dialog` (ダイアログ / モーダル) | オーバーレイ型 (`overlay`) | モーダル対話ウィンドウ |
+| **フィードバック (`feedback`)** | `Alert` (アラート / 通知) | コンテナ型 (`container`) | システム通知・メッセージブロック |
+| | `Loading` (ローディングインジケーター) | ステート型 (`state`) | スピナー・プログレス・スケルトン |
+| **オーバーレイ & 開閉 (`overlay-disclosure`)** | `Dialog` (ダイアログ / モーダル) | オーバーレイ型 (`overlay`) | モーダル対話ウィンドウ |
+| | `Drawer` (ドロワーメニュー / サイドバー) | オーバーレイ型 (`overlay`) | 画面端から出現するスライドメニュー |
+| | `Tooltip` (ツールチップ) | オーバーレイ型 (`overlay`) | ホバー時補足テキスト表示 |
 | | `Accordion` (アコーディオン) | 折りたたみ型 (`collapse`) | 開閉式コンテンツパネル |
-| **レイアウト & 構造** | `Stack` (レイアウトスタック) | レイアウト型 (`layout`) | 垂直・水平自動レイアウト |
+| **レイアウトプリミティブ (`layouts/primitives`)** | `Stack` (レイアウトスタック) | レイアウト型 (`layout`) | 垂直・水平自動レイアウト |
 | | `Grid` (グリッド) | レイアウト型 (`layout`) | グリッドレスポンシブ配置 |
-| | `Divider` (区切り線) | 構造型 (`structure`) | 水平・垂直セパレーター |
-| | `FloatText` (回り込みテキスト) | レイアウト型 (`layout`) | 画像等の回り込みレイアウト |
+| | `ScrollContainer` (スクロールコンテナ) | レイアウト型 (`layout`) | 安全な軸別スクロール制御 |
 
 ---
 
@@ -167,32 +166,30 @@ design/contracts/
 ├── rules.json                   # システム全体の絶対制約 (WCAG比, BP)
 ├── tokens.schema.json           # W3C DTCG Token JSON Schema
 ├── components.schema.json       # Component Contract JSON Schema
-├── primitives/                  # 【Tier 1: Primitives】生の知覚スケール・基礎物理値
-│   ├── colors.json              # OKLCH 11段階パレット (neutral, primary 等) & alpha / opacity
+├── primitives/                  # 【Tier 1: Primitives】文脈を持たない生の物理値・スケール
+│   ├── colors.json              # OKLCH 11段階パレット (neutral, primary 等) & alpha スケール
 │   ├── typography.json          # フォントファミリー、サイズ、ウェイト、行高スケール
 │   ├── spacing.json             # 4px基準スペーシング (base, em, fluid)
-│   ├── shape.json               # 角丸物理スケール (none, sm, md, lg, xl, full)
-│   ├── elevation.json           # シャドウ・ブラー・Z-Index スケール
-│   └── motion.json              # duration, easing, transition
-├── foundations/                 # 【Tier 2: Foundations】文脈・意味論・デザイン決定
+│   ├── shape.json               # 角丸物理スケール (0, xs, sm, md, lg, xl, full)
+│   ├── elevation.json           # シャドウ・ブラー物理スケール
+│   └── motion.json              # duration, easing 物理スケール
+├── foundations/                 # 【Tier 2: Foundations】UI上の意味・役割・ルール
 │   ├── color-light.json         # Lightテーマ意味論カラー (bg, text, border, tint)
 │   ├── color-dark.json          # Darkテーマ意味論カラー (bg, text, border, tint)
-│   ├── typography.json          # 複合タイポグラフィ Mixin (display, heading, body, label)
-│   ├── shape.json               # 意味論的角丸 (control, container, pill)
-│   ├── elevation.json           # 深度レベル (level-0〜4) & focusRing
-│   └── material.json            # サーフェス・すりガラス Mixin
-├── layouts/                     # 【Tier 3: Layouts】空間秩序・骨格構造
-│   ├── tokens.json              # レイアウト寸法 (container.max, column.width, ch/lh 単位)
-│   ├── macro/                   # 画面全体の構造フレーム
-│   │   ├── app-layout.json      # サイドバーとメインコンテンツの統合シェル
-│   │   └── header-container.json# 画面上部固定ヘッダー枠
-│   └── micro/                   # 要素配置・整列プリミティブ
+│   ├── typography.json          # 複合タイポグラフィ Mixin (display, body, caption, code)
+│   ├── shape.json               # 意味論的角丸 (element, container, nested-container, pill, sharp)
+│   ├── elevation.json           # 深度レベル (level-1〜3) & zIndex レイヤー順序
+│   ├── material.json            # サーフェス・すりガラス Mixin (surface, glass)
+│   ├── interaction.json         # 状態不透明度 (opacity) & focusRing 定義
+│   └── motion.json              # セマンティックトランジション (colors, transform, fade)
+├── layouts/                     # 【Tier 3: Layouts】純粋な空間秩序・配置プリミティブ
+│   ├── tokens.json              # レイアウト寸法 (container, column, proportion, ch/lh 単位)
+│   └── primitives/              # 装飾を持たない純粋な配置・スクロールプリミティブ
 │       ├── stack.json           # 1次元配置 (vertical / horizontal, gap, align)
 │       ├── grid.json            # 2次元自動展開グリッド (auto-fill, column-width)
-│       ├── divider.json         # 水平・垂直セパレーター
-│       └── float-text.json      # メディア回り込み配置
-└── components/                  # 【Tier 4: Components】純粋なUI対話・表示部品 (全 29 種)
-    ├── button.json, badge.json, card.json, input.json, ...
+│       └── scroll-container.json# 安全な軸別スクロール制御
+└── components/                  # 【Tier 4: Components】6カテゴリ分類されたUI部品 (全 30 種)
+    ├── button.json, badge.json, card.json, top-bar.json, divider.json, float-text.json, ...
 ```
 
 ### 4.2 セマンティックトークン仕様 (`foundations/color-light.json` / `color-dark.json`)

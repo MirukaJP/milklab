@@ -2,83 +2,237 @@
   "name": "Accordion",
   "className": "accordion",
   "description": "開閉式折りたたみコンテンツパネルコンポーネント",
-  "slots": ["container", "item", "header", "title", "icon", "content"],
-  "allowedStates": ["expanded", "disabled"],
+  "category": "overlay-disclosure",
+  "pattern": "collapse",
+  "slots": [
+    "container",
+    "item",
+    "header",
+    "title",
+    "icon",
+    "content"
+  ],
+  "allowedStates": [
+    "expanded",
+    "disabled"
+  ],
   "base": {
     "container": {
-      "layout": { "$value": { "direction": "vertical" }, "$type": "layout" },
-      "gap": { "$value": "{spacing.base.0}", "$type": "dimension" }
+      "layout": {
+        "$value": {
+          "direction": "vertical"
+        },
+        "$type": "layout"
+      },
+      "gap": {
+        "$value": "{spacing.base.0}",
+        "$type": "dimension"
+      },
+      "maxWidth": {
+        "$value": "{layout.container.lg}",
+        "$type": "dimension"
+      }
     },
     "item": {
-      "border": { "$value": { "width": "{spacing.base.px}", "style": "solid", "color": "{color.border.base}" }, "$type": "border" },
-      "borderRadius": { "$value": "{radius.element}", "$type": "dimension" },
-      "overflow": { "$value": "hidden", "$type": "string" },
-      "backgroundColor": { "$value": "{color.bg.surface}", "$type": "color" }
+      "border": {
+        "$value": {
+          "width": "{spacing.base.px}",
+          "style": "solid",
+          "color": "{color.border.base}"
+        },
+        "$type": "border"
+      },
+      "borderRadius": {
+        "$value": "{radius.element}",
+        "$type": "dimension"
+      },
+      "overflow": {
+        "$value": "hidden",
+        "$type": "string"
+      },
+      "backgroundColor": {
+        "$value": "{color.bg.surface}",
+        "$type": "color"
+      }
     },
     "header": {
-      "layout": { "$value": { "direction": "horizontal", "alignment": "center", "justify": "start" }, "$type": "layout" },
-      "gap": { "$value": "{spacing.base.3}", "$type": "dimension" },
-      "padding": { "$value": { "paddingY": "{spacing.base.4}", "paddingX": "{spacing.base.5}" }, "$type": "dimension" },
-      "backgroundColor": { "$value": "{color.bg.surface}", "$type": "color" },
-      "color": { "$value": "{color.text.base}", "$type": "color" },
-      "transition": { "$value": "{transition.colors}", "$type": "transition" }
+      "layout": {
+        "$value": {
+          "direction": "horizontal",
+          "alignment": "center",
+          "justify": "start"
+        },
+        "$type": "layout"
+      },
+      "gap": {
+        "$value": "{spacing.base.3}",
+        "$type": "dimension"
+      },
+      "padding": {
+        "$value": {
+          "paddingY": "{spacing.base.4}",
+          "paddingX": "{spacing.base.5}"
+        },
+        "$type": "dimension"
+      },
+      "backgroundColor": {
+        "$value": "{color.bg.surface}",
+        "$type": "color"
+      },
+      "color": {
+        "$value": "{color.text.base}",
+        "$type": "color"
+      },
+      "transition": {
+        "$value": "{transition.colors}",
+        "$type": "transition"
+      }
     },
     "title": {
       "$mixin": "{typography.body-base}",
-      "fontWeight": { "$value": "{font.weight.medium}", "$type": "fontWeight" },
-      "color": { "$value": "{color.text.base}", "$type": "color" }
+      "fontWeight": {
+        "$value": "{font.weight.medium}",
+        "$type": "fontWeight"
+      },
+      "color": {
+        "$value": "{color.text.base}",
+        "$type": "color"
+      }
     },
     "icon": {
-      "color": { "$value": "{color.text.muted}", "$type": "color" },
-      "fontSize": { "$value": "{font.size.sm}", "$type": "dimension" },
-      "transition": { "$value": "{transition.transform}", "$type": "transition" }
+      "color": {
+        "$value": "{color.text.muted}",
+        "$type": "color"
+      },
+      "fontSize": {
+        "$value": "{font.size.sm}",
+        "$type": "dimension"
+      },
+      "transition": {
+        "$value": "{transition.transform}",
+        "$type": "transition"
+      }
     },
     "content": {
       "$mixin": "{typography.body-base}",
-      "padding": { "$value": { "paddingY": "{spacing.base.4}", "paddingX": "{spacing.base.5}" }, "$type": "dimension" },
-      "borderTop": { "$value": { "width": "{spacing.base.px}", "style": "solid", "color": "{color.border.muted}" }, "$type": "border" },
-      "color": { "$value": "{color.text.base}", "$type": "color" }
+      "padding": {
+        "$value": {
+          "paddingY": "{spacing.base.4}",
+          "paddingX": "{spacing.base.5}"
+        },
+        "$type": "dimension"
+      },
+      "borderTop": {
+        "$value": {
+          "width": "{spacing.base.px}",
+          "style": "solid",
+          "color": "{color.border.muted}"
+        },
+        "$type": "border"
+      },
+      "color": {
+        "$value": "{color.text.base}",
+        "$type": "color"
+      }
     }
   },
   "variants": {
     "bordered": {
       "item": {
-        "border": { "$value": { "width": "{spacing.base.px}", "style": "solid", "color": "{color.border.base}" }, "$type": "border" },
-        "borderRadius": { "$value": "{radius.element}", "$type": "dimension" }
+        "border": {
+          "$value": {
+            "width": "{spacing.base.px}",
+            "style": "solid",
+            "color": "{color.border.base}"
+          },
+          "$type": "border"
+        },
+        "borderRadius": {
+          "$value": "{radius.element}",
+          "$type": "dimension"
+        }
       }
     },
     "separated": {
       "container": {
-        "gap": { "$value": "{spacing.base.3}", "$type": "dimension" }
+        "gap": {
+          "$value": "{spacing.base.3}",
+          "$type": "dimension"
+        }
       },
       "item": {
-        "border": { "$value": { "width": "{spacing.base.px}", "style": "solid", "color": "{color.border.base}" }, "$type": "border" },
-        "borderRadius": { "$value": "{radius.element}", "$type": "dimension" },
-        "boxShadow": { "$value": "{elevation.level-1}", "$type": "shadow" }
+        "border": {
+          "$value": {
+            "width": "{spacing.base.px}",
+            "style": "solid",
+            "color": "{color.border.base}"
+          },
+          "$type": "border"
+        },
+        "borderRadius": {
+          "$value": "{radius.element}",
+          "$type": "dimension"
+        },
+        "boxShadow": {
+          "$value": "{elevation.level-1}",
+          "$type": "shadow"
+        }
       }
     },
     "flush": {
       "item": {
-        "border": { "$value": { "width": "{spacing.base.0}", "style": "none", "color": "transparent" }, "$type": "border" },
-        "borderBottom": { "$value": { "width": "{spacing.base.px}", "style": "solid", "color": "{color.border.muted}" }, "$type": "border" },
-        "borderRadius": { "$value": "{radius.sharp}", "$type": "dimension" }
+        "border": {
+          "$value": {
+            "width": "{spacing.base.0}",
+            "style": "none",
+            "color": "transparent"
+          },
+          "$type": "border"
+        },
+        "borderBottom": {
+          "$value": {
+            "width": "{spacing.base.px}",
+            "style": "solid",
+            "color": "{color.border.muted}"
+          },
+          "$type": "border"
+        },
+        "borderRadius": {
+          "$value": "{radius.sharp}",
+          "$type": "dimension"
+        }
       }
     }
   },
   "states": {
     "expanded": {
       "header": {
-        "backgroundColor": { "$value": "{color.tint.neutral}", "$type": "color" }
+        "backgroundColor": {
+          "$value": "{color.tint.neutral}",
+          "$type": "color"
+        }
       },
       "icon": {
-        "color": { "$value": "{color.text.primary}", "$type": "color" },
-        "transform": { "$value": "rotate(180deg)", "$type": "string" }
+        "color": {
+          "$value": "{color.text.primary}",
+          "$type": "color"
+        },
+        "transform": {
+          "$value": "rotate(180deg)",
+          "$type": "string"
+        }
       }
     },
     "disabled": {
       "header": {
-        "opacity": { "$value": "{opacity.disabled}", "$type": "opacity" },
-        "pointerEvents": { "$value": "none", "$type": "string" }
+        "opacity": {
+          "$value": "{opacity.disabled}",
+          "$type": "opacity"
+        },
+        "pointerEvents": {
+          "$value": "none",
+          "$type": "string"
+        }
       }
     }
   },
@@ -86,7 +240,7 @@
     {
       "title": "標準アコーディオン (Separated & Bordered)",
       "description": "質問と回答（FAQ）や階層化設定パネルに適した開閉コンポーネントです。",
-      "html": "<div class=\"accordion accordion--separated demo-container-lg\">\n  <details class=\"accordion__item\" open>\n    <summary class=\"accordion__header\">\n      <span class=\"accordion__icon\">\n        <svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n          <polyline points=\"6 9 12 15 18 9\"></polyline>\n        </svg>\n      </span>\n      <span class=\"accordion__title\">メタ・デザインシステムの導入メリットとは何ですか？</span>\n    </summary>\n    <div class=\"accordion__content\">\n      ブランドやプラットフォームに依存しない共通契約により、単一の真実情報（SSOT）からWeb、iOS、Android向けのトークンとコンポーネントを全自動生成できます。\n    </div>\n  </details>\n  <details class=\"accordion__item\">\n    <summary class=\"accordion__header\">\n      <span class=\"accordion__icon\">\n        <svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n          <polyline points=\"6 9 12 15 18 9\"></polyline>\n        </svg>\n      </span>\n      <span class=\"accordion__title\">コントラスト比やアクセシビリティはどのように担保されますか？</span>\n    </summary>\n    <div class=\"accordion__content\">\n      OKLCH色空間での知覚均等展開と、HarnessエンジンによるWCAG 2.1 AA（4.5:1以上）の自動数学判定により完全に保証されます。\n    </div>\n  </details>\n</div>"
+      "html": "<div class=\"accordion accordion--separated\">\n  <details class=\"accordion__item\" open>\n    <summary class=\"accordion__header\">\n      <span class=\"accordion__icon\">\n        <svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n          <polyline points=\"6 9 12 15 18 9\"></polyline>\n        </svg>\n      </span>\n      <span class=\"accordion__title\">メタ・デザインシステムの導入メリットとは何ですか？</span>\n    </summary>\n    <div class=\"accordion__content\">\n      ブランドやプラットフォームに依存しない共通契約により、単一の真実情報（SSOT）からWeb、iOS、Android向けのトークンとコンポーネントを全自動生成できます。\n    </div>\n  </details>\n  <details class=\"accordion__item\">\n    <summary class=\"accordion__header\">\n      <span class=\"accordion__icon\">\n        <svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n          <polyline points=\"6 9 12 15 18 9\"></polyline>\n        </svg>\n      </span>\n      <span class=\"accordion__title\">コントラスト比やアクセシビリティはどのように担保されますか？</span>\n    </summary>\n    <div class=\"accordion__content\">\n      OKLCH色空間での知覚均等展開と、HarnessエンジンによるWCAG 2.1 AA（4.5:1以上）の自動数学判定により完全に保証されます。\n    </div>\n  </details>\n</div>"
     }
   ]
 }

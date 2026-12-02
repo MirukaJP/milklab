@@ -1,96 +1,248 @@
 {
   "name": "Drawer",
   "className": "drawer",
-  "description": "画面端からスライドイン表示されるサイドバーパネルコンテナ",
-  "slots": ["container", "overlay", "header", "title", "content", "footer", "close-button"],
-  "allowedStates": ["open", "closed"],
+  "description": "画面端からスライドイン表示されるサイドバーパネルコンテナ（ネイティブ <dialog> オーバーレイ・左右展開対応）",
+  "category": "overlay-disclosure",
+  "pattern": "overlay",
+  "slots": [
+    "container",
+    "overlay",
+    "header",
+    "title",
+    "content",
+    "footer",
+    "close-button"
+  ],
+  "allowedStates": [
+    "open",
+    "closed"
+  ],
   "base": {
     "overlay": {
-      "backgroundColor": { "$value": "{color.bg.overlay}", "$type": "color" }
+      "backgroundColor": {
+        "$value": "{color.bg.overlay}",
+        "$type": "color"
+      }
     },
     "container": {
-      "layout": { "$value": { "direction": "vertical" }, "$type": "layout" },
-      "backgroundColor": { "$value": "{color.bg.surface}", "$type": "color" },
-      "boxShadow": { "$value": "{elevation.level-3}", "$type": "shadow" }
+      "layout": {
+        "$value": {
+          "direction": "vertical"
+        },
+        "$type": "layout"
+      },
+      "width": {
+        "$value": "{layout.proportion.full}",
+        "$type": "dimension"
+      },
+      "maxWidth": {
+        "$value": "{layout.container.sm}",
+        "$type": "dimension"
+      },
+      "backgroundColor": {
+        "$value": "{color.bg.surface}",
+        "$type": "color"
+      },
+      "border": {
+        "$value": {
+          "width": "{spacing.base.px}",
+          "style": "solid",
+          "color": "{color.border.base}"
+        },
+        "$type": "border"
+      },
+      "boxShadow": {
+        "$value": "{elevation.level-3}",
+        "$type": "shadow"
+      }
     },
     "header": {
-      "layout": { "$value": { "direction": "horizontal", "alignment": "center", "justify": "between" }, "$type": "layout" },
-      "padding": { "$value": { "paddingY": "{spacing.base.4}", "paddingX": "{spacing.base.6}" }, "$type": "dimension" },
-      "borderBottom": { "$value": { "width": "{spacing.base.px}", "style": "solid", "color": "{color.border.muted}" }, "$type": "border" }
+      "layout": {
+        "$value": {
+          "direction": "horizontal",
+          "alignment": "center",
+          "justify": "between"
+        },
+        "$type": "layout"
+      },
+      "padding": {
+        "$value": {
+          "paddingY": "{spacing.base.4}",
+          "paddingX": "{spacing.base.6}"
+        },
+        "$type": "dimension"
+      },
+      "borderBottom": {
+        "$value": {
+          "width": "{spacing.base.px}",
+          "style": "solid",
+          "color": "{color.border.muted}"
+        },
+        "$type": "border"
+      }
     },
     "title": {
       "$mixin": "{typography.display-sm}",
-      "color": { "$value": "{color.text.base}", "$type": "color" }
+      "color": {
+        "$value": "{color.text.base}",
+        "$type": "color"
+      }
     },
     "content": {
       "$mixin": "{typography.body-base}",
-      "padding": { "$value": { "paddingY": "{spacing.base.6}", "paddingX": "{spacing.base.6}" }, "$type": "dimension" },
-      "color": { "$value": "{color.text.base}", "$type": "color" },
-      "overflow": { "$value": "auto", "$type": "string" }
+      "padding": {
+        "$value": {
+          "paddingY": "{spacing.base.6}",
+          "paddingX": "{spacing.base.6}"
+        },
+        "$type": "dimension"
+      },
+      "color": {
+        "$value": "{color.text.base}",
+        "$type": "color"
+      },
+      "overflow": {
+        "$value": "auto",
+        "$type": "string"
+      }
     },
     "footer": {
-      "layout": { "$value": { "direction": "horizontal", "alignment": "center", "justify": "end" }, "$type": "layout" },
-      "gap": { "$value": "{spacing.base.3}", "$type": "dimension" },
-      "padding": { "$value": { "paddingY": "{spacing.base.4}", "paddingX": "{spacing.base.6}" }, "$type": "dimension" },
-      "borderTop": { "$value": { "width": "{spacing.base.px}", "style": "solid", "color": "{color.border.muted}" }, "$type": "border" }
+      "layout": {
+        "$value": {
+          "direction": "horizontal",
+          "alignment": "center",
+          "justify": "end"
+        },
+        "$type": "layout"
+      },
+      "gap": {
+        "$value": "{spacing.base.3}",
+        "$type": "dimension"
+      },
+      "padding": {
+        "$value": {
+          "paddingY": "{spacing.base.4}",
+          "paddingX": "{spacing.base.6}"
+        },
+        "$type": "dimension"
+      },
+      "borderTop": {
+        "$value": {
+          "width": "{spacing.base.px}",
+          "style": "solid",
+          "color": "{color.border.muted}"
+        },
+        "$type": "border"
+      }
     },
     "close-button": {
-      "color": { "$value": "{color.text.muted}", "$type": "color" },
-      "borderRadius": { "$value": "{radius.pill}", "$type": "dimension" },
-      "padding": { "$value": { "paddingY": "{spacing.base.1}", "paddingX": "{spacing.base.2}" }, "$type": "dimension" },
-      "transition": { "$value": "{transition.colors}", "$type": "transition" }
+      "color": {
+        "$value": "{color.text.muted}",
+        "$type": "color"
+      },
+      "borderRadius": {
+        "$value": "{radius.pill}",
+        "$type": "dimension"
+      },
+      "padding": {
+        "$value": {
+          "paddingY": "{spacing.base.1}",
+          "paddingX": "{spacing.base.2}"
+        },
+        "$type": "dimension"
+      },
+      "transition": {
+        "$value": "{transition.colors}",
+        "$type": "transition"
+      }
     }
   },
   "variants": {
     "right": {
       "container": {
-        "boxShadow": { "$value": "{elevation.level-3}", "$type": "shadow" }
+        "borderLeft": {
+          "$value": {
+            "width": "{spacing.base.px}",
+            "style": "solid",
+            "color": "{color.border.base}"
+          },
+          "$type": "border"
+        },
+        "boxShadow": {
+          "$value": "{elevation.level-3}",
+          "$type": "shadow"
+        }
       }
     },
     "left": {
       "container": {
-        "boxShadow": { "$value": "{elevation.level-3}", "$type": "shadow" }
+        "borderRight": {
+          "$value": {
+            "width": "{spacing.base.px}",
+            "style": "solid",
+            "color": "{color.border.base}"
+          },
+          "$type": "border"
+        },
+        "boxShadow": {
+          "$value": "{elevation.level-3}",
+          "$type": "shadow"
+        }
       }
     },
     "overlay": {
       "container": {
-        "boxShadow": { "$value": "{elevation.level-3}", "$type": "shadow" }
+        "boxShadow": {
+          "$value": "{elevation.level-3}",
+          "$type": "shadow"
+        }
       }
     },
     "push": {
       "container": {
-        "boxShadow": { "$value": "none", "$type": "string" },
-        "borderRight": { "$value": { "width": "{spacing.base.px}", "style": "solid", "color": "{color.border.base}" }, "$type": "border" }
-      }
-    },
-    "collapsible": {
-      "container": {
-        "transition": { "$value": "{transition.transform}", "$type": "transition" }
-      }
-    },
-    "fixed": {
-      "container": {
-        "boxShadow": { "$value": "none", "$type": "string" }
+        "boxShadow": {
+          "$value": "none",
+          "$type": "string"
+        },
+        "borderRight": {
+          "$value": {
+            "width": "{spacing.base.px}",
+            "style": "solid",
+            "color": "{color.border.base}"
+          },
+          "$type": "border"
+        }
       }
     }
   },
   "states": {
     "open": {
       "container": {
-        "boxShadow": { "$value": "{elevation.level-3}", "$type": "shadow" }
+        "boxShadow": {
+          "$value": "{elevation.level-3}",
+          "$type": "shadow"
+        }
       }
     },
     "closed": {
       "container": {
-        "boxShadow": { "$value": "none", "$type": "string" }
+        "boxShadow": {
+          "$value": "none",
+          "$type": "string"
+        }
       }
     }
   },
   "showcase": [
     {
-      "title": "サイドドロワー (Navigation & Detail Drawer)",
-      "description": "設定、フィルター、モバイルメニューなどのスライドパネルです。",
-      "html": "<div class=\"drawer drawer--right demo-container-md\">\n  <div class=\"drawer__header\">\n    <div class=\"drawer__title\">フィルター設定</div>\n    <button class=\"drawer__close-button\" aria-label=\"閉じる\">✕</button>\n  </div>\n  <div class=\"drawer__content stack stack--gap-md\">\n    <div class=\"typography-label-sm\">カテゴリ絞り込み</div>\n    <div class=\"stack stack--gap-xs\">\n      <label class=\"stack stack--horizontal stack--gap-sm stack--align-center\"><input type=\"checkbox\" checked> デザイントークン</label>\n      <label class=\"stack stack--horizontal stack--gap-sm stack--align-center\"><input type=\"checkbox\" checked> コンポーネント契約</label>\n      <label class=\"stack stack--horizontal stack--gap-sm stack--align-center\"><input type=\"checkbox\"> プラットフォームアダプター</label>\n    </div>\n  </div>\n  <div class=\"drawer__footer\">\n    <button class=\"btn btn--outlined btn--sm\">リセット</button>\n    <button class=\"btn btn--filled btn--primary btn--sm\">適用する</button>\n  </div>\n</div>"
+      "title": "1. Interactive Slide Drawer (Left / Right Overlay)",
+      "description": "ネイティブ <dialog class=\"drawer\"> を使用し、画面の右端または左端からスライド表示されるインタラクティブデモです。背景暗転・Escキー・背景クリック・閉じるボタンで安全に閉じられます。",
+      "html": "<div class=\"stack stack--horizontal stack--gap-md stack--wrap\">\n  <button type=\"button\" class=\"btn btn--filled btn--primary btn--sm\" onclick=\"document.getElementById('demo-drawer-right').showModal()\">右ドロワーを開く (Right)</button>\n  <button type=\"button\" class=\"btn btn--outlined btn--primary btn--sm\" onclick=\"document.getElementById('demo-drawer-left').showModal()\">左ドロワーを開く (Left)</button>\n  <dialog id=\"demo-drawer-right\" class=\"drawer drawer--right\" aria-labelledby=\"drawer-right-title\">\n    <div class=\"drawer__header\">\n      <div id=\"drawer-right-title\" class=\"drawer__title\">フィルター設定</div>\n      <button type=\"button\" class=\"drawer__close-button\" aria-label=\"閉じる\" onclick=\"this.closest('dialog').close()\">✕</button>\n    </div>\n    <div class=\"drawer__content stack stack--gap-md\">\n      <div class=\"typography-caption-sm text-muted\">表示カテゴリを絞り込みます</div>\n      <div class=\"input__choice-group\">\n        <label class=\"input__choice\"><input type=\"checkbox\" checked> デザイントークン</label>\n        <label class=\"input__choice\"><input type=\"checkbox\" checked> コンポーネント契約</label>\n        <label class=\"input__choice\"><input type=\"checkbox\"> プラットフォームアダプター</label>\n      </div>\n    </div>\n    <div class=\"drawer__footer\">\n      <button type=\"button\" class=\"btn btn--outlined btn--sm\" onclick=\"this.closest('dialog').close()\">キャンセル</button>\n      <button type=\"button\" class=\"btn btn--filled btn--primary btn--sm\" onclick=\"this.closest('dialog').close()\">適用する</button>\n    </div>\n  </dialog>\n  <dialog id=\"demo-drawer-left\" class=\"drawer drawer--left\" aria-labelledby=\"drawer-left-title\">\n    <div class=\"drawer__header\">\n      <div id=\"drawer-left-title\" class=\"drawer__title\">ナビゲーション</div>\n      <button type=\"button\" class=\"drawer__close-button\" aria-label=\"閉じる\" onclick=\"this.closest('dialog').close()\">✕</button>\n    </div>\n    <div class=\"drawer__content\">\n      <div class=\"menu-list\">\n        <button type=\"button\" class=\"menu-list__item\" onclick=\"this.closest('dialog').close()\"><span class=\"menu-list__label\">ダッシュボード</span></button>\n        <button type=\"button\" class=\"menu-list__item\" onclick=\"this.closest('dialog').close()\"><span class=\"menu-list__label\">トークン管理</span></button>\n        <button type=\"button\" class=\"menu-list__item\" onclick=\"this.closest('dialog').close()\"><span class=\"menu-list__label\">設定</span></button>\n      </div>\n    </div>\n    <div class=\"drawer__footer\">\n      <button type=\"button\" class=\"btn btn--outlined btn--sm\" onclick=\"this.closest('dialog').close()\">閉じる</button>\n    </div>\n  </dialog>\n</div>"
+    },
+    {
+      "title": "2. Static Drawer Structure (.drawer)",
+      "description": "Header・Content・Footer の3スロット構成を確認するための静的プレビューです。",
+      "html": "<div class=\"drawer drawer--right\">\n  <div class=\"drawer__header\">\n    <div class=\"drawer__title\">詳細パネル</div>\n    <button type=\"button\" class=\"drawer__close-button\" aria-label=\"閉じる\">✕</button>\n  </div>\n  <div class=\"drawer__content stack stack--gap-md\">\n    <div class=\"typography-caption-sm text-muted\">対象レイヤー</div>\n    <div class=\"input__choice-group\">\n      <label class=\"input__choice\"><input type=\"checkbox\" checked> Primitives</label>\n      <label class=\"input__choice\"><input type=\"checkbox\" checked> Foundations</label>\n      <label class=\"input__choice\"><input type=\"checkbox\"> Layouts</label>\n    </div>\n  </div>\n  <div class=\"drawer__footer\">\n    <button type=\"button\" class=\"btn btn--outlined btn--sm\">リセット</button>\n    <button type=\"button\" class=\"btn btn--filled btn--primary btn--sm\">保存する</button>\n  </div>\n</div>"
     }
   ]
 }

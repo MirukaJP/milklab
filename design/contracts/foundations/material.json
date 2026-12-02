@@ -1,4 +1,33 @@
 {
   "$schema": "https://design-tokens.github.io/dtcg/1.0/schema.json",
-  "material": {}
+  "material": {
+    "surface": {
+      "$type": "mixin",
+      "$description": "標準サーフェス（不透明カード・パネル等）",
+      "$value": {
+        "backgroundColor": "{color.bg.surface}",
+        "border": {
+          "width": "{spacing.base.px}",
+          "style": "solid",
+          "color": "{color.border.base}"
+        }
+      }
+    },
+    "glass": {
+      "$type": "mixin",
+      "$description": "すりガラスサーフェス（透過背景＋ブラー＋微細ボーダー）",
+      "$value": {
+        "backgroundColor": {
+          "color": "{color.bg.surface}",
+          "alpha": "{alpha.highest}"
+        },
+        "backdropFilter": "{blur.base.md}",
+        "border": {
+          "width": "{spacing.base.px}",
+          "style": "solid",
+          "color": "{color.border.muted}"
+        }
+      }
+    }
+  }
 }

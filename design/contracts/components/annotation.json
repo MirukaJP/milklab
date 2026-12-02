@@ -2,20 +2,42 @@
   "name": "Annotation",
   "className": "annotation",
   "description": "本文に付随する脚注・補足注釈テキスト",
-  "slots": ["container", "mark", "content"],
+  "category": "typography-content",
+  "pattern": "inline",
+  "slots": [
+    "container",
+    "mark",
+    "content"
+  ],
   "allowedStates": [],
   "base": {
     "container": {
-      "layout": { "$value": { "direction": "horizontal", "alignment": "start", "inline": true }, "$type": "layout" },
-      "gap": { "$value": "{spacing.base.1}", "$type": "dimension" }
+      "layout": {
+        "$value": {
+          "direction": "horizontal",
+          "alignment": "start",
+          "inline": true
+        },
+        "$type": "layout"
+      },
+      "gap": {
+        "$value": "{spacing.base.1}",
+        "$type": "dimension"
+      }
     },
     "mark": {
       "$mixin": "{typography.caption-sm}",
-      "color": { "$value": "{color.text.muted}", "$type": "color" }
+      "color": {
+        "$value": "{color.text.muted}",
+        "$type": "color"
+      }
     },
     "content": {
       "$mixin": "{typography.caption-sm}",
-      "color": { "$value": "{color.text.muted}", "$type": "color" }
+      "color": {
+        "$value": "{color.text.muted}",
+        "$type": "color"
+      }
     }
   },
   "showcase": [

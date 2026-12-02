@@ -1,58 +1,282 @@
 {
   "name": "Carousel",
   "className": "carousel",
-  "description": "複数スライドコンテンツを横スライド切替表示するメディアコンポーネント",
-  "slots": ["container", "track", "slide", "nav-button", "pagination"],
-  "allowedStates": [],
+  "description": "複数スライドコンテンツを横スライド切替表示するメディアコンポーネント（CSS Scroll Snap・前後ボタン・ドットインジケーター対応）",
+  "category": "data-display",
+  "pattern": "media",
+  "slots": [
+    "container",
+    "track",
+    "slide",
+    "nav-button",
+    "pagination",
+    "indicator"
+  ],
+  "allowedStates": [
+    "hover",
+    "focus-visible",
+    "disabled",
+    "current"
+  ],
   "base": {
     "container": {
-      "overflow": { "$value": "hidden", "$type": "string" },
-      "borderRadius": { "$value": "{radius.container}", "$type": "dimension" },
-      "backgroundColor": { "$value": "{color.bg.surface}", "$type": "color" },
-      "border": { "$value": { "width": "{spacing.base.px}", "style": "solid", "color": "{color.border.base}" }, "$type": "border" },
-      "boxShadow": { "$value": "{elevation.level-1}", "$type": "shadow" }
+      "width": {
+        "$value": "{layout.proportion.full}",
+        "$type": "dimension"
+      },
+      "maxWidth": {
+        "$value": "{layout.container.lg}",
+        "$type": "dimension"
+      },
+      "overflow": {
+        "$value": "hidden",
+        "$type": "string"
+      },
+      "borderRadius": {
+        "$value": "{radius.container}",
+        "$type": "dimension"
+      },
+      "backgroundColor": {
+        "$value": "{color.bg.surface}",
+        "$type": "color"
+      },
+      "border": {
+        "$value": {
+          "width": "{spacing.base.px}",
+          "style": "solid",
+          "color": "{color.border.base}"
+        },
+        "$type": "border"
+      },
+      "boxShadow": {
+        "$value": "{elevation.level-1}",
+        "$type": "shadow"
+      }
     },
     "track": {
-      "layout": { "$value": { "direction": "horizontal" }, "$type": "layout" },
-      "gap": { "$value": "{spacing.base.0}", "$type": "dimension" }
+      "layout": {
+        "$value": {
+          "direction": "horizontal"
+        },
+        "$type": "layout"
+      },
+      "gap": {
+        "$value": "{spacing.base.0}",
+        "$type": "dimension"
+      }
     },
     "slide": {
-      "padding": { "$value": "{spacing.base.6}", "$type": "dimension" },
-      "backgroundColor": { "$value": "{color.bg.surface}", "$type": "color" }
+      "padding": {
+        "$value": {
+          "paddingY": "{spacing.base.10}",
+          "paddingX": "{spacing.base.12}"
+        },
+        "$type": "dimension"
+      },
+      "backgroundColor": {
+        "$value": "{color.bg.surface}",
+        "$type": "color"
+      }
     },
     "nav-button": {
-      "backgroundColor": { "$value": "{color.bg.surface}", "$type": "color" },
-      "color": { "$value": "{color.text.base}", "$type": "color" },
-      "borderRadius": { "$value": "{radius.pill}", "$type": "dimension" },
-      "boxShadow": { "$value": "{elevation.level-2}", "$type": "shadow" },
-      "border": { "$value": { "width": "{spacing.base.px}", "style": "solid", "color": "{color.border.base}" }, "$type": "border" },
-      "padding": { "$value": { "paddingY": "{spacing.base.2}", "paddingX": "{spacing.base.3}" }, "$type": "dimension" },
-      "transition": { "$value": "{transition.colors}", "$type": "transition" }
+      "layout": {
+        "$value": {
+          "direction": "horizontal",
+          "alignment": "center",
+          "justify": "center",
+          "inline": true
+        },
+        "$type": "layout"
+      },
+      "width": {
+        "$value": "{spacing.base.8}",
+        "$type": "dimension"
+      },
+      "height": {
+        "$value": "{spacing.base.8}",
+        "$type": "dimension"
+      },
+      "backgroundColor": {
+        "$value": "{color.bg.surface}",
+        "$type": "color"
+      },
+      "color": {
+        "$value": "{color.text.base}",
+        "$type": "color"
+      },
+      "borderRadius": {
+        "$value": "{radius.pill}",
+        "$type": "dimension"
+      },
+      "boxShadow": {
+        "$value": "{elevation.level-2}",
+        "$type": "shadow"
+      },
+      "border": {
+        "$value": {
+          "width": "{spacing.base.px}",
+          "style": "solid",
+          "color": "{color.border.base}"
+        },
+        "$type": "border"
+      },
+      "transition": {
+        "$value": "{transition.colors}",
+        "$type": "transition"
+      }
     },
     "pagination": {
-      "layout": { "$value": { "direction": "horizontal", "alignment": "center", "justify": "center" }, "$type": "layout" },
-      "gap": { "$value": "{spacing.base.2}", "$type": "dimension" },
-      "padding": { "$value": { "paddingY": "{spacing.base.3}", "paddingX": "{spacing.base.4}" }, "$type": "dimension" }
+      "layout": {
+        "$value": {
+          "direction": "horizontal",
+          "alignment": "center",
+          "justify": "center"
+        },
+        "$type": "layout"
+      },
+      "gap": {
+        "$value": "{spacing.base.2}",
+        "$type": "dimension"
+      },
+      "padding": {
+        "$value": {
+          "paddingY": "{spacing.base.3}",
+          "paddingX": "{spacing.base.4}"
+        },
+        "$type": "dimension"
+      },
+      "borderTop": {
+        "$value": {
+          "width": "{spacing.base.px}",
+          "style": "solid",
+          "color": "{color.border.muted}"
+        },
+        "$type": "border"
+      }
+    },
+    "indicator": {
+      "width": {
+        "$value": "{spacing.base.2}",
+        "$type": "dimension"
+      },
+      "height": {
+        "$value": "{spacing.base.2}",
+        "$type": "dimension"
+      },
+      "borderRadius": {
+        "$value": "{radius.pill}",
+        "$type": "dimension"
+      },
+      "backgroundColor": {
+        "$value": "{color.border.base}",
+        "$type": "color"
+      },
+      "transition": {
+        "$value": "{transition.colors}",
+        "$type": "transition"
+      }
     }
   },
   "variants": {
     "card": {
       "container": {
-        "boxShadow": { "$value": "{elevation.level-2}", "$type": "shadow" }
+        "boxShadow": {
+          "$value": "{elevation.level-2}",
+          "$type": "shadow"
+        }
       }
     },
     "flat": {
       "container": {
-        "border": { "$value": { "width": "{spacing.base.0}", "style": "none", "color": "transparent" }, "$type": "border" },
-        "boxShadow": { "$value": "none", "$type": "string" }
+        "border": {
+          "$value": {
+            "width": "{spacing.base.0}",
+            "style": "none",
+            "color": "transparent"
+          },
+          "$type": "border"
+        },
+        "boxShadow": {
+          "$value": "none",
+          "$type": "string"
+        }
+      }
+    }
+  },
+  "states": {
+    "hover": {
+      "nav-button": {
+        "backgroundColor": {
+          "$value": "{color.bg.muted}",
+          "$type": "color"
+        }
+      }
+    },
+    "focus-visible": {
+      "nav-button": {
+        "outline": {
+          "$value": {
+            "width": "{focusRing.width}",
+            "style": "solid",
+            "color": "{focusRing.color}"
+          },
+          "$type": "border"
+        },
+        "outlineOffset": {
+          "$value": "{focusRing.offset}",
+          "$type": "dimension"
+        }
+      },
+      "indicator": {
+        "outline": {
+          "$value": {
+            "width": "{focusRing.width}",
+            "style": "solid",
+            "color": "{focusRing.color}"
+          },
+          "$type": "border"
+        },
+        "outlineOffset": {
+          "$value": "{focusRing.offset}",
+          "$type": "dimension"
+        }
+      }
+    },
+    "disabled": {
+      "nav-button": {
+        "opacity": {
+          "$value": "{opacity.disabled}",
+          "$type": "opacity"
+        },
+        "pointerEvents": {
+          "$value": "none",
+          "$type": "string"
+        }
+      }
+    },
+    "current": {
+      "indicator": {
+        "backgroundColor": {
+          "$value": "{color.bg.primary}",
+          "$type": "color"
+        },
+        "width": {
+          "$value": "{spacing.base.6}",
+          "$type": "dimension"
+        }
       }
     }
   },
   "showcase": [
     {
-      "title": "スライドカルーセル (Carousel with Controls)",
-      "description": "メディアやプロモーションカードを切り替えるスライド表示です。",
-      "html": "<div class=\"carousel demo-container-lg\">\n  <div class=\"carousel__track\">\n    <div class=\"carousel__slide stack stack--gap-sm stack--align-center\">\n      <div class=\"typography-display-sm\">スライド 1: メタ・デザインシステム</div>\n      <div class=\"typography-body-sm text-muted\">プラットフォームを問わない一貫したUIアーキテクチャ</div>\n    </div>\n  </div>\n  <div class=\"carousel__pagination stack stack--horizontal stack--gap-xs\">\n    <span class=\"badge badge--primary badge--soft\">1</span>\n    <span class=\"badge badge--neutral badge--soft\">2</span>\n    <span class=\"badge badge--neutral badge--soft\">3</span>\n  </div>\n</div>"
+      "title": "1. Standard Interactive Carousel (.carousel)",
+      "description": "CSS Scroll Snap・前後ナビゲーションボタン・ドットインジケーターが連動する標準カルーセルです。左右ボタン、ドットクリック、または横スワイプでスライドを切り替えられます。",
+      "html": "<div class=\"carousel\" role=\"region\" aria-roledescription=\"carousel\" aria-label=\"機能ハイライト\">\n  <button type=\"button\" class=\"carousel__nav-button carousel__nav-button--prev\" data-carousel-prev aria-label=\"前のスライド\" disabled>‹</button>\n  <div class=\"carousel__track\">\n    <div class=\"carousel__slide stack stack--gap-sm\" role=\"group\" aria-roledescription=\"slide\" aria-label=\"1 / 3\">\n      <span class=\"badge badge--tinted badge--primary\"><span class=\"badge__label\">Slide 01</span></span>\n      <div class=\"typography-display-sm\">OKLCH 知覚均等スケール</div>\n      <p class=\"typography-body-sm text-muted\">最小シードカラー1色から、人間の視覚特性に適合した11段階のパレットと調和色を自動導出します。</p>\n    </div>\n    <div class=\"carousel__slide stack stack--gap-sm\" role=\"group\" aria-roledescription=\"slide\" aria-label=\"2 / 3\">\n      <span class=\"badge badge--tinted badge--secondary\"><span class=\"badge__label\">Slide 02</span></span>\n      <div class=\"typography-display-sm\">宣言型 Token Inversion</div>\n      <p class=\"typography-body-sm text-muted\">コンポーネント名に依存せず、構造パターンとセマンティックトークンの契約から純粋な CSS を自動生成します。</p>\n    </div>\n    <div class=\"carousel__slide stack stack--gap-sm\" role=\"group\" aria-roledescription=\"slide\" aria-label=\"3 / 3\">\n      <span class=\"badge badge--tinted badge--success\"><span class=\"badge__label\">Slide 03</span></span>\n      <div class=\"typography-display-sm\">WCAG 2.1 AA 常時保証</div>\n      <p class=\"typography-body-sm text-muted\">Light / Dark 両モードおよび透過合成色を含む全組み合わせのコントラスト比をビルド時に自動検証します。</p>\n    </div>\n  </div>\n  <button type=\"button\" class=\"carousel__nav-button carousel__nav-button--next\" data-carousel-next aria-label=\"次のスライド\">›</button>\n  <div class=\"carousel__pagination\" role=\"tablist\" aria-label=\"スライド選択\">\n    <button type=\"button\" class=\"carousel__indicator\" data-carousel-index=\"0\" aria-label=\"スライド 1 へ移動\" aria-current=\"true\"></button>\n    <button type=\"button\" class=\"carousel__indicator\" data-carousel-index=\"1\" aria-label=\"スライド 2 へ移動\" aria-current=\"false\"></button>\n    <button type=\"button\" class=\"carousel__indicator\" data-carousel-index=\"2\" aria-label=\"スライド 3 へ移動\" aria-current=\"false\"></button>\n  </div>\n</div>"
+    },
+    {
+      "title": "2. Flat Variant (.carousel--flat)",
+      "description": "枠線とシャドウを排し、背景や親コンテナに自然に溶け込むフラットバリアントです。",
+      "html": "<div class=\"carousel carousel--flat\" role=\"region\" aria-roledescription=\"carousel\" aria-label=\"フラットカルーセル\">\n  <button type=\"button\" class=\"carousel__nav-button carousel__nav-button--prev\" data-carousel-prev aria-label=\"前のスライド\" disabled>‹</button>\n  <div class=\"carousel__track\">\n    <div class=\"carousel__slide stack stack--gap-xs\" role=\"group\" aria-roledescription=\"slide\" aria-label=\"1 / 2\">\n      <div class=\"typography-display-sm\">フラットスライド A</div>\n      <p class=\"typography-body-sm text-muted\">親レイアウトの余白と調和するミニマルなスライド表示です。</p>\n    </div>\n    <div class=\"carousel__slide stack stack--gap-xs\" role=\"group\" aria-roledescription=\"slide\" aria-label=\"2 / 2\">\n      <div class=\"typography-display-sm\">フラットスライド B</div>\n      <p class=\"typography-body-sm text-muted\">左右のボタンまたはインジケーターで滑らかに切り替わります。</p>\n    </div>\n  </div>\n  <button type=\"button\" class=\"carousel__nav-button carousel__nav-button--next\" data-carousel-next aria-label=\"次のスライド\">›</button>\n  <div class=\"carousel__pagination\" role=\"tablist\" aria-label=\"スライド選択\">\n    <button type=\"button\" class=\"carousel__indicator\" data-carousel-index=\"0\" aria-label=\"スライド 1 へ移動\" aria-current=\"true\"></button>\n    <button type=\"button\" class=\"carousel__indicator\" data-carousel-index=\"1\" aria-label=\"スライド 2 へ移動\" aria-current=\"false\"></button>\n  </div>\n</div>"
     }
   ]
 }

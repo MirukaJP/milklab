@@ -1,0 +1,178 @@
+{
+  "name": "TopBar",
+  "className": "top-bar",
+  "description": "画面上部に配置されるナビゲーションバー（ブランドロゴ・ナビゲーション・アクションスロット統合コンポーネント）",
+  "category": "navigation",
+  "pattern": "nav",
+  "slots": [
+    "container",
+    "brand",
+    "nav",
+    "actions"
+  ],
+  "allowedStates": [
+    "sticky"
+  ],
+  "base": {
+    "container": {
+      "layout": {
+        "$value": {
+          "direction": "horizontal",
+          "alignment": "center",
+          "justify": "between"
+        },
+        "$type": "layout"
+      },
+      "padding": {
+        "$value": {
+          "paddingY": "{spacing.base.4}",
+          "paddingX": "{spacing.base.6}"
+        },
+        "$type": "dimension"
+      },
+      "backgroundColor": {
+        "$value": "{color.bg.surface}",
+        "$type": "color"
+      },
+      "borderBottom": {
+        "$value": {
+          "width": "{spacing.base.px}",
+          "style": "solid",
+          "color": "{color.border.base}"
+        },
+        "$type": "border"
+      },
+      "transition": {
+        "$value": "{transition.colors}",
+        "$type": "transition"
+      }
+    },
+    "brand": {
+      "layout": {
+        "$value": {
+          "direction": "horizontal",
+          "alignment": "center"
+        },
+        "$type": "layout"
+      },
+      "gap": {
+        "$value": "{spacing.base.3}",
+        "$type": "dimension"
+      },
+      "color": {
+        "$value": "{color.text.base}",
+        "$type": "color"
+      },
+      "fontWeight": {
+        "$value": "{font.weight.bold}",
+        "$type": "fontWeight"
+      },
+      "fontSize": {
+        "$value": "{font.size.lg}",
+        "$type": "dimension"
+      }
+    },
+    "nav": {
+      "layout": {
+        "$value": {
+          "direction": "horizontal",
+          "alignment": "center"
+        },
+        "$type": "layout"
+      },
+      "gap": {
+        "$value": "{spacing.base.6}",
+        "$type": "dimension"
+      }
+    },
+    "actions": {
+      "layout": {
+        "$value": {
+          "direction": "horizontal",
+          "alignment": "center"
+        },
+        "$type": "layout"
+      },
+      "gap": {
+        "$value": "{spacing.base.3}",
+        "$type": "dimension"
+      }
+    }
+  },
+  "variants": {
+    "bordered": {
+      "container": {
+        "borderBottom": {
+          "$value": {
+            "width": "{spacing.base.px}",
+            "style": "solid",
+            "color": "{color.border.base}"
+          },
+          "$type": "border"
+        }
+      }
+    },
+    "floating": {
+      "container": {
+        "border": {
+          "$value": {
+            "width": "{spacing.base.px}",
+            "style": "solid",
+            "color": "{color.border.base}"
+          },
+          "$type": "border"
+        },
+        "borderRadius": {
+          "$value": "{radius.container}",
+          "$type": "dimension"
+        },
+        "boxShadow": {
+          "$value": "{elevation.level-2}",
+          "$type": "shadow"
+        }
+      }
+    },
+    "glass": {
+      "container": {
+        "backgroundColor": {
+          "$value": "{color.bg.surface}",
+          "$type": "color"
+        },
+        "backdropFilter": {
+          "$value": "{blur.base.xl}",
+          "$type": "dimension"
+        },
+        "borderBottom": {
+          "$value": {
+            "width": "{spacing.base.px}",
+            "style": "solid",
+            "color": "{color.border.muted}"
+          },
+          "$type": "border"
+        }
+      }
+    }
+  },
+  "states": {
+    "sticky": {
+      "container": {
+        "boxShadow": {
+          "$value": "{elevation.level-1}",
+          "$type": "shadow"
+        }
+      }
+    }
+  },
+  "showcase": [
+    {
+      "title": "1. Standard TopBar (.top-bar--bordered)",
+      "description": "ロゴ、ナビゲーションメニュー、およびアクションボタンスロットを統合した標準トップバーです。",
+      "html": "<header class=\"top-bar top-bar--bordered\">\n  <div class=\"top-bar__brand\">\n    <span class=\"badge badge--primary badge--soft\"><span class=\"badge__label\">DH</span></span>\n    <span>Design Harness</span>\n  </div>\n  <nav class=\"top-bar__nav\">\n    <a href=\"#\" class=\"link\">ドキュメント</a>\n    <a href=\"#\" class=\"link\">トークン</a>\n    <a href=\"#\" class=\"link\">コンポーネント</a>\n  </nav>\n  <div class=\"top-bar__actions\">\n    <button class=\"btn btn--outlined btn--sm\">ログイン</button>\n    <button class=\"btn btn--filled btn--primary btn--sm\">始める</button>\n  </div>\n</header>"
+    },
+    {
+      "title": "2. Floating TopBar (.top-bar--floating)",
+      "description": "角丸とシャドウを備えた浮遊スタイルのトップバーです。",
+      "html": "<header class=\"top-bar top-bar--floating\">\n  <div class=\"top-bar__brand\">\n    <span class=\"badge badge--primary badge--soft\"><span class=\"badge__label\">DH</span></span>\n    <span>Design Harness</span>\n  </div>\n  <nav class=\"top-bar__nav\">\n    <a href=\"#\" class=\"link\">概要</a>\n    <a href=\"#\" class=\"link\">ガイドライン</a>\n  </nav>\n  <div class=\"top-bar__actions\">\n    <button class=\"btn btn--filled btn--primary btn--sm\">開始</button>\n  </div>\n</header>"
+    }
+  ]
+}

@@ -2,70 +2,229 @@
   "name": "Dialog",
   "className": "dialog",
   "description": "モーダル対話表示ウィンドウ・オーバーレイコンポーネント",
-  "slots": ["container", "overlay", "header", "title", "content", "footer", "close-button"],
-  "allowedStates": ["open"],
+  "category": "overlay-disclosure",
+  "pattern": "overlay",
+  "slots": [
+    "container",
+    "overlay",
+    "header",
+    "title",
+    "content",
+    "footer",
+    "close-button"
+  ],
+  "allowedStates": [
+    "open"
+  ],
   "base": {
     "overlay": {
-      "backgroundColor": { "$value": "{color.bg.overlay}", "$type": "color" }
+      "backgroundColor": {
+        "$value": "{color.bg.overlay}",
+        "$type": "color"
+      }
     },
     "container": {
-      "backgroundColor": { "$value": "{color.bg.surface}", "$type": "color" },
-      "border": { "$value": { "width": "{spacing.base.px}", "style": "solid", "color": "{color.border.base}" }, "$type": "border" },
-      "borderRadius": { "$value": "{radius.container}", "$type": "dimension" },
-      "boxShadow": { "$value": "{elevation.level-3}", "$type": "shadow" },
-      "overflow": { "$value": "hidden", "$type": "string" }
+      "layout": {
+        "$value": {
+          "direction": "vertical"
+        },
+        "$type": "layout"
+      },
+      "width": {
+        "$value": "{layout.proportion.full}",
+        "$type": "dimension"
+      },
+      "maxWidth": {
+        "$value": "{layout.container.md}",
+        "$type": "dimension"
+      },
+      "backgroundColor": {
+        "$value": "{color.bg.surface}",
+        "$type": "color"
+      },
+      "border": {
+        "$value": {
+          "width": "{spacing.base.px}",
+          "style": "solid",
+          "color": "{color.border.base}"
+        },
+        "$type": "border"
+      },
+      "borderRadius": {
+        "$value": "{radius.nested-container}",
+        "$type": "dimension"
+      },
+      "boxShadow": {
+        "$value": "{elevation.level-3}",
+        "$type": "shadow"
+      },
+      "overflow": {
+        "$value": "hidden",
+        "$type": "string"
+      }
     },
     "header": {
-      "layout": { "$value": { "direction": "horizontal", "alignment": "center", "justify": "between" }, "$type": "layout" },
-      "padding": { "$value": { "paddingY": "{spacing.base.4}", "paddingX": "{spacing.base.6}" }, "$type": "dimension" },
-      "borderBottom": { "$value": { "width": "{spacing.base.px}", "style": "solid", "color": "{color.border.muted}" }, "$type": "border" }
+      "layout": {
+        "$value": {
+          "direction": "horizontal",
+          "alignment": "center",
+          "justify": "between"
+        },
+        "$type": "layout"
+      },
+      "padding": {
+        "$value": {
+          "paddingY": "{spacing.base.5}",
+          "paddingX": "{spacing.base.5}"
+        },
+        "$type": "dimension"
+      },
+      "borderBottom": {
+        "$value": {
+          "width": "{spacing.base.px}",
+          "style": "solid",
+          "color": "{color.border.muted}"
+        },
+        "$type": "border"
+      }
     },
     "title": {
       "$mixin": "{typography.display-sm}",
-      "color": { "$value": "{color.text.base}", "$type": "color" }
+      "color": {
+        "$value": "{color.text.base}",
+        "$type": "color"
+      }
     },
     "content": {
       "$mixin": "{typography.body-base}",
-      "padding": { "$value": { "paddingY": "{spacing.base.6}", "paddingX": "{spacing.base.6}" }, "$type": "dimension" },
-      "color": { "$value": "{color.text.base}", "$type": "color" }
+      "maxHeight": {
+        "$value": "{layout.viewport.dialogContentMax}",
+        "$type": "dimension"
+      },
+      "padding": {
+        "$value": {
+          "paddingY": "{spacing.base.5}",
+          "paddingX": "{spacing.base.5}"
+        },
+        "$type": "dimension"
+      },
+      "color": {
+        "$value": "{color.text.base}",
+        "$type": "color"
+      }
     },
     "footer": {
-      "layout": { "$value": { "direction": "horizontal", "alignment": "center", "justify": "end" }, "$type": "layout" },
-      "gap": { "$value": "{spacing.base.3}", "$type": "dimension" },
-      "padding": { "$value": { "paddingY": "{spacing.base.4}", "paddingX": "{spacing.base.6}" }, "$type": "dimension" },
-      "borderTop": { "$value": { "width": "{spacing.base.px}", "style": "solid", "color": "{color.border.muted}" }, "$type": "border" }
+      "layout": {
+        "$value": {
+          "direction": "horizontal",
+          "alignment": "center",
+          "justify": "end"
+        },
+        "$type": "layout"
+      },
+      "gap": {
+        "$value": "{spacing.base.3}",
+        "$type": "dimension"
+      },
+      "padding": {
+        "$value": {
+          "paddingY": "{spacing.base.5}",
+          "paddingX": "{spacing.base.5}"
+        },
+        "$type": "dimension"
+      },
+      "borderTop": {
+        "$value": {
+          "width": "{spacing.base.px}",
+          "style": "solid",
+          "color": "{color.border.muted}"
+        },
+        "$type": "border"
+      }
     },
     "close-button": {
-      "color": { "$value": "{color.text.muted}", "$type": "color" },
-      "borderRadius": { "$value": "{radius.pill}", "$type": "dimension" },
-      "padding": { "$value": { "paddingY": "{spacing.base.1}", "paddingX": "{spacing.base.2}" }, "$type": "dimension" },
-      "transition": { "$value": "{transition.colors}", "$type": "transition" }
+      "color": {
+        "$value": "{color.text.muted}",
+        "$type": "color"
+      },
+      "borderRadius": {
+        "$value": "{radius.pill}",
+        "$type": "dimension"
+      },
+      "padding": {
+        "$value": {
+          "paddingY": "{spacing.base.1}",
+          "paddingX": "{spacing.base.1}"
+        },
+        "$type": "dimension"
+      },
+      "transition": {
+        "$value": "{transition.colors}",
+        "$type": "transition"
+      }
     }
   },
-  "variants": {
+  "modifiers": {
     "sm": {
       "container": {
-        "boxShadow": { "$value": "{elevation.level-2}", "$type": "shadow" }
+        "maxWidth": {
+          "$value": "{layout.container.sm}",
+          "$type": "dimension"
+        },
+        "boxShadow": {
+          "$value": "{elevation.level-2}",
+          "$type": "shadow"
+        }
       }
     },
     "lg": {
       "container": {
-        "boxShadow": { "$value": "{elevation.level-3}", "$type": "shadow" }
+        "maxWidth": {
+          "$value": "{layout.container.lg}",
+          "$type": "dimension"
+        },
+        "boxShadow": {
+          "$value": "{elevation.level-3}",
+          "$type": "shadow"
+        }
       }
     }
   },
   "states": {
     "open": {
       "container": {
-        "boxShadow": { "$value": "{elevation.level-3}", "$type": "shadow" }
+        "boxShadow": {
+          "$value": "{elevation.level-3}",
+          "$type": "shadow"
+        }
       }
     }
   },
   "showcase": [
     {
-      "title": "確認ダイアログ (Confirmation Dialog)",
-      "description": "ユーザーの明示的な確認や重要な決定を求めるモーダルウィンドウです。",
-      "html": "<div class=\"dialog demo-container-md\">\n  <div class=\"dialog__header\">\n    <div class=\"dialog__title\">変更内容の破棄</div>\n    <button class=\"dialog__close-button\" aria-label=\"閉じる\">✕</button>\n  </div>\n  <div class=\"dialog__content\">\n    保存されていない変更があります。このままページを離れると、入力したすべてのデータが失われます。\n  </div>\n  <div class=\"dialog__footer\">\n    <button class=\"btn btn--outlined btn--sm\">編集を続ける</button>\n    <button class=\"btn btn--filled btn--danger btn--sm\">破棄して移動</button>\n  </div>\n</div>"
+      "title": "確認ダイアログ (Confirmation Dialog - Small 400px)",
+      "description": "ユーザーの明示的な確認や重要な決定を求めるコンパクトなモーダルウィンドウです（横幅 400px）。",
+      "html": "<div class=\"dialog dialog--sm\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"dialog-confirm-title\"><div class=\"dialog__header\"><div id=\"dialog-confirm-title\" class=\"dialog__title\">変更内容の破棄</div><button type=\"button\" class=\"dialog__close-button\" aria-label=\"閉じる\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><line x1=\"18\" y1=\"6\" x2=\"6\" y2=\"18\"></line><line x1=\"6\" y1=\"6\" x2=\"18\" y2=\"18\"></line></svg></button></div><div class=\"dialog__content\"><p>保存されていない変更があります。このままページを離れると、入力したすべてのデータが失われます。</p></div><div class=\"dialog__footer\"><button type=\"button\" class=\"btn btn--sm\">編集を続ける</button><button type=\"button\" class=\"btn btn--filled btn--danger btn--sm\">破棄して移動</button></div></div>"
+    },
+    {
+      "title": "フォーム入力ダイアログ (Form Modal - Standard 520px)",
+      "description": "新規作成や詳細設定など、複数の入力フィールドを含む標準サイズの対話型モーダルです（横幅 520px）。",
+      "html": "<div class=\"dialog\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"dialog-form-title\"><div class=\"dialog__header\"><div id=\"dialog-form-title\" class=\"dialog__title\">新規プロジェクト作成</div><button type=\"button\" class=\"dialog__close-button\" aria-label=\"閉じる\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><line x1=\"18\" y1=\"6\" x2=\"6\" y2=\"18\"></line><line x1=\"6\" y1=\"6\" x2=\"18\" y2=\"18\"></line></svg></button></div><div class=\"dialog__content stack stack--gap-md\"><div class=\"input\"><label class=\"input__label\">プロジェクト名</label><div class=\"input__controls\"><input type=\"text\" class=\"input__field\" placeholder=\"例: Core Design Tokens\"></div></div><div class=\"input\"><label class=\"input__label\">カテゴリ</label><div class=\"input__controls\"><select class=\"input__field\"><option value=\"design\">デザイン基盤 (Design Tokens)</option><option value=\"qa\">品質保証 (QA & Accessibility)</option><option value=\"dev\">開発環境 (Harness Engine)</option></select></div></div><div class=\"input\"><label class=\"input__label\">概要説明</label><div class=\"input__controls\"><textarea class=\"input__field\" rows=\"3\" placeholder=\"プロジェクトの目標やスコープを記入してください\"></textarea></div></div></div><div class=\"dialog__footer\"><button type=\"button\" class=\"btn btn--sm\">キャンセル</button><button type=\"button\" class=\"btn btn--filled btn--primary btn--sm\">作成する</button></div></div>"
+    },
+    {
+      "title": "長文スクロールダイアログ (Scrollable Terms - Large 680px)",
+      "description": "ヘッダーとフッターを固定し、本文領域が最大高さ（60vh）内で滑らかに縦スクロールする大型の規約・ドキュメント用ダイアログです（横幅 680px）。",
+      "html": "<div class=\"dialog dialog--lg\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"dialog-terms-title\"><div class=\"dialog__header\"><div id=\"dialog-terms-title\" class=\"dialog__title\">利用規約およびポリシー</div><button type=\"button\" class=\"dialog__close-button\" aria-label=\"閉じる\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><line x1=\"18\" y1=\"6\" x2=\"6\" y2=\"18\"></line><line x1=\"6\" y1=\"6\" x2=\"18\" y2=\"18\"></line></svg></button></div><div class=\"dialog__content stack stack--gap-md\"><div class=\"stack stack--gap-xs\"><div class=\"typography-title-xs\">第1条（目的と定義）</div><p class=\"text-muted\">本規約は、本デザインシステム基盤の利用条件を定めるものです。利用者は、デザイントークンおよびコンポーネント契約に基づき、アクセシビリティ標準に準拠したインターフェースを構築するものとします。</p></div><div class=\"stack stack--gap-xs\"><div class=\"typography-title-xs\">第2条（ハードコード・ゼロ原則）</div><p class=\"text-muted\">すべてのスタイリング値はセマンティックトークン経由で解決されるものとし、生の数値や非標準色の直接埋め込みはSentinel Guardによって厳格に抑止されます。</p></div><div class=\"stack stack--gap-xs\"><div class=\"typography-title-xs\">第3条（マルチプラットフォーム保証）</div><p class=\"text-muted\">Web Adapters、Jetpack Compose、SwiftUIを含むすべての出力先において、一貫したトークン反転とタイポグラフィスケールが自律的に維持されます。</p></div><div class=\"stack stack--gap-xs\"><div class=\"typography-title-xs\">第4条（事後監査プロトコル）</div><p class=\"text-muted\">エージェントおよび開発者は、すべての変更完了後にセルフ差分監査を実施し、承認外の不要な修正が生じていないことを常に確認しなければなりません。</p></div><div class=\"stack stack--gap-xs\"><div class=\"typography-title-xs\">第5条（アクセシビリティ標準の遵守）</div><p class=\"text-muted\">すべてのカラーコントラスト比はWCAG 2.1 AA規格に準拠し、自動バリデータにより検証されます。</p></div><div class=\"stack stack--gap-xs\"><div class=\"typography-title-xs\">第6条（責任の制限）</div><p class=\"text-muted\">本システムの仕様変更に伴う派生成果物の整合性は、Harness同期エンジンによって保証されます。</p></div><div class=\"stack stack--gap-xs\"><div class=\"typography-title-xs\">第7条（ライセンスおよび知的財産）</div><p class=\"text-muted\">本システムに含まれるすべての契約、トークン、およびアダプターコードは、組織の定めたポリシーに従って管理されます。</p></div><div class=\"stack stack--gap-xs\"><div class=\"typography-title-xs\">第8条（規約の改定）</div><p class=\"text-muted\">本規約は、デザインシステムのバージョンアップに伴い随時更新されることがあります。</p></div></div><div class=\"dialog__footer\"><button type=\"button\" class=\"btn btn--sm\">同意しない</button><button type=\"button\" class=\"btn btn--filled btn--primary btn--sm\">同意して進む</button></div></div>"
+    },
+    {
+      "title": "危険・削除確認ダイアログ (Destructive / Danger Dialog - Small 400px)",
+      "description": "データの完全削除など不可逆な操作を実行する前に、強い注意喚起を行うダイアログです。",
+      "html": "<div class=\"dialog dialog--sm\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"dialog-danger-title\"><div class=\"dialog__header\"><div id=\"dialog-danger-title\" class=\"dialog__title text-danger\">プロジェクトの完全削除</div><button type=\"button\" class=\"dialog__close-button\" aria-label=\"閉じる\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><line x1=\"18\" y1=\"6\" x2=\"6\" y2=\"18\"></line><line x1=\"6\" y1=\"6\" x2=\"18\" y2=\"18\"></line></svg></button></div><div class=\"dialog__content\"><p>この操作は取り消せません。このプロジェクトに関連するすべてのトークン、コンポーネント履歴、およびビルド成果物が完全に破棄されます。</p></div><div class=\"dialog__footer\"><button type=\"button\" class=\"btn btn--sm\">キャンセル</button><button type=\"button\" class=\"btn btn--filled btn--danger btn--sm\">完全に削除する</button></div></div>"
+    },
+    {
+      "title": "ポップオーバー対話モーダル (Interactive Modal Trigger)",
+      "description": "ネイティブ <dialog> 要素を使用し、画面中央への固定配置、背景暗転（::backdrop）、Escキーや閉じるボタンでの閉鎖動作を実際に体験できるデモです。",
+      "html": "<div class=\"stack stack--horizontal stack--align-center stack--gap-md\"><button type=\"button\" class=\"btn btn--filled btn--primary btn--sm\" onclick=\"document.getElementById('demo-interactive-modal').showModal()\">モーダルを開く (Open Modal)</button><dialog id=\"demo-interactive-modal\" class=\"dialog\" aria-labelledby=\"dialog-modal-title\"><div class=\"dialog__header\"><div id=\"dialog-modal-title\" class=\"dialog__title\">ポップオーバー対話モーダル</div><button type=\"button\" class=\"dialog__close-button\" aria-label=\"閉じる\" onclick=\"this.closest('dialog').close()\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><line x1=\"18\" y1=\"6\" x2=\"6\" y2=\"18\"></line><line x1=\"6\" y1=\"6\" x2=\"18\" y2=\"18\"></line></svg></button></div><div class=\"dialog__content stack stack--gap-md\"><p>これはネイティブの &lt;dialog&gt; 要素によるモーダル表示です。画面中央への固定配置、背景オーバーレイ（::backdrop）による暗転、および Esc キーや閉じるボタンによる制御が行われます。</p></div><div class=\"dialog__footer\"><button type=\"button\" class=\"btn btn--sm\" onclick=\"this.closest('dialog').close()\">キャンセル</button><button type=\"button\" class=\"btn btn--filled btn--primary btn--sm\" onclick=\"this.closest('dialog').close()\">確認しました</button></div></dialog></div>"
     }
   ]
 }

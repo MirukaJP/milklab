@@ -1,0 +1,65 @@
+{
+  "name": "ScrollContainer",
+  "className": "scroll-container",
+  "description": "画面幅・高さを超えるコンテンツを安全にスクロール表示させる汎用レイアウトコンテナ",
+  "category": "layout",
+  "pattern": "layout",
+  "slots": [
+    "container"
+  ],
+  "base": {
+    "container": {
+      "overflow": {
+        "$value": "auto",
+        "$type": "string"
+      },
+      "maxWidth": {
+        "$value": "{layout.proportion.full}",
+        "$type": "dimension"
+      }
+    }
+  },
+  "variants": {
+    "x": {
+      "container": {
+        "overflowX": {
+          "$value": "auto",
+          "$type": "string"
+        },
+        "overflowY": {
+          "$value": "hidden",
+          "$type": "string"
+        }
+      }
+    },
+    "y": {
+      "container": {
+        "overflowX": {
+          "$value": "hidden",
+          "$type": "string"
+        },
+        "overflowY": {
+          "$value": "auto",
+          "$type": "string"
+        }
+      }
+    }
+  },
+  "showcase": [
+    {
+      "title": "1. Both Directions (Default / .scroll-container)",
+      "description": "縦横両方向のスクロールコンテナです。内容がコンテナの幅・高さを超えた軸に自動的にスクロールが有効化されます。",
+      "html": "<div class=\"scroll-container\" style=\"max-width: var(--layout-container-sm);\"><div class=\"card card--bordered\"><div class=\"card__content\"><div class=\"stack stack--gap-sm\"><span class=\"typography-display-xs\">横スクロールおよび縦スクロール対応</span><p class=\"typography-body-sm text-muted\">画面幅が狭い場合でもレイアウト破壊を起こさず安全に閲覧できます。テーブル、チャート、大きな画像、コードブロック等に最適です。</p><p class=\"typography-caption-xs text-muted\">スクロール領域の終端です。</p></div></div></div></div>"
+    },
+    {
+      "title": "2. Horizontal Only (.scroll-container--x)",
+      "description": "水平方向（横）のみスクロールを許可するコンテナです。データテーブルやタブバー、横スクロールカードリストに最適です。",
+      "html": "<div class=\"scroll-container scroll-container--x\"><div class=\"stack stack--horizontal stack--gap-md\" style=\"flex-wrap: nowrap;\"><div class=\"card card--bordered\" style=\"min-width: var(--layout-column-dense); flex-shrink: 0;\"><div class=\"card__content\"><span class=\"typography-display-xs\">Card Item 1</span><p class=\"typography-caption-xs text-muted\">Horizontal Content</p></div></div><div class=\"card card--bordered\" style=\"min-width: var(--layout-column-dense); flex-shrink: 0;\"><div class=\"card__content\"><span class=\"typography-display-xs\">Card Item 2</span><p class=\"typography-caption-xs text-muted\">Horizontal Content</p></div></div><div class=\"card card--bordered\" style=\"min-width: var(--layout-column-dense); flex-shrink: 0;\"><div class=\"card__content\"><span class=\"typography-display-xs\">Card Item 3</span><p class=\"typography-caption-xs text-muted\">Horizontal Content</p></div></div><div class=\"card card--bordered\" style=\"min-width: var(--layout-column-dense); flex-shrink: 0;\"><div class=\"card__content\"><span class=\"typography-display-xs\">Card Item 4</span><p class=\"typography-caption-xs text-muted\">Horizontal Content</p></div></div><div class=\"card card--bordered\" style=\"min-width: var(--layout-column-dense); flex-shrink: 0;\"><div class=\"card__content\"><span class=\"typography-display-xs\">Card Item 5</span><p class=\"typography-caption-xs text-muted\">Horizontal Content</p></div></div></div></div>"
+    },
+    {
+      "title": "3. Vertical Only (.scroll-container--y)",
+      "description": "垂直方向（縦）のみスクロールを許可するコンテナです。サイドバーメニュー、モーダルダイアログ本文、長文テキストに最適です。",
+      "html": "<div class=\"scroll-container scroll-container--y\" style=\"max-width: var(--layout-container-sm); max-height: var(--size-lines-5);\"><div class=\"card card--bordered\"><div class=\"card__content\"><ol class=\"list list--ordered\"><li class=\"list__item\">デザイン原則の策定</li><li class=\"list__item\">トークン体系の自動展開</li><li class=\"list__item\">コンポーネント契約の同期</li><li class=\"list__item\">アクセシビリティコントラスト監査</li><li class=\"list__item\">プラットフォームアダプター出力</li><li class=\"list__item\">ガイドライン自律更新</li></ol></div></div></div>"
+    }
+  ]
+}

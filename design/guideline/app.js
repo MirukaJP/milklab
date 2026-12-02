@@ -23,7 +23,16 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
   }
 
-  const { brand, tokens, layouts, components } = catalog;
+  const { brand, tokens, foundations, layouts, components } = catalog;
+
+  const COMPONENT_CATEGORIES = [
+    { id: 'actions-inputs', title: 'Actions & Inputs', description: 'ユーザー操作およびフォーム入力を担う対話型コントロール群です。' },
+    { id: 'data-display', title: 'Data Display', description: '情報やデータ構造を視覚的に整理・提示する表示コンポーネント群です。' },
+    { id: 'typography-content', title: 'Typography & Content', description: '見出し、リンク、引用、注釈などの文書・組版表現コンポーネント群です。' },
+    { id: 'navigation', title: 'Navigation', description: '画面遷移、階層移動、ページ切り替えを担うナビゲーションコンポーネント群です。' },
+    { id: 'feedback', title: 'Feedback', description: 'システム状態や処理結果をユーザーへ伝達するフィードバックコンポーネント群です。' },
+    { id: 'overlay-disclosure', title: 'Overlay & Disclosure', description: 'モーダル、ドロワー、ツールチップ、開閉パネル等の浮遊・展開コンポーネント群です。' }
+  ];
 
   // 1. ブランドメタデータ・タイトルの反映
   if (brand) {
@@ -193,12 +202,11 @@ document.addEventListener('DOMContentLoaded', async () => {
       <div class="nav-group">
         <div class="nav-group-title">Foundations</div>
         <a href="#foundations-color">Color (Semantic)</a>
-        <a href="#foundations-alpha">Alpha (Color Translucency)</a>
-        <a href="#foundations-opacity">Opacity (Element States)</a>
         <a href="#foundations-typography">Typography (Composite)</a>
-        <a href="#foundations-spacing">Spacing</a>
-        <a href="#foundations-shape">Shape</a>
-        <a href="#foundations-elevation">Elevation</a>
+        <a href="#foundations-shape">Shape (Semantic)</a>
+        <a href="#foundations-elevation">Elevation & Z-Index</a>
+        <a href="#foundations-material">Material (Surface & Glass)</a>
+        <a href="#foundations-interaction">Interaction & Motion</a>
       </div>
       <div class="nav-group">
         <div class="nav-group-title">Layouts</div>
@@ -215,17 +223,39 @@ document.addEventListener('DOMContentLoaded', async () => {
       <div class="nav-group">
         <div class="nav-group-title">Components</div>
     `;
-    for (const compName of Object.keys(components || {})) {
-      const compData = components[compName];
-      const formattedName = compData?.name || (compName.charAt(0).toUpperCase() + compName.slice(1));
-      navHtml += `<a href="#component-${compName.toLowerCase()}">${formattedName}</a>`;
+    const groupedComps = {};
+    for (const [compName, compData] of Object.entries(components || {})) {
+      const cat = compData?.category || 'other';
+      if (!groupedComps[cat]) groupedComps[cat] = [];
+      groupedComps[cat].push([compName, compData]);
+    }
+    for (const catDef of COMPONENT_CATEGORIES) {
+      const items = groupedComps[catDef.id] || [];
+      if (items.length === 0) continue;
+      navHtml += `<div class="nav-category-title">${catDef.title}</div>`;
+      for (const [compName, compData] of items) {
+        const formattedName = compData?.name || (compName.charAt(0).toUpperCase() + compName.slice(1));
+        navHtml += `<a href="#component-${compName.toLowerCase()}">${formattedName}</a>`;
+      }
+    }
+    if (groupedComps.other && groupedComps.other.length > 0) {
+      navHtml += `<div class="nav-category-title">Other</div>`;
+      for (const [compName, compData] of groupedComps.other) {
+        const formattedName = compData?.name || (compName.charAt(0).toUpperCase() + compName.slice(1));
+        navHtml += `<a href="#component-${compName.toLowerCase()}">${formattedName}</a>`;
+      }
     }
     navHtml += `
       </div>
       <div class="nav-group">
         <div class="nav-group-title">Primitives</div>
         <a href="#primitives-color">Color Palette</a>
+        <a href="#primitives-alpha">Alpha Scale</a>
         <a href="#primitives-typography">Typography Scales</a>
+        <a href="#primitives-spacing">Spacing Scales</a>
+        <a href="#primitives-shape">Shape Scales</a>
+        <a href="#primitives-elevation">Shadow & Blur Scales</a>
+        <a href="#primitives-motion">Motion Scales</a>
       </div>
     `;
     sidebarNav.innerHTML = navHtml;
@@ -591,9 +621,10 @@ document.addEventListener('DOMContentLoaded', async () => {
   // 5.6. Foundations: Opacity (Element States) の描画
   // =========================================================
   const opacityShowcase = document.getElementById('opacity-showcase');
-  if (opacityShowcase && tokens?.primitive?.opacity) {
+  const opacityTokens = foundations?.interaction?.opacity || tokens?.semanticLight?.opacity || tokens?.primitive?.opacity;
+  if (opacityShowcase && opacityTokens) {
     let opacityItemsHtml = '';
-    for (const [k, v] of Object.entries(tokens.primitive.opacity)) {
+    for (const [k, v] of Object.entries(opacityTokens)) {
       const val = v?.$value ?? v;
       const desc = v?.$description || '';
       const percent = Math.round(Number(val) * 100);
@@ -839,11 +870,12 @@ document.addEventListener('DOMContentLoaded', async () => {
     `;
   }
 
-  // Z-Index
+  // Z-Index (Foundations)
   const zindexShowcase = document.getElementById('zindex-showcase');
-  if (zindexShowcase && tokens?.primitive?.zIndex?.base) {
+  const zIndexTokens = foundations?.zIndex?.base || tokens?.semanticLight?.zIndex?.base || tokens?.primitive?.zIndex?.base;
+  if (zindexShowcase && zIndexTokens) {
     let zItemsHtml = '';
-    const entries = Object.entries(tokens.primitive.zIndex.base);
+    const entries = Object.entries(zIndexTokens);
     entries.forEach(([k, v], idx) => {
       const val = v?.$value ?? v;
       const desc = v?.$description || '';
@@ -853,7 +885,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         <div class="stack stack--horizontal stack--gap-md stack--justify-between stack--align-center" style="padding-top: var(--spacing-base-2); padding-bottom: var(--spacing-base-2); ${borderStyle}">
           <div class="stack stack--horizontal stack--gap-sm stack--align-center">
             <span class="badge badge--soft badge--primary"><span class="badge__label font-mono">${val}</span></span>
-            <span style="font-weight: 600; font-size: var(--font-size-sm);">zIndex.${k}</span>
+            <span style="font-weight: var(--font-weight-semibold); font-size: var(--font-size-sm);">zIndex.${k}</span>
           </div>
           <span class="text-muted typography-caption-xs">${desc}</span>
         </div>
@@ -863,6 +895,199 @@ document.addEventListener('DOMContentLoaded', async () => {
       <div class="card card--bordered">
         <div class="card__content stack stack--gap-0">
           ${zItemsHtml}
+        </div>
+      </div>
+    `;
+  }
+
+  // Semantic Shape (Foundations)
+  const semanticShapeShowcase = document.getElementById('semantic-shape-showcase');
+  const semanticShapeTokens = foundations?.shape || tokens?.semanticLight?.radius;
+  if (semanticShapeShowcase && semanticShapeTokens) {
+    let shapeItemsHtml = '';
+    for (const [k, v] of Object.entries(semanticShapeTokens)) {
+      const val = v?.$value ?? v;
+      const desc = v?.$description || '';
+      shapeItemsHtml += `
+        <div class="stack stack--align-center stack--gap-xs" style="padding: var(--spacing-base-2);">
+          <div class="swatch-preview" style="width: var(--spacing-base-12); height: var(--spacing-base-12); border: none; border-radius: var(--radius-${k}); background: var(--color-bg-primary);"></div>
+          <div style="font-weight: var(--font-weight-semibold); font-size: var(--font-size-sm);">radius.${k}</div>
+          <div class="font-mono text-muted typography-caption-xs">${formatTokenValue(val)}</div>
+          ${desc ? `<div class="text-muted typography-caption-xs text-center">${desc}</div>` : ''}
+        </div>
+      `;
+    }
+    semanticShapeShowcase.innerHTML = `
+      <div class="card card--bordered">
+        <div class="card__content">
+          <div class="grid grid--cols-dense grid--gap-md">
+            ${shapeItemsHtml}
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  // Elevation Levels (Foundations)
+  const elevationLevelShowcase = document.getElementById('elevation-level-showcase');
+  const elevationLevelTokens = foundations?.elevation || tokens?.semanticLight?.elevation;
+  if (elevationLevelShowcase && elevationLevelTokens) {
+    let elevHtml = '';
+    for (const [k, v] of Object.entries(elevationLevelTokens)) {
+      const val = v?.$value ?? v;
+      const desc = v?.$description || '';
+      elevHtml += `
+        <div class="stack stack--align-center stack--gap-xs" style="padding: var(--spacing-base-2);">
+          <div class="swatch-preview" style="width: var(--spacing-base-12); height: var(--spacing-base-12); border-radius: var(--radius-element); background: var(--color-bg-surface); box-shadow: var(--elevation-${k});"></div>
+          <div style="font-weight: var(--font-weight-semibold); font-size: var(--font-size-sm);">elevation.${k}</div>
+          <div class="font-mono text-muted typography-caption-xs">${formatTokenValue(val)}</div>
+          ${desc ? `<div class="text-muted typography-caption-xs text-center">${desc}</div>` : ''}
+        </div>
+      `;
+    }
+    elevationLevelShowcase.innerHTML = `
+      <div class="card card--bordered">
+        <div class="card__content">
+          <div class="grid grid--cols-dense grid--gap-md">
+            ${elevHtml}
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  // Material (Foundations)
+  const materialShowcase = document.getElementById('material-showcase');
+  const materialTokens = foundations?.material || tokens?.semanticMaterial?.material;
+  if (materialShowcase && materialTokens && Object.keys(materialTokens).length > 0) {
+    let matHtml = '';
+    for (const [k, v] of Object.entries(materialTokens)) {
+      const desc = v?.$description || '';
+      const isGlass = k === 'glass';
+      const previewStyle = isGlass
+        ? 'background: color-mix(in srgb, var(--color-bg-surface) 80%, transparent); backdrop-filter: blur(var(--blur-base-md)); -webkit-backdrop-filter: blur(var(--blur-base-md)); border: var(--spacing-base-px) solid var(--color-border-muted);'
+        : 'background: var(--color-bg-surface); border: var(--spacing-base-px) solid var(--color-border-base);';
+      matHtml += `
+        <div class="stack stack--gap-sm">
+          <div class="swatch-preview width-full checker-pattern checker-pattern--lg" style="height: var(--spacing-base-24); padding: var(--spacing-base-3);">
+            <div class="width-full stack stack--align-center stack--justify-center" style="height: var(--spacing-base-16); border-radius: var(--radius-element); ${previewStyle}">
+              <span class="typography-label-sm">material.${k}</span>
+            </div>
+          </div>
+          <div class="stack stack--gap-0">
+            <div class="font-mono typography-caption-xs text-muted">$mixin: {material.${k}}</div>
+            ${desc ? `<div class="text-muted typography-caption-xs">${desc}</div>` : ''}
+          </div>
+        </div>
+      `;
+    }
+    materialShowcase.innerHTML = `
+      <div class="card card--bordered">
+        <div class="card__content">
+          <div class="grid grid--cols-base grid--gap-lg">
+            ${matHtml}
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  // Focus Ring (Foundations)
+  const focusRingShowcase = document.getElementById('focus-ring-showcase');
+  const focusRingTokens = foundations?.interaction?.focusRing || tokens?.semanticLight?.focusRing;
+  if (focusRingShowcase && focusRingTokens && Object.keys(focusRingTokens).length > 0) {
+    const rows = Object.entries(focusRingTokens).map(([k, v]) => {
+      const val = v?.$value ?? v;
+      const desc = v?.$description || '';
+      return `
+        <tr>
+          <td class="table__cell font-mono typography-caption-xs">focusRing.${k}</td>
+          <td class="table__cell font-mono typography-caption-xs"><strong>${formatTokenValue(val)}</strong></td>
+          <td class="table__cell text-muted typography-caption-xs">${desc}</td>
+        </tr>
+      `;
+    }).join('');
+    focusRingShowcase.innerHTML = `
+      <div class="card card--bordered">
+        <div class="card__content stack stack--gap-md">
+          <div class="stack stack--horizontal stack--align-center stack--gap-md">
+            <button type="button" class="btn btn--outlined btn--primary" style="outline: var(--focusRing-width) solid var(--focusRing-color); outline-offset: var(--focusRing-offset);">Focused Preview</button>
+            <span class="typography-caption-xs text-muted">フォーカスリング適用時の視覚表現プレビュー</span>
+          </div>
+          <table class="table width-full">
+            <thead class="table__head">
+              <tr>
+                <th class="table__header-cell">Token</th>
+                <th class="table__header-cell">Value</th>
+                <th class="table__header-cell">Description</th>
+              </tr>
+            </thead>
+            <tbody class="table__body">${rows}</tbody>
+          </table>
+        </div>
+      </div>
+    `;
+  }
+
+  // Semantic Transitions (Foundations)
+  const motionTransitionShowcase = document.getElementById('motion-transition-showcase');
+  const transitionTokens = foundations?.motion || tokens?.semanticLight?.transition || tokens?.primitive?.transition;
+  if (motionTransitionShowcase && transitionTokens && Object.keys(transitionTokens).length > 0) {
+    const rows = Object.entries(transitionTokens).map(([k, v]) => {
+      const val = v?.$value ?? v;
+      const desc = v?.$description || '';
+      return `
+        <tr>
+          <td class="table__cell font-mono typography-caption-xs">transition.${k}</td>
+          <td class="table__cell font-mono typography-caption-xs">${formatTokenValue(val)}</td>
+          <td class="table__cell text-muted typography-caption-xs">${desc}</td>
+        </tr>
+      `;
+    }).join('');
+    motionTransitionShowcase.innerHTML = `
+      <div class="card card--bordered">
+        <div class="card__content">
+          <table class="table width-full">
+            <thead class="table__head">
+              <tr>
+                <th class="table__header-cell">Token</th>
+                <th class="table__header-cell">Value</th>
+                <th class="table__header-cell">Description</th>
+              </tr>
+            </thead>
+            <tbody class="table__body">${rows}</tbody>
+          </table>
+        </div>
+      </div>
+    `;
+  }
+
+  // Motion Scales (Primitives: Duration & Easing)
+  const motionPrimitivesShowcase = document.getElementById('motion-primitives-showcase');
+  if (motionPrimitivesShowcase && (tokens?.primitive?.duration || tokens?.primitive?.easing)) {
+    const buildMotionRows = (prefix, group) => Object.entries(group || {}).map(([k, v]) => `
+      <tr>
+        <td class="table__cell font-mono typography-caption-xs">${prefix}.${k}</td>
+        <td class="table__cell font-mono typography-caption-xs"><strong>${formatTokenValue(v?.$value ?? v)}</strong></td>
+        <td class="table__cell text-muted typography-caption-xs">${v?.$description || ''}</td>
+      </tr>
+    `).join('');
+    motionPrimitivesShowcase.innerHTML = `
+      <div class="card card--bordered">
+        <div class="card__content">
+          <table class="table width-full">
+            <thead class="table__head">
+              <tr>
+                <th class="table__header-cell">Token</th>
+                <th class="table__header-cell">Value</th>
+                <th class="table__header-cell">Description</th>
+              </tr>
+            </thead>
+            <tbody class="table__body">
+              ${buildMotionRows('duration', tokens?.primitive?.duration)}
+              ${buildMotionRows('easing', tokens?.primitive?.easing)}
+            </tbody>
+          </table>
         </div>
       </div>
     `;
@@ -881,6 +1106,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       const className = (compData.className || compData.name || rawCompName).toLowerCase();
       const displayName = compData.name || rawCompName;
       const desc = compData.description || '';
+      const pattern = compData.pattern || '';
       const slots = compData.slots || [];
       const variants = Object.keys(compData.variants || {});
       const modifiers = Object.keys(compData.modifiers || {});
@@ -889,9 +1115,10 @@ document.addEventListener('DOMContentLoaded', async () => {
       compsHtml += `
         <div id="component-${compName}" class="stack stack--gap-lg">
           <div class="heading heading--section">
-            <div class="stack stack--horizontal stack--gap-sm stack--align-center">
+            <div class="stack stack--horizontal stack--gap-sm stack--align-center stack--wrap">
               <h3 class="heading__title">${displayName}</h3>
               <span class="font-mono text-muted typography-caption-base">.${className}</span>
+              ${pattern ? `<span class="badge badge--tinted badge--secondary"><span class="badge__label font-mono">${pattern}</span></span>` : ''}
             </div>
             ${desc ? `<p class="heading__description typography-body-sm text-muted">${desc}</p>` : ''}
           </div>
@@ -1032,10 +1259,42 @@ document.addEventListener('DOMContentLoaded', async () => {
     renderComponentCardList(layoutsList, layoutComponents);
   }
 
-  // 9.2 Components: UIコンポーネントの描画
+  // 9.2 Components: 6カテゴリ別にUIコンポーネントを描画
   const componentsList = document.getElementById('components-list');
   if (componentsList && components) {
-    renderComponentCardList(componentsList, components);
+    componentsList.className = 'stack stack--gap-3xl';
+    componentsList.innerHTML = '';
+
+    const grouped = {};
+    for (const [k, v] of Object.entries(components)) {
+      const cat = v?.category || 'other';
+      if (!grouped[cat]) grouped[cat] = {};
+      grouped[cat][k] = v;
+    }
+
+    const categoriesToRender = [
+      ...COMPONENT_CATEGORIES,
+      ...(grouped.other ? [{ id: 'other', title: 'Other Components', description: '' }] : [])
+    ];
+
+    for (const catDef of categoriesToRender) {
+      const catMap = grouped[catDef.id];
+      if (!catMap || Object.keys(catMap).length === 0) continue;
+
+      const sectionEl = document.createElement('div');
+      sectionEl.id = `components-category-${catDef.id}`;
+      sectionEl.className = 'stack stack--gap-2xl';
+      sectionEl.innerHTML = `
+        <div class="heading heading--group heading--underlined">
+          <h3 class="heading__title">${catDef.title}</h3>
+          ${catDef.description ? `<p class="heading__description typography-body-sm text-muted">${catDef.description}</p>` : ''}
+        </div>
+        <div class="stack stack--gap-3xl" data-category-body="${catDef.id}"></div>
+      `;
+      componentsList.appendChild(sectionEl);
+      const bodyEl = sectionEl.querySelector(`[data-category-body="${catDef.id}"]`);
+      renderComponentCardList(bodyEl, catMap);
+    }
   }
 });
 
@@ -1148,6 +1407,8 @@ document.addEventListener('click', (e) => {
           opt.setAttribute('aria-selected', 'false');
           opt.hidden = false;
         });
+        const emptyEl = combobox.querySelector('.combobox__empty');
+        if (emptyEl) emptyEl.hidden = true;
         combobox.setAttribute('data-open', 'true');
         field.setAttribute('aria-expanded', 'true');
         field.focus();
@@ -1171,6 +1432,8 @@ document.addEventListener('click', (e) => {
         combobox.querySelectorAll('.combobox__option').forEach((opt) => {
           opt.hidden = false;
         });
+        const emptyEl = combobox.querySelector('.combobox__empty');
+        if (emptyEl) emptyEl.hidden = true;
         combobox.setAttribute('data-open', 'true');
         if (field) field.setAttribute('aria-expanded', 'true');
       }
@@ -1259,10 +1522,175 @@ document.addEventListener('input', (e) => {
         clearBtn.setAttribute('aria-hidden', String(comboboxField.value.length === 0));
       }
       const query = comboboxField.value.trim().toLowerCase();
+      let visibleCount = 0;
       combobox.querySelectorAll('.combobox__option').forEach((opt) => {
         const text = opt.textContent.trim().toLowerCase();
-        opt.hidden = query.length > 0 && !text.includes(query);
+        const isHidden = query.length > 0 && !text.includes(query);
+        opt.hidden = isHidden;
+        opt.removeAttribute('data-highlighted');
+        if (!isHidden) visibleCount++;
       });
+      const emptyEl = combobox.querySelector('.combobox__empty');
+      if (emptyEl) {
+        emptyEl.hidden = visibleCount > 0;
+      }
     }
   }
 });
+
+// Combobox WAI-ARIA キーボード操作 (ArrowDown / ArrowUp / Enter / Escape)
+document.addEventListener('keydown', (e) => {
+  const comboboxField = e.target.closest('.combobox__field');
+  if (!comboboxField || comboboxField.disabled) return;
+  const combobox = comboboxField.closest('.combobox');
+  if (!combobox || combobox.getAttribute('aria-disabled') === 'true') return;
+
+  const visibleOptions = Array.from(combobox.querySelectorAll('.combobox__option')).filter((opt) => !opt.hidden);
+  const currentIndex = visibleOptions.findIndex((opt) => opt.getAttribute('data-highlighted') === 'true');
+
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+    e.preventDefault();
+    combobox.setAttribute('data-open', 'true');
+    comboboxField.setAttribute('aria-expanded', 'true');
+    if (visibleOptions.length === 0) return;
+
+    const nextIndex =
+      e.key === 'ArrowDown'
+        ? (currentIndex + 1) % visibleOptions.length
+        : (currentIndex <= 0 ? visibleOptions.length - 1 : currentIndex - 1);
+
+    visibleOptions.forEach((opt, idx) => {
+      if (idx === nextIndex) {
+        opt.setAttribute('data-highlighted', 'true');
+        if (opt.id) comboboxField.setAttribute('aria-activedescendant', opt.id);
+        opt.scrollIntoView({ block: 'nearest' });
+      } else {
+        opt.removeAttribute('data-highlighted');
+      }
+    });
+  } else if (e.key === 'Enter' && combobox.getAttribute('data-open') === 'true') {
+    if (currentIndex >= 0 && visibleOptions[currentIndex]) {
+      e.preventDefault();
+      visibleOptions[currentIndex].click();
+    }
+  } else if (e.key === 'Escape') {
+    combobox.removeAttribute('data-open');
+    comboboxField.setAttribute('aria-expanded', 'false');
+    comboboxField.removeAttribute('aria-activedescendant');
+    visibleOptions.forEach((opt) => opt.removeAttribute('data-highlighted'));
+  }
+});
+
+// Carousel スライド制御 & インジケーター同期
+function syncCarouselIndicators(carousel, activeIndex) {
+  const slides = carousel.querySelectorAll('.carousel__slide');
+  const indicators = carousel.querySelectorAll('.carousel__indicator');
+  const prevBtn = carousel.querySelector('[data-carousel-prev]');
+  const nextBtn = carousel.querySelector('[data-carousel-next]');
+  const clamped = Math.max(0, Math.min(slides.length - 1, activeIndex));
+
+  indicators.forEach((ind, idx) => {
+    ind.setAttribute('aria-current', String(idx === clamped));
+  });
+  if (prevBtn) prevBtn.disabled = clamped <= 0;
+  if (nextBtn) nextBtn.disabled = clamped >= slides.length - 1;
+}
+
+function goToCarouselSlide(carousel, index) {
+  const track = carousel.querySelector('.carousel__track');
+  const slides = carousel.querySelectorAll('.carousel__slide');
+  if (!track || slides.length === 0) return;
+  const clamped = Math.max(0, Math.min(slides.length - 1, index));
+  track.scrollTo({ left: clamped * track.clientWidth, behavior: 'smooth' });
+  syncCarouselIndicators(carousel, clamped);
+}
+
+document.addEventListener('click', (e) => {
+  // Carousel 前へ / 次へボタン
+  const navBtn = e.target.closest('[data-carousel-prev], [data-carousel-next]');
+  if (navBtn) {
+    const carousel = navBtn.closest('.carousel');
+    if (!carousel) return;
+    const track = carousel.querySelector('.carousel__track');
+    if (!track || track.clientWidth === 0) return;
+    const currentIndex = Math.round(track.scrollLeft / track.clientWidth);
+    const delta = navBtn.hasAttribute('data-carousel-next') ? 1 : -1;
+    goToCarouselSlide(carousel, currentIndex + delta);
+    return;
+  }
+
+  // Carousel インジケータードット
+  const indicator = e.target.closest('.carousel__indicator[data-carousel-index]');
+  if (indicator) {
+    const carousel = indicator.closest('.carousel');
+    if (!carousel) return;
+    const targetIdx = parseInt(indicator.getAttribute('data-carousel-index') || '0', 10);
+    goToCarouselSlide(carousel, targetIdx);
+    return;
+  }
+
+  // Native <dialog class="drawer"> / <dialog class="dialog"> バックドロップクリック閉鎖
+  if (e.target && e.target.tagName === 'DIALOG' && e.target.open) {
+    const rect = e.target.getBoundingClientRect();
+    const clickedInside =
+      e.clientX >= rect.left &&
+      e.clientX <= rect.right &&
+      e.clientY >= rect.top &&
+      e.clientY <= rect.bottom;
+    if (!clickedInside) {
+      e.target.close();
+    }
+    return;
+  }
+
+  // Pagination ページ切り替え連動
+  const pagItem = e.target.closest('.pagination__item[data-pagination-page]');
+  const pagNavBtn = e.target.closest('.pagination__button[data-pagination-prev], .pagination__button[data-pagination-next]');
+  if (pagItem || pagNavBtn) {
+    const nav = (pagItem || pagNavBtn).closest('.pagination');
+    if (!nav) return;
+    const items = Array.from(nav.querySelectorAll('.pagination__item[data-pagination-page]'));
+    if (items.length === 0) return;
+
+    let currentIdx = items.findIndex((el) => el.getAttribute('aria-current') === 'page');
+    if (currentIdx < 0) currentIdx = 0;
+
+    let nextIdx = currentIdx;
+    if (pagItem) {
+      nextIdx = items.indexOf(pagItem);
+    } else if (pagNavBtn.hasAttribute('data-pagination-prev')) {
+      nextIdx = Math.max(0, currentIdx - 1);
+    } else if (pagNavBtn.hasAttribute('data-pagination-next')) {
+      nextIdx = Math.min(items.length - 1, currentIdx + 1);
+    }
+
+    items.forEach((el, idx) => {
+      if (idx === nextIdx) {
+        el.setAttribute('aria-current', 'page');
+      } else {
+        el.removeAttribute('aria-current');
+      }
+    });
+
+    const prevBtn = nav.querySelector('[data-pagination-prev]');
+    const nextBtn = nav.querySelector('[data-pagination-next]');
+    if (prevBtn) prevBtn.disabled = nextIdx <= 0;
+    if (nextBtn) nextBtn.disabled = nextIdx >= items.length - 1;
+  }
+});
+
+// Carousel 横スワイプ時のスクロール連動同期
+document.addEventListener(
+  'scroll',
+  (e) => {
+    const track = e.target;
+    if (track && track.classList && track.classList.contains('carousel__track') && track.clientWidth > 0) {
+      const carousel = track.closest('.carousel');
+      if (carousel) {
+        const idx = Math.round(track.scrollLeft / track.clientWidth);
+        syncCarouselIndicators(carousel, idx);
+      }
+    }
+  },
+  true
+);

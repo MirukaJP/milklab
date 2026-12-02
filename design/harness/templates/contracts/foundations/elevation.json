@@ -17,21 +17,38 @@
       "$description": "上層の最上位階層（モーダル等）"
     }
   },
-  "focusRing": {
-    "width": {
-      "$value": "{spacing.base.2px}",
-      "$type": "dimension",
-      "$description": "フォーカスリングの太さ"
-    },
-    "offset": {
-      "$value": "{spacing.base.2px}",
-      "$type": "dimension",
-      "$description": "フォーカスリングのオフセット"
-    },
-    "color": {
-      "$value": "{color.border.focus}",
-      "$type": "color",
-      "$description": "フォーカスリングの色"
+  "zIndex": {
+    "base": {
+      "base": {
+        "$value": 0,
+        "$type": "number",
+        "$description": "標準のレイヤー"
+      },
+      "content": {
+        "$value": 10,
+        "$type": "number",
+        "$description": "コンテンツレイヤー（内部浮き要素等）"
+      },
+      "navigation": {
+        "$value": 50,
+        "$type": "number",
+        "$description": "ヘッダーやナビゲーションバー"
+      },
+      "overlay": {
+        "$value": 100,
+        "$type": "number",
+        "$description": "ドロップダウン、ポップオーバー等のオーバーレイ"
+      },
+      "modal": {
+        "$value": 1000,
+        "$type": "number",
+        "$description": "画面を覆うモーダル"
+      },
+      "toast": {
+        "$value": 9999,
+        "$type": "number",
+        "$description": "最前面の通知（トースト）"
+      }
     }
   }
 }

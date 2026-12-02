@@ -1,0 +1,20 @@
+{
+  "$schema": "https://design-tokens.github.io/dtcg/1.0/schema.json",
+  "transition": {
+    "colors": {
+      "$value": "background-color {duration.fast} {easing.standard}, border-color {duration.fast} {easing.standard}, color {duration.fast} {easing.standard}, filter {duration.fast} {easing.standard}, box-shadow {duration.fast} {easing.standard}",
+      "$type": "transition",
+      "$description": "カラー・フィルター・シャドウの滑らかな遷移"
+    },
+    "transform": {
+      "$value": "transform {duration.fast} {easing.standard}, box-shadow {duration.fast} {easing.standard}",
+      "$type": "transition",
+      "$description": "インタラクティブ浮遊・変形アニメーション"
+    },
+    "fade": {
+      "$value": "opacity {duration.fast} {easing.standard}",
+      "$type": "transition",
+      "$description": "フェードイン・フェードアウト"
+    }
+  }
+}

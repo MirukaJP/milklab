@@ -38,22 +38,5 @@
       "$type": "cubicBezier",
       "$description": "滑らかな加速"
     }
-  },
-  "transition": {
-    "colors": {
-      "$value": "background-color 150ms cubic-bezier(0.2, 0, 0, 1), border-color 150ms cubic-bezier(0.2, 0, 0, 1), color 150ms cubic-bezier(0.2, 0, 0, 1), filter 150ms cubic-bezier(0.2, 0, 0, 1), box-shadow 150ms cubic-bezier(0.2, 0, 0, 1)",
-      "$type": "transition",
-      "$description": "カラー・フィルター・シャドウの滑らかな遷移"
-    },
-    "transform": {
-      "$value": "transform 150ms cubic-bezier(0.2, 0, 0, 1), box-shadow 150ms cubic-bezier(0.2, 0, 0, 1)",
-      "$type": "transition",
-      "$description": "インタラクティブ浮遊・変形アニメーション"
-    },
-    "fade": {
-      "$value": "opacity 150ms cubic-bezier(0.2, 0, 0, 1)",
-      "$type": "transition",
-      "$description": "フェードイン・フェードアウト"
-    }
   }
 }

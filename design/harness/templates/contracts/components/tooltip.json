@@ -2,44 +2,89 @@
   "name": "Tooltip",
   "className": "tooltip",
   "description": "ホバー時やフォーカス時に補足テキストを表示するオーバーレイ表示コンポーネント",
-  "slots": ["container", "content", "arrow"],
+  "category": "overlay-disclosure",
+  "pattern": "overlay",
+  "slots": [
+    "container",
+    "content",
+    "arrow"
+  ],
   "allowedStates": [],
   "base": {
     "container": {
-      "backgroundColor": { "$value": "{color.bg.inverse}", "$type": "color" },
-      "color": { "$value": "{color.text.inverse}", "$type": "color" },
-      "padding": { "$value": { "paddingY": "{spacing.base.1}", "paddingX": "{spacing.base.2}" }, "$type": "dimension" },
-      "borderRadius": { "$value": "{radius.element}", "$type": "dimension" },
-      "boxShadow": { "$value": "{elevation.level-2}", "$type": "shadow" }
+      "backgroundColor": {
+        "$value": "{color.bg.inverse}",
+        "$type": "color"
+      },
+      "color": {
+        "$value": "{color.text.inverse}",
+        "$type": "color"
+      },
+      "padding": {
+        "$value": {
+          "paddingY": "{spacing.base.1}",
+          "paddingX": "{spacing.base.2}"
+        },
+        "$type": "dimension"
+      },
+      "borderRadius": {
+        "$value": "{radius.element}",
+        "$type": "dimension"
+      },
+      "boxShadow": {
+        "$value": "{elevation.level-2}",
+        "$type": "shadow"
+      }
     },
     "content": {
       "$mixin": "{typography.caption-sm}",
-      "backgroundColor": { "$value": "{color.bg.inverse}", "$type": "color" },
-      "color": { "$value": "{color.text.inverse}", "$type": "color" }
+      "backgroundColor": {
+        "$value": "{color.bg.inverse}",
+        "$type": "color"
+      },
+      "color": {
+        "$value": "{color.text.inverse}",
+        "$type": "color"
+      }
     },
     "arrow": {
-      "backgroundColor": { "$value": "{color.bg.inverse}", "$type": "color" }
+      "backgroundColor": {
+        "$value": "{color.bg.inverse}",
+        "$type": "color"
+      }
     }
   },
   "modifiers": {
     "top": {
       "container": {
-        "boxShadow": { "$value": "{elevation.level-2}", "$type": "shadow" }
+        "boxShadow": {
+          "$value": "{elevation.level-2}",
+          "$type": "shadow"
+        }
       }
     },
     "bottom": {
       "container": {
-        "boxShadow": { "$value": "{elevation.level-2}", "$type": "shadow" }
+        "boxShadow": {
+          "$value": "{elevation.level-2}",
+          "$type": "shadow"
+        }
       }
     },
     "left": {
       "container": {
-        "boxShadow": { "$value": "{elevation.level-2}", "$type": "shadow" }
+        "boxShadow": {
+          "$value": "{elevation.level-2}",
+          "$type": "shadow"
+        }
       }
     },
     "right": {
       "container": {
-        "boxShadow": { "$value": "{elevation.level-2}", "$type": "shadow" }
+        "boxShadow": {
+          "$value": "{elevation.level-2}",
+          "$type": "shadow"
+        }
       }
     }
   },
@@ -52,17 +97,17 @@
     {
       "title": "4方向の配置 (Top, Bottom, Left, Right)",
       "description": "トリガー要素に対して上下左右の指定位置に展開するツールチップです。",
-      "html": "<div class=\"grid grid--cols-4 grid--gap-lg\"><div class=\"tooltip-trigger\"><button class=\"btn btn--outlined btn--sm\" aria-describedby=\"tooltip-pos-top\">Top</button><div id=\"tooltip-pos-top\" class=\"tooltip tooltip--top\" role=\"tooltip\"><span class=\"tooltip__content\">上側に表示</span></div></div><div class=\"tooltip-trigger\"><button class=\"btn btn--outlined btn--sm\" aria-describedby=\"tooltip-pos-bottom\">Bottom</button><div id=\"tooltip-pos-bottom\" class=\"tooltip tooltip--bottom\" role=\"tooltip\"><span class=\"tooltip__content\">下側に表示</span></div></div><div class=\"tooltip-trigger\"><button class=\"btn btn--outlined btn--sm\" aria-describedby=\"tooltip-pos-left\">Left</button><div id=\"tooltip-pos-left\" class=\"tooltip tooltip--left\" role=\"tooltip\"><span class=\"tooltip__content\">左側に表示</span></div></div><div class=\"tooltip-trigger\"><button class=\"btn btn--outlined btn--sm\" aria-describedby=\"tooltip-pos-right\">Right</button><div id=\"tooltip-pos-right\" class=\"tooltip tooltip--right\" role=\"tooltip\"><span class=\"tooltip__content\">右側に表示</span></div></div></div>"
+      "html": "<div class=\"stack stack--horizontal stack--align-center stack--gap-sm\"><div class=\"tooltip-trigger\"><button class=\"btn btn--outlined btn--sm\" aria-describedby=\"tooltip-pos-top\">Top</button><div id=\"tooltip-pos-top\" class=\"tooltip tooltip--top\" role=\"tooltip\"><span class=\"tooltip__content\">上側に表示</span></div></div><div class=\"tooltip-trigger\"><button class=\"btn btn--outlined btn--sm\" aria-describedby=\"tooltip-pos-bottom\">Bottom</button><div id=\"tooltip-pos-bottom\" class=\"tooltip tooltip--bottom\" role=\"tooltip\"><span class=\"tooltip__content\">下側に表示</span></div></div><div class=\"tooltip-trigger\"><button class=\"btn btn--outlined btn--sm\" aria-describedby=\"tooltip-pos-left\">Left</button><div id=\"tooltip-pos-left\" class=\"tooltip tooltip--left\" role=\"tooltip\"><span class=\"tooltip__content\">左側に表示</span></div></div><div class=\"tooltip-trigger\"><button class=\"btn btn--outlined btn--sm\" aria-describedby=\"tooltip-pos-right\">Right</button><div id=\"tooltip-pos-right\" class=\"tooltip tooltip--right\" role=\"tooltip\"><span class=\"tooltip__content\">右側に表示</span></div></div></div>"
     },
     {
       "title": "矢印付きツールチップ (With Arrow)",
       "description": "オプションの .tooltip__arrow スロット要素を配置することで、対象要素を指し示す矢印を表示します。",
-      "html": "<div class=\"grid grid--cols-4 grid--gap-lg\"><div class=\"tooltip-trigger\"><button class=\"btn btn--outlined btn--sm\" aria-describedby=\"tooltip-arr-top\">Top (Arrow)</button><div id=\"tooltip-arr-top\" class=\"tooltip tooltip--top\" role=\"tooltip\"><span class=\"tooltip__content\">上側矢印付き</span><span class=\"tooltip__arrow\"></span></div></div><div class=\"tooltip-trigger\"><button class=\"btn btn--outlined btn--sm\" aria-describedby=\"tooltip-arr-bottom\">Bottom (Arrow)</button><div id=\"tooltip-arr-bottom\" class=\"tooltip tooltip--bottom\" role=\"tooltip\"><span class=\"tooltip__content\">下側矢印付き</span><span class=\"tooltip__arrow\"></span></div></div><div class=\"tooltip-trigger\"><button class=\"btn btn--outlined btn--sm\" aria-describedby=\"tooltip-arr-left\">Left (Arrow)</button><div id=\"tooltip-arr-left\" class=\"tooltip tooltip--left\" role=\"tooltip\"><span class=\"tooltip__content\">左側矢印付き</span><span class=\"tooltip__arrow\"></span></div></div><div class=\"tooltip-trigger\"><button class=\"btn btn--outlined btn--sm\" aria-describedby=\"tooltip-arr-right\">Right (Arrow)</button><div id=\"tooltip-arr-right\" class=\"tooltip tooltip--right\" role=\"tooltip\"><span class=\"tooltip__content\">右側矢印付き</span><span class=\"tooltip__arrow\"></span></div></div></div>"
+      "html": "<div class=\"stack stack--horizontal stack--align-center stack--gap-sm\"><div class=\"tooltip-trigger\"><button class=\"btn btn--outlined btn--sm\" aria-describedby=\"tooltip-arr-top\">Top (Arrow)</button><div id=\"tooltip-arr-top\" class=\"tooltip tooltip--top\" role=\"tooltip\"><span class=\"tooltip__content\">上側矢印付き</span><span class=\"tooltip__arrow\"></span></div></div><div class=\"tooltip-trigger\"><button class=\"btn btn--outlined btn--sm\" aria-describedby=\"tooltip-arr-bottom\">Bottom (Arrow)</button><div id=\"tooltip-arr-bottom\" class=\"tooltip tooltip--bottom\" role=\"tooltip\"><span class=\"tooltip__content\">下側矢印付き</span><span class=\"tooltip__arrow\"></span></div></div><div class=\"tooltip-trigger\"><button class=\"btn btn--outlined btn--sm\" aria-describedby=\"tooltip-arr-left\">Left (Arrow)</button><div id=\"tooltip-arr-left\" class=\"tooltip tooltip--left\" role=\"tooltip\"><span class=\"tooltip__content\">左側矢印付き</span><span class=\"tooltip__arrow\"></span></div></div><div class=\"tooltip-trigger\"><button class=\"btn btn--outlined btn--sm\" aria-describedby=\"tooltip-arr-right\">Right (Arrow)</button><div id=\"tooltip-arr-right\" class=\"tooltip tooltip--right\" role=\"tooltip\"><span class=\"tooltip__content\">右側矢印付き</span><span class=\"tooltip__arrow\"></span></div></div></div>"
     },
     {
       "title": "アイコンボタン連携 (a11y Tooltip Pattern)",
       "description": "アイコンのみのボタンに aria-describedby と role=\"tooltip\" を設定し、支援技術と視覚的案内の双方に対応したパターンです。",
-      "html": "<div class=\"stack stack--horizontal stack--align-center stack--gap-md\"><div class=\"tooltip-trigger\"><button class=\"btn btn--outlined btn--sm\" aria-label=\"環境設定\" aria-describedby=\"tooltip-icon-settings\"><span class=\"btn__icon\">⚙</span></button><div id=\"tooltip-icon-settings\" class=\"tooltip tooltip--top\" role=\"tooltip\"><span class=\"tooltip__content\">環境設定</span><span class=\"tooltip__arrow\"></span></div></div><div class=\"tooltip-trigger\"><button class=\"btn btn--outlined btn--sm\" aria-label=\"クリップボードにコピー\" aria-describedby=\"tooltip-icon-copy\"><span class=\"btn__icon\">📋</span></button><div id=\"tooltip-icon-copy\" class=\"tooltip tooltip--top\" role=\"tooltip\"><span class=\"tooltip__content\">URLをコピー</span><span class=\"tooltip__arrow\"></span></div></div></div>"
+      "html": "<div class=\"stack stack--horizontal stack--align-center stack--gap-sm\"><div class=\"tooltip-trigger\"><button type=\"button\" class=\"btn btn--outlined btn--sm\" aria-label=\"環境設定\" aria-describedby=\"tooltip-icon-settings\"><span class=\"btn__icon\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/></svg></span></button><div id=\"tooltip-icon-settings\" class=\"tooltip tooltip--top\" role=\"tooltip\"><span class=\"tooltip__content\">環境設定</span><span class=\"tooltip__arrow\"></span></div></div><div class=\"tooltip-trigger\"><button type=\"button\" class=\"btn btn--outlined btn--sm\" aria-label=\"クリップボードにコピー\" aria-describedby=\"tooltip-icon-copy\"><span class=\"btn__icon\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\" ry=\"2\"/><path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\"/></svg></span></button><div id=\"tooltip-icon-copy\" class=\"tooltip tooltip--top\" role=\"tooltip\"><span class=\"tooltip__content\">URLをコピー</span><span class=\"tooltip__arrow\"></span></div></div><div class=\"tooltip-trigger\"><button type=\"button\" class=\"btn btn--outlined btn--sm\" aria-label=\"編集\" aria-describedby=\"tooltip-icon-edit\"><span class=\"btn__icon\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z\"/><path d=\"m15 5 4 4\"/></svg></span></button><div id=\"tooltip-icon-edit\" class=\"tooltip tooltip--top\" role=\"tooltip\"><span class=\"tooltip__content\">編集</span><span class=\"tooltip__arrow\"></span></div></div><div class=\"tooltip-trigger\"><button type=\"button\" class=\"btn btn--outlined btn--sm btn--danger\" aria-label=\"削除\" aria-describedby=\"tooltip-icon-delete\"><span class=\"btn__icon\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 6h18\"/><path d=\"M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6\"/><path d=\"M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2\"/></svg></span></button><div id=\"tooltip-icon-delete\" class=\"tooltip tooltip--top\" role=\"tooltip\"><span class=\"tooltip__content\">削除</span><span class=\"tooltip__arrow\"></span></div></div></div>"
     }
   ]
 }

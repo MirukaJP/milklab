@@ -26,10 +26,10 @@
                                        ▼
 ┌─────────────────────────────────────────────────────────────────────────────┐
 │ Layer 2: 契約仕様 (Contracts: 4層ドメイン分離アーキテクチャ)                  │
-│   - Primitives: primitives/*.json (OKLCH知覚スケール・基礎物理値)            │
-│   - Foundations: foundations/*.json (セマンティクス・意図・Mixin)             │
-│   - Layouts: layouts/ (空間寸法 tokens.json, macro/ 画面シェル, micro/ 整列)  │
-│   - Components: components/*.json (純粋なUI対話・表示コンポーネント)          │
+│   - Primitives: primitives/*.json (文脈を持たない生の物理値・スケール)        │
+│   - Foundations: foundations/*.json (意味論カラー・タイポ・形状・深度・操作)   │
+│   - Layouts: layouts/ (空間寸法 tokens.json, primitives/ 純粋配置プリミティブ)│
+│   - Components: components/*.json (6カテゴリ分類された純粋なUI部品)           │
 │   - Validation Rules: rules.json, tokens.schema.json, components.schema     │
 └──────────────────────────────────────┬──────────────────────────────────────┘
                                        │ validator.ts / a11y-validator.ts
@@ -85,18 +85,18 @@ AIアシスタント（エージェント）および開発者が本プロジェ
 
 1. **直交型 (`orthogonal`)**: `Button`, `Badge`, `Chip`
    - 形状バリアント（filled, outlined, tinted）と役割モディファイア（primary, secondary, neutral, etc.）が直交合成される。
-2. **コンテナ型 (`container`)**: `Card`, `Alert`, `Callout`, `Blockquote`, `Drawer`, `HeaderContainer`
+2. **コンテナ型 (`container`)**: `Card`, `Alert`, `Callout`, `Blockquote`
    - 空間の境界を画定し、Canvas と Surface の視覚的ヒエラルキーを統率する。
-3. **コントロール型 (`control`)**: `Input`, `Select`, `Combobox`, `Switch`, `SearchBar`, `FileUploader`
+3. **コントロール型 (`control`)**: `Input`, `Select`, `Combobox`, `Switch`, `SearchBar`
    - 入力・選択・トグル操作を担い、フォーカス（`:focus-visible`）、無効（`disabled`）、バリデーション状態を厳格に保持する。
 4. **タイポグラフィ・インライン型 (`typography`, `inline`)**: `Heading`, `Link`, `Annotation`, `Copyright`
    - 文字情報の階層（H1〜H6）、可読性、ハイパーリンク挙動を規定する。
-5. **ナビゲーション・リスト型 (`nav`, `list`)**: `Tab`, `Pagination`, `MenuList`, `List`
+5. **ナビゲーション・リスト型 (`nav`, `list`)**: `TopBar`, `Tab`, `Pagination`, `MenuList`, `List`
    - 階層移動、ページネーション、アイテムリストの構造的関係性を定義する。
-6. **オーバーレイ型 (`overlay`, `collapse`)**: `Dialog`, `Tooltip`, `Accordion`
+6. **オーバーレイ型 (`overlay`, `collapse`)**: `Dialog`, `Drawer`, `Tooltip`, `Accordion`
    - 画面の浮遊レイヤー、開閉コンテナ、モーダル対話と深度（Elevation）を制御する。
-7. **レイアウト・構造型 (`layout`, `structure`)**: `Stack`, `Grid`, `Divider`, `FloatText`
-   - 画面全体のレイアウト秩序、自動整列、空間分割を抽象化する。
+7. **レイアウト・構造型 (`layout`, `structure`)**: `Stack`, `Grid`, `ScrollContainer`, `Divider`, `FloatText`
+   - 空間の配置・スクロール秩序、区切り、メディア回り込みを抽象化する。
 
 ### 4.4 アクセシビリティ・ファースト (Accessibility by Default)
 * すべてのテキストと背景の組み合わせにおいて、**WCAG 2.1 AA 基準（通常テキスト 4.5:1 以上、大テキスト・UI境界 3.0:1 以上）** を Light / Dark 両テーマで数学的に強制する。

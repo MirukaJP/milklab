@@ -2,36 +2,84 @@
   "name": "FloatText",
   "className": "float-text",
   "description": "画像等のメディア要素をテキストが自然に回り込むレイアウトコンポーネント",
-  "slots": ["container", "media", "content"],
+  "category": "typography-content",
+  "pattern": "layout",
+  "slots": [
+    "container",
+    "media",
+    "content"
+  ],
   "allowedStates": [],
   "base": {
     "container": {
-      "overflow": { "$value": "hidden", "$type": "string" }
+      "overflow": {
+        "$value": "hidden",
+        "$type": "string"
+      }
     },
     "media": {
-      "layout": { "$value": { "float": "left" }, "$type": "layout" },
-      "width": { "$value": "{layout.column.dense}", "$type": "dimension" },
-      "height": { "$value": "auto", "$type": "string" },
-      "marginBottom": { "$value": "{spacing.base.4}", "$type": "dimension" },
-      "borderRadius": { "$value": "{radius.element}", "$type": "dimension" },
-      "objectFit": { "$value": "cover", "$type": "string" }
+      "layout": {
+        "$value": {
+          "float": "left"
+        },
+        "$type": "layout"
+      },
+      "width": {
+        "$value": "{layout.column.dense}",
+        "$type": "dimension"
+      },
+      "height": {
+        "$value": "auto",
+        "$type": "string"
+      },
+      "marginBottom": {
+        "$value": "{spacing.base.4}",
+        "$type": "dimension"
+      },
+      "borderRadius": {
+        "$value": "{radius.element}",
+        "$type": "dimension"
+      },
+      "objectFit": {
+        "$value": "cover",
+        "$type": "string"
+      }
     },
     "content": {
       "$mixin": "{typography.body-base}",
-      "color": { "$value": "{color.text.base}", "$type": "color" }
+      "color": {
+        "$value": "{color.text.base}",
+        "$type": "color"
+      }
     }
   },
   "modifiers": {
     "left": {
       "media": {
-        "layout": { "$value": { "float": "left" }, "$type": "layout" },
-        "paddingRight": { "$value": "{spacing.base.5}", "$type": "dimension" }
+        "layout": {
+          "$value": {
+            "float": "left"
+          },
+          "$type": "layout"
+        },
+        "paddingRight": {
+          "$value": "{spacing.base.5}",
+          "$type": "dimension"
+        }
       }
     },
     "right": {
       "media": {
-        "layout": { "$value": { "float": "right" }, "$type": "layout" },
-        "paddingLeft": { "$value": "{spacing.base.5}", "$type": "dimension" }
+        "layout": {
+          "$value": {
+            "float": "right"
+          },
+          "$type": "layout"
+        },
+        "paddingLeft": {
+          "$value": "{spacing.base.5}",
+          "$type": "dimension"
+        }
       }
     }
   },

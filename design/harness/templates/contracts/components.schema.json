@@ -15,6 +15,44 @@
     "description": {
       "type": "string"
     },
+    "category": {
+      "type": "string",
+      "enum": [
+        "layout",
+        "actions-inputs",
+        "data-display",
+        "typography-content",
+        "navigation",
+        "feedback",
+        "overlay-disclosure"
+      ],
+      "description": "コンポーネントの機能カテゴリ分類"
+    },
+    "pattern": {
+      "type": "string",
+      "enum": [
+        "orthogonal",
+        "container",
+        "control",
+        "typography",
+        "inline",
+        "nav",
+        "list",
+        "overlay",
+        "collapse",
+        "layout",
+        "structure",
+        "table",
+        "state",
+        "media"
+      ],
+      "description": "コンポーネントの構造パターン分類"
+    },
+    "tokenInversion": {
+      "type": "string",
+      "enum": ["orthogonal", "surface", "none"],
+      "description": "Token Inversion 戦略の明示指定（省略時は pattern から自動推論）"
+    },
     "slots": {
       "type": "array",
       "items": { "type": "string" },
@@ -84,6 +122,12 @@
     },
     "styleMap": {
       "type": "object",
+      "properties": {
+        "$mixin": {
+          "type": "string",
+          "description": "Foundations の複合トークン/Mixin 参照（例: {typography.body-base}）"
+        }
+      },
       "additionalProperties": {
         "anyOf": [
           {

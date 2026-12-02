@@ -129,13 +129,13 @@ UIの役割・コンテキストに応じて、Light / Dark 各テーマで適�
 | :--- | :--- | :--- | :--- |
 | **1. 直交型 (`orthogonal`)** | `Button`, `Badge`, `Chip` | `container`, `icon`, `label` | 形態バリアント（filled, outlined, tinted）と役割モディファイア（primary, neutral 等）の直交合成 |
 | **2. コンテナ型 (`container`)** | `Card`, `Alert`, `Callout`, `Blockquote`, `Drawer`, `HeaderContainer` | `container`, `header`, `body`, `footer`, `icon`, `title` | 境界線、Elevation、サーフェス背景、内包コンテンツの余白調停 |
-| **3. コントロール型 (`control`)** | `Input`, `Select`, `Combobox`, `Switch`, `SearchBar`, `FileUploader` | `container`, `field`, `label`, `hint`, `addon`, `icon` | `:focus-visible` リング、バリデーション（valid, invalid）、無効（disabled） |
+| **3. コントロール型 (`control`)** | `Input`, `Select`, `Combobox`, `Switch`, `SearchBar` | `container`, `field`, `label`, `hint`, `addon`, `icon` | `:focus-visible` リング、バリデーション（valid, invalid）、無効（disabled） |
 | **4. タイポグラフィ・インライン型 (`typography`, `inline`)** | `Heading`, `Link`, `Annotation`, `Copyright` | `title`, `description`, `container`, `text` | 階層スケール（H1〜H6）、視認性コントラスト、ホバーアンダーライン |
 | **5. ナビゲーション・リスト型 (`nav`, `list`)** | `Tab`, `Pagination`, `MenuList`, `List` | `container`, `item`, `bullet`, `icon` | アクティブインジケーター、キーボード走査、リストスタイル |
 | **6. オーバーレイ型 (`overlay`, `collapse`)** | `Dialog`, `Tooltip`, `Accordion` | `backdrop`, `window`, `content`, `trigger`, `panel` | レイヤー順序（z-index秩序）、開閉トランジション、フォーカストラップ |
 | **7. レイアウト・構造型 (`layout`, `structure`)** | `Stack`, `Grid`, `Divider`, `FloatText` | `container`, `line`, `content` | 自動整列（横/縦）、等比グリッド、セパレーター、回り込み |
 
-### 4.2 標準コアコンポーネント（全34種）一覧表
+### 4.2 標準コアコンポーネント（全32種）一覧表
 
 ```
 [Form & Controls]
@@ -144,8 +144,7 @@ UIの役割・コンテキストに応じて、Light / Dark 各テーマで適�
 ├── Select: ネイティブ/カスタムドロップダウン
 ├── Combobox: オートコンプリート付き選択
 ├── Switch: ON/OFF トグル
-├── SearchBar: 検索入力・クリアボタン
-└── FileUploader: ドラッグ＆ドロップファイル入力
+└── SearchBar: 検索入力・クリアボタン
 
 [Data Display & Badges]
 ├── Badge: 通知・カウントバッジ
@@ -154,8 +153,7 @@ UIの役割・コンテキストに応じて、Light / Dark 各テーマで適�
 ├── Alert: システム通知ブロック
 ├── Tooltip: ホバー補足オーバーレイ
 ├── Table: データグリッド・表組み
-├── Loading: スピナー・インジケーター
-└── Image: 回り込み・キャプション付き画像
+└── Loading: スピナー・インジケーター
 
 [Typography & Content]
 ├── Heading: タイトル・見出し (H1-H6)
@@ -197,7 +195,6 @@ UIの役割・コンテキストに応じて、Light / Dark 各テーマで適�
 | **`Combobox`** | `container`, `label`, `field`, `dropdown`, `option`, `hint` | - | - | `focus`, `disabled`, 候補ホバーハイライト |
 | **`Dialog`** | `container`, `overlay`, `header`, `title`, `content`, `footer`, `close-button` | `sm`, `lg` | - | `open`, すりガラスオーバーレイ, 右寄せボタン配置 |
 | **`Drawer`** | `container`, `overlay`, `header`, `title`, `content`, `footer`, `close-button` | `left`, `right` | - | `open`, スライドイン配置, 画面端固定 |
-| **`FileUploader`** | `container`, `icon`, `title`, `description`, `button`, `hint` | - | `success`, `danger` | `drag-over` (破線強調・ティント背景), `disabled` |
 | **`HeaderContainer`** | `container`, `brand`, `nav`, `actions` | `bordered`, `floating`, `glass` | - | `sticky` (シャドウ浮上), 水平整列スロット |
 
 

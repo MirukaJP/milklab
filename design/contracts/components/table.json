@@ -2,76 +2,195 @@
   "name": "Table",
   "className": "table",
   "description": "構造化データを列・行の表形式で一覧表示するコンポーネント（角丸なしソリッド仕様）",
-  "slots": ["container", "head", "body", "row", "cell", "header-cell"],
-  "allowedStates": ["hover", "selected"],
+  "category": "data-display",
+  "pattern": "table",
+  "slots": [
+    "container",
+    "head",
+    "body",
+    "row",
+    "cell",
+    "header-cell"
+  ],
+  "allowedStates": [
+    "hover",
+    "selected"
+  ],
   "base": {
     "container": {
-      "backgroundColor": { "$value": "{color.bg.surface}", "$type": "color" },
-      "border": { "$value": { "width": "{spacing.base.px}", "style": "solid", "color": "{color.border.base}" }, "$type": "border" }
+      "backgroundColor": {
+        "$value": "{color.bg.surface}",
+        "$type": "color"
+      },
+      "border": {
+        "$value": {
+          "width": "{spacing.base.px}",
+          "style": "solid",
+          "color": "{color.border.base}"
+        },
+        "$type": "border"
+      }
     },
     "head": {
-      "backgroundColor": { "$value": "{color.bg.muted}", "$type": "color" },
-      "borderBottom": { "$value": { "width": "{spacing.base.px}", "style": "solid", "color": "{color.border.base}" }, "$type": "border" }
+      "backgroundColor": {
+        "$value": "{color.bg.muted}",
+        "$type": "color"
+      },
+      "borderBottom": {
+        "$value": {
+          "width": "{spacing.base.px}",
+          "style": "solid",
+          "color": "{color.border.base}"
+        },
+        "$type": "border"
+      }
     },
     "header-cell": {
       "$mixin": "{typography.caption-base}",
-      "fontWeight": { "$value": "{font.weight.bold}", "$type": "fontWeight" },
-      "color": { "$value": "{color.text.base}", "$type": "color" },
-      "padding": { "$value": { "paddingY": "{spacing.base.3}", "paddingX": "{spacing.base.4}" }, "$type": "dimension" }
+      "fontWeight": {
+        "$value": "{font.weight.bold}",
+        "$type": "fontWeight"
+      },
+      "color": {
+        "$value": "{color.text.base}",
+        "$type": "color"
+      },
+      "padding": {
+        "$value": {
+          "paddingY": "{spacing.base.3}",
+          "paddingX": "{spacing.base.4}"
+        },
+        "$type": "dimension"
+      }
     },
     "cell": {
       "$mixin": "{typography.body-sm}",
-      "color": { "$value": "{color.text.base}", "$type": "color" },
-      "padding": { "$value": { "paddingY": "{spacing.base.3}", "paddingX": "{spacing.base.4}" }, "$type": "dimension" },
-      "borderBottom": { "$value": { "width": "{spacing.base.px}", "style": "solid", "color": "{color.border.muted}" }, "$type": "border" }
+      "color": {
+        "$value": "{color.text.base}",
+        "$type": "color"
+      },
+      "padding": {
+        "$value": {
+          "paddingY": "{spacing.base.3}",
+          "paddingX": "{spacing.base.4}"
+        },
+        "$type": "dimension"
+      },
+      "borderBottom": {
+        "$value": {
+          "width": "{spacing.base.px}",
+          "style": "solid",
+          "color": "{color.border.muted}"
+        },
+        "$type": "border"
+      }
     }
   },
   "modifiers": {
     "sm": {
       "header-cell": {
-        "padding": { "$value": { "paddingY": "{spacing.base.2}", "paddingX": "{spacing.base.3}" }, "$type": "dimension" },
-        "fontSize": { "$value": "{font.size.xs}", "$type": "dimension" }
+        "padding": {
+          "$value": {
+            "paddingY": "{spacing.base.2}",
+            "paddingX": "{spacing.base.3}"
+          },
+          "$type": "dimension"
+        },
+        "fontSize": {
+          "$value": "{font.size.xs}",
+          "$type": "dimension"
+        }
       },
       "cell": {
-        "padding": { "$value": { "paddingY": "{spacing.base.2}", "paddingX": "{spacing.base.3}" }, "$type": "dimension" },
-        "fontSize": { "$value": "{font.size.xs}", "$type": "dimension" }
+        "padding": {
+          "$value": {
+            "paddingY": "{spacing.base.2}",
+            "paddingX": "{spacing.base.3}"
+          },
+          "$type": "dimension"
+        },
+        "fontSize": {
+          "$value": "{font.size.xs}",
+          "$type": "dimension"
+        }
       }
     },
     "lg": {
       "header-cell": {
-        "padding": { "$value": { "paddingY": "{spacing.base.4}", "paddingX": "{spacing.base.5}" }, "$type": "dimension" },
-        "fontSize": { "$value": "{font.size.base}", "$type": "dimension" }
+        "padding": {
+          "$value": {
+            "paddingY": "{spacing.base.4}",
+            "paddingX": "{spacing.base.5}"
+          },
+          "$type": "dimension"
+        },
+        "fontSize": {
+          "$value": "{font.size.base}",
+          "$type": "dimension"
+        }
       },
       "cell": {
-        "padding": { "$value": { "paddingY": "{spacing.base.4}", "paddingX": "{spacing.base.5}" }, "$type": "dimension" },
-        "fontSize": { "$value": "{font.size.base}", "$type": "dimension" }
+        "padding": {
+          "$value": {
+            "paddingY": "{spacing.base.4}",
+            "paddingX": "{spacing.base.5}"
+          },
+          "$type": "dimension"
+        },
+        "fontSize": {
+          "$value": "{font.size.base}",
+          "$type": "dimension"
+        }
       }
     }
   },
   "variants": {
     "striped": {
       "row": {
-        "backgroundColor": { "$value": "{color.bg.surface}", "$type": "color" }
+        "backgroundColor": {
+          "$value": "{color.bg.surface}",
+          "$type": "color"
+        }
       }
     },
     "bordered": {
       "header-cell": {
-        "borderRight": { "$value": { "width": "{spacing.base.px}", "style": "solid", "color": "{color.border.base}" }, "$type": "border" }
+        "borderRight": {
+          "$value": {
+            "width": "{spacing.base.px}",
+            "style": "solid",
+            "color": "{color.border.base}"
+          },
+          "$type": "border"
+        }
       },
       "cell": {
-        "borderRight": { "$value": { "width": "{spacing.base.px}", "style": "solid", "color": "{color.border.muted}" }, "$type": "border" }
+        "borderRight": {
+          "$value": {
+            "width": "{spacing.base.px}",
+            "style": "solid",
+            "color": "{color.border.muted}"
+          },
+          "$type": "border"
+        }
       }
     }
   },
   "states": {
     "hover": {
       "row": {
-        "backgroundColor": { "$value": "{color.bg.muted}", "$type": "color" }
+        "backgroundColor": {
+          "$value": "{color.bg.muted}",
+          "$type": "color"
+        }
       }
     },
     "selected": {
       "row": {
-        "backgroundColor": { "$value": "{color.tint.primary}", "$type": "color" }
+        "backgroundColor": {
+          "$value": "{color.tint.primary}",
+          "$type": "color"
+        }
       }
     }
   },

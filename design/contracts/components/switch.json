@@ -2,60 +2,234 @@
   "name": "Switch",
   "className": "switch",
   "description": "ON/OFFの二項状態を切り替えるトグルスイッチコントロール",
-  "slots": ["container", "track", "thumb", "label"],
-  "allowedStates": ["checked", "disabled", "focus-visible"],
+  "category": "actions-inputs",
+  "pattern": "control",
+  "slots": [
+    "container",
+    "track",
+    "thumb",
+    "label"
+  ],
+  "allowedStates": [
+    "checked",
+    "disabled",
+    "focus-visible"
+  ],
   "base": {
     "container": {
-      "layout": { "$value": { "direction": "horizontal", "alignment": "center", "inline": true }, "$type": "layout" },
-      "gap": { "$value": "{spacing.base.2}", "$type": "dimension" }
+      "layout": {
+        "$value": {
+          "direction": "horizontal",
+          "alignment": "center",
+          "inline": true
+        },
+        "$type": "layout"
+      },
+      "gap": {
+        "$value": "{spacing.base.2}",
+        "$type": "dimension"
+      }
     },
     "track": {
-      "backgroundColor": { "$value": "{color.bg.muted}", "$type": "color" },
-      "borderRadius": { "$value": "{radius.pill}", "$type": "dimension" },
-      "padding": { "$value": "{spacing.base.2px}", "$type": "dimension" },
-      "transition": { "$value": "{transition.colors}", "$type": "transition" }
+      "layout": {
+        "$value": {
+          "direction": "horizontal",
+          "alignment": "center",
+          "inline": true
+        },
+        "$type": "layout"
+      },
+      "width": {
+        "$value": "{spacing.base.10}",
+        "$type": "dimension"
+      },
+      "height": {
+        "$value": "{spacing.base.6}",
+        "$type": "dimension"
+      },
+      "backgroundColor": {
+        "$value": "{color.bg.muted}",
+        "$type": "color"
+      },
+      "border": {
+        "$value": {
+          "width": "{spacing.base.px}",
+          "style": "solid",
+          "color": "{color.border.base}"
+        },
+        "$type": "border"
+      },
+      "borderRadius": {
+        "$value": "{radius.pill}",
+        "$type": "dimension"
+      },
+      "padding": {
+        "$value": "{spacing.base.3px}",
+        "$type": "dimension"
+      },
+      "transition": {
+        "$value": "{transition.colors}",
+        "$type": "transition"
+      }
     },
     "thumb": {
-      "backgroundColor": { "$value": "{color.bg.surface}", "$type": "color" },
-      "borderRadius": { "$value": "{radius.pill}", "$type": "dimension" },
-      "boxShadow": { "$value": "{elevation.level-1}", "$type": "shadow" }
+      "width": {
+        "$value": "{spacing.base.4}",
+        "$type": "dimension"
+      },
+      "height": {
+        "$value": "{spacing.base.4}",
+        "$type": "dimension"
+      },
+      "backgroundColor": {
+        "$value": "{color.text.on-primary}",
+        "$type": "color"
+      },
+      "borderRadius": {
+        "$value": "{radius.pill}",
+        "$type": "dimension"
+      },
+      "boxShadow": {
+        "$value": "{elevation.level-1}",
+        "$type": "shadow"
+      },
+      "transition": {
+        "$value": "{transition.transform}",
+        "$type": "transition"
+      }
     },
     "label": {
       "$mixin": "{typography.body-base}",
-      "color": { "$value": "{color.text.base}", "$type": "color" }
+      "color": {
+        "$value": "{color.text.base}",
+        "$type": "color"
+      }
     }
   },
   "modifiers": {
     "sm": {
+      "track": {
+        "width": {
+          "$value": "{spacing.base.8}",
+          "$type": "dimension"
+        },
+        "height": {
+          "$value": "{spacing.base.5}",
+          "$type": "dimension"
+        }
+      },
+      "thumb": {
+        "width": {
+          "$value": "{spacing.base.3}",
+          "$type": "dimension"
+        },
+        "height": {
+          "$value": "{spacing.base.3}",
+          "$type": "dimension"
+        }
+      },
       "label": {
-        "fontSize": { "$value": "{font.size.sm}", "$type": "dimension" }
+        "fontSize": {
+          "$value": "{font.size.sm}",
+          "$type": "dimension"
+        }
+      }
+    },
+    "lg": {
+      "track": {
+        "width": {
+          "$value": "{spacing.base.12}",
+          "$type": "dimension"
+        },
+        "height": {
+          "$value": "{spacing.base.8}",
+          "$type": "dimension"
+        }
+      },
+      "thumb": {
+        "width": {
+          "$value": "{spacing.base.6}",
+          "$type": "dimension"
+        },
+        "height": {
+          "$value": "{spacing.base.6}",
+          "$type": "dimension"
+        }
+      },
+      "label": {
+        "fontSize": {
+          "$value": "{font.size.lg}",
+          "$type": "dimension"
+        }
       }
     }
   },
   "states": {
     "checked": {
       "track": {
-        "backgroundColor": { "$value": "{color.bg.primary}", "$type": "color" }
+        "backgroundColor": {
+          "$value": "{color.bg.primary}",
+          "$type": "color"
+        },
+        "borderColor": {
+          "$value": "{color.bg.primary}",
+          "$type": "color"
+        }
       }
     },
     "focus-visible": {
       "track": {
-        "outline": { "$value": { "width": "{spacing.base.2px}", "style": "solid", "color": "{color.border.focus}" }, "$type": "border" },
-        "outlineOffset": { "$value": "{spacing.base.px}", "$type": "dimension" }
+        "outline": {
+          "$value": {
+            "width": "{spacing.base.2px}",
+            "style": "solid",
+            "color": "{color.border.focus}"
+          },
+          "$type": "border"
+        },
+        "outlineOffset": {
+          "$value": "{spacing.base.px}",
+          "$type": "dimension"
+        }
       }
     },
     "disabled": {
       "container": {
-        "opacity": { "$value": "{opacity.disabled}", "$type": "opacity" },
-        "pointerEvents": { "$value": "none" }
+        "opacity": {
+          "$value": "{opacity.disabled}",
+          "$type": "opacity"
+        },
+        "pointerEvents": {
+          "$value": "none"
+        }
       }
     }
   },
   "showcase": [
     {
-      "title": "1. Toggle Switch (.switch)",
-      "description": "二項状態（ON/OFF）を切り替えるトグルスイッチコントロールです。",
-      "html": "<div class=\"stack stack--gap-md\"><label class=\"switch stack stack--horizontal stack--align-center stack--gap-sm\"><span class=\"switch__slider\"><span></span></span><span class=\"switch__label typography-body-sm\">通知を受け取る (ON)</span></label><label class=\"switch stack stack--horizontal stack--align-center stack--gap-sm\"><span class=\"switch__slider\"><span></span></span><span class=\"switch__label typography-body-sm\">ダークモード自動切換 (OFF)</span></label></div>"
+      "title": "基本のトグルスイッチ (Interactive Switch)",
+      "description": "クリックやキーボード操作（Space / Enter）で ON / OFF を切り替えられる標準的な ARIA スイッチです。",
+      "html": "<div class=\"stack stack--gap-md\"><button type=\"button\" role=\"switch\" aria-checked=\"true\" class=\"switch\"><span class=\"switch__track\"><span class=\"switch__thumb\"></span></span><span class=\"switch__label\">通知を受け取る (ON)</span></button><button type=\"button\" role=\"switch\" aria-checked=\"false\" class=\"switch\"><span class=\"switch__track\"><span class=\"switch__thumb\"></span></span><span class=\"switch__label\">自動アップデート (OFF)</span></button></div>"
+    },
+    {
+      "title": "サイズバリエーション (Small / Standard / Large)",
+      "description": "用途や配置密度に応じて 3 段階のサイズ（--sm, 標準, --lg）を選択できます。",
+      "html": "<div class=\"stack stack--gap-md\"><button type=\"button\" role=\"switch\" aria-checked=\"true\" class=\"switch switch--sm\"><span class=\"switch__track\"><span class=\"switch__thumb\"></span></span><span class=\"switch__label\">Small (32×20px)</span></button><button type=\"button\" role=\"switch\" aria-checked=\"true\" class=\"switch\"><span class=\"switch__track\"><span class=\"switch__thumb\"></span></span><span class=\"switch__label\">Standard (40×24px)</span></button><button type=\"button\" role=\"switch\" aria-checked=\"true\" class=\"switch switch--lg\"><span class=\"switch__track\"><span class=\"switch__thumb\"></span></span><span class=\"switch__label\">Large (48×32px)</span></button></div>"
+    },
+    {
+      "title": "無効状態 (Disabled)",
+      "description": "権限不足や条件未達などで操作できない状態を示します（ON/OFF それぞれの状態で無効化可能）。",
+      "html": "<div class=\"stack stack--gap-md\"><button type=\"button\" role=\"switch\" aria-checked=\"false\" disabled class=\"switch\"><span class=\"switch__track\"><span class=\"switch__thumb\"></span></span><span class=\"switch__label\">無効 (OFF)</span></button><button type=\"button\" role=\"switch\" aria-checked=\"true\" disabled class=\"switch\"><span class=\"switch__track\"><span class=\"switch__thumb\"></span></span><span class=\"switch__label\">無効 (ON 固定)</span></button></div>"
+    },
+    {
+      "title": "フォーム連携パターン (Native Checkbox Input)",
+      "description": "<label> 内にネイティブの <input type=\"checkbox\" role=\"switch\"> を配置する構成です。フォーム送信（name/value）にそのまま利用できます。",
+      "html": "<div class=\"stack stack--gap-md\"><label class=\"switch\"><input type=\"checkbox\" role=\"switch\" class=\"switch__input\" name=\"marketing_emails\" checked><span class=\"switch__track\"><span class=\"switch__thumb\"></span></span><span class=\"switch__label\">メールマガジンを購読する</span></label><label class=\"switch\"><input type=\"checkbox\" role=\"switch\" class=\"switch__input\" name=\"analytics\"><span class=\"switch__track\"><span class=\"switch__thumb\"></span></span><span class=\"switch__label\">利用状況の匿名データを送信する</span></label></div>"
+    },
+    {
+      "title": "設定リスト実用例 (Settings Row)",
+      "description": "設定画面などでタイトル・説明文と組み合わせて右端にスイッチを配置するレイアウト例です。",
+      "html": "<div class=\"card\"><div class=\"card__body stack stack--gap-md\"><div class=\"stack stack--horizontal stack--align-center stack--justify-between stack--gap-md\"><div class=\"stack stack--gap-xs\"><div class=\"typography-title-xs\">二要素認証 (2FA)</div><div class=\"typography-body-sm text-muted\">ログイン時に認証アプリのワンタイムコードを必須にします</div></div><button type=\"button\" role=\"switch\" aria-checked=\"true\" aria-label=\"二要素認証 (2FA)\" class=\"switch\"><span class=\"switch__track\"><span class=\"switch__thumb\"></span></span></button></div><div class=\"stack stack--horizontal stack--align-center stack--justify-between stack--gap-md\"><div class=\"stack stack--gap-xs\"><div class=\"typography-title-xs\">リアルタイム同期</div><div class=\"typography-body-sm text-muted\">変更内容を他のデバイスへ即座に反映します</div></div><button type=\"button\" role=\"switch\" aria-checked=\"false\" aria-label=\"リアルタイム同期\" class=\"switch\"><span class=\"switch__track\"><span class=\"switch__thumb\"></span></span></button></div></div></div>"
     }
   ]
 }

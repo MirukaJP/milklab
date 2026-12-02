@@ -2,36 +2,77 @@
   "name": "Link",
   "className": "link",
   "description": "ハイパーリンク・ナビゲーションインラインアクション要素",
-  "slots": ["container", "icon", "label"],
-  "allowedStates": ["hover", "visited", "focus-visible"],
+  "category": "typography-content",
+  "pattern": "inline",
+  "slots": [
+    "container",
+    "icon",
+    "label"
+  ],
+  "allowedStates": [
+    "hover",
+    "visited",
+    "focus-visible"
+  ],
   "base": {
     "container": {
-      "color": { "$value": "{color.text.primary}", "$type": "color" },
-      "textDecoration": { "$value": "underline", "$type": "string" },
-      "transition": { "$value": "{transition.colors}", "$type": "transition" }
+      "color": {
+        "$value": "{color.text.primary}",
+        "$type": "color"
+      },
+      "textDecoration": {
+        "$value": "underline",
+        "$type": "string"
+      },
+      "transition": {
+        "$value": "{transition.colors}",
+        "$type": "transition"
+      }
     },
     "icon": {
-      "fontSize": { "$value": "{spacing.em.base}", "$type": "dimension" }
+      "fontSize": {
+        "$value": "{spacing.em.base}",
+        "$type": "dimension"
+      }
     }
   },
   "variants": {
     "subtle": {
       "container": {
-        "textDecoration": { "$value": "none", "$type": "string" }
+        "textDecoration": {
+          "$value": "none",
+          "$type": "string"
+        }
       }
     }
   },
   "states": {
     "hover": {
       "container": {
-        "color": { "$value": "{color.text.primary}", "$type": "color" },
-        "textDecoration": { "$value": "underline", "$type": "string" }
+        "color": {
+          "$value": "{color.text.primary}",
+          "$type": "color"
+        },
+        "textDecoration": {
+          "$value": "underline",
+          "$type": "string"
+        }
       }
     },
     "focus-visible": {
       "container": {
-        "outline": { "$value": { "width": "{spacing.base.2px}", "style": "solid", "color": "{color.border.focus}" }, "$type": "border" },
-        "outlineOffset": { "$value": "{spacing.base.2px}", "$type": "dimension" }
+        "outline": {
+          "$value": {
+            "width": "{spacing.base.2px}",
+            "style": "solid",
+            "color": "{color.border.focus}"
+          },
+          "$type": "border"
+        },
+        "outlineOffset": {
+          "$value": "{spacing.base.2px}",
+          "$type": "dimension"
+        }
       }
     }
   },
