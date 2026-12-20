@@ -6,10 +6,12 @@
   "slots": [
     "container",
     "label",
+    "requirement",
     "controls",
     "field",
     "addon",
     "hint",
+    "error",
     "choice",
     "choice-group"
   ],
@@ -35,9 +37,32 @@
     },
     "label": {
       "$mixin": "{typography.caption-base}",
+      "layout": {
+        "$value": {
+          "direction": "horizontal",
+          "alignment": "center",
+          "wrap": true
+        },
+        "$type": "layout"
+      },
+      "gap": {
+        "$value": "{spacing.base.2}",
+        "$type": "dimension"
+      },
       "color": {
         "$value": "{color.text.base}",
         "$type": "color"
+      }
+    },
+    "requirement": {
+      "$mixin": "{typography.caption-xs}",
+      "color": {
+        "$value": "{color.text.danger}",
+        "$type": "color"
+      },
+      "fontWeight": {
+        "$value": "{font.weight.bold}",
+        "$type": "fontWeight"
       }
     },
     "controls": {
@@ -48,6 +73,10 @@
         },
         "$type": "layout"
       },
+      "minHeight": {
+        "$value": "{size.target.comfortable}",
+        "$type": "dimension"
+      },
       "backgroundColor": {
         "$value": "{color.bg.surface}",
         "$type": "color"
@@ -56,7 +85,7 @@
         "$value": {
           "width": "{spacing.base.px}",
           "style": "solid",
-          "color": "{color.border.base}"
+          "color": "{color.border.control}"
         },
         "$type": "border"
       },
@@ -120,10 +149,28 @@
       "color": {
         "$value": "{color.text.muted}",
         "$type": "color"
+      }
+    },
+    "error": {
+      "$mixin": "{typography.caption-sm}",
+      "layout": {
+        "$value": {
+          "direction": "horizontal",
+          "alignment": "center"
+        },
+        "$type": "layout"
       },
-      "marginTop": {
-        "$value": "{spacing.base.px}",
+      "gap": {
+        "$value": "{spacing.base.1}",
         "$type": "dimension"
+      },
+      "color": {
+        "$value": "{color.text.danger}",
+        "$type": "color"
+      },
+      "fontWeight": {
+        "$value": "{font.weight.medium}",
+        "$type": "fontWeight"
       }
     },
     "choice": {
@@ -134,6 +181,10 @@
           "inline": true
         },
         "$type": "layout"
+      },
+      "minHeight": {
+        "$value": "{size.target.comfortable}",
+        "$type": "dimension"
       },
       "gap": {
         "$value": "{spacing.base.2}",
@@ -163,6 +214,12 @@
   },
   "modifiers": {
     "sm": {
+      "controls": {
+        "minHeight": {
+          "$value": "{size.target.compact}",
+          "$type": "dimension"
+        }
+      },
       "field": {
         "padding": {
           "$value": {
@@ -244,15 +301,19 @@
         },
         "outline": {
           "$value": {
-            "width": "{spacing.base.2px}",
+            "width": "{focusRing.width}",
             "style": "solid",
-            "color": "{color.border.focus}"
+            "color": "{focusRing.color}"
           },
           "$type": "border"
         },
         "outlineOffset": {
-          "$value": "{spacing.base.px}",
+          "$value": "{focusRing.offset}",
           "$type": "dimension"
+        },
+        "boxShadow": {
+          "$value": "{focusRing.innerShadow}",
+          "$type": "shadow"
         }
       }
     },
@@ -314,44 +375,47 @@
   },
   "showcase": [
     {
-      "title": "1. Basic Input Types",
-      "description": "テキスト、メール、URL、電話番号、数値などの基本的な単一行入力タイプです。",
-      "html": "<div class=\"stack stack--gap-md\"><div class=\"input\"><label class=\"input__label\">お名前 (Text)</label><div class=\"input__controls\"><input type=\"text\" class=\"input__field\" placeholder=\"山田 太郎\"></div><span class=\"input__hint\">通常テキストの入力</span></div><div class=\"input\"><label class=\"input__label\">メールアドレス (Email)</label><div class=\"input__controls\"><input type=\"email\" class=\"input__field\" placeholder=\"user@example.com\"></div><span class=\"input__hint\">連絡可能なメールアドレス</span></div><div class=\"input\"><label class=\"input__label\">Webサイト (URL)</label><div class=\"input__controls\"><input type=\"url\" class=\"input__field\" placeholder=\"https://example.com\"></div><span class=\"input__hint\">https:// から始まるURL</span></div><div class=\"input\"><label class=\"input__label\">電話番号 (Tel)</label><div class=\"input__controls\"><input type=\"tel\" class=\"input__field\" placeholder=\"090-1234-5678\"></div><span class=\"input__hint\">ハイフン区切りで入力</span></div><div class=\"input\"><label class=\"input__label\">数量・人数 (Number)</label><div class=\"input__controls\"><input type=\"number\" class=\"input__field\" value=\"2\" min=\"1\" max=\"100\"></div><span class=\"input__hint\">1〜100の範囲で入力</span></div></div>"
+      "title": "1. Basic Input Types (DADS A11y Standard)",
+      "description": "label の for/id 紐付け、プレースホルダーに頼らないサポートテキスト（aria-describedby）、必須表示を備えた標準フォーム構成です。",
+      "html": "<div class=\"stack stack--gap-md\"><div class=\"input\"><label for=\"demo-input-name\" class=\"input__label\"><span>お名前</span><span class=\"input__requirement\">※必須</span></label><span id=\"demo-input-name-hint\" class=\"input__hint\">姓と名の間にスペースを入れて入力してください（例: 山田 太郎）</span><div class=\"input__controls\"><input id=\"demo-input-name\" type=\"text\" class=\"input__field\" autocomplete=\"name\" required aria-describedby=\"demo-input-name-hint\"></div></div><div class=\"input\"><label for=\"demo-input-email\" class=\"input__label\"><span>メールアドレス</span><span class=\"input__requirement\">※必須</span></label><span id=\"demo-input-email-hint\" class=\"input__hint\">確認メールを受信できるアドレスを入力してください（例: user@example.com）</span><div class=\"input__controls\"><input id=\"demo-input-email\" type=\"email\" class=\"input__field\" autocomplete=\"email\" required aria-describedby=\"demo-input-email-hint\"></div></div><div class=\"input\"><label for=\"demo-input-tel\" class=\"input__label\"><span>電話番号</span><span class=\"typography-caption-xs text-muted\">任意</span></label><span id=\"demo-input-tel-hint\" class=\"input__hint\">ハイフン区切りまたは半角数字で入力してください（例: 090-1234-5678）</span><div class=\"input__controls\"><input id=\"demo-input-tel\" type=\"tel\" class=\"input__field\" autocomplete=\"tel\" aria-describedby=\"demo-input-tel-hint\"></div></div></div>"
     },
     {
       "title": "2. Password Input",
       "description": "パスワード入力と表示/非表示切り替えアドオンボタンの組み合わせです。",
-      "html": "<div class=\"stack stack--gap-md\"><div class=\"input\"><label class=\"input__label\">パスワード (Password / 目のアイコン切替)</label><div class=\"input__controls\"><input type=\"password\" class=\"input__field\" value=\"mySecretPassword123\"><button type=\"button\" class=\"input__addon btn\" data-password-toggle aria-label=\"パスワードを表示する\"><svg class=\"icon-eye\" width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/></svg></button></div><span class=\"input__hint\">右側の目のアイコンで表示/非表示を切り替えられます</span></div><div class=\"input\"><label class=\"input__label\">新しいパスワード (新規設定)</label><div class=\"input__controls\"><input type=\"password\" class=\"input__field\" placeholder=\"8文字以上の半角英数記号\"><button type=\"button\" class=\"input__addon btn\" data-password-toggle aria-label=\"パスワードを表示する\"><svg class=\"icon-eye\" width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/></svg></button></div><span class=\"input__hint\">英大文字・小文字・数字・記号を含めてください</span></div></div>"
+      "html": "<div class=\"stack stack--gap-md\"><div class=\"input\"><label for=\"demo-input-password\" class=\"input__label\"><span>パスワード</span><span class=\"input__requirement\">※必須</span></label><span id=\"demo-input-password-hint\" class=\"input__hint\">8文字以上の半角英数記号で入力してください</span><div class=\"input__controls\"><input id=\"demo-input-password\" type=\"password\" class=\"input__field\" value=\"mySecretPassword123\" required aria-describedby=\"demo-input-password-hint\"><button type=\"button\" class=\"input__addon btn\" data-password-toggle aria-label=\"パスワードを表示する\"><svg class=\"icon-eye\" width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/></svg></button></div></div></div>"
     },
     {
-      "title": "3. Date & Time Inputs",
-      "description": "日付・時刻・日時の入力タイプです。",
-      "html": "<div class=\"stack stack--gap-md\"><div class=\"input\"><label class=\"input__label\">予約日 (Date)</label><div class=\"input__controls\"><input type=\"date\" class=\"input__field\" value=\"2026-09-01\"></div><span class=\"input__hint\">希望日を選択</span></div><div class=\"input\"><label class=\"input__label\">時間帯 (Time)</label><div class=\"input__controls\"><input type=\"time\" class=\"input__field\" value=\"14:30\"></div><span class=\"input__hint\">希望時間を選択</span></div><div class=\"input\"><label class=\"input__label\">イベント日時 (Datetime-Local)</label><div class=\"input__controls\"><input type=\"datetime-local\" class=\"input__field\" value=\"2026-09-01T14:30\"></div><span class=\"input__hint\">日時を一度に指定</span></div></div>"
-    },
-    {
-      "title": "4. Textarea",
+      "title": "3. Textarea",
       "description": "複数行テキストを入力するためのエリアです。",
-      "html": "<div class=\"stack stack--gap-md\"><div class=\"input\"><label class=\"input__label\">お問い合わせ内容 (Textarea)</label><div class=\"input__controls\"><textarea class=\"input__field\" rows=\"4\" placeholder=\"ご質問・ご要望などをご自由にご記入ください...\"></textarea></div><span class=\"input__hint\">最大1000文字まで入力可能</span></div><div class=\"input\"><label class=\"input__label\">備考・特記事項 (Textarea / 短め)</label><div class=\"input__controls\"><textarea class=\"input__field\" rows=\"2\" placeholder=\"特記事項や補足情報など...\"></textarea></div><span class=\"input__hint\">任意入力項目</span></div></div>"
+      "html": "<div class=\"stack stack--gap-md\"><div class=\"input\"><label for=\"demo-input-message\" class=\"input__label\"><span>お問い合わせ内容</span><span class=\"input__requirement\">※必須</span></label><span id=\"demo-input-message-hint\" class=\"input__hint\">最大1000文字まで入力できます</span><div class=\"input__controls\"><textarea id=\"demo-input-message\" class=\"input__field\" rows=\"4\" required aria-describedby=\"demo-input-message-hint\"></textarea></div></div></div>"
     },
     {
-      "title": "5. Select within Input",
-      "description": "入力コンポーネント構造内に組み込まれたドロップダウン選択メニューです。",
-      "html": "<div class=\"stack stack--gap-md\"><div class=\"input\"><label class=\"input__label\">カテゴリ選択 (Select)</label><div class=\"input__controls\"><select class=\"input__field\"><option value=\"general\">一般 (General)</option><option value=\"support\">サポート (Support)</option><option value=\"billing\">請求・契約 (Billing)</option><option value=\"other\">その他 (Other)</option></select><div class=\"input__addon\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m6 9 6 6 6-6\"/></svg></div></div><span class=\"input__hint\">該当するカテゴリを選択してください</span></div><div class=\"input\"><label class=\"input__label\">オプション指定 (Select)</label><div class=\"input__controls\"><select class=\"input__field\"><option value=\"standard\">スタンダード (Standard)</option><option value=\"pro\" selected>プロ (Pro)</option><option value=\"enterprise\">エンタープライズ (Enterprise)</option></select><div class=\"input__addon\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m6 9 6 6 6-6\"/></svg></div></div><span class=\"input__hint\">適用するプランまたはオプションを指定</span></div></div>"
+      "title": "4. Checkbox & Radio Choices (Fieldset / Legend)",
+      "description": "fieldset と legend でグループ名を構造化し、44px以上のターゲット高さを確保したチェックボックス・ラジオボタンです。",
+      "html": "<div class=\"stack stack--gap-md\"><fieldset class=\"input\"><legend class=\"input__label\"><span>通知オプション（複数選択）</span></legend><span id=\"demo-choice-cb-hint\" class=\"input__hint\">該当する項目をすべて選択してください</span><div class=\"input__choice-group\" aria-describedby=\"demo-choice-cb-hint\"><label class=\"input__choice\"><input type=\"checkbox\" checked><span>メール通知を有効化</span></label><label class=\"input__choice\"><input type=\"checkbox\"><span>二段階認証を要求</span></label><label class=\"input__choice\"><input type=\"checkbox\" disabled><span>ベータ機能へのアクセス（準備中・無効）</span></label></div></fieldset><fieldset class=\"input\"><legend class=\"input__label\"><span>プラン選択（単一選択）</span><span class=\"input__requirement\">※必須</span></legend><div class=\"input__choice-group\"><label class=\"input__choice\"><input type=\"radio\" name=\"plan-choice\" value=\"free\" checked><span>フリープラン</span></label><label class=\"input__choice\"><input type=\"radio\" name=\"plan-choice\" value=\"standard\"><span>スタンダードプラン</span></label><label class=\"input__choice\"><input type=\"radio\" name=\"plan-choice\" value=\"enterprise\" disabled><span>エンタープライズ（要問合せ・無効）</span></label></div></fieldset></div>"
     },
     {
-      "title": "6. Checkbox & Radio Choices",
-      "description": "チェックボックス（複数選択）およびラジオボタン（単一選択）の選択肢グループです。",
-      "html": "<div class=\"stack stack--gap-md\"><div class=\"input\"><label class=\"input__label\">オプション選択 (Checkbox)</label><div class=\"input__choice-group\"><label class=\"input__choice\"><input type=\"checkbox\" checked><span>メール通知を有効化</span></label><label class=\"input__choice\"><input type=\"checkbox\"><span>二段階認証を要求</span></label><label class=\"input__choice\"><input type=\"checkbox\"><span>詳細ログを記録</span></label><label class=\"input__choice\"><input type=\"checkbox\" disabled><span>ベータ機能へのアクセス (準備中・無効)</span></label></div><span class=\"input__hint\">複数選択可能です</span></div><div class=\"input\"><label class=\"input__label\">プラン選択 (Radio)</label><div class=\"input__choice-group\"><label class=\"input__choice\"><input type=\"radio\" name=\"plan-choice\" value=\"free\" checked><span>フリープラン</span></label><label class=\"input__choice\"><input type=\"radio\" name=\"plan-choice\" value=\"standard\"><span>スタンダードプラン</span></label><label class=\"input__choice\"><input type=\"radio\" name=\"plan-choice\" value=\"business\"><span>ビジネスプラン</span></label><label class=\"input__choice\"><input type=\"radio\" name=\"plan-choice\" value=\"enterprise\" disabled><span>エンタープライズ (要問合せ・無効)</span></label></div><span class=\"input__hint\">ひとつだけ選択してください</span></div></div>"
+      "title": "5. States (Normal / Invalid with aria-invalid / Readonly / Disabled)",
+      "description": "エラー状態は色だけに頼らず、aria-invalid=\"true\"・アイコン・具体的な修正指示テキスト（aria-describedby）を組み合わせて伝達します。",
+      "html": "<div class=\"stack stack--gap-md\"><div class=\"input\"><label for=\"demo-state-normal\" class=\"input__label\">通常状態 (Normal)</label><span id=\"demo-state-normal-hint\" class=\"input__hint\">標準の入力フィールドです</span><div class=\"input__controls\"><input id=\"demo-state-normal\" type=\"text\" class=\"input__field\" aria-describedby=\"demo-state-normal-hint\"></div></div><div class=\"input\" data-invalid=\"true\"><label for=\"demo-state-invalid\" class=\"input__label\"><span>メールアドレス（エラー状態）</span><span class=\"input__requirement\">※必須</span></label><span id=\"demo-state-invalid-hint\" class=\"input__hint\">例: user@example.com</span><div class=\"input__controls\"><input id=\"demo-state-invalid\" type=\"email\" class=\"input__field\" value=\"invalid-email@\" aria-invalid=\"true\" aria-describedby=\"demo-state-invalid-error demo-state-invalid-hint\"></div><span id=\"demo-state-invalid-error\" class=\"input__error\" role=\"alert\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><line x1=\"12\" y1=\"8\" x2=\"12\" y2=\"12\"/><line x1=\"12\" y1=\"16\" x2=\"12.01\" y2=\"16\"/></svg><span>有効なメールアドレス形式（@以降を含む）で入力してください。</span></span></div><div class=\"input\"><label for=\"demo-state-readonly\" class=\"input__label\">読み取り専用 (Readonly)</label><span id=\"demo-state-readonly-hint\" class=\"input__hint\">この値は変更できません</span><div class=\"input__controls\"><input id=\"demo-state-readonly\" type=\"text\" class=\"input__field\" value=\"ORDER-SAMPLE-2026-08\" readonly aria-describedby=\"demo-state-readonly-hint\"></div></div><div class=\"input\" disabled><label for=\"demo-state-disabled\" class=\"input__label\">無効状態 (Disabled)</label><span id=\"demo-state-disabled-hint\" class=\"input__hint\">現在この項目は操作できません</span><div class=\"input__controls\"><input id=\"demo-state-disabled\" type=\"text\" class=\"input__field\" value=\"利用不可のアカウント\" disabled aria-describedby=\"demo-state-disabled-hint\"></div></div></div>"
     },
     {
-      "title": "7. States",
-      "description": "通常、バリデーションエラー、読み取り専用、無効化の各状態表現です。",
-      "html": "<div class=\"stack stack--gap-md\"><div class=\"input\"><label class=\"input__label\">通常状態 (Normal)</label><div class=\"input__controls\"><input type=\"text\" class=\"input__field\" placeholder=\"入力してください...\"></div><span class=\"input__hint\">標準の入力フィールドです</span></div><div class=\"input\" data-invalid=\"true\"><label class=\"input__label\">エラー状態 (Invalid)</label><div class=\"input__controls\"><input type=\"text\" class=\"input__field\" value=\"invalid-email@\"></div><span class=\"input__hint\">有効なメールアドレス形式で入力してください。</span></div><div class=\"input\"><label class=\"input__label\">読み取り専用 (Readonly)</label><div class=\"input__controls\"><input type=\"text\" class=\"input__field\" value=\"ORDER-SAMPLE-2026-08\" readonly></div><span class=\"input__hint\">この値は変更できません</span></div><div class=\"input\" disabled><label class=\"input__label\">無効状態 (Disabled)</label><div class=\"input__controls\"><input type=\"text\" class=\"input__field\" value=\"利用不可のアカウント\" disabled></div><span class=\"input__hint\">現在この項目は操作できません</span></div></div>"
-    },
-    {
-      "title": "8. Sizes Scale",
-      "description": "3段階のサイズスケール（sm, base, lg）と、ボタンとのインライン連携例です。",
-      "html": "<div class=\"stack stack--gap-md\"><div class=\"input input--sm\"><label class=\"input__label\">スモール (.input--sm)</label><div class=\"input__controls\"><input type=\"text\" class=\"input__field\" placeholder=\"Small input (fontSize: sm)\"></div><span class=\"input__hint\">コンパクトなUIやデータテーブル向け</span></div><div class=\"input\"><label class=\"input__label\">ベース / 標準 (.input)</label><div class=\"input__controls\"><input type=\"text\" class=\"input__field\" placeholder=\"Base input (fontSize: base)\"></div><span class=\"input__hint\">標準的なフォームフィールド</span></div><div class=\"input input--lg\"><label class=\"input__label\">ラージ (.input--lg)</label><div class=\"input__controls\"><input type=\"text\" class=\"input__field\" placeholder=\"Large input (fontSize: lg)\"></div><span class=\"input__hint\">検索バーや強調したい入力フォーム向け</span></div><div class=\"stack stack--gap-sm\"><div class=\"typography-caption-xs text-muted\">ボタンとのインライン連携例 (Inline with Buttons)</div><div class=\"stack stack--horizontal stack--gap-sm\"><div class=\"input input--sm\"><label class=\"input__label\">Small Search</label><div class=\"input__controls\"><input type=\"text\" class=\"input__field\" placeholder=\"キーワード検索...\"></div></div><button class=\"btn btn--filled btn--primary btn--sm\">検索</button></div><div class=\"stack stack--horizontal stack--gap-sm\"><div class=\"input\"><label class=\"input__label\">Base Search</label><div class=\"input__controls\"><input type=\"text\" class=\"input__field\" placeholder=\"キーワード検索...\"></div></div><button class=\"btn btn--filled btn--primary\">検索</button></div><div class=\"stack stack--horizontal stack--gap-sm\"><div class=\"input input--lg\"><label class=\"input__label\">Large Search</label><div class=\"input__controls\"><input type=\"text\" class=\"input__field\" placeholder=\"キーワード検索...\"></div></div><button class=\"btn btn--filled btn--primary btn--lg\">検索</button></div></div></div>"
+      "title": "6. Sizes Scale",
+      "description": "3段階のサイズスケール（sm: 32px, base: 44px, lg）の展開です。",
+      "html": "<div class=\"stack stack--gap-md\"><div class=\"input input--sm\"><label for=\"demo-size-sm\" class=\"input__label\">スモール (.input--sm)</label><div class=\"input__controls\"><input id=\"demo-size-sm\" type=\"text\" class=\"input__field\"></div></div><div class=\"input\"><label for=\"demo-size-base\" class=\"input__label\">ベース / 標準 (.input / 44px)</label><div class=\"input__controls\"><input id=\"demo-size-base\" type=\"text\" class=\"input__field\"></div></div><div class=\"input input--lg\"><label for=\"demo-size-lg\" class=\"input__label\">ラージ (.input--lg)</label><div class=\"input__controls\"><input id=\"demo-size-lg\" type=\"text\" class=\"input__field\"></div></div></div>"
     }
-  ]
+  ],
+  "a11y": {
+    "role": "textbox",
+    "requiredAttributes": [
+      "label[for] と id の紐付け",
+      "aria-describedby (サポート/エラーテキスト)",
+      "aria-invalid=\"true\" (エラー時)"
+    ],
+    "keyboard": [
+      "Tab: フォーカス移動",
+      "矢印キー (ラジオボタングループ内の選択移動)"
+    ],
+    "notes": "プレースホルダーに入力条件を依存させずサポートテキストで明示。チェックボックス・ラジオは fieldset/legend で構造化する。"
+  }
 }

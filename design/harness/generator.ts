@@ -1,7 +1,7 @@
 import * as fs from 'fs';
 import * as path from 'path';
 import { parseBrandMd, validateAndEnrichBrand, getBrandMdPath } from './brand-validator';
-import { generateOklchScale } from './core/color-engine';
+import { generateOklchScale, DADS_FOCUS_COLORS } from './core/color-engine';
 import {
   ROOT_DIR,
   CONTRACTS_DIR,
@@ -82,6 +82,16 @@ if (fs.existsSync(colorsPath)) {
   }
   colorsJson.color.base.white = { $value: '#ffffff', $type: 'color' };
   colorsJson.color.base.black = { $value: '#000000', $type: 'color' };
+  colorsJson.color.base['focus-outer'] = {
+    $value: (seeds.focus?.outer_color || DADS_FOCUS_COLORS.outer).toLowerCase(),
+    $type: 'color',
+    $description: 'フォーカスインジケーター外枠色 (デフォルト: DADS黒 / ブランド指定時は調和色)'
+  };
+  colorsJson.color.base['focus-inner'] = {
+    $value: (seeds.focus?.inner_color || DADS_FOCUS_COLORS.inner).toLowerCase(),
+    $type: 'color',
+    $description: 'フォーカスインジケーター内枠色 (デフォルト: DADS黄色 / ブランド指定時は調和色)'
+  };
   fs.writeFileSync(colorsPath, JSON.stringify(colorsJson, null, 2), 'utf8');
   console.log(`✅ Synthesized colors at: ${colorsPath}`);
 }
@@ -134,6 +144,16 @@ if (fs.existsSync(primitivePath)) {
   }
   primitiveJson.color.base.white = { $value: '#ffffff', $type: 'color' };
   primitiveJson.color.base.black = { $value: '#000000', $type: 'color' };
+  primitiveJson.color.base['focus-outer'] = {
+    $value: (seeds.focus?.outer_color || DADS_FOCUS_COLORS.outer).toLowerCase(),
+    $type: 'color',
+    $description: 'フォーカスインジケーター外枠色 (デフォルト: DADS黒 / ブランド指定時は調和色)'
+  };
+  primitiveJson.color.base['focus-inner'] = {
+    $value: (seeds.focus?.inner_color || DADS_FOCUS_COLORS.inner).toLowerCase(),
+    $type: 'color',
+    $description: 'フォーカスインジケーター内枠色 (デフォルト: DADS黄色 / ブランド指定時は調和色)'
+  };
   if (seeds.typography) {
     if (!primitiveJson.font) primitiveJson.font = {};
     if (!primitiveJson.font.family) primitiveJson.font.family = {};

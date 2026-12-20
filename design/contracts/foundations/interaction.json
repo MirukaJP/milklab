@@ -19,19 +19,35 @@
   },
   "focusRing": {
     "width": {
-      "$value": "{spacing.base.2px}",
+      "$value": "{spacing.base.1}",
       "$type": "dimension",
-      "$description": "フォーカスリングの太さ"
+      "$description": "フォーカスリング外枠の太さ (4px / DADS準拠)"
     },
     "offset": {
       "$value": "{spacing.base.2px}",
       "$type": "dimension",
-      "$description": "フォーカスリングのオフセット"
+      "$description": "要素本体と外枠の間のオフセット (2px / DADS準拠)"
     },
     "color": {
       "$value": "{color.border.focus}",
       "$type": "color",
-      "$description": "フォーカスリングの色"
+      "$description": "フォーカスリング外枠の色"
+    },
+    "innerColor": {
+      "$value": "{color.border.focus-inner}",
+      "$type": "color",
+      "$description": "フォーカスリング内側の隙間を埋める高視認色"
+    },
+    "innerShadow": {
+      "$value": {
+        "offsetX": "{spacing.base.0}",
+        "offsetY": "{spacing.base.0}",
+        "blur": "{spacing.base.0}",
+        "spread": "{spacing.base.2px}",
+        "color": "{color.border.focus-inner}"
+      },
+      "$type": "shadow",
+      "$description": "2重フォーカスリング内側の隙間を埋めるシャドウ (0 0 0 2px)"
     }
   }
 }

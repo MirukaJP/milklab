@@ -14,7 +14,8 @@
     "close-button"
   ],
   "allowedStates": [
-    "open"
+    "open",
+    "focus-visible"
   ],
   "base": {
     "overlay": {
@@ -161,6 +162,14 @@
       "transition": {
         "$value": "{transition.colors}",
         "$type": "transition"
+      },
+      "minWidth": {
+        "$value": "{size.target.comfortable}",
+        "$type": "dimension"
+      },
+      "minHeight": {
+        "$value": "{size.target.comfortable}",
+        "$type": "dimension"
       }
     }
   },
@@ -198,6 +207,26 @@
           "$type": "shadow"
         }
       }
+    },
+    "focus-visible": {
+      "close-button": {
+        "outline": {
+          "$value": {
+            "width": "{focusRing.width}",
+            "style": "solid",
+            "color": "{focusRing.color}"
+          },
+          "$type": "border"
+        },
+        "outlineOffset": {
+          "$value": "{focusRing.offset}",
+          "$type": "dimension"
+        },
+        "boxShadow": {
+          "$value": "{focusRing.innerShadow}",
+          "$type": "shadow"
+        }
+      }
     }
   },
   "showcase": [
@@ -226,5 +255,18 @@
       "description": "ネイティブ <dialog> 要素を使用し、画面中央への固定配置、背景暗転（::backdrop）、Escキーや閉じるボタンでの閉鎖動作を実際に体験できるデモです。",
       "html": "<div class=\"stack stack--horizontal stack--align-center stack--gap-md\"><button type=\"button\" class=\"btn btn--filled btn--primary btn--sm\" onclick=\"document.getElementById('demo-interactive-modal').showModal()\">モーダルを開く (Open Modal)</button><dialog id=\"demo-interactive-modal\" class=\"dialog\" aria-labelledby=\"dialog-modal-title\"><div class=\"dialog__header\"><div id=\"dialog-modal-title\" class=\"dialog__title\">ポップオーバー対話モーダル</div><button type=\"button\" class=\"dialog__close-button\" aria-label=\"閉じる\" onclick=\"this.closest('dialog').close()\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><line x1=\"18\" y1=\"6\" x2=\"6\" y2=\"18\"></line><line x1=\"6\" y1=\"6\" x2=\"18\" y2=\"18\"></line></svg></button></div><div class=\"dialog__content stack stack--gap-md\"><p>これはネイティブの &lt;dialog&gt; 要素によるモーダル表示です。画面中央への固定配置、背景オーバーレイ（::backdrop）による暗転、および Esc キーや閉じるボタンによる制御が行われます。</p></div><div class=\"dialog__footer\"><button type=\"button\" class=\"btn btn--sm\" onclick=\"this.closest('dialog').close()\">キャンセル</button><button type=\"button\" class=\"btn btn--filled btn--primary btn--sm\" onclick=\"this.closest('dialog').close()\">確認しました</button></div></dialog></div>"
     }
-  ]
+  ],
+  "a11y": {
+    "role": "dialog",
+    "requiredAttributes": [
+      "aria-modal=\"true\" (またはネイティブ <dialog> showModal())",
+      "aria-labelledby",
+      "閉じるボタンの aria-label"
+    ],
+    "keyboard": [
+      "Tab / Shift+Tab: モーダル内のフォーカストラップ",
+      "Escape: ダイアログを閉じトリガー要素へフォーカス復帰"
+    ],
+    "notes": "ネイティブ <dialog> 要素を推奨。閉じるボタンは 44×44px のターゲット領域を確保する。"
+  }
 }

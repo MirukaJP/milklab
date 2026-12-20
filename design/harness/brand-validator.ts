@@ -1,6 +1,6 @@
 import * as fs from 'fs';
 import * as path from 'path';
-import { deriveHarmonizedSeeds } from './core/color-engine';
+import { deriveHarmonizedSeeds, deriveHarmonizedFocusColors, DADS_FOCUS_COLORS } from './core/color-engine';
 
 const rootDir = path.resolve(__dirname, '../../');
 export function getBrandMdPath(root = rootDir): string {
@@ -39,6 +39,11 @@ export interface BrandSeeds {
   spacing?: {
     grid_px?: number;
     micro_offsets?: number[];
+  };
+  focus?: {
+    mode?: 'dads' | 'brand';
+    outer_color?: string;
+    inner_color?: string;
   };
 }
 
@@ -203,6 +208,32 @@ export function validateAndEnrichBrand(brand: BrandMetadata): { valid: boolean; 
   const spacing = brand.seeds.spacing || (brand.seeds.spacing = {});
   spacing.grid_px = spacing.grid_px ?? 4;
   spacing.micro_offsets = spacing.micro_offsets || [1, 2, 3];
+
+  // Focus Ring Seeds: 未指定時は DADS 忠実、明記時 (mode: "brand" や色指定) はブランド調和
+  const rawFocus = brand.seeds.focus;
+  const focus = rawFocus || (brand.seeds.focus = {});
+  const hasExplicitFocusColors = Boolean(focus.outer_color || focus.inner_color);
+
+  if (!rawFocus || (focus.mode !== 'brand' && !hasExplicitFocusColors)) {
+    focus.mode = 'dads';
+    focus.outer_color = DADS_FOCUS_COLORS.outer;
+    focus.inner_color = DADS_FOCUS_COLORS.inner;
+  } else if (focus.mode === 'brand') {
+    const harmonizedFocus = deriveHarmonizedFocusColors(colors.primary);
+    focus.outer_color = focus.outer_color || harmonizedFocus.outer;
+    focus.inner_color = focus.inner_color || harmonizedFocus.inner;
+    warnings.push(
+      `ℹ️ [Focus] Brand-harmonized focus ring applied (outer: ${focus.outer_color}, inner: ${focus.inner_color}).`
+    );
+  } else {
+    focus.mode = focus.mode || 'brand';
+    const harmonizedFocus = deriveHarmonizedFocusColors(colors.primary);
+    focus.outer_color = focus.outer_color || harmonizedFocus.outer;
+    focus.inner_color = focus.inner_color || harmonizedFocus.inner;
+    warnings.push(
+      `ℹ️ [Focus] Custom focus ring colors applied (outer: ${focus.outer_color}, inner: ${focus.inner_color}).`
+    );
+  }
 
   return {
     valid: errors.length === 0,

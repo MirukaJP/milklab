@@ -235,13 +235,15 @@ const SURFACE_ROLE_MAP: Record<string, SurfaceRoleConfig> = {
 const STATE_SELECTOR_MAP: Record<string, string[]> = {
   hover: [':hover:not(:disabled):not([aria-disabled="true"]):not([data-loading="true"])'],
   active: [':active:not(:disabled):not([aria-disabled="true"]):not([data-loading="true"])'],
+  visited: [':visited'],
   focus: [':focus-visible'],
   'focus-visible': [':focus-visible'],
   'focus-within': [':focus-within'],
   disabled: [':disabled', '[disabled]', '[aria-disabled="true"]'],
   loading: ['[data-loading="true"]'],
-  invalid: ['[data-invalid="true"]'],
+  invalid: ['[data-invalid="true"]', '[aria-invalid="true"]'],
   'interactive-hover': ['[data-interactive="true"]:hover'],
+  'interactive-focus': ['[data-interactive="true"]:focus-visible'],
   selected: ['[aria-selected="true"]', '[aria-pressed="true"]', '[data-selected="true"]', '.is-selected'],
   checked: ['[aria-checked="true"]', ':has(input:checked)'],
   current: ['[aria-current="page"]', '[aria-current="true"]', '[data-current="true"]'],
@@ -774,6 +776,18 @@ function generateUtilityClasses(
     }
   }
 
+  css += `  /* Screen-Reader-Only Utilities (WCAG / DADS Assistive Tech Support) */\n`;
+  css += `  .sr-only,\n  .sr-only-focusable:not(:focus):not(:focus-within) {\n`;
+  css += `    position: absolute;\n`;
+  css += `    width: var(--spacing-base-px);\n`;
+  css += `    height: var(--spacing-base-px);\n`;
+  css += `    padding: var(--spacing-base-0);\n`;
+  css += `    margin: calc(var(--spacing-base-px) * -1);\n`;
+  css += `    overflow: hidden;\n`;
+  css += `    clip-path: inset(50%);\n`;
+  css += `    white-space: nowrap;\n`;
+  css += `    border-width: var(--spacing-base-0);\n`;
+  css += `  }\n`;
   css += `}\n`;
   return css;
 }

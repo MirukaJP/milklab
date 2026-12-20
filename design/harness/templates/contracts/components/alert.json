@@ -11,7 +11,9 @@
     "content",
     "close-button"
   ],
-  "allowedStates": [],
+  "allowedStates": [
+    "focus-visible"
+  ],
   "base": {
     "container": {
       "layout": {
@@ -167,6 +169,14 @@
       "transition": {
         "$value": "{transition.colors}",
         "$type": "transition"
+      },
+      "minWidth": {
+        "$value": "{size.target.comfortable}",
+        "$type": "dimension"
+      },
+      "minHeight": {
+        "$value": "{size.target.comfortable}",
+        "$type": "dimension"
       }
     }
   },
@@ -415,5 +425,27 @@
       "description": "右上のボタンで閉じることができるアラートです。:has() 疑似クラスにより閉じるボタン用の右余白が自動拡張されます。",
       "html": "<div class=\"stack stack--gap-md\">\n  <div class=\"alert alert--primary\">\n    <div class=\"alert__icon\">\n      <svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n        <circle cx=\"12\" cy=\"12\" r=\"10\"></circle>\n        <line x1=\"12\" y1=\"16\" x2=\"12\" y2=\"12\"></line>\n        <line x1=\"12\" y1=\"8\" x2=\"12.01\" y2=\"8\"></line>\n      </svg>\n    </div>\n    <div class=\"stack stack--gap-xs\">\n      <div class=\"alert__title\">閉じるボタン付きアラート (Dismissible)</div>\n      <div class=\"alert__content\">右上のボタンで閉じることができます。:has() により右側のパディングが自動拡張されます。</div>\n    </div>\n    <button class=\"alert__close-button btn btn--plain btn--sm\" aria-label=\"閉じる\">\n      <svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n        <line x1=\"18\" y1=\"6\" x2=\"6\" y2=\"18\"></line>\n        <line x1=\"6\" y1=\"6\" x2=\"18\" y2=\"18\"></line>\n      </svg>\n    </button>\n  </div>\n</div>"
     }
-  ]
+  ],
+  "states": {
+    "focus-visible": {
+      "close-button": {
+        "outline": {
+          "$value": {
+            "width": "{focusRing.width}",
+            "style": "solid",
+            "color": "{focusRing.color}"
+          },
+          "$type": "border"
+        },
+        "outlineOffset": {
+          "$value": "{focusRing.offset}",
+          "$type": "dimension"
+        },
+        "boxShadow": {
+          "$value": "{focusRing.innerShadow}",
+          "$type": "shadow"
+        }
+      }
+    }
+  }
 }

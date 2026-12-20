@@ -11,6 +11,11 @@ const FORM_RESET_ADAPTER = `  input, textarea, select, button {
     font-size: inherit;
     line-height: inherit;
     color: inherit;
+  }
+  :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: var(--focusRing-width) solid var(--focusRing-color);
+    outline-offset: var(--focusRing-offset);
+    box-shadow: var(--focusRing-innerShadow);
   }`;
 
 const INPUT_ADAPTER = `  /* Input Controls: Focus-within & State Normalization */
@@ -20,21 +25,34 @@ const INPUT_ADAPTER = `  /* Input Controls: Focus-within & State Normalization *
     width: 100%;
     border-radius: var(--radius-element, var(--borderRadius-base-md));
     background-color: var(--color-bg-surface);
-    border: var(--spacing-base-px) solid var(--color-border-base);
+    border: var(--spacing-base-px) solid var(--color-border-control);
     transition: var(--transition-colors);
     overflow: hidden;
   }
   .input__controls:focus-within {
     border-color: var(--color-border-focus);
-    outline: var(--spacing-base-2px) solid var(--color-border-focus);
-    outline-offset: var(--spacing-base-px);
+    outline: var(--focusRing-width) solid var(--focusRing-color);
+    outline-offset: var(--focusRing-offset);
+    box-shadow: var(--focusRing-innerShadow);
   }
   .input__controls:has(.input__field:disabled) {
     opacity: var(--opacity-disabled);
     filter: grayscale(0.8);
     pointer-events: none;
   }
-  .input[data-invalid="true"] .input__controls {
+  fieldset.input {
+    border: none;
+    padding: 0;
+    margin: 0;
+    min-width: 0;
+  }
+  fieldset.input > legend {
+    padding: 0;
+  }
+  .input[data-invalid="true"] .input__controls,
+  .input:has([aria-invalid="true"]) .input__controls,
+  .select[data-invalid="true"] .input__controls,
+  .select:has([aria-invalid="true"]) .input__controls {
     border-color: var(--color-border-danger);
     outline: var(--spacing-base-2px) solid var(--color-border-danger);
     outline-offset: var(--spacing-base-px);
@@ -50,6 +68,7 @@ const INPUT_ADAPTER = `  /* Input Controls: Focus-within & State Normalization *
     border: none !important;
     background: transparent !important;
     outline: none !important;
+    box-shadow: none !important;
     flex: 1 1 auto;
     min-width: 0;
     width: 100%;
@@ -123,7 +142,7 @@ const INPUT_ADAPTER = `  /* Input Controls: Focus-within & State Normalization *
     height: var(--spacing-base-5);
     margin: 0;
     background-color: var(--color-bg-surface);
-    border: var(--spacing-base-px) solid var(--color-border-base);
+    border: var(--spacing-base-px) solid var(--color-border-control);
     cursor: pointer;
     display: inline-grid;
     place-content: center;
@@ -142,8 +161,9 @@ const INPUT_ADAPTER = `  /* Input Controls: Focus-within & State Normalization *
   }
   .input__choice input[type="checkbox"]:focus-visible,
   .input__choice input[type="radio"]:focus-visible {
-    outline: var(--spacing-base-2px) solid var(--color-border-focus);
-    outline-offset: var(--spacing-base-2px);
+    outline: var(--focusRing-width) solid var(--focusRing-color);
+    outline-offset: var(--focusRing-offset);
+    box-shadow: var(--focusRing-innerShadow);
   }
   .input__choice input[type="checkbox"]:checked {
     background-color: var(--color-bg-primary);
@@ -457,8 +477,8 @@ const NAVIGATION_ADAPTER = `  /* Menu List Web Adapters (Buttons and Links) */
   a.pagination__button {
     cursor: pointer;
     text-decoration: none;
-    min-width: var(--spacing-base-8);
-    min-height: var(--spacing-base-8);
+    min-width: var(--size-target-comfortable);
+    min-height: var(--size-target-comfortable);
     user-select: none;
   }
   .pagination__item[aria-current="page"] {
@@ -716,11 +736,13 @@ const SWITCH_ADAPTER = `  /* Switch Web Adapters */
   }
   .switch:focus-visible {
     outline: none;
+    box-shadow: none;
   }
   .switch:focus-visible .switch__track,
   .switch:has(.switch__input:focus-visible) .switch__track {
-    outline: var(--spacing-base-2px) solid var(--color-border-focus);
-    outline-offset: var(--spacing-base-2px);
+    outline: var(--focusRing-width) solid var(--focusRing-color);
+    outline-offset: var(--focusRing-offset);
+    box-shadow: var(--focusRing-innerShadow);
   }
   .switch:has(.switch__input:disabled),
   .switch[aria-disabled="true"],
@@ -728,6 +750,45 @@ const SWITCH_ADAPTER = `  /* Switch Web Adapters */
     opacity: var(--opacity-disabled);
     cursor: not-allowed;
     pointer-events: none;
+  }`;
+
+const A11Y_MEDIA_ADAPTER = `  /* Accessibility OS/User Preference Adapters (WCAG 2.3.3 & Forced Colors) */
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto !important;
+    }
+    *, *::before, *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+
+  @media (forced-colors: active) {
+    :focus-visible {
+      outline: var(--focusRing-width) solid Highlight !important;
+      outline-offset: var(--focusRing-offset);
+    }
+    .btn--filled,
+    .btn--tinted,
+    .badge--filled,
+    .chip--filled {
+      border: var(--spacing-base-px) solid ButtonText;
+    }
+    .input__choice input[type="checkbox"]:checked,
+    .input__choice input[type="radio"]:checked,
+    .switch[aria-checked="true"] .switch__track,
+    .switch:has(.switch__input:checked) .switch__track {
+      background-color: Highlight;
+      border-color: Highlight;
+    }
+    .switch__thumb {
+      background-color: HighlightText;
+      border: var(--spacing-base-px) solid CanvasText;
+    }
+    .tab__item[aria-selected="true"],
+    .pagination__item[aria-current="page"] {
+      border-color: Highlight;
+    }
   }`;
 
 export function buildWebAdaptersLayer(): string {
@@ -743,7 +804,8 @@ export function buildWebAdaptersLayer(): string {
     TOOLTIP_ADAPTER,
     DIALOG_ADAPTER,
     DRAWER_ADAPTER,
-    SWITCH_ADAPTER
+    SWITCH_ADAPTER,
+    A11Y_MEDIA_ADAPTER
   ];
   return `@layer base {\n${sections.join('\n\n')}\n}\n\n`;
 }

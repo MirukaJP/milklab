@@ -110,6 +110,23 @@
         "required": ["title", "html"]
       },
       "description": "ガイドラインポータル用の表示サンプル・スニペット定義"
+    },
+    "a11y": {
+      "type": "object",
+      "description": "コンポーネントのアクセシビリティ契約メタデータ（ARIAロール・必須属性・キーボード操作・DADS準拠要件）",
+      "properties": {
+        "role": { "type": "string" },
+        "requiredAttributes": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "keyboard": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "notes": { "type": "string" }
+      },
+      "additionalProperties": false
     }
   },
   "required": ["name", "base"],

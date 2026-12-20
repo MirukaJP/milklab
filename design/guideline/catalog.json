@@ -31,6 +31,11 @@
           2,
           3
         ]
+      },
+      "focus": {
+        "mode": "dads",
+        "outer_color": "#000000",
+        "inner_color": "#ffd43d"
       }
     },
     "body": "\n# Minimal Seed Brand Specification\n\n## 1. 概要とコンセプト\n最小シード（`primary` 色のみ）から知覚均等（OKLCH）カラースケール、セマンティックトークン、アクセシビリティ担保されたテーマを自動導出・生成するための検証用最小仕様書。\n"
@@ -368,6 +373,16 @@
           "black": {
             "$value": "#000000",
             "$type": "color"
+          },
+          "focus-outer": {
+            "$value": "#000000",
+            "$type": "color",
+            "$description": "フォーカスインジケーター外枠色 (デフォルト: DADS黒 / ブランド指定時は調和色)"
+          },
+          "focus-inner": {
+            "$value": "#ffd43d",
+            "$type": "color",
+            "$description": "フォーカスインジケーター内枠色 (デフォルト: DADS黄色 / ブランド指定時は調和色)"
           }
         }
       },
@@ -1129,6 +1144,11 @@
             "$type": "color",
             "$description": "プライマリテキスト・リンク (primary.600)"
           },
+          "visited": {
+            "$value": "{color.base.secondary.700}",
+            "$type": "color",
+            "$description": "訪問済みリンクテキスト (secondary.700 - WCAG 4.5:1準拠)"
+          },
           "secondary": {
             "$value": "{color.base.secondary.600}",
             "$type": "color",
@@ -1212,9 +1232,14 @@
         },
         "border": {
           "base": {
-            "$value": "{color.base.primary.200}",
+            "$value": "{color.base.neutral.200}",
             "$type": "color",
-            "$description": "標準的な区切り線・コンポーネント枠(primary.200)"
+            "$description": "標準的な区切り線・コンポーネント枠 (neutral.200)"
+          },
+          "control": {
+            "$value": "{color.base.neutral.500}",
+            "$type": "color",
+            "$description": "操作可能なフォーム・コントロール境界線 (neutral.500 - WCAG 1.4.11 3:1以上準拠)"
           },
           "neutral": {
             "$value": "{color.base.neutral.800}",
@@ -1222,14 +1247,19 @@
             "$description": "デフォルトのアウトライン枠線(neutral.800)"
           },
           "muted": {
-            "$value": "{color.base.primary.100}",
+            "$value": "{color.base.neutral.100}",
             "$type": "color",
-            "$description": "さらに控えめなミュート区切り線(primary.100)"
+            "$description": "さらに控えめなミュート区切り線 (neutral.100)"
           },
           "focus": {
-            "$value": "{color.base.primary.500}",
+            "$value": "{color.base.focus-outer}",
             "$type": "color",
-            "$description": "キーボードフォーカス・選択時のアウトライン"
+            "$description": "キーボードフォーカス・選択時の外枠アウトライン色 (DADS基準 / ブランド調和)"
+          },
+          "focus-inner": {
+            "$value": "{color.base.focus-inner}",
+            "$type": "color",
+            "$description": "2重フォーカスリングの内側シャドウ色 (背景非依存の視認性担保)"
           },
           "primary": {
             "$value": "{color.base.primary.500}",
@@ -1416,19 +1446,35 @@
       },
       "focusRing": {
         "width": {
-          "$value": "{spacing.base.2px}",
+          "$value": "{spacing.base.1}",
           "$type": "dimension",
-          "$description": "フォーカスリングの太さ"
+          "$description": "フォーカスリング外枠の太さ (4px / DADS準拠)"
         },
         "offset": {
           "$value": "{spacing.base.2px}",
           "$type": "dimension",
-          "$description": "フォーカスリングのオフセット"
+          "$description": "要素本体と外枠の間のオフセット (2px / DADS準拠)"
         },
         "color": {
           "$value": "{color.border.focus}",
           "$type": "color",
-          "$description": "フォーカスリングの色"
+          "$description": "フォーカスリング外枠の色"
+        },
+        "innerColor": {
+          "$value": "{color.border.focus-inner}",
+          "$type": "color",
+          "$description": "フォーカスリング内側の隙間を埋める高視認色"
+        },
+        "innerShadow": {
+          "$value": {
+            "offsetX": "{spacing.base.0}",
+            "offsetY": "{spacing.base.0}",
+            "blur": "{spacing.base.0}",
+            "spread": "{spacing.base.2px}",
+            "color": "{color.border.focus-inner}"
+          },
+          "$type": "shadow",
+          "$description": "2重フォーカスリング内側の隙間を埋めるシャドウ (0 0 0 2px)"
         }
       },
       "transition": {
@@ -1626,6 +1672,11 @@
             "$type": "color",
             "$description": "プライマリテキスト・リンク"
           },
+          "visited": {
+            "$value": "{color.base.secondary.300}",
+            "$type": "color",
+            "$description": "訪問済みリンクテキスト (secondary.300 - WCAG 4.5:1準拠)"
+          },
           "secondary": {
             "$value": "{color.base.secondary.300}",
             "$type": "color",
@@ -1713,6 +1764,11 @@
             "$type": "color",
             "$description": "標準的な区切り線・コンポーネント枠 (neutral.600)"
           },
+          "control": {
+            "$value": "{color.base.neutral.400}",
+            "$type": "color",
+            "$description": "操作可能なフォーム・コントロール境界線 (neutral.400 - WCAG 1.4.11 3:1以上準拠)"
+          },
           "neutral": {
             "$type": "color",
             "$value": {
@@ -1727,9 +1783,14 @@
             "$description": "控えめな区切り線 (neutral.700)"
           },
           "focus": {
-            "$value": "{color.base.primary.500}",
+            "$value": "{color.base.focus-outer}",
             "$type": "color",
-            "$description": "キーボードフォーカス・選択時のアウトライン"
+            "$description": "キーボードフォーカス・選択時の外枠アウトライン色 (DADS基準 / ブランド調和)"
+          },
+          "focus-inner": {
+            "$value": "{color.base.focus-inner}",
+            "$type": "color",
+            "$description": "2重フォーカスリングの内側シャドウ色 (背景非依存の視認性担保)"
           },
           "primary": {
             "$value": "{color.base.primary.500}",
@@ -1913,19 +1974,35 @@
       },
       "focusRing": {
         "width": {
-          "$value": "{spacing.base.2px}",
+          "$value": "{spacing.base.1}",
           "$type": "dimension",
-          "$description": "フォーカスリングの太さ"
+          "$description": "フォーカスリング外枠の太さ (4px / DADS準拠)"
         },
         "offset": {
           "$value": "{spacing.base.2px}",
           "$type": "dimension",
-          "$description": "フォーカスリングのオフセット"
+          "$description": "要素本体と外枠の間のオフセット (2px / DADS準拠)"
         },
         "color": {
           "$value": "{color.border.focus}",
           "$type": "color",
-          "$description": "フォーカスリングの色"
+          "$description": "フォーカスリング外枠の色"
+        },
+        "innerColor": {
+          "$value": "{color.border.focus-inner}",
+          "$type": "color",
+          "$description": "フォーカスリング内側の隙間を埋める高視認色"
+        },
+        "innerShadow": {
+          "$value": {
+            "offsetX": "{spacing.base.0}",
+            "offsetY": "{spacing.base.0}",
+            "blur": "{spacing.base.0}",
+            "spread": "{spacing.base.2px}",
+            "color": "{color.border.focus-inner}"
+          },
+          "$type": "shadow",
+          "$description": "2重フォーカスリング内側の隙間を埋めるシャドウ (0 0 0 2px)"
         }
       },
       "transition": {
@@ -2408,6 +2485,23 @@
             "$type": "dimension",
             "$description": "5行分の高さ"
           }
+        },
+        "target": {
+          "minimum": {
+            "$value": "1.5rem",
+            "$type": "dimension",
+            "$description": "24px: WCAG 2.2 SC 2.5.8 最小ターゲットサイズ"
+          },
+          "compact": {
+            "$value": "2rem",
+            "$type": "dimension",
+            "$description": "32px: 高密度UI向けコンパクトターゲットサイズ"
+          },
+          "comfortable": {
+            "$value": "2.75rem",
+            "$type": "dimension",
+            "$description": "44px: DADS推奨タッチ・クリックターゲットサイズ"
+          }
         }
       }
     }
@@ -2583,6 +2677,11 @@
           "$type": "color",
           "$description": "プライマリテキスト・リンク (primary.600)"
         },
+        "visited": {
+          "$value": "{color.base.secondary.700}",
+          "$type": "color",
+          "$description": "訪問済みリンクテキスト (secondary.700 - WCAG 4.5:1準拠)"
+        },
         "secondary": {
           "$value": "{color.base.secondary.600}",
           "$type": "color",
@@ -2666,9 +2765,14 @@
       },
       "border": {
         "base": {
-          "$value": "{color.base.primary.200}",
+          "$value": "{color.base.neutral.200}",
           "$type": "color",
-          "$description": "標準的な区切り線・コンポーネント枠(primary.200)"
+          "$description": "標準的な区切り線・コンポーネント枠 (neutral.200)"
+        },
+        "control": {
+          "$value": "{color.base.neutral.500}",
+          "$type": "color",
+          "$description": "操作可能なフォーム・コントロール境界線 (neutral.500 - WCAG 1.4.11 3:1以上準拠)"
         },
         "neutral": {
           "$value": "{color.base.neutral.800}",
@@ -2676,14 +2780,19 @@
           "$description": "デフォルトのアウトライン枠線(neutral.800)"
         },
         "muted": {
-          "$value": "{color.base.primary.100}",
+          "$value": "{color.base.neutral.100}",
           "$type": "color",
-          "$description": "さらに控えめなミュート区切り線(primary.100)"
+          "$description": "さらに控えめなミュート区切り線 (neutral.100)"
         },
         "focus": {
-          "$value": "{color.base.primary.500}",
+          "$value": "{color.base.focus-outer}",
           "$type": "color",
-          "$description": "キーボードフォーカス・選択時のアウトライン"
+          "$description": "キーボードフォーカス・選択時の外枠アウトライン色 (DADS基準 / ブランド調和)"
+        },
+        "focus-inner": {
+          "$value": "{color.base.focus-inner}",
+          "$type": "color",
+          "$description": "2重フォーカスリングの内側シャドウ色 (背景非依存の視認性担保)"
         },
         "primary": {
           "$value": "{color.base.primary.500}",
@@ -2949,6 +3058,11 @@
           "$type": "color",
           "$description": "プライマリテキスト・リンク"
         },
+        "visited": {
+          "$value": "{color.base.secondary.300}",
+          "$type": "color",
+          "$description": "訪問済みリンクテキスト (secondary.300 - WCAG 4.5:1準拠)"
+        },
         "secondary": {
           "$value": "{color.base.secondary.300}",
           "$type": "color",
@@ -3036,6 +3150,11 @@
           "$type": "color",
           "$description": "標準的な区切り線・コンポーネント枠 (neutral.600)"
         },
+        "control": {
+          "$value": "{color.base.neutral.400}",
+          "$type": "color",
+          "$description": "操作可能なフォーム・コントロール境界線 (neutral.400 - WCAG 1.4.11 3:1以上準拠)"
+        },
         "neutral": {
           "$type": "color",
           "$value": {
@@ -3050,9 +3169,14 @@
           "$description": "控えめな区切り線 (neutral.700)"
         },
         "focus": {
-          "$value": "{color.base.primary.500}",
+          "$value": "{color.base.focus-outer}",
           "$type": "color",
-          "$description": "キーボードフォーカス・選択時のアウトライン"
+          "$description": "キーボードフォーカス・選択時の外枠アウトライン色 (DADS基準 / ブランド調和)"
+        },
+        "focus-inner": {
+          "$value": "{color.base.focus-inner}",
+          "$type": "color",
+          "$description": "2重フォーカスリングの内側シャドウ色 (背景非依存の視認性担保)"
         },
         "primary": {
           "$value": "{color.base.primary.500}",
@@ -3565,19 +3689,35 @@
       },
       "focusRing": {
         "width": {
-          "$value": "{spacing.base.2px}",
+          "$value": "{spacing.base.1}",
           "$type": "dimension",
-          "$description": "フォーカスリングの太さ"
+          "$description": "フォーカスリング外枠の太さ (4px / DADS準拠)"
         },
         "offset": {
           "$value": "{spacing.base.2px}",
           "$type": "dimension",
-          "$description": "フォーカスリングのオフセット"
+          "$description": "要素本体と外枠の間のオフセット (2px / DADS準拠)"
         },
         "color": {
           "$value": "{color.border.focus}",
           "$type": "color",
-          "$description": "フォーカスリングの色"
+          "$description": "フォーカスリング外枠の色"
+        },
+        "innerColor": {
+          "$value": "{color.border.focus-inner}",
+          "$type": "color",
+          "$description": "フォーカスリング内側の隙間を埋める高視認色"
+        },
+        "innerShadow": {
+          "$value": {
+            "offsetX": "{spacing.base.0}",
+            "offsetY": "{spacing.base.0}",
+            "blur": "{spacing.base.0}",
+            "spread": "{spacing.base.2px}",
+            "color": "{color.border.focus-inner}"
+          },
+          "$type": "shadow",
+          "$description": "2重フォーカスリング内側の隙間を埋めるシャドウ (0 0 0 2px)"
         }
       }
     },
@@ -3727,6 +3867,23 @@
             "$value": "5lh",
             "$type": "dimension",
             "$description": "5行分の高さ"
+          }
+        },
+        "target": {
+          "minimum": {
+            "$value": "1.5rem",
+            "$type": "dimension",
+            "$description": "24px: WCAG 2.2 SC 2.5.8 最小ターゲットサイズ"
+          },
+          "compact": {
+            "$value": "2rem",
+            "$type": "dimension",
+            "$description": "32px: 高密度UI向けコンパクトターゲットサイズ"
+          },
+          "comfortable": {
+            "$value": "2.75rem",
+            "$type": "dimension",
+            "$description": "44px: DADS推奨タッチ・クリックターゲットサイズ"
           }
         }
       }
@@ -4299,7 +4456,8 @@
       ],
       "allowedStates": [
         "expanded",
-        "disabled"
+        "disabled",
+        "focus-visible"
       ],
       "base": {
         "container": {
@@ -4519,6 +4677,26 @@
               "$type": "string"
             }
           }
+        },
+        "focus-visible": {
+          "header": {
+            "outline": {
+              "$value": {
+                "width": "{focusRing.width}",
+                "style": "solid",
+                "color": "{focusRing.color}"
+              },
+              "$type": "border"
+            },
+            "outlineOffset": {
+              "$value": "{focusRing.offset}",
+              "$type": "dimension"
+            },
+            "boxShadow": {
+              "$value": "{focusRing.innerShadow}",
+              "$type": "shadow"
+            }
+          }
         }
       },
       "showcase": [
@@ -4527,7 +4705,19 @@
           "description": "質問と回答（FAQ）や階層化設定パネルに適した開閉コンポーネントです。",
           "html": "<div class=\"accordion accordion--separated\">\n  <details class=\"accordion__item\" open>\n    <summary class=\"accordion__header\">\n      <span class=\"accordion__icon\">\n        <svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n          <polyline points=\"6 9 12 15 18 9\"></polyline>\n        </svg>\n      </span>\n      <span class=\"accordion__title\">メタ・デザインシステムの導入メリットとは何ですか？</span>\n    </summary>\n    <div class=\"accordion__content\">\n      ブランドやプラットフォームに依存しない共通契約により、単一の真実情報（SSOT）からWeb、iOS、Android向けのトークンとコンポーネントを全自動生成できます。\n    </div>\n  </details>\n  <details class=\"accordion__item\">\n    <summary class=\"accordion__header\">\n      <span class=\"accordion__icon\">\n        <svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n          <polyline points=\"6 9 12 15 18 9\"></polyline>\n        </svg>\n      </span>\n      <span class=\"accordion__title\">コントラスト比やアクセシビリティはどのように担保されますか？</span>\n    </summary>\n    <div class=\"accordion__content\">\n      OKLCH色空間での知覚均等展開と、HarnessエンジンによるWCAG 2.1 AA（4.5:1以上）の自動数学判定により完全に保証されます。\n    </div>\n  </details>\n</div>"
         }
-      ]
+      ],
+      "a11y": {
+        "role": "button (trigger) / region (content)",
+        "requiredAttributes": [
+          "aria-expanded=\"true|false\" (ネイティブ <details>/<summary> 推奨)",
+          "aria-controls"
+        ],
+        "keyboard": [
+          "Tab: トリガーへフォーカス移動",
+          "Enter / Space: パネル開閉"
+        ],
+        "notes": "ネイティブ <details>/<summary> または button[aria-expanded] で構成し、開閉状態を視覚アイコンと支援技術の両方へ伝達する。"
+      }
     },
     "alert": {
       "name": "Alert",
@@ -4542,7 +4732,9 @@
         "content",
         "close-button"
       ],
-      "allowedStates": [],
+      "allowedStates": [
+        "focus-visible"
+      ],
       "base": {
         "container": {
           "layout": {
@@ -4698,6 +4890,14 @@
           "transition": {
             "$value": "{transition.colors}",
             "$type": "transition"
+          },
+          "minWidth": {
+            "$value": "{size.target.comfortable}",
+            "$type": "dimension"
+          },
+          "minHeight": {
+            "$value": "{size.target.comfortable}",
+            "$type": "dimension"
           }
         }
       },
@@ -4946,7 +5146,29 @@
           "description": "右上のボタンで閉じることができるアラートです。:has() 疑似クラスにより閉じるボタン用の右余白が自動拡張されます。",
           "html": "<div class=\"stack stack--gap-md\">\n  <div class=\"alert alert--primary\">\n    <div class=\"alert__icon\">\n      <svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n        <circle cx=\"12\" cy=\"12\" r=\"10\"></circle>\n        <line x1=\"12\" y1=\"16\" x2=\"12\" y2=\"12\"></line>\n        <line x1=\"12\" y1=\"8\" x2=\"12.01\" y2=\"8\"></line>\n      </svg>\n    </div>\n    <div class=\"stack stack--gap-xs\">\n      <div class=\"alert__title\">閉じるボタン付きアラート (Dismissible)</div>\n      <div class=\"alert__content\">右上のボタンで閉じることができます。:has() により右側のパディングが自動拡張されます。</div>\n    </div>\n    <button class=\"alert__close-button btn btn--plain btn--sm\" aria-label=\"閉じる\">\n      <svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n        <line x1=\"18\" y1=\"6\" x2=\"6\" y2=\"18\"></line>\n        <line x1=\"6\" y1=\"6\" x2=\"18\" y2=\"18\"></line>\n      </svg>\n    </button>\n  </div>\n</div>"
         }
-      ]
+      ],
+      "states": {
+        "focus-visible": {
+          "close-button": {
+            "outline": {
+              "$value": {
+                "width": "{focusRing.width}",
+                "style": "solid",
+                "color": "{focusRing.color}"
+              },
+              "$type": "border"
+            },
+            "outlineOffset": {
+              "$value": "{focusRing.offset}",
+              "$type": "dimension"
+            },
+            "boxShadow": {
+              "$value": "{focusRing.innerShadow}",
+              "$type": "shadow"
+            }
+          }
+        }
+      }
     },
     "annotation": {
       "name": "Annotation",
@@ -5547,6 +5769,10 @@
           "transition": {
             "$value": "{transition.colors}",
             "$type": "transition"
+          },
+          "minHeight": {
+            "$value": "{size.target.comfortable}",
+            "$type": "dimension"
           }
         },
         "icon": {
@@ -5739,6 +5965,10 @@
             "gap": {
               "$value": "{spacing.base.1}",
               "$type": "dimension"
+            },
+            "minHeight": {
+              "$value": "{size.target.minimum}",
+              "$type": "dimension"
             }
           }
         },
@@ -5757,6 +5987,10 @@
             },
             "gap": {
               "$value": "{spacing.base.1}",
+              "$type": "dimension"
+            },
+            "minHeight": {
+              "$value": "{size.target.compact}",
               "$type": "dimension"
             }
           }
@@ -5819,15 +6053,19 @@
           "container": {
             "outline": {
               "$value": {
-                "width": "{spacing.base.2px}",
+                "width": "{focusRing.width}",
                 "style": "solid",
-                "color": "{color.border.focus}"
+                "color": "{focusRing.color}"
               },
               "$type": "border"
             },
             "outlineOffset": {
-              "$value": "{spacing.base.2px}",
+              "$value": "{focusRing.offset}",
               "$type": "dimension"
+            },
+            "boxShadow": {
+              "$value": "{focusRing.innerShadow}",
+              "$type": "shadow"
             }
           }
         },
@@ -5896,7 +6134,20 @@
           "description": "アンカー要素（<a>）に適用したボタンリンクです。不要な下線（text-decoration）は排除されボタンとして振る舞います。",
           "html": "<div class=\"stack stack--horizontal stack--gap-md stack--wrap\"><a href=\"#overview\" class=\"btn btn--filled btn--primary\">Filled Link</a><a href=\"#components\" class=\"btn btn--outlined btn--primary\">Outlined Link</a><a href=\"#components\" class=\"btn btn--tinted btn--primary\">Tinted Link</a><a href=\"#overview\" class=\"btn btn--primary\">Plain Link</a></div>"
         }
-      ]
+      ],
+      "a11y": {
+        "role": "button",
+        "requiredAttributes": [
+          "type (button/submit/reset)",
+          "aria-label (アイコンのみの場合)",
+          "disabled または aria-disabled"
+        ],
+        "keyboard": [
+          "Tab: フォーカス移動",
+          "Enter / Space: アクション実行"
+        ],
+        "notes": "標準ターゲット高さ 44px（最小 24px）。無効状態はタブフォーカス対象外とするか aria-disabled の意図を明確にする。"
+      }
     },
     "callout": {
       "name": "Callout",
@@ -6051,7 +6302,8 @@
         "footer"
       ],
       "allowedStates": [
-        "interactive-hover"
+        "interactive-hover",
+        "interactive-focus"
       ],
       "base": {
         "container": {
@@ -6455,6 +6707,26 @@
               "$type": "shadow"
             }
           }
+        },
+        "interactive-focus": {
+          "container": {
+            "outline": {
+              "$value": {
+                "width": "{focusRing.width}",
+                "style": "solid",
+                "color": "{focusRing.color}"
+              },
+              "$type": "border"
+            },
+            "outlineOffset": {
+              "$value": "{focusRing.offset}",
+              "$type": "dimension"
+            },
+            "boxShadow": {
+              "$value": "{focusRing.innerShadow}",
+              "$type": "shadow"
+            }
+          }
         }
       },
       "showcase": [
@@ -6707,6 +6979,10 @@
             "outlineOffset": {
               "$value": "{focusRing.offset}",
               "$type": "dimension"
+            },
+            "boxShadow": {
+              "$value": "{focusRing.innerShadow}",
+              "$type": "shadow"
             }
           },
           "indicator": {
@@ -6721,6 +6997,10 @@
             "outlineOffset": {
               "$value": "{focusRing.offset}",
               "$type": "dimension"
+            },
+            "boxShadow": {
+              "$value": "{focusRing.innerShadow}",
+              "$type": "shadow"
             }
           }
         },
@@ -7090,15 +7370,37 @@
           "container": {
             "outline": {
               "$value": {
-                "width": "{spacing.base.2px}",
+                "width": "{focusRing.width}",
                 "style": "solid",
-                "color": "{color.border.focus}"
+                "color": "{focusRing.color}"
               },
               "$type": "border"
             },
             "outlineOffset": {
-              "$value": "{spacing.base.2px}",
+              "$value": "{focusRing.offset}",
               "$type": "dimension"
+            },
+            "boxShadow": {
+              "$value": "{focusRing.innerShadow}",
+              "$type": "shadow"
+            }
+          },
+          "delete-button": {
+            "outline": {
+              "$value": {
+                "width": "{focusRing.width}",
+                "style": "solid",
+                "color": "{focusRing.color}"
+              },
+              "$type": "border"
+            },
+            "outlineOffset": {
+              "$value": "{focusRing.offset}",
+              "$type": "dimension"
+            },
+            "boxShadow": {
+              "$value": "{focusRing.innerShadow}",
+              "$type": "shadow"
             }
           }
         },
@@ -7216,6 +7518,7 @@
       ],
       "allowedStates": [
         "focus-within",
+        "focus-visible",
         "invalid",
         "disabled"
       ],
@@ -7278,7 +7581,7 @@
             "$value": {
               "width": "{spacing.base.px}",
               "style": "solid",
-              "color": "{color.border.base}"
+              "color": "{color.border.control}"
             },
             "$type": "border"
           },
@@ -7289,6 +7592,10 @@
           "transition": {
             "$value": "{transition.colors}",
             "$type": "transition"
+          },
+          "minHeight": {
+            "$value": "{size.target.comfortable}",
+            "$type": "dimension"
           }
         },
         "field": {
@@ -7386,7 +7693,7 @@
             "$value": {
               "width": "{spacing.base.px}",
               "style": "solid",
-              "color": "{color.border.base}"
+              "color": "{color.border.control}"
             },
             "$type": "border"
           },
@@ -7553,15 +7860,75 @@
             },
             "outline": {
               "$value": {
-                "width": "{spacing.base.2px}",
+                "width": "{focusRing.width}",
                 "style": "solid",
-                "color": "{color.border.focus}"
+                "color": "{focusRing.color}"
               },
               "$type": "border"
             },
             "outlineOffset": {
-              "$value": "{spacing.base.px}",
+              "$value": "{focusRing.offset}",
               "$type": "dimension"
+            },
+            "boxShadow": {
+              "$value": "{focusRing.innerShadow}",
+              "$type": "shadow"
+            }
+          }
+        },
+        "focus-visible": {
+          "clear-button": {
+            "outline": {
+              "$value": {
+                "width": "{focusRing.width}",
+                "style": "solid",
+                "color": "{focusRing.color}"
+              },
+              "$type": "border"
+            },
+            "outlineOffset": {
+              "$value": "{focusRing.offset}",
+              "$type": "dimension"
+            },
+            "boxShadow": {
+              "$value": "{focusRing.innerShadow}",
+              "$type": "shadow"
+            }
+          },
+          "icon": {
+            "outline": {
+              "$value": {
+                "width": "{focusRing.width}",
+                "style": "solid",
+                "color": "{focusRing.color}"
+              },
+              "$type": "border"
+            },
+            "outlineOffset": {
+              "$value": "{focusRing.offset}",
+              "$type": "dimension"
+            },
+            "boxShadow": {
+              "$value": "{focusRing.innerShadow}",
+              "$type": "shadow"
+            }
+          },
+          "option": {
+            "outline": {
+              "$value": {
+                "width": "{focusRing.width}",
+                "style": "solid",
+                "color": "{focusRing.color}"
+              },
+              "$type": "border"
+            },
+            "outlineOffset": {
+              "$value": "{focusRing.offset}",
+              "$type": "dimension"
+            },
+            "boxShadow": {
+              "$value": "{focusRing.innerShadow}",
+              "$type": "shadow"
             }
           }
         },
@@ -7741,7 +8108,8 @@
         "close-button"
       ],
       "allowedStates": [
-        "open"
+        "open",
+        "focus-visible"
       ],
       "base": {
         "overlay": {
@@ -7888,6 +8256,14 @@
           "transition": {
             "$value": "{transition.colors}",
             "$type": "transition"
+          },
+          "minWidth": {
+            "$value": "{size.target.comfortable}",
+            "$type": "dimension"
+          },
+          "minHeight": {
+            "$value": "{size.target.comfortable}",
+            "$type": "dimension"
           }
         }
       },
@@ -7925,6 +8301,26 @@
               "$type": "shadow"
             }
           }
+        },
+        "focus-visible": {
+          "close-button": {
+            "outline": {
+              "$value": {
+                "width": "{focusRing.width}",
+                "style": "solid",
+                "color": "{focusRing.color}"
+              },
+              "$type": "border"
+            },
+            "outlineOffset": {
+              "$value": "{focusRing.offset}",
+              "$type": "dimension"
+            },
+            "boxShadow": {
+              "$value": "{focusRing.innerShadow}",
+              "$type": "shadow"
+            }
+          }
         }
       },
       "showcase": [
@@ -7953,7 +8349,20 @@
           "description": "ネイティブ <dialog> 要素を使用し、画面中央への固定配置、背景暗転（::backdrop）、Escキーや閉じるボタンでの閉鎖動作を実際に体験できるデモです。",
           "html": "<div class=\"stack stack--horizontal stack--align-center stack--gap-md\"><button type=\"button\" class=\"btn btn--filled btn--primary btn--sm\" onclick=\"document.getElementById('demo-interactive-modal').showModal()\">モーダルを開く (Open Modal)</button><dialog id=\"demo-interactive-modal\" class=\"dialog\" aria-labelledby=\"dialog-modal-title\"><div class=\"dialog__header\"><div id=\"dialog-modal-title\" class=\"dialog__title\">ポップオーバー対話モーダル</div><button type=\"button\" class=\"dialog__close-button\" aria-label=\"閉じる\" onclick=\"this.closest('dialog').close()\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><line x1=\"18\" y1=\"6\" x2=\"6\" y2=\"18\"></line><line x1=\"6\" y1=\"6\" x2=\"18\" y2=\"18\"></line></svg></button></div><div class=\"dialog__content stack stack--gap-md\"><p>これはネイティブの &lt;dialog&gt; 要素によるモーダル表示です。画面中央への固定配置、背景オーバーレイ（::backdrop）による暗転、および Esc キーや閉じるボタンによる制御が行われます。</p></div><div class=\"dialog__footer\"><button type=\"button\" class=\"btn btn--sm\" onclick=\"this.closest('dialog').close()\">キャンセル</button><button type=\"button\" class=\"btn btn--filled btn--primary btn--sm\" onclick=\"this.closest('dialog').close()\">確認しました</button></div></dialog></div>"
         }
-      ]
+      ],
+      "a11y": {
+        "role": "dialog",
+        "requiredAttributes": [
+          "aria-modal=\"true\" (またはネイティブ <dialog> showModal())",
+          "aria-labelledby",
+          "閉じるボタンの aria-label"
+        ],
+        "keyboard": [
+          "Tab / Shift+Tab: モーダル内のフォーカストラップ",
+          "Escape: ダイアログを閉じトリガー要素へフォーカス復帰"
+        ],
+        "notes": "ネイティブ <dialog> 要素を推奨。閉じるボタンは 44×44px のターゲット領域を確保する。"
+      }
     },
     "divider": {
       "name": "Divider",
@@ -8041,7 +8450,8 @@
       ],
       "allowedStates": [
         "open",
-        "closed"
+        "closed",
+        "focus-visible"
       ],
       "base": {
         "overlay": {
@@ -8180,6 +8590,14 @@
           "transition": {
             "$value": "{transition.colors}",
             "$type": "transition"
+          },
+          "minWidth": {
+            "$value": "{size.target.comfortable}",
+            "$type": "dimension"
+          },
+          "minHeight": {
+            "$value": "{size.target.comfortable}",
+            "$type": "dimension"
           }
         }
       },
@@ -8255,6 +8673,26 @@
             "boxShadow": {
               "$value": "none",
               "$type": "string"
+            }
+          }
+        },
+        "focus-visible": {
+          "close-button": {
+            "outline": {
+              "$value": {
+                "width": "{focusRing.width}",
+                "style": "solid",
+                "color": "{focusRing.color}"
+              },
+              "$type": "border"
+            },
+            "outlineOffset": {
+              "$value": "{focusRing.offset}",
+              "$type": "dimension"
+            },
+            "boxShadow": {
+              "$value": "{focusRing.innerShadow}",
+              "$type": "shadow"
             }
           }
         }
@@ -8506,10 +8944,12 @@
       "slots": [
         "container",
         "label",
+        "requirement",
         "controls",
         "field",
         "addon",
         "hint",
+        "error",
         "choice",
         "choice-group"
       ],
@@ -8535,9 +8975,32 @@
         },
         "label": {
           "$mixin": "{typography.caption-base}",
+          "layout": {
+            "$value": {
+              "direction": "horizontal",
+              "alignment": "center",
+              "wrap": true
+            },
+            "$type": "layout"
+          },
+          "gap": {
+            "$value": "{spacing.base.2}",
+            "$type": "dimension"
+          },
           "color": {
             "$value": "{color.text.base}",
             "$type": "color"
+          }
+        },
+        "requirement": {
+          "$mixin": "{typography.caption-xs}",
+          "color": {
+            "$value": "{color.text.danger}",
+            "$type": "color"
+          },
+          "fontWeight": {
+            "$value": "{font.weight.bold}",
+            "$type": "fontWeight"
           }
         },
         "controls": {
@@ -8548,6 +9011,10 @@
             },
             "$type": "layout"
           },
+          "minHeight": {
+            "$value": "{size.target.comfortable}",
+            "$type": "dimension"
+          },
           "backgroundColor": {
             "$value": "{color.bg.surface}",
             "$type": "color"
@@ -8556,7 +9023,7 @@
             "$value": {
               "width": "{spacing.base.px}",
               "style": "solid",
-              "color": "{color.border.base}"
+              "color": "{color.border.control}"
             },
             "$type": "border"
           },
@@ -8620,10 +9087,28 @@
           "color": {
             "$value": "{color.text.muted}",
             "$type": "color"
+          }
+        },
+        "error": {
+          "$mixin": "{typography.caption-sm}",
+          "layout": {
+            "$value": {
+              "direction": "horizontal",
+              "alignment": "center"
+            },
+            "$type": "layout"
           },
-          "marginTop": {
-            "$value": "{spacing.base.px}",
+          "gap": {
+            "$value": "{spacing.base.1}",
             "$type": "dimension"
+          },
+          "color": {
+            "$value": "{color.text.danger}",
+            "$type": "color"
+          },
+          "fontWeight": {
+            "$value": "{font.weight.medium}",
+            "$type": "fontWeight"
           }
         },
         "choice": {
@@ -8634,6 +9119,10 @@
               "inline": true
             },
             "$type": "layout"
+          },
+          "minHeight": {
+            "$value": "{size.target.comfortable}",
+            "$type": "dimension"
           },
           "gap": {
             "$value": "{spacing.base.2}",
@@ -8663,6 +9152,12 @@
       },
       "modifiers": {
         "sm": {
+          "controls": {
+            "minHeight": {
+              "$value": "{size.target.compact}",
+              "$type": "dimension"
+            }
+          },
           "field": {
             "padding": {
               "$value": {
@@ -8744,15 +9239,19 @@
             },
             "outline": {
               "$value": {
-                "width": "{spacing.base.2px}",
+                "width": "{focusRing.width}",
                 "style": "solid",
-                "color": "{color.border.focus}"
+                "color": "{focusRing.color}"
               },
               "$type": "border"
             },
             "outlineOffset": {
-              "$value": "{spacing.base.px}",
+              "$value": "{focusRing.offset}",
               "$type": "dimension"
+            },
+            "boxShadow": {
+              "$value": "{focusRing.innerShadow}",
+              "$type": "shadow"
             }
           }
         },
@@ -8814,46 +9313,49 @@
       },
       "showcase": [
         {
-          "title": "1. Basic Input Types",
-          "description": "テキスト、メール、URL、電話番号、数値などの基本的な単一行入力タイプです。",
-          "html": "<div class=\"stack stack--gap-md\"><div class=\"input\"><label class=\"input__label\">お名前 (Text)</label><div class=\"input__controls\"><input type=\"text\" class=\"input__field\" placeholder=\"山田 太郎\"></div><span class=\"input__hint\">通常テキストの入力</span></div><div class=\"input\"><label class=\"input__label\">メールアドレス (Email)</label><div class=\"input__controls\"><input type=\"email\" class=\"input__field\" placeholder=\"user@example.com\"></div><span class=\"input__hint\">連絡可能なメールアドレス</span></div><div class=\"input\"><label class=\"input__label\">Webサイト (URL)</label><div class=\"input__controls\"><input type=\"url\" class=\"input__field\" placeholder=\"https://example.com\"></div><span class=\"input__hint\">https:// から始まるURL</span></div><div class=\"input\"><label class=\"input__label\">電話番号 (Tel)</label><div class=\"input__controls\"><input type=\"tel\" class=\"input__field\" placeholder=\"090-1234-5678\"></div><span class=\"input__hint\">ハイフン区切りで入力</span></div><div class=\"input\"><label class=\"input__label\">数量・人数 (Number)</label><div class=\"input__controls\"><input type=\"number\" class=\"input__field\" value=\"2\" min=\"1\" max=\"100\"></div><span class=\"input__hint\">1〜100の範囲で入力</span></div></div>"
+          "title": "1. Basic Input Types (DADS A11y Standard)",
+          "description": "label の for/id 紐付け、プレースホルダーに頼らないサポートテキスト（aria-describedby）、必須表示を備えた標準フォーム構成です。",
+          "html": "<div class=\"stack stack--gap-md\"><div class=\"input\"><label for=\"demo-input-name\" class=\"input__label\"><span>お名前</span><span class=\"input__requirement\">※必須</span></label><span id=\"demo-input-name-hint\" class=\"input__hint\">姓と名の間にスペースを入れて入力してください（例: 山田 太郎）</span><div class=\"input__controls\"><input id=\"demo-input-name\" type=\"text\" class=\"input__field\" autocomplete=\"name\" required aria-describedby=\"demo-input-name-hint\"></div></div><div class=\"input\"><label for=\"demo-input-email\" class=\"input__label\"><span>メールアドレス</span><span class=\"input__requirement\">※必須</span></label><span id=\"demo-input-email-hint\" class=\"input__hint\">確認メールを受信できるアドレスを入力してください（例: user@example.com）</span><div class=\"input__controls\"><input id=\"demo-input-email\" type=\"email\" class=\"input__field\" autocomplete=\"email\" required aria-describedby=\"demo-input-email-hint\"></div></div><div class=\"input\"><label for=\"demo-input-tel\" class=\"input__label\"><span>電話番号</span><span class=\"typography-caption-xs text-muted\">任意</span></label><span id=\"demo-input-tel-hint\" class=\"input__hint\">ハイフン区切りまたは半角数字で入力してください（例: 090-1234-5678）</span><div class=\"input__controls\"><input id=\"demo-input-tel\" type=\"tel\" class=\"input__field\" autocomplete=\"tel\" aria-describedby=\"demo-input-tel-hint\"></div></div></div>"
         },
         {
           "title": "2. Password Input",
           "description": "パスワード入力と表示/非表示切り替えアドオンボタンの組み合わせです。",
-          "html": "<div class=\"stack stack--gap-md\"><div class=\"input\"><label class=\"input__label\">パスワード (Password / 目のアイコン切替)</label><div class=\"input__controls\"><input type=\"password\" class=\"input__field\" value=\"mySecretPassword123\"><button type=\"button\" class=\"input__addon btn\" data-password-toggle aria-label=\"パスワードを表示する\"><svg class=\"icon-eye\" width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/></svg></button></div><span class=\"input__hint\">右側の目のアイコンで表示/非表示を切り替えられます</span></div><div class=\"input\"><label class=\"input__label\">新しいパスワード (新規設定)</label><div class=\"input__controls\"><input type=\"password\" class=\"input__field\" placeholder=\"8文字以上の半角英数記号\"><button type=\"button\" class=\"input__addon btn\" data-password-toggle aria-label=\"パスワードを表示する\"><svg class=\"icon-eye\" width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/></svg></button></div><span class=\"input__hint\">英大文字・小文字・数字・記号を含めてください</span></div></div>"
+          "html": "<div class=\"stack stack--gap-md\"><div class=\"input\"><label for=\"demo-input-password\" class=\"input__label\"><span>パスワード</span><span class=\"input__requirement\">※必須</span></label><span id=\"demo-input-password-hint\" class=\"input__hint\">8文字以上の半角英数記号で入力してください</span><div class=\"input__controls\"><input id=\"demo-input-password\" type=\"password\" class=\"input__field\" value=\"mySecretPassword123\" required aria-describedby=\"demo-input-password-hint\"><button type=\"button\" class=\"input__addon btn\" data-password-toggle aria-label=\"パスワードを表示する\"><svg class=\"icon-eye\" width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/></svg></button></div></div></div>"
         },
         {
-          "title": "3. Date & Time Inputs",
-          "description": "日付・時刻・日時の入力タイプです。",
-          "html": "<div class=\"stack stack--gap-md\"><div class=\"input\"><label class=\"input__label\">予約日 (Date)</label><div class=\"input__controls\"><input type=\"date\" class=\"input__field\" value=\"2026-09-01\"></div><span class=\"input__hint\">希望日を選択</span></div><div class=\"input\"><label class=\"input__label\">時間帯 (Time)</label><div class=\"input__controls\"><input type=\"time\" class=\"input__field\" value=\"14:30\"></div><span class=\"input__hint\">希望時間を選択</span></div><div class=\"input\"><label class=\"input__label\">イベント日時 (Datetime-Local)</label><div class=\"input__controls\"><input type=\"datetime-local\" class=\"input__field\" value=\"2026-09-01T14:30\"></div><span class=\"input__hint\">日時を一度に指定</span></div></div>"
-        },
-        {
-          "title": "4. Textarea",
+          "title": "3. Textarea",
           "description": "複数行テキストを入力するためのエリアです。",
-          "html": "<div class=\"stack stack--gap-md\"><div class=\"input\"><label class=\"input__label\">お問い合わせ内容 (Textarea)</label><div class=\"input__controls\"><textarea class=\"input__field\" rows=\"4\" placeholder=\"ご質問・ご要望などをご自由にご記入ください...\"></textarea></div><span class=\"input__hint\">最大1000文字まで入力可能</span></div><div class=\"input\"><label class=\"input__label\">備考・特記事項 (Textarea / 短め)</label><div class=\"input__controls\"><textarea class=\"input__field\" rows=\"2\" placeholder=\"特記事項や補足情報など...\"></textarea></div><span class=\"input__hint\">任意入力項目</span></div></div>"
+          "html": "<div class=\"stack stack--gap-md\"><div class=\"input\"><label for=\"demo-input-message\" class=\"input__label\"><span>お問い合わせ内容</span><span class=\"input__requirement\">※必須</span></label><span id=\"demo-input-message-hint\" class=\"input__hint\">最大1000文字まで入力できます</span><div class=\"input__controls\"><textarea id=\"demo-input-message\" class=\"input__field\" rows=\"4\" required aria-describedby=\"demo-input-message-hint\"></textarea></div></div></div>"
         },
         {
-          "title": "5. Select within Input",
-          "description": "入力コンポーネント構造内に組み込まれたドロップダウン選択メニューです。",
-          "html": "<div class=\"stack stack--gap-md\"><div class=\"input\"><label class=\"input__label\">カテゴリ選択 (Select)</label><div class=\"input__controls\"><select class=\"input__field\"><option value=\"general\">一般 (General)</option><option value=\"support\">サポート (Support)</option><option value=\"billing\">請求・契約 (Billing)</option><option value=\"other\">その他 (Other)</option></select><div class=\"input__addon\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m6 9 6 6 6-6\"/></svg></div></div><span class=\"input__hint\">該当するカテゴリを選択してください</span></div><div class=\"input\"><label class=\"input__label\">オプション指定 (Select)</label><div class=\"input__controls\"><select class=\"input__field\"><option value=\"standard\">スタンダード (Standard)</option><option value=\"pro\" selected>プロ (Pro)</option><option value=\"enterprise\">エンタープライズ (Enterprise)</option></select><div class=\"input__addon\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m6 9 6 6 6-6\"/></svg></div></div><span class=\"input__hint\">適用するプランまたはオプションを指定</span></div></div>"
+          "title": "4. Checkbox & Radio Choices (Fieldset / Legend)",
+          "description": "fieldset と legend でグループ名を構造化し、44px以上のターゲット高さを確保したチェックボックス・ラジオボタンです。",
+          "html": "<div class=\"stack stack--gap-md\"><fieldset class=\"input\"><legend class=\"input__label\"><span>通知オプション（複数選択）</span></legend><span id=\"demo-choice-cb-hint\" class=\"input__hint\">該当する項目をすべて選択してください</span><div class=\"input__choice-group\" aria-describedby=\"demo-choice-cb-hint\"><label class=\"input__choice\"><input type=\"checkbox\" checked><span>メール通知を有効化</span></label><label class=\"input__choice\"><input type=\"checkbox\"><span>二段階認証を要求</span></label><label class=\"input__choice\"><input type=\"checkbox\" disabled><span>ベータ機能へのアクセス（準備中・無効）</span></label></div></fieldset><fieldset class=\"input\"><legend class=\"input__label\"><span>プラン選択（単一選択）</span><span class=\"input__requirement\">※必須</span></legend><div class=\"input__choice-group\"><label class=\"input__choice\"><input type=\"radio\" name=\"plan-choice\" value=\"free\" checked><span>フリープラン</span></label><label class=\"input__choice\"><input type=\"radio\" name=\"plan-choice\" value=\"standard\"><span>スタンダードプラン</span></label><label class=\"input__choice\"><input type=\"radio\" name=\"plan-choice\" value=\"enterprise\" disabled><span>エンタープライズ（要問合せ・無効）</span></label></div></fieldset></div>"
         },
         {
-          "title": "6. Checkbox & Radio Choices",
-          "description": "チェックボックス（複数選択）およびラジオボタン（単一選択）の選択肢グループです。",
-          "html": "<div class=\"stack stack--gap-md\"><div class=\"input\"><label class=\"input__label\">オプション選択 (Checkbox)</label><div class=\"input__choice-group\"><label class=\"input__choice\"><input type=\"checkbox\" checked><span>メール通知を有効化</span></label><label class=\"input__choice\"><input type=\"checkbox\"><span>二段階認証を要求</span></label><label class=\"input__choice\"><input type=\"checkbox\"><span>詳細ログを記録</span></label><label class=\"input__choice\"><input type=\"checkbox\" disabled><span>ベータ機能へのアクセス (準備中・無効)</span></label></div><span class=\"input__hint\">複数選択可能です</span></div><div class=\"input\"><label class=\"input__label\">プラン選択 (Radio)</label><div class=\"input__choice-group\"><label class=\"input__choice\"><input type=\"radio\" name=\"plan-choice\" value=\"free\" checked><span>フリープラン</span></label><label class=\"input__choice\"><input type=\"radio\" name=\"plan-choice\" value=\"standard\"><span>スタンダードプラン</span></label><label class=\"input__choice\"><input type=\"radio\" name=\"plan-choice\" value=\"business\"><span>ビジネスプラン</span></label><label class=\"input__choice\"><input type=\"radio\" name=\"plan-choice\" value=\"enterprise\" disabled><span>エンタープライズ (要問合せ・無効)</span></label></div><span class=\"input__hint\">ひとつだけ選択してください</span></div></div>"
+          "title": "5. States (Normal / Invalid with aria-invalid / Readonly / Disabled)",
+          "description": "エラー状態は色だけに頼らず、aria-invalid=\"true\"・アイコン・具体的な修正指示テキスト（aria-describedby）を組み合わせて伝達します。",
+          "html": "<div class=\"stack stack--gap-md\"><div class=\"input\"><label for=\"demo-state-normal\" class=\"input__label\">通常状態 (Normal)</label><span id=\"demo-state-normal-hint\" class=\"input__hint\">標準の入力フィールドです</span><div class=\"input__controls\"><input id=\"demo-state-normal\" type=\"text\" class=\"input__field\" aria-describedby=\"demo-state-normal-hint\"></div></div><div class=\"input\" data-invalid=\"true\"><label for=\"demo-state-invalid\" class=\"input__label\"><span>メールアドレス（エラー状態）</span><span class=\"input__requirement\">※必須</span></label><span id=\"demo-state-invalid-hint\" class=\"input__hint\">例: user@example.com</span><div class=\"input__controls\"><input id=\"demo-state-invalid\" type=\"email\" class=\"input__field\" value=\"invalid-email@\" aria-invalid=\"true\" aria-describedby=\"demo-state-invalid-error demo-state-invalid-hint\"></div><span id=\"demo-state-invalid-error\" class=\"input__error\" role=\"alert\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><line x1=\"12\" y1=\"8\" x2=\"12\" y2=\"12\"/><line x1=\"12\" y1=\"16\" x2=\"12.01\" y2=\"16\"/></svg><span>有効なメールアドレス形式（@以降を含む）で入力してください。</span></span></div><div class=\"input\"><label for=\"demo-state-readonly\" class=\"input__label\">読み取り専用 (Readonly)</label><span id=\"demo-state-readonly-hint\" class=\"input__hint\">この値は変更できません</span><div class=\"input__controls\"><input id=\"demo-state-readonly\" type=\"text\" class=\"input__field\" value=\"ORDER-SAMPLE-2026-08\" readonly aria-describedby=\"demo-state-readonly-hint\"></div></div><div class=\"input\" disabled><label for=\"demo-state-disabled\" class=\"input__label\">無効状態 (Disabled)</label><span id=\"demo-state-disabled-hint\" class=\"input__hint\">現在この項目は操作できません</span><div class=\"input__controls\"><input id=\"demo-state-disabled\" type=\"text\" class=\"input__field\" value=\"利用不可のアカウント\" disabled aria-describedby=\"demo-state-disabled-hint\"></div></div></div>"
         },
         {
-          "title": "7. States",
-          "description": "通常、バリデーションエラー、読み取り専用、無効化の各状態表現です。",
-          "html": "<div class=\"stack stack--gap-md\"><div class=\"input\"><label class=\"input__label\">通常状態 (Normal)</label><div class=\"input__controls\"><input type=\"text\" class=\"input__field\" placeholder=\"入力してください...\"></div><span class=\"input__hint\">標準の入力フィールドです</span></div><div class=\"input\" data-invalid=\"true\"><label class=\"input__label\">エラー状態 (Invalid)</label><div class=\"input__controls\"><input type=\"text\" class=\"input__field\" value=\"invalid-email@\"></div><span class=\"input__hint\">有効なメールアドレス形式で入力してください。</span></div><div class=\"input\"><label class=\"input__label\">読み取り専用 (Readonly)</label><div class=\"input__controls\"><input type=\"text\" class=\"input__field\" value=\"ORDER-SAMPLE-2026-08\" readonly></div><span class=\"input__hint\">この値は変更できません</span></div><div class=\"input\" disabled><label class=\"input__label\">無効状態 (Disabled)</label><div class=\"input__controls\"><input type=\"text\" class=\"input__field\" value=\"利用不可のアカウント\" disabled></div><span class=\"input__hint\">現在この項目は操作できません</span></div></div>"
-        },
-        {
-          "title": "8. Sizes Scale",
-          "description": "3段階のサイズスケール（sm, base, lg）と、ボタンとのインライン連携例です。",
-          "html": "<div class=\"stack stack--gap-md\"><div class=\"input input--sm\"><label class=\"input__label\">スモール (.input--sm)</label><div class=\"input__controls\"><input type=\"text\" class=\"input__field\" placeholder=\"Small input (fontSize: sm)\"></div><span class=\"input__hint\">コンパクトなUIやデータテーブル向け</span></div><div class=\"input\"><label class=\"input__label\">ベース / 標準 (.input)</label><div class=\"input__controls\"><input type=\"text\" class=\"input__field\" placeholder=\"Base input (fontSize: base)\"></div><span class=\"input__hint\">標準的なフォームフィールド</span></div><div class=\"input input--lg\"><label class=\"input__label\">ラージ (.input--lg)</label><div class=\"input__controls\"><input type=\"text\" class=\"input__field\" placeholder=\"Large input (fontSize: lg)\"></div><span class=\"input__hint\">検索バーや強調したい入力フォーム向け</span></div><div class=\"stack stack--gap-sm\"><div class=\"typography-caption-xs text-muted\">ボタンとのインライン連携例 (Inline with Buttons)</div><div class=\"stack stack--horizontal stack--gap-sm\"><div class=\"input input--sm\"><label class=\"input__label\">Small Search</label><div class=\"input__controls\"><input type=\"text\" class=\"input__field\" placeholder=\"キーワード検索...\"></div></div><button class=\"btn btn--filled btn--primary btn--sm\">検索</button></div><div class=\"stack stack--horizontal stack--gap-sm\"><div class=\"input\"><label class=\"input__label\">Base Search</label><div class=\"input__controls\"><input type=\"text\" class=\"input__field\" placeholder=\"キーワード検索...\"></div></div><button class=\"btn btn--filled btn--primary\">検索</button></div><div class=\"stack stack--horizontal stack--gap-sm\"><div class=\"input input--lg\"><label class=\"input__label\">Large Search</label><div class=\"input__controls\"><input type=\"text\" class=\"input__field\" placeholder=\"キーワード検索...\"></div></div><button class=\"btn btn--filled btn--primary btn--lg\">検索</button></div></div></div>"
+          "title": "6. Sizes Scale",
+          "description": "3段階のサイズスケール（sm: 32px, base: 44px, lg）の展開です。",
+          "html": "<div class=\"stack stack--gap-md\"><div class=\"input input--sm\"><label for=\"demo-size-sm\" class=\"input__label\">スモール (.input--sm)</label><div class=\"input__controls\"><input id=\"demo-size-sm\" type=\"text\" class=\"input__field\"></div></div><div class=\"input\"><label for=\"demo-size-base\" class=\"input__label\">ベース / 標準 (.input / 44px)</label><div class=\"input__controls\"><input id=\"demo-size-base\" type=\"text\" class=\"input__field\"></div></div><div class=\"input input--lg\"><label for=\"demo-size-lg\" class=\"input__label\">ラージ (.input--lg)</label><div class=\"input__controls\"><input id=\"demo-size-lg\" type=\"text\" class=\"input__field\"></div></div></div>"
         }
-      ]
+      ],
+      "a11y": {
+        "role": "textbox",
+        "requiredAttributes": [
+          "label[for] と id の紐付け",
+          "aria-describedby (サポート/エラーテキスト)",
+          "aria-invalid=\"true\" (エラー時)"
+        ],
+        "keyboard": [
+          "Tab: フォーカス移動",
+          "矢印キー (ラジオボタングループ内の選択移動)"
+        ],
+        "notes": "プレースホルダーに入力条件を依存させずサポートテキストで明示。チェックボックス・ラジオは fieldset/legend で構造化する。"
+      }
     },
     "link": {
       "name": "Link",
@@ -8881,6 +9383,14 @@
             "$value": "underline",
             "$type": "string"
           },
+          "textUnderlineOffset": {
+            "$value": "{spacing.base.3px}",
+            "$type": "dimension"
+          },
+          "textDecorationThickness": {
+            "$value": "{spacing.base.px}",
+            "$type": "dimension"
+          },
           "transition": {
             "$value": "{transition.colors}",
             "$type": "transition"
@@ -8901,6 +9411,22 @@
               "$type": "string"
             }
           }
+        },
+        "external": {
+          "container": {
+            "layout": {
+              "$value": {
+                "direction": "horizontal",
+                "alignment": "center",
+                "inline": true
+              },
+              "$type": "layout"
+            },
+            "gap": {
+              "$value": "{spacing.base.1}",
+              "$type": "dimension"
+            }
+          }
         }
       },
       "states": {
@@ -8913,6 +9439,18 @@
             "textDecoration": {
               "$value": "underline",
               "$type": "string"
+            },
+            "textDecorationThickness": {
+              "$value": "{spacing.base.2px}",
+              "$type": "dimension"
+            }
+          }
+        },
+        "visited": {
+          "container": {
+            "color": {
+              "$value": "{color.text.visited}",
+              "$type": "color"
             }
           }
         },
@@ -8920,15 +9458,19 @@
           "container": {
             "outline": {
               "$value": {
-                "width": "{spacing.base.2px}",
+                "width": "{focusRing.width}",
                 "style": "solid",
-                "color": "{color.border.focus}"
+                "color": "{focusRing.color}"
               },
               "$type": "border"
             },
             "outlineOffset": {
-              "$value": "{spacing.base.2px}",
+              "$value": "{focusRing.offset}",
               "$type": "dimension"
+            },
+            "boxShadow": {
+              "$value": "{focusRing.innerShadow}",
+              "$type": "shadow"
             }
           }
         }
@@ -8936,10 +9478,22 @@
       "showcase": [
         {
           "title": "1. Link Variants (.link)",
-          "description": "プライマリリンク、下線のない控えめなリンク、および外部サイトリンクです。",
-          "html": "<div class=\"stack stack--horizontal stack--gap-lg\"><a href=\"#link\" class=\"link link--primary typography-body-base\">プライマリリンク</a><a href=\"#link\" class=\"link link--subtle typography-body-base\">控えめなリンク</a><a href=\"#link\" class=\"link link--external typography-body-base\">外部サイト ↗</a></div>"
+          "description": "デフォルト下線付きリンク（色のみに依存しない識別・訪問済み区別対応）、控えめなリンク、および新規タブで開く外部リンクの標準マークアップです。",
+          "html": "<div class=\"stack stack--horizontal stack--gap-lg stack--wrap\"><a href=\"#components\" class=\"link typography-body-base\">コンポーネント一覧を見る</a><a href=\"#overview\" class=\"link link--subtle typography-body-base\">デザイン原則の概要</a><a href=\"https://design.digital.go.jp/dads/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"link link--external typography-body-base\" aria-label=\"デジタル庁デザインシステム（新しいタブで開きます）\"><span>デジタル庁デザインシステム</span><span class=\"link__icon\" aria-hidden=\"true\">↗</span></a></div>"
         }
-      ]
+      ],
+      "a11y": {
+        "role": "link",
+        "requiredAttributes": [
+          "href",
+          "aria-label または .sr-only (新規タブ・ファイル遷移時の補足)"
+        ],
+        "keyboard": [
+          "Tab: フォーカス移動",
+          "Enter: リンク先へ遷移"
+        ],
+        "notes": "色のみに依存せずデフォルト下線で識別可能とし、未訪問・訪問済み (:visited) を視覚的に区別する。「ここ」「こちら」等の曖昧な文言は禁止。"
+      }
     },
     "list": {
       "name": "List",
@@ -9152,7 +9706,8 @@
       "allowedStates": [
         "active",
         "disabled",
-        "hover"
+        "hover",
+        "focus-visible"
       ],
       "base": {
         "container": {
@@ -9291,6 +9846,26 @@
               "$value": "none"
             }
           }
+        },
+        "focus-visible": {
+          "item": {
+            "outline": {
+              "$value": {
+                "width": "{focusRing.width}",
+                "style": "solid",
+                "color": "{focusRing.color}"
+              },
+              "$type": "border"
+            },
+            "outlineOffset": {
+              "$value": "{focusRing.offset}",
+              "$type": "dimension"
+            },
+            "boxShadow": {
+              "$value": "{focusRing.innerShadow}",
+              "$type": "shadow"
+            }
+          }
         }
       },
       "showcase": [
@@ -9379,6 +9954,14 @@
           "transition": {
             "$value": "{transition.colors}",
             "$type": "transition"
+          },
+          "minWidth": {
+            "$value": "{size.target.comfortable}",
+            "$type": "dimension"
+          },
+          "minHeight": {
+            "$value": "{size.target.comfortable}",
+            "$type": "dimension"
           }
         },
         "item": {
@@ -9422,6 +10005,14 @@
           "transition": {
             "$value": "{transition.colors}",
             "$type": "transition"
+          },
+          "minWidth": {
+            "$value": "{size.target.comfortable}",
+            "$type": "dimension"
+          },
+          "minHeight": {
+            "$value": "{size.target.comfortable}",
+            "$type": "dimension"
           }
         },
         "ellipsis": {
@@ -9476,6 +10067,10 @@
             "outlineOffset": {
               "$value": "{focusRing.offset}",
               "$type": "dimension"
+            },
+            "boxShadow": {
+              "$value": "{focusRing.innerShadow}",
+              "$type": "shadow"
             }
           },
           "button": {
@@ -9490,6 +10085,10 @@
             "outlineOffset": {
               "$value": "{focusRing.offset}",
               "$type": "dimension"
+            },
+            "boxShadow": {
+              "$value": "{focusRing.innerShadow}",
+              "$type": "shadow"
             }
           }
         },
@@ -9559,6 +10158,7 @@
       ],
       "allowedStates": [
         "focus-within",
+        "focus-visible",
         "disabled"
       ],
       "base": {
@@ -9578,7 +10178,7 @@
             "$value": {
               "width": "{spacing.base.px}",
               "style": "solid",
-              "color": "{color.border.base}"
+              "color": "{color.border.control}"
             },
             "$type": "border"
           },
@@ -9600,6 +10200,10 @@
           "transition": {
             "$value": "{transition.colors}",
             "$type": "transition"
+          },
+          "minHeight": {
+            "$value": "{size.target.comfortable}",
+            "$type": "dimension"
           }
         },
         "icon": {
@@ -9664,11 +10268,39 @@
             },
             "outline": {
               "$value": {
-                "width": "{spacing.base.2px}",
+                "width": "{focusRing.width}",
                 "style": "solid",
-                "color": "{color.border.focus}"
+                "color": "{focusRing.color}"
               },
               "$type": "border"
+            },
+            "outlineOffset": {
+              "$value": "{focusRing.offset}",
+              "$type": "dimension"
+            },
+            "boxShadow": {
+              "$value": "{focusRing.innerShadow}",
+              "$type": "shadow"
+            }
+          }
+        },
+        "focus-visible": {
+          "clear-button": {
+            "outline": {
+              "$value": {
+                "width": "{focusRing.width}",
+                "style": "solid",
+                "color": "{focusRing.color}"
+              },
+              "$type": "border"
+            },
+            "outlineOffset": {
+              "$value": "{focusRing.offset}",
+              "$type": "dimension"
+            },
+            "boxShadow": {
+              "$value": "{focusRing.innerShadow}",
+              "$type": "shadow"
             }
           }
         },
@@ -9711,10 +10343,12 @@
       "slots": [
         "container",
         "label",
+        "requirement",
         "field",
         "icon",
         "option",
-        "hint"
+        "hint",
+        "error"
       ],
       "allowedStates": [
         "invalid",
@@ -9736,9 +10370,32 @@
         },
         "label": {
           "$mixin": "{typography.caption-base}",
+          "layout": {
+            "$value": {
+              "direction": "horizontal",
+              "alignment": "center",
+              "wrap": true
+            },
+            "$type": "layout"
+          },
+          "gap": {
+            "$value": "{spacing.base.2}",
+            "$type": "dimension"
+          },
           "color": {
             "$value": "{color.text.base}",
             "$type": "color"
+          }
+        },
+        "requirement": {
+          "$mixin": "{typography.caption-xs}",
+          "color": {
+            "$value": "{color.text.danger}",
+            "$type": "color"
+          },
+          "fontWeight": {
+            "$value": "{font.weight.bold}",
+            "$type": "fontWeight"
           }
         },
         "field": {
@@ -9750,6 +10407,10 @@
               "justify": "between"
             },
             "$type": "layout"
+          },
+          "minHeight": {
+            "$value": "{size.target.comfortable}",
+            "$type": "dimension"
           },
           "backgroundColor": {
             "$value": "{color.bg.surface}",
@@ -9770,7 +10431,7 @@
             "$value": {
               "width": "{spacing.base.px}",
               "style": "solid",
-              "color": "{color.border.base}"
+              "color": "{color.border.control}"
             },
             "$type": "border"
           },
@@ -9790,6 +10451,28 @@
           "color": {
             "$value": "{color.text.muted}",
             "$type": "color"
+          }
+        },
+        "error": {
+          "$mixin": "{typography.caption-sm}",
+          "layout": {
+            "$value": {
+              "direction": "horizontal",
+              "alignment": "center"
+            },
+            "$type": "layout"
+          },
+          "gap": {
+            "$value": "{spacing.base.1}",
+            "$type": "dimension"
+          },
+          "color": {
+            "$value": "{color.text.danger}",
+            "$type": "color"
+          },
+          "fontWeight": {
+            "$value": "{font.weight.medium}",
+            "$type": "fontWeight"
           }
         }
       },
@@ -9838,15 +10521,19 @@
             },
             "outline": {
               "$value": {
-                "width": "{spacing.base.2px}",
+                "width": "{focusRing.width}",
                 "style": "solid",
-                "color": "{color.border.focus}"
+                "color": "{focusRing.color}"
               },
               "$type": "border"
             },
             "outlineOffset": {
-              "$value": "{spacing.base.px}",
+              "$value": "{focusRing.offset}",
               "$type": "dimension"
+            },
+            "boxShadow": {
+              "$value": "{focusRing.innerShadow}",
+              "$type": "shadow"
             }
           }
         },
@@ -9882,9 +10569,9 @@
       },
       "showcase": [
         {
-          "title": "1. Standard Select (.select)",
-          "description": "ドロップダウン選択メニューの標準パターンです。ラベル、アイコン、ヒントを備えています。",
-          "html": "<div class=\"stack stack--gap-md\"><div class=\"select width-full\"><label class=\"select__label typography-title-xs\">都道府県を選択</label><div class=\"input__controls\"><select class=\"select__field input__field\"><option value=\"1\">東京都</option><option value=\"2\">大阪府</option><option value=\"3\">京都府</option></select><div class=\"select__icon input__addon\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"m6 9 6 6 6-6\"/></svg></div></div><div class=\"select__hint typography-caption-xs text-muted\">主要都市を選択してください。</div></div></div>"
+          "title": "1. Standard Select (.select / DADS A11y Standard)",
+          "description": "label の for/id 紐付け、必須ラベル、サポートテキスト（aria-describedby）、および 44px ターゲット高さを備えたセレクトボックスです。",
+          "html": "<div class=\"stack stack--gap-md\"><div class=\"select width-full\"><label for=\"demo-select-pref\" class=\"select__label\"><span>都道府県を選択</span><span class=\"select__requirement\">※必須</span></label><div id=\"demo-select-pref-hint\" class=\"select__hint\">お住まいの都道府県を選択してください。</div><div class=\"input__controls\"><select id=\"demo-select-pref\" class=\"select__field input__field\" required aria-describedby=\"demo-select-pref-hint\"><option value=\"\">選択してください</option><option value=\"13\" selected>東京都</option><option value=\"27\">大阪府</option><option value=\"26\">京都府</option></select><div class=\"select__icon input__addon\" aria-hidden=\"true\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"m6 9 6 6 6-6\"/></svg></div></div></div><div class=\"select width-full\" data-invalid=\"true\"><label for=\"demo-select-error\" class=\"select__label\"><span>申請区分（エラー状態）</span><span class=\"select__requirement\">※必須</span></label><div class=\"input__controls\"><select id=\"demo-select-error\" class=\"select__field input__field\" aria-invalid=\"true\" aria-describedby=\"demo-select-error-msg\"><option value=\"\">選択してください</option><option value=\"new\">新規申請</option><option value=\"renew\">更新申請</option></select><div class=\"select__icon input__addon\" aria-hidden=\"true\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"m6 9 6 6 6-6\"/></svg></div></div><span id=\"demo-select-error-msg\" class=\"select__error\" role=\"alert\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><line x1=\"12\" y1=\"8\" x2=\"12\" y2=\"12\"/><line x1=\"12\" y1=\"16\" x2=\"12.01\" y2=\"16\"/></svg><span>申請区分を選択してください。</span></span></div></div>"
         }
       ]
     },
@@ -9918,6 +10605,10 @@
           "gap": {
             "$value": "{spacing.base.2}",
             "$type": "dimension"
+          },
+          "minHeight": {
+            "$value": "{size.target.comfortable}",
+            "$type": "dimension"
           }
         },
         "track": {
@@ -9945,7 +10636,7 @@
             "$value": {
               "width": "{spacing.base.px}",
               "style": "solid",
-              "color": "{color.border.base}"
+              "color": "{color.border.control}"
             },
             "$type": "border"
           },
@@ -10071,15 +10762,19 @@
           "track": {
             "outline": {
               "$value": {
-                "width": "{spacing.base.2px}",
+                "width": "{focusRing.width}",
                 "style": "solid",
-                "color": "{color.border.focus}"
+                "color": "{focusRing.color}"
               },
               "$type": "border"
             },
             "outlineOffset": {
-              "$value": "{spacing.base.px}",
+              "$value": "{focusRing.offset}",
               "$type": "dimension"
+            },
+            "boxShadow": {
+              "$value": "{focusRing.innerShadow}",
+              "$type": "shadow"
             }
           }
         },
@@ -10121,7 +10816,19 @@
           "description": "設定画面などでタイトル・説明文と組み合わせて右端にスイッチを配置するレイアウト例です。",
           "html": "<div class=\"card\"><div class=\"card__body stack stack--gap-md\"><div class=\"stack stack--horizontal stack--align-center stack--justify-between stack--gap-md\"><div class=\"stack stack--gap-xs\"><div class=\"typography-title-xs\">二要素認証 (2FA)</div><div class=\"typography-body-sm text-muted\">ログイン時に認証アプリのワンタイムコードを必須にします</div></div><button type=\"button\" role=\"switch\" aria-checked=\"true\" aria-label=\"二要素認証 (2FA)\" class=\"switch\"><span class=\"switch__track\"><span class=\"switch__thumb\"></span></span></button></div><div class=\"stack stack--horizontal stack--align-center stack--justify-between stack--gap-md\"><div class=\"stack stack--gap-xs\"><div class=\"typography-title-xs\">リアルタイム同期</div><div class=\"typography-body-sm text-muted\">変更内容を他のデバイスへ即座に反映します</div></div><button type=\"button\" role=\"switch\" aria-checked=\"false\" aria-label=\"リアルタイム同期\" class=\"switch\"><span class=\"switch__track\"><span class=\"switch__thumb\"></span></span></button></div></div></div>"
         }
-      ]
+      ],
+      "a11y": {
+        "role": "switch",
+        "requiredAttributes": [
+          "aria-checked=\"true|false\"",
+          "ラベルテキストまたは aria-label"
+        ],
+        "keyboard": [
+          "Tab: フォーカス移動",
+          "Space / Enter: ON/OFF 切り替え"
+        ],
+        "notes": "ON/OFF の即時反映トグルに使用し、色だけでなくノブ位置と aria-checked で状態を伝える。"
+      }
     },
     "tab": {
       "name": "Tab",
@@ -10139,7 +10846,8 @@
       "allowedStates": [
         "selected",
         "hover",
-        "disabled"
+        "disabled",
+        "focus-visible"
       ],
       "base": {
         "container": {
@@ -10379,6 +11087,26 @@
               "$type": "string"
             }
           }
+        },
+        "focus-visible": {
+          "item": {
+            "outline": {
+              "$value": {
+                "width": "{focusRing.width}",
+                "style": "solid",
+                "color": "{focusRing.color}"
+              },
+              "$type": "border"
+            },
+            "outlineOffset": {
+              "$value": "{focusRing.offset}",
+              "$type": "dimension"
+            },
+            "boxShadow": {
+              "$value": "{focusRing.innerShadow}",
+              "$type": "shadow"
+            }
+          }
         }
       },
       "contexts": {
@@ -10456,7 +11184,21 @@
           "description": "第1階層（親：.tab 下線型）と第2階層（子：.tab--pills カプセル型）を2段に並べた実践的なナビゲーションパターンです。形状が異なるため視覚的な階層関係が直感的に伝わります。",
           "html": "<div class=\"stack stack--gap-md\"><div class=\"tab\"><div class=\"tab__list\" role=\"tablist\" aria-label=\"第1階層ナビゲーション\"><button type=\"button\" class=\"tab__item\" role=\"tab\" aria-selected=\"true\" tabindex=\"0\"><span class=\"tab__label\">プロダクト管理</span></button><button type=\"button\" class=\"tab__item\" role=\"tab\" aria-selected=\"false\" tabindex=\"-1\"><span class=\"tab__label\">ユーザー分析</span></button><button type=\"button\" class=\"tab__item\" role=\"tab\" aria-selected=\"false\" tabindex=\"-1\"><span class=\"tab__label\">システム設定</span></button></div></div><div class=\"tab tab--pills\"><div class=\"tab__list\" role=\"tablist\" aria-label=\"第2階層ナビゲーション\"><button type=\"button\" class=\"tab__item\" role=\"tab\" aria-selected=\"true\" tabindex=\"0\"><span class=\"tab__label\">一覧 (List)</span></button><button type=\"button\" class=\"tab__item\" role=\"tab\" aria-selected=\"false\" tabindex=\"-1\"><span class=\"tab__label\">カテゴリー (Categories)</span></button><button type=\"button\" class=\"tab__item\" role=\"tab\" aria-selected=\"false\" tabindex=\"-1\"><span class=\"tab__label\">タグ (Tags)</span></button><button type=\"button\" class=\"tab__item\" role=\"tab\" aria-selected=\"false\" tabindex=\"-1\"><span class=\"tab__label\">アーカイブ (Archive)</span></button></div></div></div>"
         }
-      ]
+      ],
+      "a11y": {
+        "role": "tablist / tab / tabpanel",
+        "requiredAttributes": [
+          "aria-selected=\"true|false\"",
+          "aria-controls (tab -> panel)",
+          "aria-labelledby (panel -> tab)"
+        ],
+        "keyboard": [
+          "Tab: 選択中タブへフォーカス移動",
+          "ArrowLeft / ArrowRight: タブ間移動",
+          "Home / End: 先頭・末尾タブへ移動"
+        ],
+        "notes": "現在選択されているタブを色と下線インジケーターおよび aria-selected で明示する。"
+      }
     },
     "table": {
       "name": "Table",
@@ -11259,7 +12001,8 @@
       ],
       "allowedStates": [
         "expanded",
-        "disabled"
+        "disabled",
+        "focus-visible"
       ],
       "base": {
         "container": {
@@ -11479,6 +12222,26 @@
               "$type": "string"
             }
           }
+        },
+        "focus-visible": {
+          "header": {
+            "outline": {
+              "$value": {
+                "width": "{focusRing.width}",
+                "style": "solid",
+                "color": "{focusRing.color}"
+              },
+              "$type": "border"
+            },
+            "outlineOffset": {
+              "$value": "{focusRing.offset}",
+              "$type": "dimension"
+            },
+            "boxShadow": {
+              "$value": "{focusRing.innerShadow}",
+              "$type": "shadow"
+            }
+          }
         }
       },
       "showcase": [
@@ -11487,7 +12250,19 @@
           "description": "質問と回答（FAQ）や階層化設定パネルに適した開閉コンポーネントです。",
           "html": "<div class=\"accordion accordion--separated\">\n  <details class=\"accordion__item\" open>\n    <summary class=\"accordion__header\">\n      <span class=\"accordion__icon\">\n        <svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n          <polyline points=\"6 9 12 15 18 9\"></polyline>\n        </svg>\n      </span>\n      <span class=\"accordion__title\">メタ・デザインシステムの導入メリットとは何ですか？</span>\n    </summary>\n    <div class=\"accordion__content\">\n      ブランドやプラットフォームに依存しない共通契約により、単一の真実情報（SSOT）からWeb、iOS、Android向けのトークンとコンポーネントを全自動生成できます。\n    </div>\n  </details>\n  <details class=\"accordion__item\">\n    <summary class=\"accordion__header\">\n      <span class=\"accordion__icon\">\n        <svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n          <polyline points=\"6 9 12 15 18 9\"></polyline>\n        </svg>\n      </span>\n      <span class=\"accordion__title\">コントラスト比やアクセシビリティはどのように担保されますか？</span>\n    </summary>\n    <div class=\"accordion__content\">\n      OKLCH色空間での知覚均等展開と、HarnessエンジンによるWCAG 2.1 AA（4.5:1以上）の自動数学判定により完全に保証されます。\n    </div>\n  </details>\n</div>"
         }
-      ]
+      ],
+      "a11y": {
+        "role": "button (trigger) / region (content)",
+        "requiredAttributes": [
+          "aria-expanded=\"true|false\" (ネイティブ <details>/<summary> 推奨)",
+          "aria-controls"
+        ],
+        "keyboard": [
+          "Tab: トリガーへフォーカス移動",
+          "Enter / Space: パネル開閉"
+        ],
+        "notes": "ネイティブ <details>/<summary> または button[aria-expanded] で構成し、開閉状態を視覚アイコンと支援技術の両方へ伝達する。"
+      }
     },
     "alert": {
       "name": "Alert",
@@ -11502,7 +12277,9 @@
         "content",
         "close-button"
       ],
-      "allowedStates": [],
+      "allowedStates": [
+        "focus-visible"
+      ],
       "base": {
         "container": {
           "layout": {
@@ -11658,6 +12435,14 @@
           "transition": {
             "$value": "{transition.colors}",
             "$type": "transition"
+          },
+          "minWidth": {
+            "$value": "{size.target.comfortable}",
+            "$type": "dimension"
+          },
+          "minHeight": {
+            "$value": "{size.target.comfortable}",
+            "$type": "dimension"
           }
         }
       },
@@ -11906,7 +12691,29 @@
           "description": "右上のボタンで閉じることができるアラートです。:has() 疑似クラスにより閉じるボタン用の右余白が自動拡張されます。",
           "html": "<div class=\"stack stack--gap-md\">\n  <div class=\"alert alert--primary\">\n    <div class=\"alert__icon\">\n      <svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n        <circle cx=\"12\" cy=\"12\" r=\"10\"></circle>\n        <line x1=\"12\" y1=\"16\" x2=\"12\" y2=\"12\"></line>\n        <line x1=\"12\" y1=\"8\" x2=\"12.01\" y2=\"8\"></line>\n      </svg>\n    </div>\n    <div class=\"stack stack--gap-xs\">\n      <div class=\"alert__title\">閉じるボタン付きアラート (Dismissible)</div>\n      <div class=\"alert__content\">右上のボタンで閉じることができます。:has() により右側のパディングが自動拡張されます。</div>\n    </div>\n    <button class=\"alert__close-button btn btn--plain btn--sm\" aria-label=\"閉じる\">\n      <svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n        <line x1=\"18\" y1=\"6\" x2=\"6\" y2=\"18\"></line>\n        <line x1=\"6\" y1=\"6\" x2=\"18\" y2=\"18\"></line>\n      </svg>\n    </button>\n  </div>\n</div>"
         }
-      ]
+      ],
+      "states": {
+        "focus-visible": {
+          "close-button": {
+            "outline": {
+              "$value": {
+                "width": "{focusRing.width}",
+                "style": "solid",
+                "color": "{focusRing.color}"
+              },
+              "$type": "border"
+            },
+            "outlineOffset": {
+              "$value": "{focusRing.offset}",
+              "$type": "dimension"
+            },
+            "boxShadow": {
+              "$value": "{focusRing.innerShadow}",
+              "$type": "shadow"
+            }
+          }
+        }
+      }
     },
     "annotation": {
       "name": "Annotation",
@@ -12507,6 +13314,10 @@
           "transition": {
             "$value": "{transition.colors}",
             "$type": "transition"
+          },
+          "minHeight": {
+            "$value": "{size.target.comfortable}",
+            "$type": "dimension"
           }
         },
         "icon": {
@@ -12699,6 +13510,10 @@
             "gap": {
               "$value": "{spacing.base.1}",
               "$type": "dimension"
+            },
+            "minHeight": {
+              "$value": "{size.target.minimum}",
+              "$type": "dimension"
             }
           }
         },
@@ -12717,6 +13532,10 @@
             },
             "gap": {
               "$value": "{spacing.base.1}",
+              "$type": "dimension"
+            },
+            "minHeight": {
+              "$value": "{size.target.compact}",
               "$type": "dimension"
             }
           }
@@ -12779,15 +13598,19 @@
           "container": {
             "outline": {
               "$value": {
-                "width": "{spacing.base.2px}",
+                "width": "{focusRing.width}",
                 "style": "solid",
-                "color": "{color.border.focus}"
+                "color": "{focusRing.color}"
               },
               "$type": "border"
             },
             "outlineOffset": {
-              "$value": "{spacing.base.2px}",
+              "$value": "{focusRing.offset}",
               "$type": "dimension"
+            },
+            "boxShadow": {
+              "$value": "{focusRing.innerShadow}",
+              "$type": "shadow"
             }
           }
         },
@@ -12856,7 +13679,20 @@
           "description": "アンカー要素（<a>）に適用したボタンリンクです。不要な下線（text-decoration）は排除されボタンとして振る舞います。",
           "html": "<div class=\"stack stack--horizontal stack--gap-md stack--wrap\"><a href=\"#overview\" class=\"btn btn--filled btn--primary\">Filled Link</a><a href=\"#components\" class=\"btn btn--outlined btn--primary\">Outlined Link</a><a href=\"#components\" class=\"btn btn--tinted btn--primary\">Tinted Link</a><a href=\"#overview\" class=\"btn btn--primary\">Plain Link</a></div>"
         }
-      ]
+      ],
+      "a11y": {
+        "role": "button",
+        "requiredAttributes": [
+          "type (button/submit/reset)",
+          "aria-label (アイコンのみの場合)",
+          "disabled または aria-disabled"
+        ],
+        "keyboard": [
+          "Tab: フォーカス移動",
+          "Enter / Space: アクション実行"
+        ],
+        "notes": "標準ターゲット高さ 44px（最小 24px）。無効状態はタブフォーカス対象外とするか aria-disabled の意図を明確にする。"
+      }
     },
     "callout": {
       "name": "Callout",
@@ -13011,7 +13847,8 @@
         "footer"
       ],
       "allowedStates": [
-        "interactive-hover"
+        "interactive-hover",
+        "interactive-focus"
       ],
       "base": {
         "container": {
@@ -13415,6 +14252,26 @@
               "$type": "shadow"
             }
           }
+        },
+        "interactive-focus": {
+          "container": {
+            "outline": {
+              "$value": {
+                "width": "{focusRing.width}",
+                "style": "solid",
+                "color": "{focusRing.color}"
+              },
+              "$type": "border"
+            },
+            "outlineOffset": {
+              "$value": "{focusRing.offset}",
+              "$type": "dimension"
+            },
+            "boxShadow": {
+              "$value": "{focusRing.innerShadow}",
+              "$type": "shadow"
+            }
+          }
         }
       },
       "showcase": [
@@ -13667,6 +14524,10 @@
             "outlineOffset": {
               "$value": "{focusRing.offset}",
               "$type": "dimension"
+            },
+            "boxShadow": {
+              "$value": "{focusRing.innerShadow}",
+              "$type": "shadow"
             }
           },
           "indicator": {
@@ -13681,6 +14542,10 @@
             "outlineOffset": {
               "$value": "{focusRing.offset}",
               "$type": "dimension"
+            },
+            "boxShadow": {
+              "$value": "{focusRing.innerShadow}",
+              "$type": "shadow"
             }
           }
         },
@@ -14050,15 +14915,37 @@
           "container": {
             "outline": {
               "$value": {
-                "width": "{spacing.base.2px}",
+                "width": "{focusRing.width}",
                 "style": "solid",
-                "color": "{color.border.focus}"
+                "color": "{focusRing.color}"
               },
               "$type": "border"
             },
             "outlineOffset": {
-              "$value": "{spacing.base.2px}",
+              "$value": "{focusRing.offset}",
               "$type": "dimension"
+            },
+            "boxShadow": {
+              "$value": "{focusRing.innerShadow}",
+              "$type": "shadow"
+            }
+          },
+          "delete-button": {
+            "outline": {
+              "$value": {
+                "width": "{focusRing.width}",
+                "style": "solid",
+                "color": "{focusRing.color}"
+              },
+              "$type": "border"
+            },
+            "outlineOffset": {
+              "$value": "{focusRing.offset}",
+              "$type": "dimension"
+            },
+            "boxShadow": {
+              "$value": "{focusRing.innerShadow}",
+              "$type": "shadow"
             }
           }
         },
@@ -14176,6 +15063,7 @@
       ],
       "allowedStates": [
         "focus-within",
+        "focus-visible",
         "invalid",
         "disabled"
       ],
@@ -14238,7 +15126,7 @@
             "$value": {
               "width": "{spacing.base.px}",
               "style": "solid",
-              "color": "{color.border.base}"
+              "color": "{color.border.control}"
             },
             "$type": "border"
           },
@@ -14249,6 +15137,10 @@
           "transition": {
             "$value": "{transition.colors}",
             "$type": "transition"
+          },
+          "minHeight": {
+            "$value": "{size.target.comfortable}",
+            "$type": "dimension"
           }
         },
         "field": {
@@ -14346,7 +15238,7 @@
             "$value": {
               "width": "{spacing.base.px}",
               "style": "solid",
-              "color": "{color.border.base}"
+              "color": "{color.border.control}"
             },
             "$type": "border"
           },
@@ -14513,15 +15405,75 @@
             },
             "outline": {
               "$value": {
-                "width": "{spacing.base.2px}",
+                "width": "{focusRing.width}",
                 "style": "solid",
-                "color": "{color.border.focus}"
+                "color": "{focusRing.color}"
               },
               "$type": "border"
             },
             "outlineOffset": {
-              "$value": "{spacing.base.px}",
+              "$value": "{focusRing.offset}",
               "$type": "dimension"
+            },
+            "boxShadow": {
+              "$value": "{focusRing.innerShadow}",
+              "$type": "shadow"
+            }
+          }
+        },
+        "focus-visible": {
+          "clear-button": {
+            "outline": {
+              "$value": {
+                "width": "{focusRing.width}",
+                "style": "solid",
+                "color": "{focusRing.color}"
+              },
+              "$type": "border"
+            },
+            "outlineOffset": {
+              "$value": "{focusRing.offset}",
+              "$type": "dimension"
+            },
+            "boxShadow": {
+              "$value": "{focusRing.innerShadow}",
+              "$type": "shadow"
+            }
+          },
+          "icon": {
+            "outline": {
+              "$value": {
+                "width": "{focusRing.width}",
+                "style": "solid",
+                "color": "{focusRing.color}"
+              },
+              "$type": "border"
+            },
+            "outlineOffset": {
+              "$value": "{focusRing.offset}",
+              "$type": "dimension"
+            },
+            "boxShadow": {
+              "$value": "{focusRing.innerShadow}",
+              "$type": "shadow"
+            }
+          },
+          "option": {
+            "outline": {
+              "$value": {
+                "width": "{focusRing.width}",
+                "style": "solid",
+                "color": "{focusRing.color}"
+              },
+              "$type": "border"
+            },
+            "outlineOffset": {
+              "$value": "{focusRing.offset}",
+              "$type": "dimension"
+            },
+            "boxShadow": {
+              "$value": "{focusRing.innerShadow}",
+              "$type": "shadow"
             }
           }
         },
@@ -14701,7 +15653,8 @@
         "close-button"
       ],
       "allowedStates": [
-        "open"
+        "open",
+        "focus-visible"
       ],
       "base": {
         "overlay": {
@@ -14848,6 +15801,14 @@
           "transition": {
             "$value": "{transition.colors}",
             "$type": "transition"
+          },
+          "minWidth": {
+            "$value": "{size.target.comfortable}",
+            "$type": "dimension"
+          },
+          "minHeight": {
+            "$value": "{size.target.comfortable}",
+            "$type": "dimension"
           }
         }
       },
@@ -14885,6 +15846,26 @@
               "$type": "shadow"
             }
           }
+        },
+        "focus-visible": {
+          "close-button": {
+            "outline": {
+              "$value": {
+                "width": "{focusRing.width}",
+                "style": "solid",
+                "color": "{focusRing.color}"
+              },
+              "$type": "border"
+            },
+            "outlineOffset": {
+              "$value": "{focusRing.offset}",
+              "$type": "dimension"
+            },
+            "boxShadow": {
+              "$value": "{focusRing.innerShadow}",
+              "$type": "shadow"
+            }
+          }
         }
       },
       "showcase": [
@@ -14913,7 +15894,20 @@
           "description": "ネイティブ <dialog> 要素を使用し、画面中央への固定配置、背景暗転（::backdrop）、Escキーや閉じるボタンでの閉鎖動作を実際に体験できるデモです。",
           "html": "<div class=\"stack stack--horizontal stack--align-center stack--gap-md\"><button type=\"button\" class=\"btn btn--filled btn--primary btn--sm\" onclick=\"document.getElementById('demo-interactive-modal').showModal()\">モーダルを開く (Open Modal)</button><dialog id=\"demo-interactive-modal\" class=\"dialog\" aria-labelledby=\"dialog-modal-title\"><div class=\"dialog__header\"><div id=\"dialog-modal-title\" class=\"dialog__title\">ポップオーバー対話モーダル</div><button type=\"button\" class=\"dialog__close-button\" aria-label=\"閉じる\" onclick=\"this.closest('dialog').close()\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><line x1=\"18\" y1=\"6\" x2=\"6\" y2=\"18\"></line><line x1=\"6\" y1=\"6\" x2=\"18\" y2=\"18\"></line></svg></button></div><div class=\"dialog__content stack stack--gap-md\"><p>これはネイティブの &lt;dialog&gt; 要素によるモーダル表示です。画面中央への固定配置、背景オーバーレイ（::backdrop）による暗転、および Esc キーや閉じるボタンによる制御が行われます。</p></div><div class=\"dialog__footer\"><button type=\"button\" class=\"btn btn--sm\" onclick=\"this.closest('dialog').close()\">キャンセル</button><button type=\"button\" class=\"btn btn--filled btn--primary btn--sm\" onclick=\"this.closest('dialog').close()\">確認しました</button></div></dialog></div>"
         }
-      ]
+      ],
+      "a11y": {
+        "role": "dialog",
+        "requiredAttributes": [
+          "aria-modal=\"true\" (またはネイティブ <dialog> showModal())",
+          "aria-labelledby",
+          "閉じるボタンの aria-label"
+        ],
+        "keyboard": [
+          "Tab / Shift+Tab: モーダル内のフォーカストラップ",
+          "Escape: ダイアログを閉じトリガー要素へフォーカス復帰"
+        ],
+        "notes": "ネイティブ <dialog> 要素を推奨。閉じるボタンは 44×44px のターゲット領域を確保する。"
+      }
     },
     "divider": {
       "name": "Divider",
@@ -15001,7 +15995,8 @@
       ],
       "allowedStates": [
         "open",
-        "closed"
+        "closed",
+        "focus-visible"
       ],
       "base": {
         "overlay": {
@@ -15140,6 +16135,14 @@
           "transition": {
             "$value": "{transition.colors}",
             "$type": "transition"
+          },
+          "minWidth": {
+            "$value": "{size.target.comfortable}",
+            "$type": "dimension"
+          },
+          "minHeight": {
+            "$value": "{size.target.comfortable}",
+            "$type": "dimension"
           }
         }
       },
@@ -15215,6 +16218,26 @@
             "boxShadow": {
               "$value": "none",
               "$type": "string"
+            }
+          }
+        },
+        "focus-visible": {
+          "close-button": {
+            "outline": {
+              "$value": {
+                "width": "{focusRing.width}",
+                "style": "solid",
+                "color": "{focusRing.color}"
+              },
+              "$type": "border"
+            },
+            "outlineOffset": {
+              "$value": "{focusRing.offset}",
+              "$type": "dimension"
+            },
+            "boxShadow": {
+              "$value": "{focusRing.innerShadow}",
+              "$type": "shadow"
             }
           }
         }
@@ -15466,10 +16489,12 @@
       "slots": [
         "container",
         "label",
+        "requirement",
         "controls",
         "field",
         "addon",
         "hint",
+        "error",
         "choice",
         "choice-group"
       ],
@@ -15495,9 +16520,32 @@
         },
         "label": {
           "$mixin": "{typography.caption-base}",
+          "layout": {
+            "$value": {
+              "direction": "horizontal",
+              "alignment": "center",
+              "wrap": true
+            },
+            "$type": "layout"
+          },
+          "gap": {
+            "$value": "{spacing.base.2}",
+            "$type": "dimension"
+          },
           "color": {
             "$value": "{color.text.base}",
             "$type": "color"
+          }
+        },
+        "requirement": {
+          "$mixin": "{typography.caption-xs}",
+          "color": {
+            "$value": "{color.text.danger}",
+            "$type": "color"
+          },
+          "fontWeight": {
+            "$value": "{font.weight.bold}",
+            "$type": "fontWeight"
           }
         },
         "controls": {
@@ -15508,6 +16556,10 @@
             },
             "$type": "layout"
           },
+          "minHeight": {
+            "$value": "{size.target.comfortable}",
+            "$type": "dimension"
+          },
           "backgroundColor": {
             "$value": "{color.bg.surface}",
             "$type": "color"
@@ -15516,7 +16568,7 @@
             "$value": {
               "width": "{spacing.base.px}",
               "style": "solid",
-              "color": "{color.border.base}"
+              "color": "{color.border.control}"
             },
             "$type": "border"
           },
@@ -15580,10 +16632,28 @@
           "color": {
             "$value": "{color.text.muted}",
             "$type": "color"
+          }
+        },
+        "error": {
+          "$mixin": "{typography.caption-sm}",
+          "layout": {
+            "$value": {
+              "direction": "horizontal",
+              "alignment": "center"
+            },
+            "$type": "layout"
           },
-          "marginTop": {
-            "$value": "{spacing.base.px}",
+          "gap": {
+            "$value": "{spacing.base.1}",
             "$type": "dimension"
+          },
+          "color": {
+            "$value": "{color.text.danger}",
+            "$type": "color"
+          },
+          "fontWeight": {
+            "$value": "{font.weight.medium}",
+            "$type": "fontWeight"
           }
         },
         "choice": {
@@ -15594,6 +16664,10 @@
               "inline": true
             },
             "$type": "layout"
+          },
+          "minHeight": {
+            "$value": "{size.target.comfortable}",
+            "$type": "dimension"
           },
           "gap": {
             "$value": "{spacing.base.2}",
@@ -15623,6 +16697,12 @@
       },
       "modifiers": {
         "sm": {
+          "controls": {
+            "minHeight": {
+              "$value": "{size.target.compact}",
+              "$type": "dimension"
+            }
+          },
           "field": {
             "padding": {
               "$value": {
@@ -15704,15 +16784,19 @@
             },
             "outline": {
               "$value": {
-                "width": "{spacing.base.2px}",
+                "width": "{focusRing.width}",
                 "style": "solid",
-                "color": "{color.border.focus}"
+                "color": "{focusRing.color}"
               },
               "$type": "border"
             },
             "outlineOffset": {
-              "$value": "{spacing.base.px}",
+              "$value": "{focusRing.offset}",
               "$type": "dimension"
+            },
+            "boxShadow": {
+              "$value": "{focusRing.innerShadow}",
+              "$type": "shadow"
             }
           }
         },
@@ -15774,46 +16858,49 @@
       },
       "showcase": [
         {
-          "title": "1. Basic Input Types",
-          "description": "テキスト、メール、URL、電話番号、数値などの基本的な単一行入力タイプです。",
-          "html": "<div class=\"stack stack--gap-md\"><div class=\"input\"><label class=\"input__label\">お名前 (Text)</label><div class=\"input__controls\"><input type=\"text\" class=\"input__field\" placeholder=\"山田 太郎\"></div><span class=\"input__hint\">通常テキストの入力</span></div><div class=\"input\"><label class=\"input__label\">メールアドレス (Email)</label><div class=\"input__controls\"><input type=\"email\" class=\"input__field\" placeholder=\"user@example.com\"></div><span class=\"input__hint\">連絡可能なメールアドレス</span></div><div class=\"input\"><label class=\"input__label\">Webサイト (URL)</label><div class=\"input__controls\"><input type=\"url\" class=\"input__field\" placeholder=\"https://example.com\"></div><span class=\"input__hint\">https:// から始まるURL</span></div><div class=\"input\"><label class=\"input__label\">電話番号 (Tel)</label><div class=\"input__controls\"><input type=\"tel\" class=\"input__field\" placeholder=\"090-1234-5678\"></div><span class=\"input__hint\">ハイフン区切りで入力</span></div><div class=\"input\"><label class=\"input__label\">数量・人数 (Number)</label><div class=\"input__controls\"><input type=\"number\" class=\"input__field\" value=\"2\" min=\"1\" max=\"100\"></div><span class=\"input__hint\">1〜100の範囲で入力</span></div></div>"
+          "title": "1. Basic Input Types (DADS A11y Standard)",
+          "description": "label の for/id 紐付け、プレースホルダーに頼らないサポートテキスト（aria-describedby）、必須表示を備えた標準フォーム構成です。",
+          "html": "<div class=\"stack stack--gap-md\"><div class=\"input\"><label for=\"demo-input-name\" class=\"input__label\"><span>お名前</span><span class=\"input__requirement\">※必須</span></label><span id=\"demo-input-name-hint\" class=\"input__hint\">姓と名の間にスペースを入れて入力してください（例: 山田 太郎）</span><div class=\"input__controls\"><input id=\"demo-input-name\" type=\"text\" class=\"input__field\" autocomplete=\"name\" required aria-describedby=\"demo-input-name-hint\"></div></div><div class=\"input\"><label for=\"demo-input-email\" class=\"input__label\"><span>メールアドレス</span><span class=\"input__requirement\">※必須</span></label><span id=\"demo-input-email-hint\" class=\"input__hint\">確認メールを受信できるアドレスを入力してください（例: user@example.com）</span><div class=\"input__controls\"><input id=\"demo-input-email\" type=\"email\" class=\"input__field\" autocomplete=\"email\" required aria-describedby=\"demo-input-email-hint\"></div></div><div class=\"input\"><label for=\"demo-input-tel\" class=\"input__label\"><span>電話番号</span><span class=\"typography-caption-xs text-muted\">任意</span></label><span id=\"demo-input-tel-hint\" class=\"input__hint\">ハイフン区切りまたは半角数字で入力してください（例: 090-1234-5678）</span><div class=\"input__controls\"><input id=\"demo-input-tel\" type=\"tel\" class=\"input__field\" autocomplete=\"tel\" aria-describedby=\"demo-input-tel-hint\"></div></div></div>"
         },
         {
           "title": "2. Password Input",
           "description": "パスワード入力と表示/非表示切り替えアドオンボタンの組み合わせです。",
-          "html": "<div class=\"stack stack--gap-md\"><div class=\"input\"><label class=\"input__label\">パスワード (Password / 目のアイコン切替)</label><div class=\"input__controls\"><input type=\"password\" class=\"input__field\" value=\"mySecretPassword123\"><button type=\"button\" class=\"input__addon btn\" data-password-toggle aria-label=\"パスワードを表示する\"><svg class=\"icon-eye\" width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/></svg></button></div><span class=\"input__hint\">右側の目のアイコンで表示/非表示を切り替えられます</span></div><div class=\"input\"><label class=\"input__label\">新しいパスワード (新規設定)</label><div class=\"input__controls\"><input type=\"password\" class=\"input__field\" placeholder=\"8文字以上の半角英数記号\"><button type=\"button\" class=\"input__addon btn\" data-password-toggle aria-label=\"パスワードを表示する\"><svg class=\"icon-eye\" width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/></svg></button></div><span class=\"input__hint\">英大文字・小文字・数字・記号を含めてください</span></div></div>"
+          "html": "<div class=\"stack stack--gap-md\"><div class=\"input\"><label for=\"demo-input-password\" class=\"input__label\"><span>パスワード</span><span class=\"input__requirement\">※必須</span></label><span id=\"demo-input-password-hint\" class=\"input__hint\">8文字以上の半角英数記号で入力してください</span><div class=\"input__controls\"><input id=\"demo-input-password\" type=\"password\" class=\"input__field\" value=\"mySecretPassword123\" required aria-describedby=\"demo-input-password-hint\"><button type=\"button\" class=\"input__addon btn\" data-password-toggle aria-label=\"パスワードを表示する\"><svg class=\"icon-eye\" width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/></svg></button></div></div></div>"
         },
         {
-          "title": "3. Date & Time Inputs",
-          "description": "日付・時刻・日時の入力タイプです。",
-          "html": "<div class=\"stack stack--gap-md\"><div class=\"input\"><label class=\"input__label\">予約日 (Date)</label><div class=\"input__controls\"><input type=\"date\" class=\"input__field\" value=\"2026-09-01\"></div><span class=\"input__hint\">希望日を選択</span></div><div class=\"input\"><label class=\"input__label\">時間帯 (Time)</label><div class=\"input__controls\"><input type=\"time\" class=\"input__field\" value=\"14:30\"></div><span class=\"input__hint\">希望時間を選択</span></div><div class=\"input\"><label class=\"input__label\">イベント日時 (Datetime-Local)</label><div class=\"input__controls\"><input type=\"datetime-local\" class=\"input__field\" value=\"2026-09-01T14:30\"></div><span class=\"input__hint\">日時を一度に指定</span></div></div>"
-        },
-        {
-          "title": "4. Textarea",
+          "title": "3. Textarea",
           "description": "複数行テキストを入力するためのエリアです。",
-          "html": "<div class=\"stack stack--gap-md\"><div class=\"input\"><label class=\"input__label\">お問い合わせ内容 (Textarea)</label><div class=\"input__controls\"><textarea class=\"input__field\" rows=\"4\" placeholder=\"ご質問・ご要望などをご自由にご記入ください...\"></textarea></div><span class=\"input__hint\">最大1000文字まで入力可能</span></div><div class=\"input\"><label class=\"input__label\">備考・特記事項 (Textarea / 短め)</label><div class=\"input__controls\"><textarea class=\"input__field\" rows=\"2\" placeholder=\"特記事項や補足情報など...\"></textarea></div><span class=\"input__hint\">任意入力項目</span></div></div>"
+          "html": "<div class=\"stack stack--gap-md\"><div class=\"input\"><label for=\"demo-input-message\" class=\"input__label\"><span>お問い合わせ内容</span><span class=\"input__requirement\">※必須</span></label><span id=\"demo-input-message-hint\" class=\"input__hint\">最大1000文字まで入力できます</span><div class=\"input__controls\"><textarea id=\"demo-input-message\" class=\"input__field\" rows=\"4\" required aria-describedby=\"demo-input-message-hint\"></textarea></div></div></div>"
         },
         {
-          "title": "5. Select within Input",
-          "description": "入力コンポーネント構造内に組み込まれたドロップダウン選択メニューです。",
-          "html": "<div class=\"stack stack--gap-md\"><div class=\"input\"><label class=\"input__label\">カテゴリ選択 (Select)</label><div class=\"input__controls\"><select class=\"input__field\"><option value=\"general\">一般 (General)</option><option value=\"support\">サポート (Support)</option><option value=\"billing\">請求・契約 (Billing)</option><option value=\"other\">その他 (Other)</option></select><div class=\"input__addon\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m6 9 6 6 6-6\"/></svg></div></div><span class=\"input__hint\">該当するカテゴリを選択してください</span></div><div class=\"input\"><label class=\"input__label\">オプション指定 (Select)</label><div class=\"input__controls\"><select class=\"input__field\"><option value=\"standard\">スタンダード (Standard)</option><option value=\"pro\" selected>プロ (Pro)</option><option value=\"enterprise\">エンタープライズ (Enterprise)</option></select><div class=\"input__addon\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m6 9 6 6 6-6\"/></svg></div></div><span class=\"input__hint\">適用するプランまたはオプションを指定</span></div></div>"
+          "title": "4. Checkbox & Radio Choices (Fieldset / Legend)",
+          "description": "fieldset と legend でグループ名を構造化し、44px以上のターゲット高さを確保したチェックボックス・ラジオボタンです。",
+          "html": "<div class=\"stack stack--gap-md\"><fieldset class=\"input\"><legend class=\"input__label\"><span>通知オプション（複数選択）</span></legend><span id=\"demo-choice-cb-hint\" class=\"input__hint\">該当する項目をすべて選択してください</span><div class=\"input__choice-group\" aria-describedby=\"demo-choice-cb-hint\"><label class=\"input__choice\"><input type=\"checkbox\" checked><span>メール通知を有効化</span></label><label class=\"input__choice\"><input type=\"checkbox\"><span>二段階認証を要求</span></label><label class=\"input__choice\"><input type=\"checkbox\" disabled><span>ベータ機能へのアクセス（準備中・無効）</span></label></div></fieldset><fieldset class=\"input\"><legend class=\"input__label\"><span>プラン選択（単一選択）</span><span class=\"input__requirement\">※必須</span></legend><div class=\"input__choice-group\"><label class=\"input__choice\"><input type=\"radio\" name=\"plan-choice\" value=\"free\" checked><span>フリープラン</span></label><label class=\"input__choice\"><input type=\"radio\" name=\"plan-choice\" value=\"standard\"><span>スタンダードプラン</span></label><label class=\"input__choice\"><input type=\"radio\" name=\"plan-choice\" value=\"enterprise\" disabled><span>エンタープライズ（要問合せ・無効）</span></label></div></fieldset></div>"
         },
         {
-          "title": "6. Checkbox & Radio Choices",
-          "description": "チェックボックス（複数選択）およびラジオボタン（単一選択）の選択肢グループです。",
-          "html": "<div class=\"stack stack--gap-md\"><div class=\"input\"><label class=\"input__label\">オプション選択 (Checkbox)</label><div class=\"input__choice-group\"><label class=\"input__choice\"><input type=\"checkbox\" checked><span>メール通知を有効化</span></label><label class=\"input__choice\"><input type=\"checkbox\"><span>二段階認証を要求</span></label><label class=\"input__choice\"><input type=\"checkbox\"><span>詳細ログを記録</span></label><label class=\"input__choice\"><input type=\"checkbox\" disabled><span>ベータ機能へのアクセス (準備中・無効)</span></label></div><span class=\"input__hint\">複数選択可能です</span></div><div class=\"input\"><label class=\"input__label\">プラン選択 (Radio)</label><div class=\"input__choice-group\"><label class=\"input__choice\"><input type=\"radio\" name=\"plan-choice\" value=\"free\" checked><span>フリープラン</span></label><label class=\"input__choice\"><input type=\"radio\" name=\"plan-choice\" value=\"standard\"><span>スタンダードプラン</span></label><label class=\"input__choice\"><input type=\"radio\" name=\"plan-choice\" value=\"business\"><span>ビジネスプラン</span></label><label class=\"input__choice\"><input type=\"radio\" name=\"plan-choice\" value=\"enterprise\" disabled><span>エンタープライズ (要問合せ・無効)</span></label></div><span class=\"input__hint\">ひとつだけ選択してください</span></div></div>"
+          "title": "5. States (Normal / Invalid with aria-invalid / Readonly / Disabled)",
+          "description": "エラー状態は色だけに頼らず、aria-invalid=\"true\"・アイコン・具体的な修正指示テキスト（aria-describedby）を組み合わせて伝達します。",
+          "html": "<div class=\"stack stack--gap-md\"><div class=\"input\"><label for=\"demo-state-normal\" class=\"input__label\">通常状態 (Normal)</label><span id=\"demo-state-normal-hint\" class=\"input__hint\">標準の入力フィールドです</span><div class=\"input__controls\"><input id=\"demo-state-normal\" type=\"text\" class=\"input__field\" aria-describedby=\"demo-state-normal-hint\"></div></div><div class=\"input\" data-invalid=\"true\"><label for=\"demo-state-invalid\" class=\"input__label\"><span>メールアドレス（エラー状態）</span><span class=\"input__requirement\">※必須</span></label><span id=\"demo-state-invalid-hint\" class=\"input__hint\">例: user@example.com</span><div class=\"input__controls\"><input id=\"demo-state-invalid\" type=\"email\" class=\"input__field\" value=\"invalid-email@\" aria-invalid=\"true\" aria-describedby=\"demo-state-invalid-error demo-state-invalid-hint\"></div><span id=\"demo-state-invalid-error\" class=\"input__error\" role=\"alert\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><line x1=\"12\" y1=\"8\" x2=\"12\" y2=\"12\"/><line x1=\"12\" y1=\"16\" x2=\"12.01\" y2=\"16\"/></svg><span>有効なメールアドレス形式（@以降を含む）で入力してください。</span></span></div><div class=\"input\"><label for=\"demo-state-readonly\" class=\"input__label\">読み取り専用 (Readonly)</label><span id=\"demo-state-readonly-hint\" class=\"input__hint\">この値は変更できません</span><div class=\"input__controls\"><input id=\"demo-state-readonly\" type=\"text\" class=\"input__field\" value=\"ORDER-SAMPLE-2026-08\" readonly aria-describedby=\"demo-state-readonly-hint\"></div></div><div class=\"input\" disabled><label for=\"demo-state-disabled\" class=\"input__label\">無効状態 (Disabled)</label><span id=\"demo-state-disabled-hint\" class=\"input__hint\">現在この項目は操作できません</span><div class=\"input__controls\"><input id=\"demo-state-disabled\" type=\"text\" class=\"input__field\" value=\"利用不可のアカウント\" disabled aria-describedby=\"demo-state-disabled-hint\"></div></div></div>"
         },
         {
-          "title": "7. States",
-          "description": "通常、バリデーションエラー、読み取り専用、無効化の各状態表現です。",
-          "html": "<div class=\"stack stack--gap-md\"><div class=\"input\"><label class=\"input__label\">通常状態 (Normal)</label><div class=\"input__controls\"><input type=\"text\" class=\"input__field\" placeholder=\"入力してください...\"></div><span class=\"input__hint\">標準の入力フィールドです</span></div><div class=\"input\" data-invalid=\"true\"><label class=\"input__label\">エラー状態 (Invalid)</label><div class=\"input__controls\"><input type=\"text\" class=\"input__field\" value=\"invalid-email@\"></div><span class=\"input__hint\">有効なメールアドレス形式で入力してください。</span></div><div class=\"input\"><label class=\"input__label\">読み取り専用 (Readonly)</label><div class=\"input__controls\"><input type=\"text\" class=\"input__field\" value=\"ORDER-SAMPLE-2026-08\" readonly></div><span class=\"input__hint\">この値は変更できません</span></div><div class=\"input\" disabled><label class=\"input__label\">無効状態 (Disabled)</label><div class=\"input__controls\"><input type=\"text\" class=\"input__field\" value=\"利用不可のアカウント\" disabled></div><span class=\"input__hint\">現在この項目は操作できません</span></div></div>"
-        },
-        {
-          "title": "8. Sizes Scale",
-          "description": "3段階のサイズスケール（sm, base, lg）と、ボタンとのインライン連携例です。",
-          "html": "<div class=\"stack stack--gap-md\"><div class=\"input input--sm\"><label class=\"input__label\">スモール (.input--sm)</label><div class=\"input__controls\"><input type=\"text\" class=\"input__field\" placeholder=\"Small input (fontSize: sm)\"></div><span class=\"input__hint\">コンパクトなUIやデータテーブル向け</span></div><div class=\"input\"><label class=\"input__label\">ベース / 標準 (.input)</label><div class=\"input__controls\"><input type=\"text\" class=\"input__field\" placeholder=\"Base input (fontSize: base)\"></div><span class=\"input__hint\">標準的なフォームフィールド</span></div><div class=\"input input--lg\"><label class=\"input__label\">ラージ (.input--lg)</label><div class=\"input__controls\"><input type=\"text\" class=\"input__field\" placeholder=\"Large input (fontSize: lg)\"></div><span class=\"input__hint\">検索バーや強調したい入力フォーム向け</span></div><div class=\"stack stack--gap-sm\"><div class=\"typography-caption-xs text-muted\">ボタンとのインライン連携例 (Inline with Buttons)</div><div class=\"stack stack--horizontal stack--gap-sm\"><div class=\"input input--sm\"><label class=\"input__label\">Small Search</label><div class=\"input__controls\"><input type=\"text\" class=\"input__field\" placeholder=\"キーワード検索...\"></div></div><button class=\"btn btn--filled btn--primary btn--sm\">検索</button></div><div class=\"stack stack--horizontal stack--gap-sm\"><div class=\"input\"><label class=\"input__label\">Base Search</label><div class=\"input__controls\"><input type=\"text\" class=\"input__field\" placeholder=\"キーワード検索...\"></div></div><button class=\"btn btn--filled btn--primary\">検索</button></div><div class=\"stack stack--horizontal stack--gap-sm\"><div class=\"input input--lg\"><label class=\"input__label\">Large Search</label><div class=\"input__controls\"><input type=\"text\" class=\"input__field\" placeholder=\"キーワード検索...\"></div></div><button class=\"btn btn--filled btn--primary btn--lg\">検索</button></div></div></div>"
+          "title": "6. Sizes Scale",
+          "description": "3段階のサイズスケール（sm: 32px, base: 44px, lg）の展開です。",
+          "html": "<div class=\"stack stack--gap-md\"><div class=\"input input--sm\"><label for=\"demo-size-sm\" class=\"input__label\">スモール (.input--sm)</label><div class=\"input__controls\"><input id=\"demo-size-sm\" type=\"text\" class=\"input__field\"></div></div><div class=\"input\"><label for=\"demo-size-base\" class=\"input__label\">ベース / 標準 (.input / 44px)</label><div class=\"input__controls\"><input id=\"demo-size-base\" type=\"text\" class=\"input__field\"></div></div><div class=\"input input--lg\"><label for=\"demo-size-lg\" class=\"input__label\">ラージ (.input--lg)</label><div class=\"input__controls\"><input id=\"demo-size-lg\" type=\"text\" class=\"input__field\"></div></div></div>"
         }
-      ]
+      ],
+      "a11y": {
+        "role": "textbox",
+        "requiredAttributes": [
+          "label[for] と id の紐付け",
+          "aria-describedby (サポート/エラーテキスト)",
+          "aria-invalid=\"true\" (エラー時)"
+        ],
+        "keyboard": [
+          "Tab: フォーカス移動",
+          "矢印キー (ラジオボタングループ内の選択移動)"
+        ],
+        "notes": "プレースホルダーに入力条件を依存させずサポートテキストで明示。チェックボックス・ラジオは fieldset/legend で構造化する。"
+      }
     },
     "link": {
       "name": "Link",
@@ -15841,6 +16928,14 @@
             "$value": "underline",
             "$type": "string"
           },
+          "textUnderlineOffset": {
+            "$value": "{spacing.base.3px}",
+            "$type": "dimension"
+          },
+          "textDecorationThickness": {
+            "$value": "{spacing.base.px}",
+            "$type": "dimension"
+          },
           "transition": {
             "$value": "{transition.colors}",
             "$type": "transition"
@@ -15861,6 +16956,22 @@
               "$type": "string"
             }
           }
+        },
+        "external": {
+          "container": {
+            "layout": {
+              "$value": {
+                "direction": "horizontal",
+                "alignment": "center",
+                "inline": true
+              },
+              "$type": "layout"
+            },
+            "gap": {
+              "$value": "{spacing.base.1}",
+              "$type": "dimension"
+            }
+          }
         }
       },
       "states": {
@@ -15873,6 +16984,18 @@
             "textDecoration": {
               "$value": "underline",
               "$type": "string"
+            },
+            "textDecorationThickness": {
+              "$value": "{spacing.base.2px}",
+              "$type": "dimension"
+            }
+          }
+        },
+        "visited": {
+          "container": {
+            "color": {
+              "$value": "{color.text.visited}",
+              "$type": "color"
             }
           }
         },
@@ -15880,15 +17003,19 @@
           "container": {
             "outline": {
               "$value": {
-                "width": "{spacing.base.2px}",
+                "width": "{focusRing.width}",
                 "style": "solid",
-                "color": "{color.border.focus}"
+                "color": "{focusRing.color}"
               },
               "$type": "border"
             },
             "outlineOffset": {
-              "$value": "{spacing.base.2px}",
+              "$value": "{focusRing.offset}",
               "$type": "dimension"
+            },
+            "boxShadow": {
+              "$value": "{focusRing.innerShadow}",
+              "$type": "shadow"
             }
           }
         }
@@ -15896,10 +17023,22 @@
       "showcase": [
         {
           "title": "1. Link Variants (.link)",
-          "description": "プライマリリンク、下線のない控えめなリンク、および外部サイトリンクです。",
-          "html": "<div class=\"stack stack--horizontal stack--gap-lg\"><a href=\"#link\" class=\"link link--primary typography-body-base\">プライマリリンク</a><a href=\"#link\" class=\"link link--subtle typography-body-base\">控えめなリンク</a><a href=\"#link\" class=\"link link--external typography-body-base\">外部サイト ↗</a></div>"
+          "description": "デフォルト下線付きリンク（色のみに依存しない識別・訪問済み区別対応）、控えめなリンク、および新規タブで開く外部リンクの標準マークアップです。",
+          "html": "<div class=\"stack stack--horizontal stack--gap-lg stack--wrap\"><a href=\"#components\" class=\"link typography-body-base\">コンポーネント一覧を見る</a><a href=\"#overview\" class=\"link link--subtle typography-body-base\">デザイン原則の概要</a><a href=\"https://design.digital.go.jp/dads/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"link link--external typography-body-base\" aria-label=\"デジタル庁デザインシステム（新しいタブで開きます）\"><span>デジタル庁デザインシステム</span><span class=\"link__icon\" aria-hidden=\"true\">↗</span></a></div>"
         }
-      ]
+      ],
+      "a11y": {
+        "role": "link",
+        "requiredAttributes": [
+          "href",
+          "aria-label または .sr-only (新規タブ・ファイル遷移時の補足)"
+        ],
+        "keyboard": [
+          "Tab: フォーカス移動",
+          "Enter: リンク先へ遷移"
+        ],
+        "notes": "色のみに依存せずデフォルト下線で識別可能とし、未訪問・訪問済み (:visited) を視覚的に区別する。「ここ」「こちら」等の曖昧な文言は禁止。"
+      }
     },
     "list": {
       "name": "List",
@@ -16112,7 +17251,8 @@
       "allowedStates": [
         "active",
         "disabled",
-        "hover"
+        "hover",
+        "focus-visible"
       ],
       "base": {
         "container": {
@@ -16251,6 +17391,26 @@
               "$value": "none"
             }
           }
+        },
+        "focus-visible": {
+          "item": {
+            "outline": {
+              "$value": {
+                "width": "{focusRing.width}",
+                "style": "solid",
+                "color": "{focusRing.color}"
+              },
+              "$type": "border"
+            },
+            "outlineOffset": {
+              "$value": "{focusRing.offset}",
+              "$type": "dimension"
+            },
+            "boxShadow": {
+              "$value": "{focusRing.innerShadow}",
+              "$type": "shadow"
+            }
+          }
         }
       },
       "showcase": [
@@ -16339,6 +17499,14 @@
           "transition": {
             "$value": "{transition.colors}",
             "$type": "transition"
+          },
+          "minWidth": {
+            "$value": "{size.target.comfortable}",
+            "$type": "dimension"
+          },
+          "minHeight": {
+            "$value": "{size.target.comfortable}",
+            "$type": "dimension"
           }
         },
         "item": {
@@ -16382,6 +17550,14 @@
           "transition": {
             "$value": "{transition.colors}",
             "$type": "transition"
+          },
+          "minWidth": {
+            "$value": "{size.target.comfortable}",
+            "$type": "dimension"
+          },
+          "minHeight": {
+            "$value": "{size.target.comfortable}",
+            "$type": "dimension"
           }
         },
         "ellipsis": {
@@ -16436,6 +17612,10 @@
             "outlineOffset": {
               "$value": "{focusRing.offset}",
               "$type": "dimension"
+            },
+            "boxShadow": {
+              "$value": "{focusRing.innerShadow}",
+              "$type": "shadow"
             }
           },
           "button": {
@@ -16450,6 +17630,10 @@
             "outlineOffset": {
               "$value": "{focusRing.offset}",
               "$type": "dimension"
+            },
+            "boxShadow": {
+              "$value": "{focusRing.innerShadow}",
+              "$type": "shadow"
             }
           }
         },
@@ -16519,6 +17703,7 @@
       ],
       "allowedStates": [
         "focus-within",
+        "focus-visible",
         "disabled"
       ],
       "base": {
@@ -16538,7 +17723,7 @@
             "$value": {
               "width": "{spacing.base.px}",
               "style": "solid",
-              "color": "{color.border.base}"
+              "color": "{color.border.control}"
             },
             "$type": "border"
           },
@@ -16560,6 +17745,10 @@
           "transition": {
             "$value": "{transition.colors}",
             "$type": "transition"
+          },
+          "minHeight": {
+            "$value": "{size.target.comfortable}",
+            "$type": "dimension"
           }
         },
         "icon": {
@@ -16624,11 +17813,39 @@
             },
             "outline": {
               "$value": {
-                "width": "{spacing.base.2px}",
+                "width": "{focusRing.width}",
                 "style": "solid",
-                "color": "{color.border.focus}"
+                "color": "{focusRing.color}"
               },
               "$type": "border"
+            },
+            "outlineOffset": {
+              "$value": "{focusRing.offset}",
+              "$type": "dimension"
+            },
+            "boxShadow": {
+              "$value": "{focusRing.innerShadow}",
+              "$type": "shadow"
+            }
+          }
+        },
+        "focus-visible": {
+          "clear-button": {
+            "outline": {
+              "$value": {
+                "width": "{focusRing.width}",
+                "style": "solid",
+                "color": "{focusRing.color}"
+              },
+              "$type": "border"
+            },
+            "outlineOffset": {
+              "$value": "{focusRing.offset}",
+              "$type": "dimension"
+            },
+            "boxShadow": {
+              "$value": "{focusRing.innerShadow}",
+              "$type": "shadow"
             }
           }
         },
@@ -16671,10 +17888,12 @@
       "slots": [
         "container",
         "label",
+        "requirement",
         "field",
         "icon",
         "option",
-        "hint"
+        "hint",
+        "error"
       ],
       "allowedStates": [
         "invalid",
@@ -16696,9 +17915,32 @@
         },
         "label": {
           "$mixin": "{typography.caption-base}",
+          "layout": {
+            "$value": {
+              "direction": "horizontal",
+              "alignment": "center",
+              "wrap": true
+            },
+            "$type": "layout"
+          },
+          "gap": {
+            "$value": "{spacing.base.2}",
+            "$type": "dimension"
+          },
           "color": {
             "$value": "{color.text.base}",
             "$type": "color"
+          }
+        },
+        "requirement": {
+          "$mixin": "{typography.caption-xs}",
+          "color": {
+            "$value": "{color.text.danger}",
+            "$type": "color"
+          },
+          "fontWeight": {
+            "$value": "{font.weight.bold}",
+            "$type": "fontWeight"
           }
         },
         "field": {
@@ -16710,6 +17952,10 @@
               "justify": "between"
             },
             "$type": "layout"
+          },
+          "minHeight": {
+            "$value": "{size.target.comfortable}",
+            "$type": "dimension"
           },
           "backgroundColor": {
             "$value": "{color.bg.surface}",
@@ -16730,7 +17976,7 @@
             "$value": {
               "width": "{spacing.base.px}",
               "style": "solid",
-              "color": "{color.border.base}"
+              "color": "{color.border.control}"
             },
             "$type": "border"
           },
@@ -16750,6 +17996,28 @@
           "color": {
             "$value": "{color.text.muted}",
             "$type": "color"
+          }
+        },
+        "error": {
+          "$mixin": "{typography.caption-sm}",
+          "layout": {
+            "$value": {
+              "direction": "horizontal",
+              "alignment": "center"
+            },
+            "$type": "layout"
+          },
+          "gap": {
+            "$value": "{spacing.base.1}",
+            "$type": "dimension"
+          },
+          "color": {
+            "$value": "{color.text.danger}",
+            "$type": "color"
+          },
+          "fontWeight": {
+            "$value": "{font.weight.medium}",
+            "$type": "fontWeight"
           }
         }
       },
@@ -16798,15 +18066,19 @@
             },
             "outline": {
               "$value": {
-                "width": "{spacing.base.2px}",
+                "width": "{focusRing.width}",
                 "style": "solid",
-                "color": "{color.border.focus}"
+                "color": "{focusRing.color}"
               },
               "$type": "border"
             },
             "outlineOffset": {
-              "$value": "{spacing.base.px}",
+              "$value": "{focusRing.offset}",
               "$type": "dimension"
+            },
+            "boxShadow": {
+              "$value": "{focusRing.innerShadow}",
+              "$type": "shadow"
             }
           }
         },
@@ -16842,9 +18114,9 @@
       },
       "showcase": [
         {
-          "title": "1. Standard Select (.select)",
-          "description": "ドロップダウン選択メニューの標準パターンです。ラベル、アイコン、ヒントを備えています。",
-          "html": "<div class=\"stack stack--gap-md\"><div class=\"select width-full\"><label class=\"select__label typography-title-xs\">都道府県を選択</label><div class=\"input__controls\"><select class=\"select__field input__field\"><option value=\"1\">東京都</option><option value=\"2\">大阪府</option><option value=\"3\">京都府</option></select><div class=\"select__icon input__addon\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"m6 9 6 6 6-6\"/></svg></div></div><div class=\"select__hint typography-caption-xs text-muted\">主要都市を選択してください。</div></div></div>"
+          "title": "1. Standard Select (.select / DADS A11y Standard)",
+          "description": "label の for/id 紐付け、必須ラベル、サポートテキスト（aria-describedby）、および 44px ターゲット高さを備えたセレクトボックスです。",
+          "html": "<div class=\"stack stack--gap-md\"><div class=\"select width-full\"><label for=\"demo-select-pref\" class=\"select__label\"><span>都道府県を選択</span><span class=\"select__requirement\">※必須</span></label><div id=\"demo-select-pref-hint\" class=\"select__hint\">お住まいの都道府県を選択してください。</div><div class=\"input__controls\"><select id=\"demo-select-pref\" class=\"select__field input__field\" required aria-describedby=\"demo-select-pref-hint\"><option value=\"\">選択してください</option><option value=\"13\" selected>東京都</option><option value=\"27\">大阪府</option><option value=\"26\">京都府</option></select><div class=\"select__icon input__addon\" aria-hidden=\"true\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"m6 9 6 6 6-6\"/></svg></div></div></div><div class=\"select width-full\" data-invalid=\"true\"><label for=\"demo-select-error\" class=\"select__label\"><span>申請区分（エラー状態）</span><span class=\"select__requirement\">※必須</span></label><div class=\"input__controls\"><select id=\"demo-select-error\" class=\"select__field input__field\" aria-invalid=\"true\" aria-describedby=\"demo-select-error-msg\"><option value=\"\">選択してください</option><option value=\"new\">新規申請</option><option value=\"renew\">更新申請</option></select><div class=\"select__icon input__addon\" aria-hidden=\"true\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"m6 9 6 6 6-6\"/></svg></div></div><span id=\"demo-select-error-msg\" class=\"select__error\" role=\"alert\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><line x1=\"12\" y1=\"8\" x2=\"12\" y2=\"12\"/><line x1=\"12\" y1=\"16\" x2=\"12.01\" y2=\"16\"/></svg><span>申請区分を選択してください。</span></span></div></div>"
         }
       ]
     },
@@ -16878,6 +18150,10 @@
           "gap": {
             "$value": "{spacing.base.2}",
             "$type": "dimension"
+          },
+          "minHeight": {
+            "$value": "{size.target.comfortable}",
+            "$type": "dimension"
           }
         },
         "track": {
@@ -16905,7 +18181,7 @@
             "$value": {
               "width": "{spacing.base.px}",
               "style": "solid",
-              "color": "{color.border.base}"
+              "color": "{color.border.control}"
             },
             "$type": "border"
           },
@@ -17031,15 +18307,19 @@
           "track": {
             "outline": {
               "$value": {
-                "width": "{spacing.base.2px}",
+                "width": "{focusRing.width}",
                 "style": "solid",
-                "color": "{color.border.focus}"
+                "color": "{focusRing.color}"
               },
               "$type": "border"
             },
             "outlineOffset": {
-              "$value": "{spacing.base.px}",
+              "$value": "{focusRing.offset}",
               "$type": "dimension"
+            },
+            "boxShadow": {
+              "$value": "{focusRing.innerShadow}",
+              "$type": "shadow"
             }
           }
         },
@@ -17081,7 +18361,19 @@
           "description": "設定画面などでタイトル・説明文と組み合わせて右端にスイッチを配置するレイアウト例です。",
           "html": "<div class=\"card\"><div class=\"card__body stack stack--gap-md\"><div class=\"stack stack--horizontal stack--align-center stack--justify-between stack--gap-md\"><div class=\"stack stack--gap-xs\"><div class=\"typography-title-xs\">二要素認証 (2FA)</div><div class=\"typography-body-sm text-muted\">ログイン時に認証アプリのワンタイムコードを必須にします</div></div><button type=\"button\" role=\"switch\" aria-checked=\"true\" aria-label=\"二要素認証 (2FA)\" class=\"switch\"><span class=\"switch__track\"><span class=\"switch__thumb\"></span></span></button></div><div class=\"stack stack--horizontal stack--align-center stack--justify-between stack--gap-md\"><div class=\"stack stack--gap-xs\"><div class=\"typography-title-xs\">リアルタイム同期</div><div class=\"typography-body-sm text-muted\">変更内容を他のデバイスへ即座に反映します</div></div><button type=\"button\" role=\"switch\" aria-checked=\"false\" aria-label=\"リアルタイム同期\" class=\"switch\"><span class=\"switch__track\"><span class=\"switch__thumb\"></span></span></button></div></div></div>"
         }
-      ]
+      ],
+      "a11y": {
+        "role": "switch",
+        "requiredAttributes": [
+          "aria-checked=\"true|false\"",
+          "ラベルテキストまたは aria-label"
+        ],
+        "keyboard": [
+          "Tab: フォーカス移動",
+          "Space / Enter: ON/OFF 切り替え"
+        ],
+        "notes": "ON/OFF の即時反映トグルに使用し、色だけでなくノブ位置と aria-checked で状態を伝える。"
+      }
     },
     "tab": {
       "name": "Tab",
@@ -17099,7 +18391,8 @@
       "allowedStates": [
         "selected",
         "hover",
-        "disabled"
+        "disabled",
+        "focus-visible"
       ],
       "base": {
         "container": {
@@ -17339,6 +18632,26 @@
               "$type": "string"
             }
           }
+        },
+        "focus-visible": {
+          "item": {
+            "outline": {
+              "$value": {
+                "width": "{focusRing.width}",
+                "style": "solid",
+                "color": "{focusRing.color}"
+              },
+              "$type": "border"
+            },
+            "outlineOffset": {
+              "$value": "{focusRing.offset}",
+              "$type": "dimension"
+            },
+            "boxShadow": {
+              "$value": "{focusRing.innerShadow}",
+              "$type": "shadow"
+            }
+          }
         }
       },
       "contexts": {
@@ -17416,7 +18729,21 @@
           "description": "第1階層（親：.tab 下線型）と第2階層（子：.tab--pills カプセル型）を2段に並べた実践的なナビゲーションパターンです。形状が異なるため視覚的な階層関係が直感的に伝わります。",
           "html": "<div class=\"stack stack--gap-md\"><div class=\"tab\"><div class=\"tab__list\" role=\"tablist\" aria-label=\"第1階層ナビゲーション\"><button type=\"button\" class=\"tab__item\" role=\"tab\" aria-selected=\"true\" tabindex=\"0\"><span class=\"tab__label\">プロダクト管理</span></button><button type=\"button\" class=\"tab__item\" role=\"tab\" aria-selected=\"false\" tabindex=\"-1\"><span class=\"tab__label\">ユーザー分析</span></button><button type=\"button\" class=\"tab__item\" role=\"tab\" aria-selected=\"false\" tabindex=\"-1\"><span class=\"tab__label\">システム設定</span></button></div></div><div class=\"tab tab--pills\"><div class=\"tab__list\" role=\"tablist\" aria-label=\"第2階層ナビゲーション\"><button type=\"button\" class=\"tab__item\" role=\"tab\" aria-selected=\"true\" tabindex=\"0\"><span class=\"tab__label\">一覧 (List)</span></button><button type=\"button\" class=\"tab__item\" role=\"tab\" aria-selected=\"false\" tabindex=\"-1\"><span class=\"tab__label\">カテゴリー (Categories)</span></button><button type=\"button\" class=\"tab__item\" role=\"tab\" aria-selected=\"false\" tabindex=\"-1\"><span class=\"tab__label\">タグ (Tags)</span></button><button type=\"button\" class=\"tab__item\" role=\"tab\" aria-selected=\"false\" tabindex=\"-1\"><span class=\"tab__label\">アーカイブ (Archive)</span></button></div></div></div>"
         }
-      ]
+      ],
+      "a11y": {
+        "role": "tablist / tab / tabpanel",
+        "requiredAttributes": [
+          "aria-selected=\"true|false\"",
+          "aria-controls (tab -> panel)",
+          "aria-labelledby (panel -> tab)"
+        ],
+        "keyboard": [
+          "Tab: 選択中タブへフォーカス移動",
+          "ArrowLeft / ArrowRight: タブ間移動",
+          "Home / End: 先頭・末尾タブへ移動"
+        ],
+        "notes": "現在選択されているタブを色と下線インジケーターおよび aria-selected で明示する。"
+      }
     },
     "table": {
       "name": "Table",

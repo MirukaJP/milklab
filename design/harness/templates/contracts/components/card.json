@@ -13,7 +13,8 @@
     "footer"
   ],
   "allowedStates": [
-    "interactive-hover"
+    "interactive-hover",
+    "interactive-focus"
   ],
   "base": {
     "container": {
@@ -414,6 +415,26 @@
       "container": {
         "boxShadow": {
           "$value": "{elevation.level-2}",
+          "$type": "shadow"
+        }
+      }
+    },
+    "interactive-focus": {
+      "container": {
+        "outline": {
+          "$value": {
+            "width": "{focusRing.width}",
+            "style": "solid",
+            "color": "{focusRing.color}"
+          },
+          "$type": "border"
+        },
+        "outlineOffset": {
+          "$value": "{focusRing.offset}",
+          "$type": "dimension"
+        },
+        "boxShadow": {
+          "$value": "{focusRing.innerShadow}",
           "$type": "shadow"
         }
       }

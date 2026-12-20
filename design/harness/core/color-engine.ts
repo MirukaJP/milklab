@@ -230,3 +230,24 @@ export function deriveHarmonizedSeeds(primaryHex: string): DerivedColorSeeds {
 
   return { neutral, secondary, tertiary, success, warning, danger };
 }
+
+/**
+ * デジタル庁デザインシステム (DADS) 準拠のデフォルト2重フォーカスリングカラー
+ * 外枠 (#000000) × 内枠 (#ffd43d) により、Light/Dark いずれの背景でも埋もれない視認性を確保
+ */
+export const DADS_FOCUS_COLORS = {
+  outer: '#000000',
+  inner: '#ffd43d'
+} as const;
+
+/**
+ * primary カラーシードからブランド調和型の高コントラスト2重フォーカスリング色を OKLCH 導出する
+ */
+export function deriveHarmonizedFocusColors(primaryHex: string): { outer: string; inner: string } {
+  const [, C, H] = hexToOklch(primaryHex);
+  const outerChroma = Math.min(C * 0.35, 0.06);
+  const innerChroma = Math.min(Math.max(C * 0.55, 0.08), 0.16);
+  const outer = oklchToHex(0.14, outerChroma, H);
+  const inner = oklchToHex(0.90, innerChroma, (H + 35) % 360);
+  return { outer, inner };
+}

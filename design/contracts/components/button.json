@@ -77,6 +77,10 @@
       "transition": {
         "$value": "{transition.colors}",
         "$type": "transition"
+      },
+      "minHeight": {
+        "$value": "{size.target.comfortable}",
+        "$type": "dimension"
       }
     },
     "icon": {
@@ -269,6 +273,10 @@
         "gap": {
           "$value": "{spacing.base.1}",
           "$type": "dimension"
+        },
+        "minHeight": {
+          "$value": "{size.target.minimum}",
+          "$type": "dimension"
         }
       }
     },
@@ -287,6 +295,10 @@
         },
         "gap": {
           "$value": "{spacing.base.1}",
+          "$type": "dimension"
+        },
+        "minHeight": {
+          "$value": "{size.target.compact}",
           "$type": "dimension"
         }
       }
@@ -349,15 +361,19 @@
       "container": {
         "outline": {
           "$value": {
-            "width": "{spacing.base.2px}",
+            "width": "{focusRing.width}",
             "style": "solid",
-            "color": "{color.border.focus}"
+            "color": "{focusRing.color}"
           },
           "$type": "border"
         },
         "outlineOffset": {
-          "$value": "{spacing.base.2px}",
+          "$value": "{focusRing.offset}",
           "$type": "dimension"
+        },
+        "boxShadow": {
+          "$value": "{focusRing.innerShadow}",
+          "$type": "shadow"
         }
       }
     },
@@ -426,5 +442,18 @@
       "description": "アンカー要素（<a>）に適用したボタンリンクです。不要な下線（text-decoration）は排除されボタンとして振る舞います。",
       "html": "<div class=\"stack stack--horizontal stack--gap-md stack--wrap\"><a href=\"#overview\" class=\"btn btn--filled btn--primary\">Filled Link</a><a href=\"#components\" class=\"btn btn--outlined btn--primary\">Outlined Link</a><a href=\"#components\" class=\"btn btn--tinted btn--primary\">Tinted Link</a><a href=\"#overview\" class=\"btn btn--primary\">Plain Link</a></div>"
     }
-  ]
+  ],
+  "a11y": {
+    "role": "button",
+    "requiredAttributes": [
+      "type (button/submit/reset)",
+      "aria-label (アイコンのみの場合)",
+      "disabled または aria-disabled"
+    ],
+    "keyboard": [
+      "Tab: フォーカス移動",
+      "Enter / Space: アクション実行"
+    ],
+    "notes": "標準ターゲット高さ 44px（最小 24px）。無効状態はタブフォーカス対象外とするか aria-disabled の意図を明確にする。"
+  }
 }

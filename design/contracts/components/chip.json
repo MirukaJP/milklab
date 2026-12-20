@@ -326,15 +326,37 @@
       "container": {
         "outline": {
           "$value": {
-            "width": "{spacing.base.2px}",
+            "width": "{focusRing.width}",
             "style": "solid",
-            "color": "{color.border.focus}"
+            "color": "{focusRing.color}"
           },
           "$type": "border"
         },
         "outlineOffset": {
-          "$value": "{spacing.base.2px}",
+          "$value": "{focusRing.offset}",
           "$type": "dimension"
+        },
+        "boxShadow": {
+          "$value": "{focusRing.innerShadow}",
+          "$type": "shadow"
+        }
+      },
+      "delete-button": {
+        "outline": {
+          "$value": {
+            "width": "{focusRing.width}",
+            "style": "solid",
+            "color": "{focusRing.color}"
+          },
+          "$type": "border"
+        },
+        "outlineOffset": {
+          "$value": "{focusRing.offset}",
+          "$type": "dimension"
+        },
+        "boxShadow": {
+          "$value": "{focusRing.innerShadow}",
+          "$type": "shadow"
         }
       }
     },

@@ -14,7 +14,8 @@
   "allowedStates": [
     "active",
     "disabled",
-    "hover"
+    "hover",
+    "focus-visible"
   ],
   "base": {
     "container": {
@@ -151,6 +152,26 @@
         },
         "pointerEvents": {
           "$value": "none"
+        }
+      }
+    },
+    "focus-visible": {
+      "item": {
+        "outline": {
+          "$value": {
+            "width": "{focusRing.width}",
+            "style": "solid",
+            "color": "{focusRing.color}"
+          },
+          "$type": "border"
+        },
+        "outlineOffset": {
+          "$value": "{focusRing.offset}",
+          "$type": "dimension"
+        },
+        "boxShadow": {
+          "$value": "{focusRing.innerShadow}",
+          "$type": "shadow"
         }
       }
     }

@@ -18,6 +18,7 @@
   ],
   "allowedStates": [
     "focus-within",
+    "focus-visible",
     "invalid",
     "disabled"
   ],
@@ -80,7 +81,7 @@
         "$value": {
           "width": "{spacing.base.px}",
           "style": "solid",
-          "color": "{color.border.base}"
+          "color": "{color.border.control}"
         },
         "$type": "border"
       },
@@ -91,6 +92,10 @@
       "transition": {
         "$value": "{transition.colors}",
         "$type": "transition"
+      },
+      "minHeight": {
+        "$value": "{size.target.comfortable}",
+        "$type": "dimension"
       }
     },
     "field": {
@@ -188,7 +193,7 @@
         "$value": {
           "width": "{spacing.base.px}",
           "style": "solid",
-          "color": "{color.border.base}"
+          "color": "{color.border.control}"
         },
         "$type": "border"
       },
@@ -355,15 +360,75 @@
         },
         "outline": {
           "$value": {
-            "width": "{spacing.base.2px}",
+            "width": "{focusRing.width}",
             "style": "solid",
-            "color": "{color.border.focus}"
+            "color": "{focusRing.color}"
           },
           "$type": "border"
         },
         "outlineOffset": {
-          "$value": "{spacing.base.px}",
+          "$value": "{focusRing.offset}",
           "$type": "dimension"
+        },
+        "boxShadow": {
+          "$value": "{focusRing.innerShadow}",
+          "$type": "shadow"
+        }
+      }
+    },
+    "focus-visible": {
+      "clear-button": {
+        "outline": {
+          "$value": {
+            "width": "{focusRing.width}",
+            "style": "solid",
+            "color": "{focusRing.color}"
+          },
+          "$type": "border"
+        },
+        "outlineOffset": {
+          "$value": "{focusRing.offset}",
+          "$type": "dimension"
+        },
+        "boxShadow": {
+          "$value": "{focusRing.innerShadow}",
+          "$type": "shadow"
+        }
+      },
+      "icon": {
+        "outline": {
+          "$value": {
+            "width": "{focusRing.width}",
+            "style": "solid",
+            "color": "{focusRing.color}"
+          },
+          "$type": "border"
+        },
+        "outlineOffset": {
+          "$value": "{focusRing.offset}",
+          "$type": "dimension"
+        },
+        "boxShadow": {
+          "$value": "{focusRing.innerShadow}",
+          "$type": "shadow"
+        }
+      },
+      "option": {
+        "outline": {
+          "$value": {
+            "width": "{focusRing.width}",
+            "style": "solid",
+            "color": "{focusRing.color}"
+          },
+          "$type": "border"
+        },
+        "outlineOffset": {
+          "$value": "{focusRing.offset}",
+          "$type": "dimension"
+        },
+        "boxShadow": {
+          "$value": "{focusRing.innerShadow}",
+          "$type": "shadow"
         }
       }
     },

@@ -28,6 +28,10 @@
       "gap": {
         "$value": "{spacing.base.2}",
         "$type": "dimension"
+      },
+      "minHeight": {
+        "$value": "{size.target.comfortable}",
+        "$type": "dimension"
       }
     },
     "track": {
@@ -55,7 +59,7 @@
         "$value": {
           "width": "{spacing.base.px}",
           "style": "solid",
-          "color": "{color.border.base}"
+          "color": "{color.border.control}"
         },
         "$type": "border"
       },
@@ -181,15 +185,19 @@
       "track": {
         "outline": {
           "$value": {
-            "width": "{spacing.base.2px}",
+            "width": "{focusRing.width}",
             "style": "solid",
-            "color": "{color.border.focus}"
+            "color": "{focusRing.color}"
           },
           "$type": "border"
         },
         "outlineOffset": {
-          "$value": "{spacing.base.px}",
+          "$value": "{focusRing.offset}",
           "$type": "dimension"
+        },
+        "boxShadow": {
+          "$value": "{focusRing.innerShadow}",
+          "$type": "shadow"
         }
       }
     },
@@ -231,5 +239,17 @@
       "description": "設定画面などでタイトル・説明文と組み合わせて右端にスイッチを配置するレイアウト例です。",
       "html": "<div class=\"card\"><div class=\"card__body stack stack--gap-md\"><div class=\"stack stack--horizontal stack--align-center stack--justify-between stack--gap-md\"><div class=\"stack stack--gap-xs\"><div class=\"typography-title-xs\">二要素認証 (2FA)</div><div class=\"typography-body-sm text-muted\">ログイン時に認証アプリのワンタイムコードを必須にします</div></div><button type=\"button\" role=\"switch\" aria-checked=\"true\" aria-label=\"二要素認証 (2FA)\" class=\"switch\"><span class=\"switch__track\"><span class=\"switch__thumb\"></span></span></button></div><div class=\"stack stack--horizontal stack--align-center stack--justify-between stack--gap-md\"><div class=\"stack stack--gap-xs\"><div class=\"typography-title-xs\">リアルタイム同期</div><div class=\"typography-body-sm text-muted\">変更内容を他のデバイスへ即座に反映します</div></div><button type=\"button\" role=\"switch\" aria-checked=\"false\" aria-label=\"リアルタイム同期\" class=\"switch\"><span class=\"switch__track\"><span class=\"switch__thumb\"></span></span></button></div></div></div>"
     }
-  ]
+  ],
+  "a11y": {
+    "role": "switch",
+    "requiredAttributes": [
+      "aria-checked=\"true|false\"",
+      "ラベルテキストまたは aria-label"
+    ],
+    "keyboard": [
+      "Tab: フォーカス移動",
+      "Space / Enter: ON/OFF 切り替え"
+    ],
+    "notes": "ON/OFF の即時反映トグルに使用し、色だけでなくノブ位置と aria-checked で状態を伝える。"
+  }
 }

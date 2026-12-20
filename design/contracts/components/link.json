@@ -24,6 +24,14 @@
         "$value": "underline",
         "$type": "string"
       },
+      "textUnderlineOffset": {
+        "$value": "{spacing.base.3px}",
+        "$type": "dimension"
+      },
+      "textDecorationThickness": {
+        "$value": "{spacing.base.px}",
+        "$type": "dimension"
+      },
       "transition": {
         "$value": "{transition.colors}",
         "$type": "transition"
@@ -44,6 +52,22 @@
           "$type": "string"
         }
       }
+    },
+    "external": {
+      "container": {
+        "layout": {
+          "$value": {
+            "direction": "horizontal",
+            "alignment": "center",
+            "inline": true
+          },
+          "$type": "layout"
+        },
+        "gap": {
+          "$value": "{spacing.base.1}",
+          "$type": "dimension"
+        }
+      }
     }
   },
   "states": {
@@ -56,6 +80,18 @@
         "textDecoration": {
           "$value": "underline",
           "$type": "string"
+        },
+        "textDecorationThickness": {
+          "$value": "{spacing.base.2px}",
+          "$type": "dimension"
+        }
+      }
+    },
+    "visited": {
+      "container": {
+        "color": {
+          "$value": "{color.text.visited}",
+          "$type": "color"
         }
       }
     },
@@ -63,15 +99,19 @@
       "container": {
         "outline": {
           "$value": {
-            "width": "{spacing.base.2px}",
+            "width": "{focusRing.width}",
             "style": "solid",
-            "color": "{color.border.focus}"
+            "color": "{focusRing.color}"
           },
           "$type": "border"
         },
         "outlineOffset": {
-          "$value": "{spacing.base.2px}",
+          "$value": "{focusRing.offset}",
           "$type": "dimension"
+        },
+        "boxShadow": {
+          "$value": "{focusRing.innerShadow}",
+          "$type": "shadow"
         }
       }
     }
@@ -79,8 +119,20 @@
   "showcase": [
     {
       "title": "1. Link Variants (.link)",
-      "description": "プライマリリンク、下線のない控えめなリンク、および外部サイトリンクです。",
-      "html": "<div class=\"stack stack--horizontal stack--gap-lg\"><a href=\"#link\" class=\"link link--primary typography-body-base\">プライマリリンク</a><a href=\"#link\" class=\"link link--subtle typography-body-base\">控えめなリンク</a><a href=\"#link\" class=\"link link--external typography-body-base\">外部サイト ↗</a></div>"
+      "description": "デフォルト下線付きリンク（色のみに依存しない識別・訪問済み区別対応）、控えめなリンク、および新規タブで開く外部リンクの標準マークアップです。",
+      "html": "<div class=\"stack stack--horizontal stack--gap-lg stack--wrap\"><a href=\"#components\" class=\"link typography-body-base\">コンポーネント一覧を見る</a><a href=\"#overview\" class=\"link link--subtle typography-body-base\">デザイン原則の概要</a><a href=\"https://design.digital.go.jp/dads/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"link link--external typography-body-base\" aria-label=\"デジタル庁デザインシステム（新しいタブで開きます）\"><span>デジタル庁デザインシステム</span><span class=\"link__icon\" aria-hidden=\"true\">↗</span></a></div>"
     }
-  ]
+  ],
+  "a11y": {
+    "role": "link",
+    "requiredAttributes": [
+      "href",
+      "aria-label または .sr-only (新規タブ・ファイル遷移時の補足)"
+    ],
+    "keyboard": [
+      "Tab: フォーカス移動",
+      "Enter: リンク先へ遷移"
+    ],
+    "notes": "色のみに依存せずデフォルト下線で識別可能とし、未訪問・訪問済み (:visited) を視覚的に区別する。「ここ」「こちら」等の曖昧な文言は禁止。"
+  }
 }

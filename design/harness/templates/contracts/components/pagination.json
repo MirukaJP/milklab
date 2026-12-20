@@ -76,6 +76,14 @@
       "transition": {
         "$value": "{transition.colors}",
         "$type": "transition"
+      },
+      "minWidth": {
+        "$value": "{size.target.comfortable}",
+        "$type": "dimension"
+      },
+      "minHeight": {
+        "$value": "{size.target.comfortable}",
+        "$type": "dimension"
       }
     },
     "item": {
@@ -119,6 +127,14 @@
       "transition": {
         "$value": "{transition.colors}",
         "$type": "transition"
+      },
+      "minWidth": {
+        "$value": "{size.target.comfortable}",
+        "$type": "dimension"
+      },
+      "minHeight": {
+        "$value": "{size.target.comfortable}",
+        "$type": "dimension"
       }
     },
     "ellipsis": {
@@ -173,6 +189,10 @@
         "outlineOffset": {
           "$value": "{focusRing.offset}",
           "$type": "dimension"
+        },
+        "boxShadow": {
+          "$value": "{focusRing.innerShadow}",
+          "$type": "shadow"
         }
       },
       "button": {
@@ -187,6 +207,10 @@
         "outlineOffset": {
           "$value": "{focusRing.offset}",
           "$type": "dimension"
+        },
+        "boxShadow": {
+          "$value": "{focusRing.innerShadow}",
+          "$type": "shadow"
         }
       }
     },

@@ -30,6 +30,9 @@
   },
   "a11y": {
     "minimumContrastRatio": 4.5,
+    "minimumNonTextContrastRatio": 3.0,
+    "minimumTargetSizePx": 24,
+    "recommendedTargetSizePx": 44,
     "requireFocusVisible": true
   },
   "breakpoints": {

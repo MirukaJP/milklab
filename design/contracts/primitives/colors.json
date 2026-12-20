@@ -331,6 +331,16 @@
       "black": {
         "$value": "#000000",
         "$type": "color"
+      },
+      "focus-outer": {
+        "$value": "#000000",
+        "$type": "color",
+        "$description": "フォーカスインジケーター外枠色 (デフォルト: DADS黒 / ブランド指定時は調和色)"
+      },
+      "focus-inner": {
+        "$value": "#ffd43d",
+        "$type": "color",
+        "$description": "フォーカスインジケーター内枠色 (デフォルト: DADS黄色 / ブランド指定時は調和色)"
       }
     }
   },

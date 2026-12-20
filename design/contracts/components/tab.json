@@ -14,7 +14,8 @@
   "allowedStates": [
     "selected",
     "hover",
-    "disabled"
+    "disabled",
+    "focus-visible"
   ],
   "base": {
     "container": {
@@ -254,6 +255,26 @@
           "$type": "string"
         }
       }
+    },
+    "focus-visible": {
+      "item": {
+        "outline": {
+          "$value": {
+            "width": "{focusRing.width}",
+            "style": "solid",
+            "color": "{focusRing.color}"
+          },
+          "$type": "border"
+        },
+        "outlineOffset": {
+          "$value": "{focusRing.offset}",
+          "$type": "dimension"
+        },
+        "boxShadow": {
+          "$value": "{focusRing.innerShadow}",
+          "$type": "shadow"
+        }
+      }
     }
   },
   "contexts": {
@@ -331,5 +352,19 @@
       "description": "第1階層（親：.tab 下線型）と第2階層（子：.tab--pills カプセル型）を2段に並べた実践的なナビゲーションパターンです。形状が異なるため視覚的な階層関係が直感的に伝わります。",
       "html": "<div class=\"stack stack--gap-md\"><div class=\"tab\"><div class=\"tab__list\" role=\"tablist\" aria-label=\"第1階層ナビゲーション\"><button type=\"button\" class=\"tab__item\" role=\"tab\" aria-selected=\"true\" tabindex=\"0\"><span class=\"tab__label\">プロダクト管理</span></button><button type=\"button\" class=\"tab__item\" role=\"tab\" aria-selected=\"false\" tabindex=\"-1\"><span class=\"tab__label\">ユーザー分析</span></button><button type=\"button\" class=\"tab__item\" role=\"tab\" aria-selected=\"false\" tabindex=\"-1\"><span class=\"tab__label\">システム設定</span></button></div></div><div class=\"tab tab--pills\"><div class=\"tab__list\" role=\"tablist\" aria-label=\"第2階層ナビゲーション\"><button type=\"button\" class=\"tab__item\" role=\"tab\" aria-selected=\"true\" tabindex=\"0\"><span class=\"tab__label\">一覧 (List)</span></button><button type=\"button\" class=\"tab__item\" role=\"tab\" aria-selected=\"false\" tabindex=\"-1\"><span class=\"tab__label\">カテゴリー (Categories)</span></button><button type=\"button\" class=\"tab__item\" role=\"tab\" aria-selected=\"false\" tabindex=\"-1\"><span class=\"tab__label\">タグ (Tags)</span></button><button type=\"button\" class=\"tab__item\" role=\"tab\" aria-selected=\"false\" tabindex=\"-1\"><span class=\"tab__label\">アーカイブ (Archive)</span></button></div></div></div>"
     }
-  ]
+  ],
+  "a11y": {
+    "role": "tablist / tab / tabpanel",
+    "requiredAttributes": [
+      "aria-selected=\"true|false\"",
+      "aria-controls (tab -> panel)",
+      "aria-labelledby (panel -> tab)"
+    ],
+    "keyboard": [
+      "Tab: 選択中タブへフォーカス移動",
+      "ArrowLeft / ArrowRight: タブ間移動",
+      "Home / End: 先頭・末尾タブへ移動"
+    ],
+    "notes": "現在選択されているタブを色と下線インジケーターおよび aria-selected で明示する。"
+  }
 }

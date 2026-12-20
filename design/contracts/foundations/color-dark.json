@@ -176,6 +176,11 @@
         "$type": "color",
         "$description": "プライマリテキスト・リンク"
       },
+      "visited": {
+        "$value": "{color.base.secondary.300}",
+        "$type": "color",
+        "$description": "訪問済みリンクテキスト (secondary.300 - WCAG 4.5:1準拠)"
+      },
       "secondary": {
         "$value": "{color.base.secondary.300}",
         "$type": "color",
@@ -263,6 +268,11 @@
         "$type": "color",
         "$description": "標準的な区切り線・コンポーネント枠 (neutral.600)"
       },
+      "control": {
+        "$value": "{color.base.neutral.400}",
+        "$type": "color",
+        "$description": "操作可能なフォーム・コントロール境界線 (neutral.400 - WCAG 1.4.11 3:1以上準拠)"
+      },
       "neutral": {
         "$type": "color",
         "$value": {
@@ -277,9 +287,14 @@
         "$description": "控えめな区切り線 (neutral.700)"
       },
       "focus": {
-        "$value": "{color.base.primary.500}",
+        "$value": "{color.base.focus-outer}",
         "$type": "color",
-        "$description": "キーボードフォーカス・選択時のアウトライン"
+        "$description": "キーボードフォーカス・選択時の外枠アウトライン色 (DADS基準 / ブランド調和)"
+      },
+      "focus-inner": {
+        "$value": "{color.base.focus-inner}",
+        "$type": "color",
+        "$description": "2重フォーカスリングの内側シャドウ色 (背景非依存の視認性担保)"
       },
       "primary": {
         "$value": "{color.base.primary.500}",
