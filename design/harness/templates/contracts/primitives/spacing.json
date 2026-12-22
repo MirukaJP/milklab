@@ -10,114 +10,209 @@
       "1": {
         "$value": "0.25rem",
         "$type": "dimension",
-        "$description": "4px: グリッドの起点"
+        "$description": "4px (1×4px グリッド)"
       },
       "2": {
         "$value": "0.5rem",
         "$type": "dimension",
-        "$description": "8px: 基準ミニマージン・ギャップ"
+        "$description": "8px (2×4px グリッド)"
       },
       "3": {
         "$value": "0.75rem",
         "$type": "dimension",
-        "$description": "12px: リッチな内部パディング"
+        "$description": "12px (3×4px グリッド)"
       },
       "4": {
         "$value": "1rem",
         "$type": "dimension",
-        "$description": "16px: 王道コンポーネント余白"
+        "$description": "16px (4×4px グリッド)"
       },
       "5": {
         "$value": "1.25rem",
         "$type": "dimension",
-        "$description": "20px: 豊かな余白"
+        "$description": "20px (5×4px グリッド)"
       },
       "6": {
         "$value": "1.5rem",
         "$type": "dimension",
-        "$description": "24px: 大きなコンポーネント区切り"
+        "$description": "24px (6×4px グリッド)"
+      },
+      "7": {
+        "$value": "1.75rem",
+        "$type": "dimension",
+        "$description": "28px (7×4px グリッド)"
       },
       "8": {
         "$value": "2rem",
         "$type": "dimension",
-        "$description": "32px: モジュールやセクションの区切り"
+        "$description": "32px (8×4px グリッド)"
+      },
+      "9": {
+        "$value": "2.25rem",
+        "$type": "dimension",
+        "$description": "36px (9×4px グリッド)"
       },
       "10": {
         "$value": "2.5rem",
         "$type": "dimension",
-        "$description": "40px: 重大ブロックの境界"
+        "$description": "40px (10×4px グリッド)"
+      },
+      "11": {
+        "$value": "2.75rem",
+        "$type": "dimension",
+        "$description": "44px (11×4px グリッド)"
       },
       "12": {
         "$value": "3rem",
         "$type": "dimension",
-        "$description": "48px: スキマ感溢れる開放マージン"
+        "$description": "48px (12×4px グリッド)"
+      },
+      "13": {
+        "$value": "3.25rem",
+        "$type": "dimension",
+        "$description": "52px (13×4px グリッド)"
+      },
+      "14": {
+        "$value": "3.5rem",
+        "$type": "dimension",
+        "$description": "56px (14×4px グリッド)"
+      },
+      "15": {
+        "$value": "3.75rem",
+        "$type": "dimension",
+        "$description": "60px (15×4px グリッド)"
       },
       "16": {
         "$value": "4rem",
         "$type": "dimension",
-        "$description": "64px: ラージセクション区切り"
+        "$description": "64px (16×4px グリッド)"
+      },
+      "17": {
+        "$value": "4.25rem",
+        "$type": "dimension",
+        "$description": "68px (17×4px グリッド)"
+      },
+      "18": {
+        "$value": "4.5rem",
+        "$type": "dimension",
+        "$description": "72px (18×4px グリッド)"
+      },
+      "19": {
+        "$value": "4.75rem",
+        "$type": "dimension",
+        "$description": "76px (19×4px グリッド)"
       },
       "20": {
         "$value": "5rem",
         "$type": "dimension",
-        "$description": "80px: トップレベル余白"
+        "$description": "80px (20×4px グリッド)"
+      },
+      "21": {
+        "$value": "5.25rem",
+        "$type": "dimension",
+        "$description": "84px (21×4px グリッド)"
+      },
+      "22": {
+        "$value": "5.5rem",
+        "$type": "dimension",
+        "$description": "88px (22×4px グリッド)"
+      },
+      "23": {
+        "$value": "5.75rem",
+        "$type": "dimension",
+        "$description": "92px (23×4px グリッド)"
       },
       "24": {
         "$value": "6rem",
         "$type": "dimension",
-        "$description": "96px: ヒーロー前後エリア用"
+        "$description": "96px (24×4px グリッド)"
+      },
+      "25": {
+        "$value": "6.25rem",
+        "$type": "dimension",
+        "$description": "100px (25×4px グリッド)"
+      },
+      "26": {
+        "$value": "6.5rem",
+        "$type": "dimension",
+        "$description": "104px (26×4px グリッド)"
+      },
+      "27": {
+        "$value": "6.75rem",
+        "$type": "dimension",
+        "$description": "108px (27×4px グリッド)"
+      },
+      "28": {
+        "$value": "7rem",
+        "$type": "dimension",
+        "$description": "112px (28×4px グリッド)"
+      },
+      "29": {
+        "$value": "7.25rem",
+        "$type": "dimension",
+        "$description": "116px (29×4px グリッド)"
+      },
+      "30": {
+        "$value": "7.5rem",
+        "$type": "dimension",
+        "$description": "120px (30×4px グリッド)"
+      },
+      "31": {
+        "$value": "7.75rem",
+        "$type": "dimension",
+        "$description": "124px (31×4px グリッド)"
       },
       "32": {
         "$value": "8rem",
         "$type": "dimension",
-        "$description": "128px: 広大ヴィジョン余白"
+        "$description": "128px (32×4px グリッド)"
       },
       "px": {
         "$value": "0.0625rem",
         "$type": "dimension",
-        "$description": "1px: 錯視・ストローク・極小オフセット補正用"
+        "$description": "1px: 錯視・ストローク・微小オフセット補正"
       },
       "2px": {
         "$value": "0.125rem",
         "$type": "dimension",
-        "$description": "2px: 錯視・アイコン隣の微粒子補正用"
+        "$description": "2px: 錯視・ストローク・微小オフセット補正"
       },
       "3px": {
         "$value": "0.1875rem",
         "$type": "dimension",
-        "$description": "3px: 錯視・中央軸・ミニバッジ調整用"
+        "$description": "3px: 錯視・ストローク・微小オフセット補正"
       }
     },
     "em": {
       "2xs": {
         "$value": "0.25em",
         "$type": "dimension",
-        "$description": "フォント同期: アイコンとテキスト間の締まった気高いギャップ"
+        "$description": "0.25em: アイコン・テキスト間の最小ギャップ"
       },
       "xs": {
         "$value": "0.5em",
         "$type": "dimension",
-        "$description": "フォント同期: 半文字分の心地の良いリズム・軽やかなインライン分離"
+        "$description": "0.5em: 半文字分のインライン間隔"
       },
       "sm": {
         "$value": "0.75em",
         "$type": "dimension",
-        "$description": "フォント同期: 見出しやリスト間におけるスマートな間引き"
+        "$description": "0.75em: 見出し・リスト間のコンパクトな間隔"
       },
       "base": {
         "$value": "1em",
         "$type": "dimension",
-        "$description": "フォント同期: ジャスト1文字分・確実で自然な段落・ブロック隔たり"
+        "$description": "1em: 1文字分の標準段落・ブロック間隔"
       },
       "lg": {
         "$value": "1.5em",
         "$type": "dimension",
-        "$description": "フォント同期: 見出し手前など、グループ構成をドラマチックに分割"
+        "$description": "1.5em: グループ区切りの広めの間隔"
       },
       "xl": {
         "$value": "2em",
         "$type": "dimension",
-        "$description": "フォント同期: 2文字分の深いブランクエリア・明示的な切り離し"
+        "$description": "2em: 2文字分の大きなセクション間隔"
       }
     },
     "fluid": {
@@ -129,7 +224,7 @@
           "max": "0.75rem"
         },
         "$type": "dimension",
-        "$description": "流動スケール: 8px ~ 12px (小さな可変隙間)"
+        "$description": "流動スケール: 8px〜12px (小ギャップ)"
       },
       "sm": {
         "$value": {
@@ -139,7 +234,7 @@
           "max": "1rem"
         },
         "$type": "dimension",
-        "$description": "流動スケール: 12px ~ 16px (気軽なモジュール間隔)"
+        "$description": "流動スケール: 12px〜16px (モジュール間隔)"
       },
       "base": {
         "$value": {
@@ -149,7 +244,7 @@
           "max": "1.5rem"
         },
         "$type": "dimension",
-        "$description": "流動スケール: 16px ~ 24px (標準・カード同士の可変距離感)"
+        "$description": "流動スケール: 16px〜24px (標準カード間隔)"
       },
       "lg": {
         "$value": {
@@ -159,7 +254,7 @@
           "max": "2.5rem"
         },
         "$type": "dimension",
-        "$description": "流動スケール: 24px ~ 40px (ブロックや主要要素の仕切り)"
+        "$description": "流動スケール: 24px〜40px (ブロック区切り)"
       },
       "xl": {
         "$value": {
@@ -169,7 +264,7 @@
           "max": "3.5rem"
         },
         "$type": "dimension",
-        "$description": "流動スケール: 32px ~ 56px (セクション間の優雅な間取り)"
+        "$description": "流動スケール: 32px〜56px (セクション間隔)"
       },
       "2xl": {
         "$value": {
@@ -179,13 +274,13 @@
           "max": "5rem"
         },
         "$type": "dimension",
-        "$description": "流動スケール: 40px ~ 80px (広域セクション間取り・至極の開放感)"
+        "$description": "流動スケール: 40px〜80px (大セクション間隔)"
       }
     },
     "auto": {
       "$value": "auto",
       "$type": "string",
-      "$description": "余白充填・中央寄せ。アプリ変換時はSpacer()/Modifier.weight(1f)等に解釈"
+      "$description": "自動充填・中央寄せ (ネイティブ変換時は Spacer / weight 等へ対応)"
     }
   }
 }

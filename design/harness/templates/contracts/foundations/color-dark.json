@@ -5,87 +5,84 @@
       "base": {
         "$value": "{color.base.neutral.950}",
         "$type": "color",
-        "$description": "画面メイン背景(neutral.950)"
+        "$description": "画面メイン背景 (neutral.950)"
       },
       "surface": {
-        "$value": "{color.base.neutral.800}",
+        "$value": "{color.base.neutral.850}",
         "$type": "color",
-        "$description": "カード・サイドバーなどの手前レイヤー (neutral.800)"
+        "$description": "カード・サイドバーなどの手前レイヤー (neutral.850)"
       },
       "muted": {
+        "$value": "{color.base.neutral.900}",
         "$type": "color",
-        "$value": {
-          "color": "{color.base.white}",
-          "alpha": "{alpha.lower}"
-        },
-        "$description": "控えめな操作やコンテナの背景(白の8%微細ベール)"
+        "$description": "控えめな操作やコンテナの背景 (neutral.900)"
       },
       "primary": {
-        "$value": "{color.base.primary.500}",
+        "$value": "{color.base.blue.600}",
         "$type": "color",
-        "$description": "プライマリ・アクション背景 (primary.500)"
+        "$description": "プライマリ・アクション背景 (blue.600)"
       },
       "secondary": {
-        "$value": "{color.base.secondary.500}",
+        "$value": "{color.base.orange.600}",
         "$type": "color",
-        "$description": "セカンダリ・アクション背景 (secondary.500)"
+        "$description": "アクセント・セカンダリ背景 (orange.600)"
       },
       "secondary-muted": {
-        "$value": "{color.base.secondary.950}",
+        "$value": "{color.base.orange.950}",
         "$type": "color",
-        "$description": "セカンダリの極深ミュート背景"
+        "$description": "セカンダリの極深ミュート背景 (orange.950)"
       },
       "tertiary": {
-        "$value": "{color.base.tertiary.500}",
+        "$value": "{color.base.smoke.600}",
         "$type": "color",
-        "$description": "サード・アクション背景 (tertiary.500)"
+        "$description": "控えめな第3アクション背景 (smoke.600)"
       },
       "tertiary-muted": {
-        "$value": "{color.base.tertiary.950}",
+        "$value": "{color.base.smoke.950}",
         "$type": "color",
-        "$description": "サードの極深ミュート背景"
+        "$description": "サードの極深ミュート背景 (smoke.950)"
       },
       "success": {
-        "$value": "{color.base.success.600}",
+        "$value": "{color.base.green.600}",
         "$type": "color",
-        "$description": "成功・完了ステータス背景"
+        "$description": "成功・完了ステータス背景 (green.600)"
       },
       "success-muted": {
-        "$value": "{color.base.success.950}",
+        "$value": "{color.base.green.950}",
         "$type": "color",
-        "$description": "成功・完了の極深ミュート背景(バッジや通知用)"
+        "$description": "成功・完了の極深ミュート背景 (バッジや通知用)"
       },
       "warning": {
-        "$value": "{color.base.warning.500}",
+        "$value": "{color.base.amber.400}",
         "$type": "color",
-        "$description": "注意・警告ステータス背景"
+        "$description": "注意・警告ステータス背景 (amber.400)"
       },
       "warning-muted": {
-        "$value": "{color.base.warning.950}",
+        "$value": "{color.base.amber.950}",
         "$type": "color",
         "$description": "注意・警告の極深ミュート背景"
       },
       "danger": {
-        "$value": "{color.base.danger.500}",
+        "$value": "{color.base.red.600}",
         "$type": "color",
-        "$description": "危険・エラーステータス背景 (danger.500)"
+        "$description": "危険・エラーステータス背景 (red.600)"
       },
       "danger-muted": {
-        "$value": "{color.base.danger.950}",
+        "$value": "{color.base.red.950}",
         "$type": "color",
         "$description": "危険・エラーの極深ミュート背景"
       },
       "inverse": {
-        "$value": "{color.base.white}",
+        "$value": "{color.base.neutral.100}",
         "$type": "color",
-        "$description": "反転背景 (純白ハイライトコンテナ用 #ffffff)"
+        "$description": "反転背景 (目に優しいオフホワイト neutral.100)"
       },
       "overlay": {
-        "$type": "color",
         "$value": {
-          "color": "{color.base.neutral.950}",
-          "alpha": "{alpha.highest}"
+          "color": "{color.base.neutral.975}",
+          "alpha": "{alpha.88}"
         },
+        "$type": "color",
         "$description": "モーダル・ドロワー等の背景遮蔽オーバーレイ"
       }
     },
@@ -94,179 +91,179 @@
         "$type": "color",
         "$value": {
           "color": "{color.base.neutral.300}",
-          "alpha": "{alpha.light}"
+          "alpha": "{alpha.20}"
         },
-        "$description": "Neutral Tinted背景 (neutral.300 + alpha.light 20%)"
+        "$description": "Neutral Tinted背景 (neutral.300 + alpha.20)"
       },
       "primary": {
         "$type": "color",
         "$value": {
-          "color": "{color.base.primary.500}",
-          "alpha": "{alpha.light}"
+          "color": "{color.base.blue.500}",
+          "alpha": "{alpha.20}"
         },
-        "$description": "Primary Tinted背景 (primary.500 + alpha.light 20%)"
+        "$description": "Primary Tinted背景 (blue.500 + alpha.20)"
       },
       "secondary": {
         "$type": "color",
         "$value": {
-          "color": "{color.base.secondary.500}",
-          "alpha": "{alpha.light}"
+          "color": "{color.base.orange.500}",
+          "alpha": "{alpha.20}"
         },
-        "$description": "Secondary Tinted背景 (secondary.500 + alpha.light 20%)"
+        "$description": "Secondary Tinted背景 (orange.500 + alpha.20)"
       },
       "tertiary": {
         "$type": "color",
         "$value": {
-          "color": "{color.base.tertiary.500}",
-          "alpha": "{alpha.light}"
+          "color": "{color.base.smoke.500}",
+          "alpha": "{alpha.20}"
         },
-        "$description": "Tertiary Tinted背景 (tertiary.500 + alpha.light 20%)"
+        "$description": "Tertiary Tinted背景 (smoke.500 + alpha.20)"
       },
       "success": {
         "$type": "color",
         "$value": {
-          "color": "{color.base.success.500}",
-          "alpha": "{alpha.light}"
+          "color": "{color.base.green.500}",
+          "alpha": "{alpha.20}"
         },
-        "$description": "Success Tinted背景 (success.500 + alpha.light 20%)"
+        "$description": "Success Tinted背景 (green.500 + alpha.20)"
       },
       "warning": {
         "$type": "color",
         "$value": {
-          "color": "{color.base.warning.500}",
-          "alpha": "{alpha.light}"
+          "color": "{color.base.amber.500}",
+          "alpha": "{alpha.20}"
         },
-        "$description": "Warning Tinted背景 (warning.500 + alpha.light 20%)"
+        "$description": "Warning Tinted背景 (amber.500 + alpha.20)"
       },
       "danger": {
         "$type": "color",
         "$value": {
-          "color": "{color.base.danger.500}",
-          "alpha": "{alpha.light}"
+          "color": "{color.base.red.500}",
+          "alpha": "{alpha.20}"
         },
-        "$description": "Danger Tinted背景 (danger.500 + alpha.light 20%)"
+        "$description": "Danger Tinted背景 (red.500 + alpha.20)"
       }
     },
     "text": {
       "base": {
         "$value": "{color.base.neutral.100}",
         "$type": "color",
-        "$description": "基本テキスト(Neutral 100)"
+        "$description": "基本テキスト (neutral.100)"
       },
       "inverse": {
         "$value": "{color.base.neutral.900}",
         "$type": "color",
-        "$description": "反転テキスト(明るい背景の上用)"
+        "$description": "反転テキスト (明るい背景の上用)"
       },
       "muted": {
-        "$type": "color",
         "$value": {
           "color": "{color.text.base}",
-          "alpha": "{alpha.higher}"
+          "alpha": "{alpha.60}"
         },
-        "$description": "補助・ミュートテキスト(text.base + alpha.higher)"
+        "$type": "color",
+        "$description": "補助・ミュートテキスト (text.base + alpha.60)"
       },
       "disabled": {
-        "$value": "{color.base.neutral.700}",
+        "$value": "{color.base.neutral.500}",
         "$type": "color",
-        "$description": "無効・退行状態テキスト(Neutral 700)"
+        "$description": "無効・退行状態テキスト (neutral.500)"
       },
       "primary": {
-        "$value": "{color.base.primary.300}",
+        "$value": "{color.base.blue.300}",
         "$type": "color",
-        "$description": "プライマリテキスト・リンク"
+        "$description": "プライマリテキスト・リンク (blue.300)"
       },
       "visited": {
-        "$value": "{color.base.secondary.300}",
+        "$value": "{color.base.purple.300}",
         "$type": "color",
-        "$description": "訪問済みリンクテキスト (secondary.300 - WCAG 4.5:1準拠)"
+        "$description": "訪問済みリンクテキスト (purple.300 - WCAG 4.5:1準拠)"
       },
       "secondary": {
-        "$value": "{color.base.secondary.300}",
+        "$value": "{color.base.orange.300}",
         "$type": "color",
-        "$description": "セカンダリテキスト"
+        "$description": "セカンダリテキスト (orange.300)"
       },
       "tertiary": {
-        "$value": "{color.base.tertiary.300}",
+        "$value": "{color.base.smoke.300}",
         "$type": "color",
-        "$description": "サードテキスト"
+        "$description": "サードテキスト (smoke.300)"
       },
       "success": {
-        "$value": "{color.base.success.300}",
+        "$value": "{color.base.green.300}",
         "$type": "color",
-        "$description": "成功・健康・安全を表すテキスト"
+        "$description": "成功・健康・安全を表すテキスト (green.300)"
       },
       "warning": {
-        "$value": "{color.base.warning.300}",
+        "$value": "{color.base.amber.300}",
         "$type": "color",
-        "$description": "警告・注意を促すテキスト"
+        "$description": "警告・注意を促すテキスト (amber.300)"
       },
       "danger": {
-        "$value": "{color.base.danger.300}",
+        "$value": "{color.base.red.300}",
         "$type": "color",
-        "$description": "エラー・危険を表すテキスト"
+        "$description": "エラー・危険を表すテキスト (red.300)"
       },
       "on-primary": {
         "$value": "{color.base.white}",
         "$type": "color",
-        "$description": "bg.primary 上の文字色 (純白 #ffffff)"
+        "$description": "bg.primary 上の文字色 (コントラスト自動判定: {color.base.white})"
       },
       "on-secondary": {
         "$value": "{color.base.white}",
         "$type": "color",
-        "$description": "bg.secondary 上の文字色 (純白 #ffffff)"
+        "$description": "bg.secondary 上の文字色 (コントラスト自動判定: {color.base.white})"
       },
       "on-secondary-muted": {
-        "$value": "{color.base.secondary.300}",
+        "$value": "{color.base.orange.300}",
         "$type": "color",
         "$description": "bg.secondary-muted 上の文字色"
       },
       "on-tertiary": {
         "$value": "{color.base.white}",
         "$type": "color",
-        "$description": "bg.tertiary 上の文字色 (純白 #ffffff)"
+        "$description": "bg.tertiary 上の文字色 (コントラスト自動判定: {color.base.white})"
       },
       "on-tertiary-muted": {
-        "$value": "{color.base.tertiary.300}",
+        "$value": "{color.base.smoke.300}",
         "$type": "color",
         "$description": "bg.tertiary-muted 上の文字色"
       },
       "on-success": {
         "$value": "{color.base.white}",
         "$type": "color",
-        "$description": "bg.success 上の文字色 (純白 #ffffff)"
+        "$description": "bg.success 上の文字色 (コントラスト自動判定: {color.base.white})"
       },
       "on-success-muted": {
-        "$value": "{color.base.success.300}",
+        "$value": "{color.base.green.300}",
         "$type": "color",
         "$description": "bg.success-muted 上の文字色"
       },
       "on-warning": {
-        "$value": "{color.base.white}",
+        "$value": "{color.base.neutral.950}",
         "$type": "color",
-        "$description": "bg.warning 上の文字色 (純白 #ffffff)"
+        "$description": "bg.warning 上の文字色 (コントラスト自動判定: {color.base.neutral.950})"
       },
       "on-warning-muted": {
-        "$value": "{color.base.warning.300}",
+        "$value": "{color.base.amber.300}",
         "$type": "color",
         "$description": "bg.warning-muted 上の文字色"
       },
       "on-danger": {
         "$value": "{color.base.white}",
         "$type": "color",
-        "$description": "bg.danger 上の文字色 (純白 #ffffff)"
+        "$description": "bg.danger 上の文字色 (コントラスト自動判定: {color.base.white})"
       },
       "on-danger-muted": {
-        "$value": "{color.base.danger.300}",
+        "$value": "{color.base.red.300}",
         "$type": "color",
         "$description": "bg.danger-muted 上の文字色"
       }
     },
     "border": {
       "base": {
-        "$value": "{color.base.neutral.600}",
+        "$value": "{color.base.neutral.700}",
         "$type": "color",
-        "$description": "標準的な区切り線・コンポーネント枠 (neutral.600)"
+        "$description": "標準的な区切り線・コンポーネント枠 (neutral.700)"
       },
       "control": {
         "$value": "{color.base.neutral.400}",
@@ -274,17 +271,17 @@
         "$description": "操作可能なフォーム・コントロール境界線 (neutral.400 - WCAG 1.4.11 3:1以上準拠)"
       },
       "neutral": {
-        "$type": "color",
         "$value": {
           "color": "{color.base.neutral.200}",
-          "alpha": "{alpha.higher}"
+          "alpha": "{alpha.60}"
         },
-        "$description": "デフォルトのアウトライン枠線(neutral.200 + alpha.higher 60%)"
+        "$type": "color",
+        "$description": "デフォルトのアウトライン枠線 (neutral.200 + alpha.60)"
       },
       "muted": {
-        "$value": "{color.base.neutral.700}",
+        "$value": "{color.base.neutral.800}",
         "$type": "color",
-        "$description": "控えめな区切り線 (neutral.700)"
+        "$description": "控えめな区切り線 (neutral.800)"
       },
       "focus": {
         "$value": "{color.base.focus-outer}",
@@ -297,67 +294,67 @@
         "$description": "2重フォーカスリングの内側シャドウ色 (背景非依存の視認性担保)"
       },
       "primary": {
-        "$value": "{color.base.primary.500}",
+        "$value": "{color.base.blue.400}",
         "$type": "color",
-        "$description": "プライマリアクション枠線 (primary.500)"
+        "$description": "プライマリアクション枠線 (blue.400)"
       },
       "primary-muted": {
-        "$value": "{color.base.primary.200}",
+        "$value": "{color.base.blue.700}",
         "$type": "color",
         "$description": "プライマリ用の控えめな枠線・仕切り線"
       },
       "secondary": {
-        "$value": "{color.base.secondary.500}",
+        "$value": "{color.base.orange.400}",
         "$type": "color",
-        "$description": "セカンダリ枠線 (secondary.500)"
+        "$description": "セカンダリ枠線 (orange.400)"
       },
       "secondary-muted": {
-        "$value": "{color.base.secondary.200}",
+        "$value": "{color.base.orange.700}",
         "$type": "color",
         "$description": "セカンダリ用の控えめな枠線"
       },
       "tertiary": {
-        "$value": "{color.base.tertiary.500}",
+        "$value": "{color.base.smoke.400}",
         "$type": "color",
-        "$description": "サード枠線 (tertiary.500)"
+        "$description": "サード枠線 (smoke.400)"
       },
       "tertiary-muted": {
-        "$value": "{color.base.tertiary.200}",
+        "$value": "{color.base.smoke.700}",
         "$type": "color",
         "$description": "サード用の控えめな枠線"
       },
       "success": {
-        "$value": "{color.base.success.500}",
+        "$value": "{color.base.green.400}",
         "$type": "color",
-        "$description": "成功ステータス枠線 (success.500)"
+        "$description": "成功ステータス枠線 (green.400)"
       },
       "success-muted": {
-        "$value": "{color.base.success.200}",
+        "$value": "{color.base.green.700}",
         "$type": "color",
         "$description": "成功バッジ・通知用の控えめな枠線"
       },
       "warning": {
-        "$value": "{color.base.warning.500}",
+        "$value": "{color.base.amber.400}",
         "$type": "color",
-        "$description": "警告ステータス枠線 (warning.500)"
+        "$description": "警告ステータス枠線 (amber.400)"
       },
       "warning-muted": {
-        "$value": "{color.base.warning.200}",
+        "$value": "{color.base.amber.700}",
         "$type": "color",
         "$description": "注意・警告バッジ用ミュート枠線"
       },
       "danger": {
-        "$value": "{color.base.danger.500}",
+        "$value": "{color.base.red.400}",
         "$type": "color",
-        "$description": "危険ステータス枠線 (danger.500)"
+        "$description": "危険ステータス枠線 (red.400)"
       },
       "danger-muted": {
-        "$value": "{color.base.danger.200}",
+        "$value": "{color.base.red.700}",
         "$type": "color",
         "$description": "危険・エラー用バッジやソフトアラート枠"
       },
       "inverse": {
-        "$value": "{color.base.primary.200}",
+        "$value": "{color.base.neutral.300}",
         "$type": "color",
         "$description": "反転コンテナ用の枠線・仕切り線"
       }
@@ -367,7 +364,7 @@
         "$type": "color",
         "$value": {
           "color": "{color.base.white}",
-          "alpha": "{alpha.low}"
+          "alpha": "{alpha.16}"
         },
         "$description": "ホバー時に被せる半透明グロウベール (16%)"
       },
@@ -375,7 +372,7 @@
         "$type": "color",
         "$value": {
           "color": "{color.base.white}",
-          "alpha": "{alpha.high}"
+          "alpha": "{alpha.30}"
         },
         "$description": "アクティブ・クリック時に明瞭に灯る半透明グロウベール (30%)"
       }

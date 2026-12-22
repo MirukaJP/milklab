@@ -19,7 +19,7 @@
       "$value": {
         "backgroundColor": {
           "color": "{color.bg.surface}",
-          "alpha": "{alpha.highest}"
+          "alpha": "{alpha.88}"
         },
         "backdropFilter": "{blur.base.md}",
         "border": {

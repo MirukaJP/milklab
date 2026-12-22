@@ -12,118 +12,262 @@
 
 @layer tokens {
   :root {
-    --color-base-primary-50: #f0f6ff;
-    --color-base-primary-100: #dbe9ff;
-    --color-base-primary-200: #b7d3ff;
-    --color-base-primary-300: #87b5ff;
-    --color-base-primary-400: #4d8ffb;
-    --color-base-primary-500: #246bdc;
-    --color-base-primary-600: #004cb7;
-    --color-base-primary-700: #003687;
-    --color-base-primary-800: #00225a;
-    --color-base-primary-900: #000f31;
-    --color-base-primary-950: #000314;
-    --color-base-neutral-50: #f1f5fc;
-    --color-base-neutral-100: #e3e8f0;
-    --color-base-neutral-200: #cbd1db;
-    --color-base-neutral-300: #aeb5c0;
-    --color-base-neutral-400: #8b939f;
-    --color-base-neutral-500: #6a727f;
-    --color-base-neutral-600: #4e5662;
-    --color-base-neutral-700: #373d48;
-    --color-base-neutral-800: #212730;
-    --color-base-neutral-900: #0d1219;
-    --color-base-neutral-950: #030408;
-    --color-base-secondary-50: #f8f2ff;
-    --color-base-secondary-100: #eee1ff;
-    --color-base-secondary-200: #dec3ff;
-    --color-base-secondary-300: #ca9bff;
-    --color-base-secondary-400: #ab72e6;
-    --color-base-secondary-500: #8c4bc7;
-    --color-base-secondary-600: #6e2ba6;
-    --color-base-secondary-700: #540b85;
-    --color-base-secondary-800: #37005b;
-    --color-base-secondary-900: #1c0031;
-    --color-base-secondary-950: #090014;
-    --color-base-tertiary-50: #fff4e1;
-    --color-base-tertiary-100: #ffe4b8;
-    --color-base-tertiary-200: #efcb91;
-    --color-base-tertiary-300: #d7ad65;
-    --color-base-tertiary-400: #b8892d;
-    --color-base-tertiary-500: #946900;
-    --color-base-tertiary-600: #704e00;
-    --color-base-tertiary-700: #513800;
-    --color-base-tertiary-800: #352300;
-    --color-base-tertiary-900: #1a0f00;
-    --color-base-tertiary-950: #080400;
-    --color-base-success-50: #e1ffe0;
-    --color-base-success-100: #befabf;
-    --color-base-success-200: #9ce79e;
-    --color-base-success-300: #71cd76;
-    --color-base-success-400: #3bad47;
-    --color-base-success-500: #008a23;
-    --color-base-success-600: #006818;
-    --color-base-success-700: #004b0f;
-    --color-base-success-800: #003007;
-    --color-base-success-900: #001802;
-    --color-base-success-950: #000700;
-    --color-base-warning-50: #fff3e4;
-    --color-base-warning-100: #ffe3bf;
-    --color-base-warning-200: #f3c991;
-    --color-base-warning-300: #dcaa65;
-    --color-base-warning-400: #be862d;
-    --color-base-warning-500: #996600;
-    --color-base-warning-600: #744c00;
-    --color-base-warning-700: #543600;
-    --color-base-warning-800: #372100;
-    --color-base-warning-900: #1b0f00;
-    --color-base-warning-950: #080300;
-    --color-base-danger-50: #fff2f0;
-    --color-base-danger-100: #ffdfdc;
-    --color-base-danger-200: #ffbeb8;
-    --color-base-danger-300: #ff9088;
-    --color-base-danger-400: #e95e59;
-    --color-base-danger-500: #c73234;
-    --color-base-danger-600: #a30017;
-    --color-base-danger-700: #78000e;
-    --color-base-danger-800: #4f0006;
-    --color-base-danger-900: #2a0002;
-    --color-base-danger-950: #100000;
+    --color-base-red-25: #fff8f8;
+    --color-base-red-50: #ffefee;
+    --color-base-red-100: #ffe2de;
+    --color-base-red-150: #ffd2cd;
+    --color-base-red-200: #ffbeb8;
+    --color-base-red-300: #ffa39a;
+    --color-base-red-400: #ff7e76;
+    --color-base-red-500: #ee4846;
+    --color-base-red-600: #cd1624;
+    --color-base-red-700: #9e0015;
+    --color-base-red-800: #6e000b;
+    --color-base-red-850: #4f0006;
+    --color-base-red-900: #320002;
+    --color-base-red-950: #1d0001;
+    --color-base-red-975: #0d0000;
+    --color-base-orange-25: #fff9f5;
+    --color-base-orange-50: #fff0e7;
+    --color-base-orange-100: #ffe3d2;
+    --color-base-orange-150: #ffd4b9;
+    --color-base-orange-200: #ffc29b;
+    --color-base-orange-300: #ffa86d;
+    --color-base-orange-400: #ff8519;
+    --color-base-orange-500: #d46b00;
+    --color-base-orange-600: #a95400;
+    --color-base-orange-700: #803e00;
+    --color-base-orange-800: #592900;
+    --color-base-orange-850: #3f1b00;
+    --color-base-orange-900: #270e00;
+    --color-base-orange-950: #150600;
+    --color-base-orange-975: #080200;
+    --color-base-amber-25: #fff9f1;
+    --color-base-amber-50: #fff2de;
+    --color-base-amber-100: #ffe7c2;
+    --color-base-amber-150: #ffdca4;
+    --color-base-amber-200: #ffd084;
+    --color-base-amber-300: #ffc155;
+    --color-base-amber-400: #fbb100;
+    --color-base-amber-500: #e09b00;
+    --color-base-amber-600: #b77700;
+    --color-base-amber-700: #774500;
+    --color-base-amber-800: #532e00;
+    --color-base-amber-850: #3b1f00;
+    --color-base-amber-900: #241100;
+    --color-base-amber-950: #130700;
+    --color-base-amber-975: #070200;
+    --color-base-yellow-25: #fffcde;
+    --color-base-yellow-50: #fff7b4;
+    --color-base-yellow-100: #feee7e;
+    --color-base-yellow-150: #f8e65f;
+    --color-base-yellow-200: #f3de3b;
+    --color-base-yellow-300: #ecd600;
+    --color-base-yellow-400: #e3cd00;
+    --color-base-yellow-500: #ceba00;
+    --color-base-yellow-600: #aa9000;
+    --color-base-yellow-700: #694e00;
+    --color-base-yellow-800: #483500;
+    --color-base-yellow-850: #332400;
+    --color-base-yellow-900: #1e1400;
+    --color-base-yellow-950: #100900;
+    --color-base-yellow-975: #050300;
+    --color-base-lime-25: #f3ffe8;
+    --color-base-lime-50: #e2ffc7;
+    --color-base-lime-100: #cffba2;
+    --color-base-lime-150: #c2f38b;
+    --color-base-lime-200: #b4ea75;
+    --color-base-lime-300: #a3de5a;
+    --color-base-lime-400: #91cf39;
+    --color-base-lime-500: #78b500;
+    --color-base-lime-600: #5e8f00;
+    --color-base-lime-700: #3c5e00;
+    --color-base-lime-800: #284000;
+    --color-base-lime-850: #1a2d00;
+    --color-base-lime-900: #0e1a00;
+    --color-base-lime-950: #050d00;
+    --color-base-lime-975: #020400;
+    --color-base-green-25: #effff3;
+    --color-base-green-50: #d9ffe2;
+    --color-base-green-100: #b2ffc7;
+    --color-base-green-150: #95f8b3;
+    --color-base-green-200: #7deda1;
+    --color-base-green-300: #5cdd8a;
+    --color-base-green-400: #31ca71;
+    --color-base-green-500: #00a857;
+    --color-base-green-600: #008544;
+    --color-base-green-700: #006431;
+    --color-base-green-800: #004420;
+    --color-base-green-850: #003014;
+    --color-base-green-900: #001c0a;
+    --color-base-green-950: #000e04;
+    --color-base-green-975: #000501;
+    --color-base-teal-25: #ecfffc;
+    --color-base-teal-50: #cffff9;
+    --color-base-teal-100: #9afff4;
+    --color-base-teal-150: #75f7ea;
+    --color-base-teal-200: #51ecdf;
+    --color-base-teal-300: #00dcce;
+    --color-base-teal-400: #00c5b8;
+    --color-base-teal-500: #00a297;
+    --color-base-teal-600: #008077;
+    --color-base-teal-700: #006059;
+    --color-base-teal-800: #00423d;
+    --color-base-teal-850: #002e2a;
+    --color-base-teal-900: #001b19;
+    --color-base-teal-950: #000d0c;
+    --color-base-teal-975: #000504;
+    --color-base-cyan-25: #f3fcff;
+    --color-base-cyan-50: #e2f8ff;
+    --color-base-cyan-100: #c8f2ff;
+    --color-base-cyan-150: #a8eaff;
+    --color-base-cyan-200: #7ee1ff;
+    --color-base-cyan-300: #0ed4ff;
+    --color-base-cyan-400: #00bee5;
+    --color-base-cyan-500: #009cbc;
+    --color-base-cyan-600: #007b96;
+    --color-base-cyan-700: #005c71;
+    --color-base-cyan-800: #003f4e;
+    --color-base-cyan-850: #002c37;
+    --color-base-cyan-900: #001a21;
+    --color-base-cyan-950: #000d12;
+    --color-base-cyan-975: #000406;
+    --color-base-blue-25: #f7faff;
+    --color-base-blue-50: #edf4ff;
+    --color-base-blue-100: #deeaff;
+    --color-base-blue-150: #ccdfff;
+    --color-base-blue-200: #b7d3ff;
+    --color-base-blue-300: #9ac1ff;
+    --color-base-blue-400: #77abff;
+    --color-base-blue-500: #3b82f6;
+    --color-base-blue-600: #2068d9;
+    --color-base-blue-700: #004ab2;
+    --color-base-blue-800: #00317d;
+    --color-base-blue-850: #00225a;
+    --color-base-blue-900: #00133a;
+    --color-base-blue-950: #000822;
+    --color-base-blue-975: #000310;
+    --color-base-indigo-25: #f9faff;
+    --color-base-indigo-50: #f2f2ff;
+    --color-base-indigo-100: #e6e7ff;
+    --color-base-indigo-150: #d9daff;
+    --color-base-indigo-200: #caccff;
+    --color-base-indigo-300: #b7b7ff;
+    --color-base-indigo-400: #a09eff;
+    --color-base-indigo-500: #8176f9;
+    --color-base-indigo-600: #6655d9;
+    --color-base-indigo-700: #4d34b7;
+    --color-base-indigo-800: #360f92;
+    --color-base-indigo-850: #25006f;
+    --color-base-indigo-900: #150048;
+    --color-base-indigo-950: #0a002b;
+    --color-base-indigo-975: #030016;
+    --color-base-purple-25: #fcf8ff;
+    --color-base-purple-50: #f8f0ff;
+    --color-base-purple-100: #f2e2ff;
+    --color-base-purple-150: #ebd3ff;
+    --color-base-purple-200: #e3c1ff;
+    --color-base-purple-300: #d9a7ff;
+    --color-base-purple-400: #cc88fd;
+    --color-base-purple-500: #ae64e0;
+    --color-base-purple-600: #9042c1;
+    --color-base-purple-700: #721fa0;
+    --color-base-purple-800: #520078;
+    --color-base-purple-850: #3a0057;
+    --color-base-purple-900: #240037;
+    --color-base-purple-950: #130020;
+    --color-base-purple-975: #07000f;
+    --color-base-pink-25: #fff8fb;
+    --color-base-pink-50: #ffeef6;
+    --color-base-pink-100: #ffdfef;
+    --color-base-pink-150: #ffcee6;
+    --color-base-pink-200: #ffb9dd;
+    --color-base-pink-300: #ff99d1;
+    --color-base-pink-400: #f975c1;
+    --color-base-pink-500: #da4fa3;
+    --color-base-pink-600: #b92785;
+    --color-base-pink-700: #930066;
+    --color-base-pink-800: #670046;
+    --color-base-pink-850: #490031;
+    --color-base-pink-900: #2e001d;
+    --color-base-pink-950: #1a000f;
+    --color-base-pink-975: #0b0005;
+    --color-base-neutral-25: #f9fafb;
+    --color-base-neutral-50: #f2f3f5;
+    --color-base-neutral-100: #e8e9eb;
+    --color-base-neutral-150: #dddee0;
+    --color-base-neutral-200: #d0d1d3;
+    --color-base-neutral-300: #bebfc1;
+    --color-base-neutral-400: #a9abad;
+    --color-base-neutral-500: #8a8c8e;
+    --color-base-neutral-600: #6d6f71;
+    --color-base-neutral-700: #515355;
+    --color-base-neutral-800: #37383a;
+    --color-base-neutral-850: #252628;
+    --color-base-neutral-900: #151618;
+    --color-base-neutral-950: #090a0b;
+    --color-base-neutral-975: #030304;
+    --color-base-smoke-25: #f7faff;
+    --color-base-smoke-50: #edf4ff;
+    --color-base-smoke-100: #dfeafd;
+    --color-base-smoke-150: #d2dff4;
+    --color-base-smoke-200: #c4d2e9;
+    --color-base-smoke-300: #b1c0d9;
+    --color-base-smoke-400: #9bacc6;
+    --color-base-smoke-500: #7c8da8;
+    --color-base-smoke-600: #5f6f8a;
+    --color-base-smoke-700: #43536d;
+    --color-base-smoke-800: #2a384f;
+    --color-base-smoke-850: #1a273b;
+    --color-base-smoke-900: #0b1628;
+    --color-base-smoke-950: #030a19;
+    --color-base-smoke-975: #00030d;
     --color-base-white: #ffffff;
     --color-base-black: #000000;
     --color-base-focus-outer: #000000;
     --color-base-focus-inner: #ffd43d;
-    --alpha-transparent: 0;
-    --alpha-lowest: 0.04;
-    --alpha-lower: 0.08;
-    --alpha-low: 0.16;
-    --alpha-light: 0.2;
-    --alpha-high: 0.3;
-    --alpha-higher: 0.6;
-    --alpha-highest: 0.88;
-    --alpha-solid: 1;
-    --shadow-base-sm: 0px 2px 8px 0px rgba(25, 42, 70, 0.08);
-    --shadow-base-md: 0px 4px 16px -1px rgba(25, 42, 70, 0.12);
-    --shadow-base-lg: 0px 8px 24px -2px rgba(25, 42, 70, 0.16);
-    --shadow-base-xl: 0px 16px 36px -4px rgba(25, 42, 70, 0.20);
-    --blur-base-sm: 2px;
-    --blur-base-md: 4px;
-    --blur-base-lg: 6px;
-    --blur-base-xl: 8px;
+    --alpha-0: 0;
+    --alpha-4: 0.04;
+    --alpha-8: 0.08;
+    --alpha-12: 0.12;
+    --alpha-16: 0.16;
+    --alpha-20: 0.2;
+    --alpha-30: 0.3;
+    --alpha-45: 0.45;
+    --alpha-60: 0.6;
+    --alpha-75: 0.75;
+    --alpha-88: 0.88;
+    --alpha-100: 1;
+    --shadow-base-none: none;
+    --shadow-base-xs: 0px 1px 3px 0px rgba(9, 10, 11, 0.06);
+    --shadow-base-sm: 0px 2px 8px 0px rgba(9, 10, 11, 0.08);
+    --shadow-base-md: 0px 4px 16px -1px rgba(9, 10, 11, 0.12);
+    --shadow-base-lg: 0px 8px 24px -2px rgba(9, 10, 11, 0.16);
+    --shadow-base-xl: 0px 16px 36px -4px rgba(9, 10, 11, 0.2);
+    --blur-base-none: 0px;
+    --blur-base-sm: 4px;
+    --blur-base-md: 8px;
+    --blur-base-lg: 16px;
+    --blur-base-xl: 24px;
+    --duration-none: 0ms;
     --duration-instant: 50ms;
     --duration-fast: 150ms;
     --duration-normal: 200ms;
     --duration-slow: 300ms;
+    --duration-slower: 450ms;
+    --easing-linear: linear;
     --easing-standard: cubic-bezier(0.2, 0, 0, 1);
     --easing-ease-out: cubic-bezier(0, 0, 0.2, 1);
     --easing-ease-in: cubic-bezier(0.4, 0, 1, 1);
+    --easing-ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
     --borderRadius-base-0: 0px;
-    --borderRadius-base-xs: 2px;
-    --borderRadius-base-sm: 4px;
-    --borderRadius-base-6px: 6px;
+    --borderRadius-base-2xs: 2px;
+    --borderRadius-base-xs: 4px;
+    --borderRadius-base-sm: 6px;
     --borderRadius-base-md: 8px;
     --borderRadius-base-lg: 12px;
-    --borderRadius-base-xl: 24px;
+    --borderRadius-base-xl: 16px;
+    --borderRadius-base-2xl: 24px;
     --borderRadius-base-full: 9999px;
     --spacing-base-0: 0;
     --spacing-base-1: 0.25rem;
@@ -132,12 +276,31 @@
     --spacing-base-4: 1rem;
     --spacing-base-5: 1.25rem;
     --spacing-base-6: 1.5rem;
+    --spacing-base-7: 1.75rem;
     --spacing-base-8: 2rem;
+    --spacing-base-9: 2.25rem;
     --spacing-base-10: 2.5rem;
+    --spacing-base-11: 2.75rem;
     --spacing-base-12: 3rem;
+    --spacing-base-13: 3.25rem;
+    --spacing-base-14: 3.5rem;
+    --spacing-base-15: 3.75rem;
     --spacing-base-16: 4rem;
+    --spacing-base-17: 4.25rem;
+    --spacing-base-18: 4.5rem;
+    --spacing-base-19: 4.75rem;
     --spacing-base-20: 5rem;
+    --spacing-base-21: 5.25rem;
+    --spacing-base-22: 5.5rem;
+    --spacing-base-23: 5.75rem;
     --spacing-base-24: 6rem;
+    --spacing-base-25: 6.25rem;
+    --spacing-base-26: 6.5rem;
+    --spacing-base-27: 6.75rem;
+    --spacing-base-28: 7rem;
+    --spacing-base-29: 7.25rem;
+    --spacing-base-30: 7.5rem;
+    --spacing-base-31: 7.75rem;
     --spacing-base-32: 8rem;
     --spacing-base-px: 0.0625rem;
     --spacing-base-2px: 0.125rem;
@@ -155,8 +318,8 @@
     --spacing-fluid-xl: clamp(2rem, calc(1.4rem + 2.5vw), 3.5rem);
     --spacing-fluid-2xl: clamp(2.5rem, calc(1.5rem + 4.0vw), 5rem);
     --spacing-auto: auto;
-    --font-family-sans: sans-serif;
-    --font-family-mono: 'Fira Code', monospace;
+    --font-family-sans: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", sans-serif;
+    --font-family-mono: 'Fira Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
     --font-size-xs: 0.75rem;
     --font-size-sm: 0.875rem;
     --font-size-base: 1rem;
@@ -178,9 +341,16 @@
     --font-weight-medium: 500;
     --font-weight-semibold: 600;
     --font-weight-bold: 700;
+    --font-letterSpacing-punct-half: -0.5em;
+    --font-letterSpacing-punct-quarter: -0.25em;
+    --font-letterSpacing-tight: -0.02em;
+    --font-letterSpacing-snug: -0.01em;
     --font-letterSpacing-normal: 0em;
     --font-letterSpacing-wide: 0.08em;
+    --font-letterSpacing-wider: 0.12em;
+    --font-lineHeight-none: 1;
     --font-lineHeight-tight: 1.25;
+    --font-lineHeight-snug: 1.375;
     --font-lineHeight-normal: 1.5;
     --font-lineHeight-relaxed: 1.75;
     --font-lineHeight-loose: 2;
@@ -212,80 +382,80 @@
   }
 
   :root, [data-theme="light"] {
-    --color-bg-base: #f0f6ff;
+    --color-bg-base: #f9fafb;
     --color-bg-surface: #ffffff;
-    --color-bg-muted: #dbe9ff;
-    --color-bg-primary: #246bdc;
-    --color-bg-secondary: #8c4bc7;
-    --color-bg-secondary-muted: #f8f2ff;
-    --color-bg-tertiary: #946900;
-    --color-bg-tertiary-muted: #fff4e1;
-    --color-bg-success: #006818;
-    --color-bg-success-muted: #e1ffe0;
-    --color-bg-warning: #996600;
-    --color-bg-warning-muted: #fff3e4;
-    --color-bg-danger: #c73234;
-    --color-bg-danger-muted: #fff2f0;
-    --color-bg-inverse: #0d1219;
-    --color-bg-overlay: color-mix(in srgb, #030408 60%, transparent);
-    --color-tint-neutral: color-mix(in srgb, #cbd1db 60%, transparent);
+    --color-bg-muted: #e8e9eb;
+    --color-bg-primary: #2068d9;
+    --color-bg-secondary: #a95400;
+    --color-bg-secondary-muted: #fff0e7;
+    --color-bg-tertiary: #5f6f8a;
+    --color-bg-tertiary-muted: #edf4ff;
+    --color-bg-success: #008544;
+    --color-bg-success-muted: #d9ffe2;
+    --color-bg-warning: #fbb100;
+    --color-bg-warning-muted: #fff2de;
+    --color-bg-danger: #cd1624;
+    --color-bg-danger-muted: #ffefee;
+    --color-bg-inverse: #151618;
+    --color-bg-overlay: color-mix(in srgb, #090a0b 60%, transparent);
+    --color-tint-neutral: color-mix(in srgb, #d0d1d3 60%, transparent);
     --color-tint-primary: color-mix(in srgb, #b7d3ff 60%, transparent);
-    --color-tint-secondary: color-mix(in srgb, #dec3ff 60%, transparent);
-    --color-tint-tertiary: color-mix(in srgb, #efcb91 60%, transparent);
-    --color-tint-success: color-mix(in srgb, #9ce79e 60%, transparent);
-    --color-tint-warning: color-mix(in srgb, #f3c991 60%, transparent);
+    --color-tint-secondary: color-mix(in srgb, #ffc29b 60%, transparent);
+    --color-tint-tertiary: color-mix(in srgb, #c4d2e9 60%, transparent);
+    --color-tint-success: color-mix(in srgb, #7deda1 60%, transparent);
+    --color-tint-warning: color-mix(in srgb, #ffd084 60%, transparent);
     --color-tint-danger: color-mix(in srgb, #ffbeb8 60%, transparent);
-    --color-text-base: #0d1219;
+    --color-text-base: #151618;
     --color-text-inverse: #ffffff;
-    --color-text-muted: #373d48;
-    --color-text-disabled: #6a727f;
-    --color-text-primary: #004cb7;
-    --color-text-visited: #540b85;
-    --color-text-secondary: #6e2ba6;
-    --color-text-tertiary: #704e00;
-    --color-text-success: #006818;
-    --color-text-warning: #543600;
-    --color-text-danger: #a30017;
+    --color-text-muted: #515355;
+    --color-text-disabled: #8a8c8e;
+    --color-text-primary: #004ab2;
+    --color-text-visited: #721fa0;
+    --color-text-secondary: #803e00;
+    --color-text-tertiary: #43536d;
+    --color-text-success: #006431;
+    --color-text-warning: #774500;
+    --color-text-danger: #9e0015;
     --color-text-on-primary: #ffffff;
     --color-text-on-secondary: #ffffff;
-    --color-text-on-secondary-muted: #37005b;
+    --color-text-on-secondary-muted: #592900;
     --color-text-on-tertiary: #ffffff;
-    --color-text-on-tertiary-muted: #352300;
+    --color-text-on-tertiary-muted: #2a384f;
     --color-text-on-success: #ffffff;
-    --color-text-on-success-muted: #003007;
-    --color-text-on-warning: #ffffff;
-    --color-text-on-warning-muted: #1b0f00;
+    --color-text-on-success-muted: #004420;
+    --color-text-on-warning: #090a0b;
+    --color-text-on-warning-muted: #241100;
     --color-text-on-danger: #ffffff;
-    --color-text-on-danger-muted: #4f0006;
-    --color-border-base: #cbd1db;
-    --color-border-control: #6a727f;
-    --color-border-neutral: #212730;
-    --color-border-muted: #e3e8f0;
+    --color-text-on-danger-muted: #6e000b;
+    --color-border-base: #d0d1d3;
+    --color-border-control: #6d6f71;
+    --color-border-neutral: #37383a;
+    --color-border-muted: #dddee0;
     --color-border-focus: #000000;
     --color-border-focus-inner: #ffd43d;
-    --color-border-primary: #246bdc;
+    --color-border-primary: #3b82f6;
     --color-border-primary-muted: #b7d3ff;
-    --color-border-secondary: #8c4bc7;
-    --color-border-secondary-muted: #dec3ff;
-    --color-border-tertiary: #946900;
-    --color-border-tertiary-muted: #efcb91;
-    --color-border-success: #008a23;
-    --color-border-success-muted: #9ce79e;
-    --color-border-warning: #996600;
-    --color-border-warning-muted: #f3c991;
-    --color-border-danger: #c73234;
+    --color-border-secondary: #d46b00;
+    --color-border-secondary-muted: #ffc29b;
+    --color-border-tertiary: #7c8da8;
+    --color-border-tertiary-muted: #c4d2e9;
+    --color-border-success: #00a857;
+    --color-border-success-muted: #7deda1;
+    --color-border-warning: #e09b00;
+    --color-border-warning-muted: #ffd084;
+    --color-border-danger: #ee4846;
     --color-border-danger-muted: #ffbeb8;
-    --color-border-inverse: color-mix(in srgb, #f1f5fc 16%, transparent);
-    --color-state-hover: color-mix(in srgb, #0d1219 8%, transparent);
-    --color-state-active: color-mix(in srgb, #0d1219 16%, transparent);
+    --color-border-inverse: color-mix(in srgb, #f2f3f5 16%, transparent);
+    --color-state-hover: color-mix(in srgb, #151618 8%, transparent);
+    --color-state-active: color-mix(in srgb, #151618 16%, transparent);
     --radius-element: 8px;
     --radius-container: 24px;
     --radius-nested-container: 12px;
     --radius-pill: 9999px;
     --radius-sharp: 0px;
-    --elevation-level-1: 0px 2px 8px 0px rgba(25, 42, 70, 0.08);
-    --elevation-level-2: 0px 4px 16px -1px rgba(25, 42, 70, 0.12);
-    --elevation-level-3: 0px 16px 36px -4px rgba(25, 42, 70, 0.20);
+    --elevation-level-1: 0px 2px 8px 0px rgba(9, 10, 11, 0.08);
+    --elevation-level-2: 0px 4px 16px -1px rgba(9, 10, 11, 0.12);
+    --elevation-level-3: 0px 16px 36px -4px rgba(9, 10, 11, 0.2);
     --zIndex-base-base: 0;
     --zIndex-base-content: 10;
     --zIndex-base-navigation: 50;
@@ -294,6 +464,7 @@
     --zIndex-base-toast: 9999;
     --opacity-invisible: 0;
     --opacity-disabled: 0.45;
+    --opacity-pending: 0.75;
     --opacity-solid: 1;
     --focusRing-width: 0.25rem;
     --focusRing-offset: 0.125rem;
@@ -306,70 +477,70 @@
   }
 
   [data-theme="dark"] {
-    --color-bg-base: #030408;
-    --color-bg-surface: #212730;
-    --color-bg-muted: color-mix(in srgb, #ffffff 8%, transparent);
-    --color-bg-primary: #246bdc;
-    --color-bg-secondary: #8c4bc7;
-    --color-bg-secondary-muted: #090014;
-    --color-bg-tertiary: #946900;
-    --color-bg-tertiary-muted: #080400;
-    --color-bg-success: #006818;
-    --color-bg-success-muted: #000700;
-    --color-bg-warning: #996600;
-    --color-bg-warning-muted: #080300;
-    --color-bg-danger: #c73234;
-    --color-bg-danger-muted: #100000;
-    --color-bg-inverse: #ffffff;
-    --color-bg-overlay: color-mix(in srgb, #030408 88%, transparent);
-    --color-tint-neutral: color-mix(in srgb, #aeb5c0 20%, transparent);
-    --color-tint-primary: color-mix(in srgb, #246bdc 20%, transparent);
-    --color-tint-secondary: color-mix(in srgb, #8c4bc7 20%, transparent);
-    --color-tint-tertiary: color-mix(in srgb, #946900 20%, transparent);
-    --color-tint-success: color-mix(in srgb, #008a23 20%, transparent);
-    --color-tint-warning: color-mix(in srgb, #996600 20%, transparent);
-    --color-tint-danger: color-mix(in srgb, #c73234 20%, transparent);
-    --color-text-base: #e3e8f0;
-    --color-text-inverse: #0d1219;
-    --color-text-muted: color-mix(in srgb, #e3e8f0 60%, transparent);
-    --color-text-disabled: #373d48;
-    --color-text-primary: #87b5ff;
-    --color-text-visited: #ca9bff;
-    --color-text-secondary: #ca9bff;
-    --color-text-tertiary: #d7ad65;
-    --color-text-success: #71cd76;
-    --color-text-warning: #dcaa65;
-    --color-text-danger: #ff9088;
+    --color-bg-base: #090a0b;
+    --color-bg-surface: #252628;
+    --color-bg-muted: #151618;
+    --color-bg-primary: #2068d9;
+    --color-bg-secondary: #a95400;
+    --color-bg-secondary-muted: #150600;
+    --color-bg-tertiary: #5f6f8a;
+    --color-bg-tertiary-muted: #030a19;
+    --color-bg-success: #008544;
+    --color-bg-success-muted: #000e04;
+    --color-bg-warning: #fbb100;
+    --color-bg-warning-muted: #130700;
+    --color-bg-danger: #cd1624;
+    --color-bg-danger-muted: #1d0001;
+    --color-bg-inverse: #e8e9eb;
+    --color-bg-overlay: color-mix(in srgb, #030304 88%, transparent);
+    --color-tint-neutral: color-mix(in srgb, #bebfc1 20%, transparent);
+    --color-tint-primary: color-mix(in srgb, #3b82f6 20%, transparent);
+    --color-tint-secondary: color-mix(in srgb, #d46b00 20%, transparent);
+    --color-tint-tertiary: color-mix(in srgb, #7c8da8 20%, transparent);
+    --color-tint-success: color-mix(in srgb, #00a857 20%, transparent);
+    --color-tint-warning: color-mix(in srgb, #e09b00 20%, transparent);
+    --color-tint-danger: color-mix(in srgb, #ee4846 20%, transparent);
+    --color-text-base: #e8e9eb;
+    --color-text-inverse: #151618;
+    --color-text-muted: color-mix(in srgb, #e8e9eb 60%, transparent);
+    --color-text-disabled: #8a8c8e;
+    --color-text-primary: #9ac1ff;
+    --color-text-visited: #d9a7ff;
+    --color-text-secondary: #ffa86d;
+    --color-text-tertiary: #b1c0d9;
+    --color-text-success: #5cdd8a;
+    --color-text-warning: #ffc155;
+    --color-text-danger: #ffa39a;
     --color-text-on-primary: #ffffff;
     --color-text-on-secondary: #ffffff;
-    --color-text-on-secondary-muted: #ca9bff;
+    --color-text-on-secondary-muted: #ffa86d;
     --color-text-on-tertiary: #ffffff;
-    --color-text-on-tertiary-muted: #d7ad65;
+    --color-text-on-tertiary-muted: #b1c0d9;
     --color-text-on-success: #ffffff;
-    --color-text-on-success-muted: #71cd76;
-    --color-text-on-warning: #ffffff;
-    --color-text-on-warning-muted: #dcaa65;
+    --color-text-on-success-muted: #5cdd8a;
+    --color-text-on-warning: #090a0b;
+    --color-text-on-warning-muted: #ffc155;
     --color-text-on-danger: #ffffff;
-    --color-text-on-danger-muted: #ff9088;
-    --color-border-base: #4e5662;
-    --color-border-control: #8b939f;
-    --color-border-neutral: color-mix(in srgb, #cbd1db 60%, transparent);
-    --color-border-muted: #373d48;
+    --color-text-on-danger-muted: #ffa39a;
+    --color-border-base: #515355;
+    --color-border-control: #a9abad;
+    --color-border-neutral: color-mix(in srgb, #d0d1d3 60%, transparent);
+    --color-border-muted: #37383a;
     --color-border-focus: #000000;
     --color-border-focus-inner: #ffd43d;
-    --color-border-primary: #246bdc;
-    --color-border-primary-muted: #b7d3ff;
-    --color-border-secondary: #8c4bc7;
-    --color-border-secondary-muted: #dec3ff;
-    --color-border-tertiary: #946900;
-    --color-border-tertiary-muted: #efcb91;
-    --color-border-success: #008a23;
-    --color-border-success-muted: #9ce79e;
-    --color-border-warning: #996600;
-    --color-border-warning-muted: #f3c991;
-    --color-border-danger: #c73234;
-    --color-border-danger-muted: #ffbeb8;
-    --color-border-inverse: #b7d3ff;
+    --color-border-primary: #77abff;
+    --color-border-primary-muted: #004ab2;
+    --color-border-secondary: #ff8519;
+    --color-border-secondary-muted: #803e00;
+    --color-border-tertiary: #9bacc6;
+    --color-border-tertiary-muted: #43536d;
+    --color-border-success: #31ca71;
+    --color-border-success-muted: #006431;
+    --color-border-warning: #fbb100;
+    --color-border-warning-muted: #774500;
+    --color-border-danger: #ff7e76;
+    --color-border-danger-muted: #9e0015;
+    --color-border-inverse: #bebfc1;
     --color-state-hover: color-mix(in srgb, #ffffff 16%, transparent);
     --color-state-active: color-mix(in srgb, #ffffff 30%, transparent);
     --radius-element: 8px;
@@ -377,9 +548,9 @@
     --radius-nested-container: 12px;
     --radius-pill: 9999px;
     --radius-sharp: 0px;
-    --elevation-level-1: 0px 2px 8px 0px rgba(25, 42, 70, 0.08);
-    --elevation-level-2: 0px 4px 16px -1px rgba(25, 42, 70, 0.12);
-    --elevation-level-3: 0px 16px 36px -4px rgba(25, 42, 70, 0.20);
+    --elevation-level-1: 0px 2px 8px 0px rgba(9, 10, 11, 0.08);
+    --elevation-level-2: 0px 4px 16px -1px rgba(9, 10, 11, 0.12);
+    --elevation-level-3: 0px 16px 36px -4px rgba(9, 10, 11, 0.2);
     --zIndex-base-base: 0;
     --zIndex-base-content: 10;
     --zIndex-base-navigation: 50;
@@ -388,6 +559,7 @@
     --zIndex-base-toast: 9999;
     --opacity-invisible: 0;
     --opacity-disabled: 0.45;
+    --opacity-pending: 0.75;
     --opacity-solid: 1;
     --focusRing-width: 0.25rem;
     --focusRing-offset: 0.125rem;
@@ -1885,7 +2057,7 @@
     pointer-events: none;
   }
   .btn[data-loading="true"] {
-    opacity: var(--opacity-disabled);
+    opacity: var(--opacity-pending);
     pointer-events: none;
   }
 
@@ -3986,32 +4158,374 @@
     font-weight: var(--font-weight-regular);
     line-height: var(--font-lineHeight-normal);
   }
-  .bg-base-primary-50 { background-color: var(--color-base-primary-50); }
-  .text-base-primary-50 { color: var(--color-base-primary-50); }
-  .bg-base-primary-100 { background-color: var(--color-base-primary-100); }
-  .text-base-primary-100 { color: var(--color-base-primary-100); }
-  .bg-base-primary-200 { background-color: var(--color-base-primary-200); }
-  .text-base-primary-200 { color: var(--color-base-primary-200); }
-  .bg-base-primary-300 { background-color: var(--color-base-primary-300); }
-  .text-base-primary-300 { color: var(--color-base-primary-300); }
-  .bg-base-primary-400 { background-color: var(--color-base-primary-400); }
-  .text-base-primary-400 { color: var(--color-base-primary-400); }
-  .bg-base-primary-500 { background-color: var(--color-base-primary-500); }
-  .text-base-primary-500 { color: var(--color-base-primary-500); }
-  .bg-base-primary-600 { background-color: var(--color-base-primary-600); }
-  .text-base-primary-600 { color: var(--color-base-primary-600); }
-  .bg-base-primary-700 { background-color: var(--color-base-primary-700); }
-  .text-base-primary-700 { color: var(--color-base-primary-700); }
-  .bg-base-primary-800 { background-color: var(--color-base-primary-800); }
-  .text-base-primary-800 { color: var(--color-base-primary-800); }
-  .bg-base-primary-900 { background-color: var(--color-base-primary-900); }
-  .text-base-primary-900 { color: var(--color-base-primary-900); }
-  .bg-base-primary-950 { background-color: var(--color-base-primary-950); }
-  .text-base-primary-950 { color: var(--color-base-primary-950); }
+  .bg-base-red-25 { background-color: var(--color-base-red-25); }
+  .text-base-red-25 { color: var(--color-base-red-25); }
+  .bg-base-red-50 { background-color: var(--color-base-red-50); }
+  .text-base-red-50 { color: var(--color-base-red-50); }
+  .bg-base-red-100 { background-color: var(--color-base-red-100); }
+  .text-base-red-100 { color: var(--color-base-red-100); }
+  .bg-base-red-150 { background-color: var(--color-base-red-150); }
+  .text-base-red-150 { color: var(--color-base-red-150); }
+  .bg-base-red-200 { background-color: var(--color-base-red-200); }
+  .text-base-red-200 { color: var(--color-base-red-200); }
+  .bg-base-red-300 { background-color: var(--color-base-red-300); }
+  .text-base-red-300 { color: var(--color-base-red-300); }
+  .bg-base-red-400 { background-color: var(--color-base-red-400); }
+  .text-base-red-400 { color: var(--color-base-red-400); }
+  .bg-base-red-500 { background-color: var(--color-base-red-500); }
+  .text-base-red-500 { color: var(--color-base-red-500); }
+  .bg-base-red-600 { background-color: var(--color-base-red-600); }
+  .text-base-red-600 { color: var(--color-base-red-600); }
+  .bg-base-red-700 { background-color: var(--color-base-red-700); }
+  .text-base-red-700 { color: var(--color-base-red-700); }
+  .bg-base-red-800 { background-color: var(--color-base-red-800); }
+  .text-base-red-800 { color: var(--color-base-red-800); }
+  .bg-base-red-850 { background-color: var(--color-base-red-850); }
+  .text-base-red-850 { color: var(--color-base-red-850); }
+  .bg-base-red-900 { background-color: var(--color-base-red-900); }
+  .text-base-red-900 { color: var(--color-base-red-900); }
+  .bg-base-red-950 { background-color: var(--color-base-red-950); }
+  .text-base-red-950 { color: var(--color-base-red-950); }
+  .bg-base-red-975 { background-color: var(--color-base-red-975); }
+  .text-base-red-975 { color: var(--color-base-red-975); }
+  .bg-base-orange-25 { background-color: var(--color-base-orange-25); }
+  .text-base-orange-25 { color: var(--color-base-orange-25); }
+  .bg-base-orange-50 { background-color: var(--color-base-orange-50); }
+  .text-base-orange-50 { color: var(--color-base-orange-50); }
+  .bg-base-orange-100 { background-color: var(--color-base-orange-100); }
+  .text-base-orange-100 { color: var(--color-base-orange-100); }
+  .bg-base-orange-150 { background-color: var(--color-base-orange-150); }
+  .text-base-orange-150 { color: var(--color-base-orange-150); }
+  .bg-base-orange-200 { background-color: var(--color-base-orange-200); }
+  .text-base-orange-200 { color: var(--color-base-orange-200); }
+  .bg-base-orange-300 { background-color: var(--color-base-orange-300); }
+  .text-base-orange-300 { color: var(--color-base-orange-300); }
+  .bg-base-orange-400 { background-color: var(--color-base-orange-400); }
+  .text-base-orange-400 { color: var(--color-base-orange-400); }
+  .bg-base-orange-500 { background-color: var(--color-base-orange-500); }
+  .text-base-orange-500 { color: var(--color-base-orange-500); }
+  .bg-base-orange-600 { background-color: var(--color-base-orange-600); }
+  .text-base-orange-600 { color: var(--color-base-orange-600); }
+  .bg-base-orange-700 { background-color: var(--color-base-orange-700); }
+  .text-base-orange-700 { color: var(--color-base-orange-700); }
+  .bg-base-orange-800 { background-color: var(--color-base-orange-800); }
+  .text-base-orange-800 { color: var(--color-base-orange-800); }
+  .bg-base-orange-850 { background-color: var(--color-base-orange-850); }
+  .text-base-orange-850 { color: var(--color-base-orange-850); }
+  .bg-base-orange-900 { background-color: var(--color-base-orange-900); }
+  .text-base-orange-900 { color: var(--color-base-orange-900); }
+  .bg-base-orange-950 { background-color: var(--color-base-orange-950); }
+  .text-base-orange-950 { color: var(--color-base-orange-950); }
+  .bg-base-orange-975 { background-color: var(--color-base-orange-975); }
+  .text-base-orange-975 { color: var(--color-base-orange-975); }
+  .bg-base-amber-25 { background-color: var(--color-base-amber-25); }
+  .text-base-amber-25 { color: var(--color-base-amber-25); }
+  .bg-base-amber-50 { background-color: var(--color-base-amber-50); }
+  .text-base-amber-50 { color: var(--color-base-amber-50); }
+  .bg-base-amber-100 { background-color: var(--color-base-amber-100); }
+  .text-base-amber-100 { color: var(--color-base-amber-100); }
+  .bg-base-amber-150 { background-color: var(--color-base-amber-150); }
+  .text-base-amber-150 { color: var(--color-base-amber-150); }
+  .bg-base-amber-200 { background-color: var(--color-base-amber-200); }
+  .text-base-amber-200 { color: var(--color-base-amber-200); }
+  .bg-base-amber-300 { background-color: var(--color-base-amber-300); }
+  .text-base-amber-300 { color: var(--color-base-amber-300); }
+  .bg-base-amber-400 { background-color: var(--color-base-amber-400); }
+  .text-base-amber-400 { color: var(--color-base-amber-400); }
+  .bg-base-amber-500 { background-color: var(--color-base-amber-500); }
+  .text-base-amber-500 { color: var(--color-base-amber-500); }
+  .bg-base-amber-600 { background-color: var(--color-base-amber-600); }
+  .text-base-amber-600 { color: var(--color-base-amber-600); }
+  .bg-base-amber-700 { background-color: var(--color-base-amber-700); }
+  .text-base-amber-700 { color: var(--color-base-amber-700); }
+  .bg-base-amber-800 { background-color: var(--color-base-amber-800); }
+  .text-base-amber-800 { color: var(--color-base-amber-800); }
+  .bg-base-amber-850 { background-color: var(--color-base-amber-850); }
+  .text-base-amber-850 { color: var(--color-base-amber-850); }
+  .bg-base-amber-900 { background-color: var(--color-base-amber-900); }
+  .text-base-amber-900 { color: var(--color-base-amber-900); }
+  .bg-base-amber-950 { background-color: var(--color-base-amber-950); }
+  .text-base-amber-950 { color: var(--color-base-amber-950); }
+  .bg-base-amber-975 { background-color: var(--color-base-amber-975); }
+  .text-base-amber-975 { color: var(--color-base-amber-975); }
+  .bg-base-yellow-25 { background-color: var(--color-base-yellow-25); }
+  .text-base-yellow-25 { color: var(--color-base-yellow-25); }
+  .bg-base-yellow-50 { background-color: var(--color-base-yellow-50); }
+  .text-base-yellow-50 { color: var(--color-base-yellow-50); }
+  .bg-base-yellow-100 { background-color: var(--color-base-yellow-100); }
+  .text-base-yellow-100 { color: var(--color-base-yellow-100); }
+  .bg-base-yellow-150 { background-color: var(--color-base-yellow-150); }
+  .text-base-yellow-150 { color: var(--color-base-yellow-150); }
+  .bg-base-yellow-200 { background-color: var(--color-base-yellow-200); }
+  .text-base-yellow-200 { color: var(--color-base-yellow-200); }
+  .bg-base-yellow-300 { background-color: var(--color-base-yellow-300); }
+  .text-base-yellow-300 { color: var(--color-base-yellow-300); }
+  .bg-base-yellow-400 { background-color: var(--color-base-yellow-400); }
+  .text-base-yellow-400 { color: var(--color-base-yellow-400); }
+  .bg-base-yellow-500 { background-color: var(--color-base-yellow-500); }
+  .text-base-yellow-500 { color: var(--color-base-yellow-500); }
+  .bg-base-yellow-600 { background-color: var(--color-base-yellow-600); }
+  .text-base-yellow-600 { color: var(--color-base-yellow-600); }
+  .bg-base-yellow-700 { background-color: var(--color-base-yellow-700); }
+  .text-base-yellow-700 { color: var(--color-base-yellow-700); }
+  .bg-base-yellow-800 { background-color: var(--color-base-yellow-800); }
+  .text-base-yellow-800 { color: var(--color-base-yellow-800); }
+  .bg-base-yellow-850 { background-color: var(--color-base-yellow-850); }
+  .text-base-yellow-850 { color: var(--color-base-yellow-850); }
+  .bg-base-yellow-900 { background-color: var(--color-base-yellow-900); }
+  .text-base-yellow-900 { color: var(--color-base-yellow-900); }
+  .bg-base-yellow-950 { background-color: var(--color-base-yellow-950); }
+  .text-base-yellow-950 { color: var(--color-base-yellow-950); }
+  .bg-base-yellow-975 { background-color: var(--color-base-yellow-975); }
+  .text-base-yellow-975 { color: var(--color-base-yellow-975); }
+  .bg-base-lime-25 { background-color: var(--color-base-lime-25); }
+  .text-base-lime-25 { color: var(--color-base-lime-25); }
+  .bg-base-lime-50 { background-color: var(--color-base-lime-50); }
+  .text-base-lime-50 { color: var(--color-base-lime-50); }
+  .bg-base-lime-100 { background-color: var(--color-base-lime-100); }
+  .text-base-lime-100 { color: var(--color-base-lime-100); }
+  .bg-base-lime-150 { background-color: var(--color-base-lime-150); }
+  .text-base-lime-150 { color: var(--color-base-lime-150); }
+  .bg-base-lime-200 { background-color: var(--color-base-lime-200); }
+  .text-base-lime-200 { color: var(--color-base-lime-200); }
+  .bg-base-lime-300 { background-color: var(--color-base-lime-300); }
+  .text-base-lime-300 { color: var(--color-base-lime-300); }
+  .bg-base-lime-400 { background-color: var(--color-base-lime-400); }
+  .text-base-lime-400 { color: var(--color-base-lime-400); }
+  .bg-base-lime-500 { background-color: var(--color-base-lime-500); }
+  .text-base-lime-500 { color: var(--color-base-lime-500); }
+  .bg-base-lime-600 { background-color: var(--color-base-lime-600); }
+  .text-base-lime-600 { color: var(--color-base-lime-600); }
+  .bg-base-lime-700 { background-color: var(--color-base-lime-700); }
+  .text-base-lime-700 { color: var(--color-base-lime-700); }
+  .bg-base-lime-800 { background-color: var(--color-base-lime-800); }
+  .text-base-lime-800 { color: var(--color-base-lime-800); }
+  .bg-base-lime-850 { background-color: var(--color-base-lime-850); }
+  .text-base-lime-850 { color: var(--color-base-lime-850); }
+  .bg-base-lime-900 { background-color: var(--color-base-lime-900); }
+  .text-base-lime-900 { color: var(--color-base-lime-900); }
+  .bg-base-lime-950 { background-color: var(--color-base-lime-950); }
+  .text-base-lime-950 { color: var(--color-base-lime-950); }
+  .bg-base-lime-975 { background-color: var(--color-base-lime-975); }
+  .text-base-lime-975 { color: var(--color-base-lime-975); }
+  .bg-base-green-25 { background-color: var(--color-base-green-25); }
+  .text-base-green-25 { color: var(--color-base-green-25); }
+  .bg-base-green-50 { background-color: var(--color-base-green-50); }
+  .text-base-green-50 { color: var(--color-base-green-50); }
+  .bg-base-green-100 { background-color: var(--color-base-green-100); }
+  .text-base-green-100 { color: var(--color-base-green-100); }
+  .bg-base-green-150 { background-color: var(--color-base-green-150); }
+  .text-base-green-150 { color: var(--color-base-green-150); }
+  .bg-base-green-200 { background-color: var(--color-base-green-200); }
+  .text-base-green-200 { color: var(--color-base-green-200); }
+  .bg-base-green-300 { background-color: var(--color-base-green-300); }
+  .text-base-green-300 { color: var(--color-base-green-300); }
+  .bg-base-green-400 { background-color: var(--color-base-green-400); }
+  .text-base-green-400 { color: var(--color-base-green-400); }
+  .bg-base-green-500 { background-color: var(--color-base-green-500); }
+  .text-base-green-500 { color: var(--color-base-green-500); }
+  .bg-base-green-600 { background-color: var(--color-base-green-600); }
+  .text-base-green-600 { color: var(--color-base-green-600); }
+  .bg-base-green-700 { background-color: var(--color-base-green-700); }
+  .text-base-green-700 { color: var(--color-base-green-700); }
+  .bg-base-green-800 { background-color: var(--color-base-green-800); }
+  .text-base-green-800 { color: var(--color-base-green-800); }
+  .bg-base-green-850 { background-color: var(--color-base-green-850); }
+  .text-base-green-850 { color: var(--color-base-green-850); }
+  .bg-base-green-900 { background-color: var(--color-base-green-900); }
+  .text-base-green-900 { color: var(--color-base-green-900); }
+  .bg-base-green-950 { background-color: var(--color-base-green-950); }
+  .text-base-green-950 { color: var(--color-base-green-950); }
+  .bg-base-green-975 { background-color: var(--color-base-green-975); }
+  .text-base-green-975 { color: var(--color-base-green-975); }
+  .bg-base-teal-25 { background-color: var(--color-base-teal-25); }
+  .text-base-teal-25 { color: var(--color-base-teal-25); }
+  .bg-base-teal-50 { background-color: var(--color-base-teal-50); }
+  .text-base-teal-50 { color: var(--color-base-teal-50); }
+  .bg-base-teal-100 { background-color: var(--color-base-teal-100); }
+  .text-base-teal-100 { color: var(--color-base-teal-100); }
+  .bg-base-teal-150 { background-color: var(--color-base-teal-150); }
+  .text-base-teal-150 { color: var(--color-base-teal-150); }
+  .bg-base-teal-200 { background-color: var(--color-base-teal-200); }
+  .text-base-teal-200 { color: var(--color-base-teal-200); }
+  .bg-base-teal-300 { background-color: var(--color-base-teal-300); }
+  .text-base-teal-300 { color: var(--color-base-teal-300); }
+  .bg-base-teal-400 { background-color: var(--color-base-teal-400); }
+  .text-base-teal-400 { color: var(--color-base-teal-400); }
+  .bg-base-teal-500 { background-color: var(--color-base-teal-500); }
+  .text-base-teal-500 { color: var(--color-base-teal-500); }
+  .bg-base-teal-600 { background-color: var(--color-base-teal-600); }
+  .text-base-teal-600 { color: var(--color-base-teal-600); }
+  .bg-base-teal-700 { background-color: var(--color-base-teal-700); }
+  .text-base-teal-700 { color: var(--color-base-teal-700); }
+  .bg-base-teal-800 { background-color: var(--color-base-teal-800); }
+  .text-base-teal-800 { color: var(--color-base-teal-800); }
+  .bg-base-teal-850 { background-color: var(--color-base-teal-850); }
+  .text-base-teal-850 { color: var(--color-base-teal-850); }
+  .bg-base-teal-900 { background-color: var(--color-base-teal-900); }
+  .text-base-teal-900 { color: var(--color-base-teal-900); }
+  .bg-base-teal-950 { background-color: var(--color-base-teal-950); }
+  .text-base-teal-950 { color: var(--color-base-teal-950); }
+  .bg-base-teal-975 { background-color: var(--color-base-teal-975); }
+  .text-base-teal-975 { color: var(--color-base-teal-975); }
+  .bg-base-cyan-25 { background-color: var(--color-base-cyan-25); }
+  .text-base-cyan-25 { color: var(--color-base-cyan-25); }
+  .bg-base-cyan-50 { background-color: var(--color-base-cyan-50); }
+  .text-base-cyan-50 { color: var(--color-base-cyan-50); }
+  .bg-base-cyan-100 { background-color: var(--color-base-cyan-100); }
+  .text-base-cyan-100 { color: var(--color-base-cyan-100); }
+  .bg-base-cyan-150 { background-color: var(--color-base-cyan-150); }
+  .text-base-cyan-150 { color: var(--color-base-cyan-150); }
+  .bg-base-cyan-200 { background-color: var(--color-base-cyan-200); }
+  .text-base-cyan-200 { color: var(--color-base-cyan-200); }
+  .bg-base-cyan-300 { background-color: var(--color-base-cyan-300); }
+  .text-base-cyan-300 { color: var(--color-base-cyan-300); }
+  .bg-base-cyan-400 { background-color: var(--color-base-cyan-400); }
+  .text-base-cyan-400 { color: var(--color-base-cyan-400); }
+  .bg-base-cyan-500 { background-color: var(--color-base-cyan-500); }
+  .text-base-cyan-500 { color: var(--color-base-cyan-500); }
+  .bg-base-cyan-600 { background-color: var(--color-base-cyan-600); }
+  .text-base-cyan-600 { color: var(--color-base-cyan-600); }
+  .bg-base-cyan-700 { background-color: var(--color-base-cyan-700); }
+  .text-base-cyan-700 { color: var(--color-base-cyan-700); }
+  .bg-base-cyan-800 { background-color: var(--color-base-cyan-800); }
+  .text-base-cyan-800 { color: var(--color-base-cyan-800); }
+  .bg-base-cyan-850 { background-color: var(--color-base-cyan-850); }
+  .text-base-cyan-850 { color: var(--color-base-cyan-850); }
+  .bg-base-cyan-900 { background-color: var(--color-base-cyan-900); }
+  .text-base-cyan-900 { color: var(--color-base-cyan-900); }
+  .bg-base-cyan-950 { background-color: var(--color-base-cyan-950); }
+  .text-base-cyan-950 { color: var(--color-base-cyan-950); }
+  .bg-base-cyan-975 { background-color: var(--color-base-cyan-975); }
+  .text-base-cyan-975 { color: var(--color-base-cyan-975); }
+  .bg-base-blue-25 { background-color: var(--color-base-blue-25); }
+  .text-base-blue-25 { color: var(--color-base-blue-25); }
+  .bg-base-blue-50 { background-color: var(--color-base-blue-50); }
+  .text-base-blue-50 { color: var(--color-base-blue-50); }
+  .bg-base-blue-100 { background-color: var(--color-base-blue-100); }
+  .text-base-blue-100 { color: var(--color-base-blue-100); }
+  .bg-base-blue-150 { background-color: var(--color-base-blue-150); }
+  .text-base-blue-150 { color: var(--color-base-blue-150); }
+  .bg-base-blue-200 { background-color: var(--color-base-blue-200); }
+  .text-base-blue-200 { color: var(--color-base-blue-200); }
+  .bg-base-blue-300 { background-color: var(--color-base-blue-300); }
+  .text-base-blue-300 { color: var(--color-base-blue-300); }
+  .bg-base-blue-400 { background-color: var(--color-base-blue-400); }
+  .text-base-blue-400 { color: var(--color-base-blue-400); }
+  .bg-base-blue-500 { background-color: var(--color-base-blue-500); }
+  .text-base-blue-500 { color: var(--color-base-blue-500); }
+  .bg-base-blue-600 { background-color: var(--color-base-blue-600); }
+  .text-base-blue-600 { color: var(--color-base-blue-600); }
+  .bg-base-blue-700 { background-color: var(--color-base-blue-700); }
+  .text-base-blue-700 { color: var(--color-base-blue-700); }
+  .bg-base-blue-800 { background-color: var(--color-base-blue-800); }
+  .text-base-blue-800 { color: var(--color-base-blue-800); }
+  .bg-base-blue-850 { background-color: var(--color-base-blue-850); }
+  .text-base-blue-850 { color: var(--color-base-blue-850); }
+  .bg-base-blue-900 { background-color: var(--color-base-blue-900); }
+  .text-base-blue-900 { color: var(--color-base-blue-900); }
+  .bg-base-blue-950 { background-color: var(--color-base-blue-950); }
+  .text-base-blue-950 { color: var(--color-base-blue-950); }
+  .bg-base-blue-975 { background-color: var(--color-base-blue-975); }
+  .text-base-blue-975 { color: var(--color-base-blue-975); }
+  .bg-base-indigo-25 { background-color: var(--color-base-indigo-25); }
+  .text-base-indigo-25 { color: var(--color-base-indigo-25); }
+  .bg-base-indigo-50 { background-color: var(--color-base-indigo-50); }
+  .text-base-indigo-50 { color: var(--color-base-indigo-50); }
+  .bg-base-indigo-100 { background-color: var(--color-base-indigo-100); }
+  .text-base-indigo-100 { color: var(--color-base-indigo-100); }
+  .bg-base-indigo-150 { background-color: var(--color-base-indigo-150); }
+  .text-base-indigo-150 { color: var(--color-base-indigo-150); }
+  .bg-base-indigo-200 { background-color: var(--color-base-indigo-200); }
+  .text-base-indigo-200 { color: var(--color-base-indigo-200); }
+  .bg-base-indigo-300 { background-color: var(--color-base-indigo-300); }
+  .text-base-indigo-300 { color: var(--color-base-indigo-300); }
+  .bg-base-indigo-400 { background-color: var(--color-base-indigo-400); }
+  .text-base-indigo-400 { color: var(--color-base-indigo-400); }
+  .bg-base-indigo-500 { background-color: var(--color-base-indigo-500); }
+  .text-base-indigo-500 { color: var(--color-base-indigo-500); }
+  .bg-base-indigo-600 { background-color: var(--color-base-indigo-600); }
+  .text-base-indigo-600 { color: var(--color-base-indigo-600); }
+  .bg-base-indigo-700 { background-color: var(--color-base-indigo-700); }
+  .text-base-indigo-700 { color: var(--color-base-indigo-700); }
+  .bg-base-indigo-800 { background-color: var(--color-base-indigo-800); }
+  .text-base-indigo-800 { color: var(--color-base-indigo-800); }
+  .bg-base-indigo-850 { background-color: var(--color-base-indigo-850); }
+  .text-base-indigo-850 { color: var(--color-base-indigo-850); }
+  .bg-base-indigo-900 { background-color: var(--color-base-indigo-900); }
+  .text-base-indigo-900 { color: var(--color-base-indigo-900); }
+  .bg-base-indigo-950 { background-color: var(--color-base-indigo-950); }
+  .text-base-indigo-950 { color: var(--color-base-indigo-950); }
+  .bg-base-indigo-975 { background-color: var(--color-base-indigo-975); }
+  .text-base-indigo-975 { color: var(--color-base-indigo-975); }
+  .bg-base-purple-25 { background-color: var(--color-base-purple-25); }
+  .text-base-purple-25 { color: var(--color-base-purple-25); }
+  .bg-base-purple-50 { background-color: var(--color-base-purple-50); }
+  .text-base-purple-50 { color: var(--color-base-purple-50); }
+  .bg-base-purple-100 { background-color: var(--color-base-purple-100); }
+  .text-base-purple-100 { color: var(--color-base-purple-100); }
+  .bg-base-purple-150 { background-color: var(--color-base-purple-150); }
+  .text-base-purple-150 { color: var(--color-base-purple-150); }
+  .bg-base-purple-200 { background-color: var(--color-base-purple-200); }
+  .text-base-purple-200 { color: var(--color-base-purple-200); }
+  .bg-base-purple-300 { background-color: var(--color-base-purple-300); }
+  .text-base-purple-300 { color: var(--color-base-purple-300); }
+  .bg-base-purple-400 { background-color: var(--color-base-purple-400); }
+  .text-base-purple-400 { color: var(--color-base-purple-400); }
+  .bg-base-purple-500 { background-color: var(--color-base-purple-500); }
+  .text-base-purple-500 { color: var(--color-base-purple-500); }
+  .bg-base-purple-600 { background-color: var(--color-base-purple-600); }
+  .text-base-purple-600 { color: var(--color-base-purple-600); }
+  .bg-base-purple-700 { background-color: var(--color-base-purple-700); }
+  .text-base-purple-700 { color: var(--color-base-purple-700); }
+  .bg-base-purple-800 { background-color: var(--color-base-purple-800); }
+  .text-base-purple-800 { color: var(--color-base-purple-800); }
+  .bg-base-purple-850 { background-color: var(--color-base-purple-850); }
+  .text-base-purple-850 { color: var(--color-base-purple-850); }
+  .bg-base-purple-900 { background-color: var(--color-base-purple-900); }
+  .text-base-purple-900 { color: var(--color-base-purple-900); }
+  .bg-base-purple-950 { background-color: var(--color-base-purple-950); }
+  .text-base-purple-950 { color: var(--color-base-purple-950); }
+  .bg-base-purple-975 { background-color: var(--color-base-purple-975); }
+  .text-base-purple-975 { color: var(--color-base-purple-975); }
+  .bg-base-pink-25 { background-color: var(--color-base-pink-25); }
+  .text-base-pink-25 { color: var(--color-base-pink-25); }
+  .bg-base-pink-50 { background-color: var(--color-base-pink-50); }
+  .text-base-pink-50 { color: var(--color-base-pink-50); }
+  .bg-base-pink-100 { background-color: var(--color-base-pink-100); }
+  .text-base-pink-100 { color: var(--color-base-pink-100); }
+  .bg-base-pink-150 { background-color: var(--color-base-pink-150); }
+  .text-base-pink-150 { color: var(--color-base-pink-150); }
+  .bg-base-pink-200 { background-color: var(--color-base-pink-200); }
+  .text-base-pink-200 { color: var(--color-base-pink-200); }
+  .bg-base-pink-300 { background-color: var(--color-base-pink-300); }
+  .text-base-pink-300 { color: var(--color-base-pink-300); }
+  .bg-base-pink-400 { background-color: var(--color-base-pink-400); }
+  .text-base-pink-400 { color: var(--color-base-pink-400); }
+  .bg-base-pink-500 { background-color: var(--color-base-pink-500); }
+  .text-base-pink-500 { color: var(--color-base-pink-500); }
+  .bg-base-pink-600 { background-color: var(--color-base-pink-600); }
+  .text-base-pink-600 { color: var(--color-base-pink-600); }
+  .bg-base-pink-700 { background-color: var(--color-base-pink-700); }
+  .text-base-pink-700 { color: var(--color-base-pink-700); }
+  .bg-base-pink-800 { background-color: var(--color-base-pink-800); }
+  .text-base-pink-800 { color: var(--color-base-pink-800); }
+  .bg-base-pink-850 { background-color: var(--color-base-pink-850); }
+  .text-base-pink-850 { color: var(--color-base-pink-850); }
+  .bg-base-pink-900 { background-color: var(--color-base-pink-900); }
+  .text-base-pink-900 { color: var(--color-base-pink-900); }
+  .bg-base-pink-950 { background-color: var(--color-base-pink-950); }
+  .text-base-pink-950 { color: var(--color-base-pink-950); }
+  .bg-base-pink-975 { background-color: var(--color-base-pink-975); }
+  .text-base-pink-975 { color: var(--color-base-pink-975); }
+  .bg-base-neutral-25 { background-color: var(--color-base-neutral-25); }
+  .text-base-neutral-25 { color: var(--color-base-neutral-25); }
   .bg-base-neutral-50 { background-color: var(--color-base-neutral-50); }
   .text-base-neutral-50 { color: var(--color-base-neutral-50); }
   .bg-base-neutral-100 { background-color: var(--color-base-neutral-100); }
   .text-base-neutral-100 { color: var(--color-base-neutral-100); }
+  .bg-base-neutral-150 { background-color: var(--color-base-neutral-150); }
+  .text-base-neutral-150 { color: var(--color-base-neutral-150); }
   .bg-base-neutral-200 { background-color: var(--color-base-neutral-200); }
   .text-base-neutral-200 { color: var(--color-base-neutral-200); }
   .bg-base-neutral-300 { background-color: var(--color-base-neutral-300); }
@@ -4026,120 +4540,44 @@
   .text-base-neutral-700 { color: var(--color-base-neutral-700); }
   .bg-base-neutral-800 { background-color: var(--color-base-neutral-800); }
   .text-base-neutral-800 { color: var(--color-base-neutral-800); }
+  .bg-base-neutral-850 { background-color: var(--color-base-neutral-850); }
+  .text-base-neutral-850 { color: var(--color-base-neutral-850); }
   .bg-base-neutral-900 { background-color: var(--color-base-neutral-900); }
   .text-base-neutral-900 { color: var(--color-base-neutral-900); }
   .bg-base-neutral-950 { background-color: var(--color-base-neutral-950); }
   .text-base-neutral-950 { color: var(--color-base-neutral-950); }
-  .bg-base-secondary-50 { background-color: var(--color-base-secondary-50); }
-  .text-base-secondary-50 { color: var(--color-base-secondary-50); }
-  .bg-base-secondary-100 { background-color: var(--color-base-secondary-100); }
-  .text-base-secondary-100 { color: var(--color-base-secondary-100); }
-  .bg-base-secondary-200 { background-color: var(--color-base-secondary-200); }
-  .text-base-secondary-200 { color: var(--color-base-secondary-200); }
-  .bg-base-secondary-300 { background-color: var(--color-base-secondary-300); }
-  .text-base-secondary-300 { color: var(--color-base-secondary-300); }
-  .bg-base-secondary-400 { background-color: var(--color-base-secondary-400); }
-  .text-base-secondary-400 { color: var(--color-base-secondary-400); }
-  .bg-base-secondary-500 { background-color: var(--color-base-secondary-500); }
-  .text-base-secondary-500 { color: var(--color-base-secondary-500); }
-  .bg-base-secondary-600 { background-color: var(--color-base-secondary-600); }
-  .text-base-secondary-600 { color: var(--color-base-secondary-600); }
-  .bg-base-secondary-700 { background-color: var(--color-base-secondary-700); }
-  .text-base-secondary-700 { color: var(--color-base-secondary-700); }
-  .bg-base-secondary-800 { background-color: var(--color-base-secondary-800); }
-  .text-base-secondary-800 { color: var(--color-base-secondary-800); }
-  .bg-base-secondary-900 { background-color: var(--color-base-secondary-900); }
-  .text-base-secondary-900 { color: var(--color-base-secondary-900); }
-  .bg-base-secondary-950 { background-color: var(--color-base-secondary-950); }
-  .text-base-secondary-950 { color: var(--color-base-secondary-950); }
-  .bg-base-tertiary-50 { background-color: var(--color-base-tertiary-50); }
-  .text-base-tertiary-50 { color: var(--color-base-tertiary-50); }
-  .bg-base-tertiary-100 { background-color: var(--color-base-tertiary-100); }
-  .text-base-tertiary-100 { color: var(--color-base-tertiary-100); }
-  .bg-base-tertiary-200 { background-color: var(--color-base-tertiary-200); }
-  .text-base-tertiary-200 { color: var(--color-base-tertiary-200); }
-  .bg-base-tertiary-300 { background-color: var(--color-base-tertiary-300); }
-  .text-base-tertiary-300 { color: var(--color-base-tertiary-300); }
-  .bg-base-tertiary-400 { background-color: var(--color-base-tertiary-400); }
-  .text-base-tertiary-400 { color: var(--color-base-tertiary-400); }
-  .bg-base-tertiary-500 { background-color: var(--color-base-tertiary-500); }
-  .text-base-tertiary-500 { color: var(--color-base-tertiary-500); }
-  .bg-base-tertiary-600 { background-color: var(--color-base-tertiary-600); }
-  .text-base-tertiary-600 { color: var(--color-base-tertiary-600); }
-  .bg-base-tertiary-700 { background-color: var(--color-base-tertiary-700); }
-  .text-base-tertiary-700 { color: var(--color-base-tertiary-700); }
-  .bg-base-tertiary-800 { background-color: var(--color-base-tertiary-800); }
-  .text-base-tertiary-800 { color: var(--color-base-tertiary-800); }
-  .bg-base-tertiary-900 { background-color: var(--color-base-tertiary-900); }
-  .text-base-tertiary-900 { color: var(--color-base-tertiary-900); }
-  .bg-base-tertiary-950 { background-color: var(--color-base-tertiary-950); }
-  .text-base-tertiary-950 { color: var(--color-base-tertiary-950); }
-  .bg-base-success-50 { background-color: var(--color-base-success-50); }
-  .text-base-success-50 { color: var(--color-base-success-50); }
-  .bg-base-success-100 { background-color: var(--color-base-success-100); }
-  .text-base-success-100 { color: var(--color-base-success-100); }
-  .bg-base-success-200 { background-color: var(--color-base-success-200); }
-  .text-base-success-200 { color: var(--color-base-success-200); }
-  .bg-base-success-300 { background-color: var(--color-base-success-300); }
-  .text-base-success-300 { color: var(--color-base-success-300); }
-  .bg-base-success-400 { background-color: var(--color-base-success-400); }
-  .text-base-success-400 { color: var(--color-base-success-400); }
-  .bg-base-success-500 { background-color: var(--color-base-success-500); }
-  .text-base-success-500 { color: var(--color-base-success-500); }
-  .bg-base-success-600 { background-color: var(--color-base-success-600); }
-  .text-base-success-600 { color: var(--color-base-success-600); }
-  .bg-base-success-700 { background-color: var(--color-base-success-700); }
-  .text-base-success-700 { color: var(--color-base-success-700); }
-  .bg-base-success-800 { background-color: var(--color-base-success-800); }
-  .text-base-success-800 { color: var(--color-base-success-800); }
-  .bg-base-success-900 { background-color: var(--color-base-success-900); }
-  .text-base-success-900 { color: var(--color-base-success-900); }
-  .bg-base-success-950 { background-color: var(--color-base-success-950); }
-  .text-base-success-950 { color: var(--color-base-success-950); }
-  .bg-base-warning-50 { background-color: var(--color-base-warning-50); }
-  .text-base-warning-50 { color: var(--color-base-warning-50); }
-  .bg-base-warning-100 { background-color: var(--color-base-warning-100); }
-  .text-base-warning-100 { color: var(--color-base-warning-100); }
-  .bg-base-warning-200 { background-color: var(--color-base-warning-200); }
-  .text-base-warning-200 { color: var(--color-base-warning-200); }
-  .bg-base-warning-300 { background-color: var(--color-base-warning-300); }
-  .text-base-warning-300 { color: var(--color-base-warning-300); }
-  .bg-base-warning-400 { background-color: var(--color-base-warning-400); }
-  .text-base-warning-400 { color: var(--color-base-warning-400); }
-  .bg-base-warning-500 { background-color: var(--color-base-warning-500); }
-  .text-base-warning-500 { color: var(--color-base-warning-500); }
-  .bg-base-warning-600 { background-color: var(--color-base-warning-600); }
-  .text-base-warning-600 { color: var(--color-base-warning-600); }
-  .bg-base-warning-700 { background-color: var(--color-base-warning-700); }
-  .text-base-warning-700 { color: var(--color-base-warning-700); }
-  .bg-base-warning-800 { background-color: var(--color-base-warning-800); }
-  .text-base-warning-800 { color: var(--color-base-warning-800); }
-  .bg-base-warning-900 { background-color: var(--color-base-warning-900); }
-  .text-base-warning-900 { color: var(--color-base-warning-900); }
-  .bg-base-warning-950 { background-color: var(--color-base-warning-950); }
-  .text-base-warning-950 { color: var(--color-base-warning-950); }
-  .bg-base-danger-50 { background-color: var(--color-base-danger-50); }
-  .text-base-danger-50 { color: var(--color-base-danger-50); }
-  .bg-base-danger-100 { background-color: var(--color-base-danger-100); }
-  .text-base-danger-100 { color: var(--color-base-danger-100); }
-  .bg-base-danger-200 { background-color: var(--color-base-danger-200); }
-  .text-base-danger-200 { color: var(--color-base-danger-200); }
-  .bg-base-danger-300 { background-color: var(--color-base-danger-300); }
-  .text-base-danger-300 { color: var(--color-base-danger-300); }
-  .bg-base-danger-400 { background-color: var(--color-base-danger-400); }
-  .text-base-danger-400 { color: var(--color-base-danger-400); }
-  .bg-base-danger-500 { background-color: var(--color-base-danger-500); }
-  .text-base-danger-500 { color: var(--color-base-danger-500); }
-  .bg-base-danger-600 { background-color: var(--color-base-danger-600); }
-  .text-base-danger-600 { color: var(--color-base-danger-600); }
-  .bg-base-danger-700 { background-color: var(--color-base-danger-700); }
-  .text-base-danger-700 { color: var(--color-base-danger-700); }
-  .bg-base-danger-800 { background-color: var(--color-base-danger-800); }
-  .text-base-danger-800 { color: var(--color-base-danger-800); }
-  .bg-base-danger-900 { background-color: var(--color-base-danger-900); }
-  .text-base-danger-900 { color: var(--color-base-danger-900); }
-  .bg-base-danger-950 { background-color: var(--color-base-danger-950); }
-  .text-base-danger-950 { color: var(--color-base-danger-950); }
+  .bg-base-neutral-975 { background-color: var(--color-base-neutral-975); }
+  .text-base-neutral-975 { color: var(--color-base-neutral-975); }
+  .bg-base-smoke-25 { background-color: var(--color-base-smoke-25); }
+  .text-base-smoke-25 { color: var(--color-base-smoke-25); }
+  .bg-base-smoke-50 { background-color: var(--color-base-smoke-50); }
+  .text-base-smoke-50 { color: var(--color-base-smoke-50); }
+  .bg-base-smoke-100 { background-color: var(--color-base-smoke-100); }
+  .text-base-smoke-100 { color: var(--color-base-smoke-100); }
+  .bg-base-smoke-150 { background-color: var(--color-base-smoke-150); }
+  .text-base-smoke-150 { color: var(--color-base-smoke-150); }
+  .bg-base-smoke-200 { background-color: var(--color-base-smoke-200); }
+  .text-base-smoke-200 { color: var(--color-base-smoke-200); }
+  .bg-base-smoke-300 { background-color: var(--color-base-smoke-300); }
+  .text-base-smoke-300 { color: var(--color-base-smoke-300); }
+  .bg-base-smoke-400 { background-color: var(--color-base-smoke-400); }
+  .text-base-smoke-400 { color: var(--color-base-smoke-400); }
+  .bg-base-smoke-500 { background-color: var(--color-base-smoke-500); }
+  .text-base-smoke-500 { color: var(--color-base-smoke-500); }
+  .bg-base-smoke-600 { background-color: var(--color-base-smoke-600); }
+  .text-base-smoke-600 { color: var(--color-base-smoke-600); }
+  .bg-base-smoke-700 { background-color: var(--color-base-smoke-700); }
+  .text-base-smoke-700 { color: var(--color-base-smoke-700); }
+  .bg-base-smoke-800 { background-color: var(--color-base-smoke-800); }
+  .text-base-smoke-800 { color: var(--color-base-smoke-800); }
+  .bg-base-smoke-850 { background-color: var(--color-base-smoke-850); }
+  .text-base-smoke-850 { color: var(--color-base-smoke-850); }
+  .bg-base-smoke-900 { background-color: var(--color-base-smoke-900); }
+  .text-base-smoke-900 { color: var(--color-base-smoke-900); }
+  .bg-base-smoke-950 { background-color: var(--color-base-smoke-950); }
+  .text-base-smoke-950 { color: var(--color-base-smoke-950); }
+  .bg-base-smoke-975 { background-color: var(--color-base-smoke-975); }
+  .text-base-smoke-975 { color: var(--color-base-smoke-975); }
   .bg-base-white { background-color: var(--color-base-white); }
   .text-base-white { color: var(--color-base-white); }
   .bg-base-black { background-color: var(--color-base-black); }
@@ -4148,21 +4586,25 @@
   .text-base-focus-outer { color: var(--color-base-focus-outer); }
   .bg-base-focus-inner { background-color: var(--color-base-focus-inner); }
   .text-base-focus-inner { color: var(--color-base-focus-inner); }
+  .shadow-none { box-shadow: var(--shadow-base-none); }
+  .shadow-xs { box-shadow: var(--shadow-base-xs); }
   .shadow-sm { box-shadow: var(--shadow-base-sm); }
   .shadow-md { box-shadow: var(--shadow-base-md); }
   .shadow-lg { box-shadow: var(--shadow-base-lg); }
   .shadow-xl { box-shadow: var(--shadow-base-xl); }
+  .blur-none { backdrop-filter: blur(var(--blur-base-none)); }
   .blur-sm { backdrop-filter: blur(var(--blur-base-sm)); }
   .blur-md { backdrop-filter: blur(var(--blur-base-md)); }
   .blur-lg { backdrop-filter: blur(var(--blur-base-lg)); }
   .blur-xl { backdrop-filter: blur(var(--blur-base-xl)); }
   .rounded-0 { border-radius: var(--borderRadius-base-0); }
+  .rounded-2xs { border-radius: var(--borderRadius-base-2xs); }
   .rounded-xs { border-radius: var(--borderRadius-base-xs); }
   .rounded-sm { border-radius: var(--borderRadius-base-sm); }
-  .rounded-6px { border-radius: var(--borderRadius-base-6px); }
   .rounded-md { border-radius: var(--borderRadius-base-md); }
   .rounded-lg { border-radius: var(--borderRadius-base-lg); }
   .rounded-xl { border-radius: var(--borderRadius-base-xl); }
+  .rounded-2xl { border-radius: var(--borderRadius-base-2xl); }
   .rounded-full { border-radius: var(--borderRadius-base-full); }
   .font-sans { font-family: var(--font-family-sans); }
   .font-mono { font-family: var(--font-family-mono); }
@@ -4187,7 +4629,9 @@
   .font-medium { font-weight: var(--font-weight-medium); }
   .font-semibold { font-weight: var(--font-weight-semibold); }
   .font-bold { font-weight: var(--font-weight-bold); }
+  .leading-none { line-height: var(--font-lineHeight-none); }
   .leading-tight { line-height: var(--font-lineHeight-tight); }
+  .leading-snug { line-height: var(--font-lineHeight-snug); }
   .leading-normal { line-height: var(--font-lineHeight-normal); }
   .leading-relaxed { line-height: var(--font-lineHeight-relaxed); }
   .leading-loose { line-height: var(--font-lineHeight-loose); }

@@ -50,33 +50,36 @@ seeds:
 ---
 ```
 
-### 2.2 8大役割キーの数理的自動導出モデル (OKLCH 色空間)
-`generator.ts` および `brand-validator.ts` は、渡された `primary` の HEX カラーを W3C CSS Color 4 の **OKLCH 色空間（$L$: 知覚明度, $C$: 彩度, $H$: 色相環角度）** へ変換し、以下の数理的規則に従って全役割カラーを自律導出します。
+### 2.2 12色相汎用ヒューパレットとセマンティック役割マッピング (OKLCH 色空間)
+`generator.ts` および `brand-validator.ts` は、渡された `primary`（および任意の `neutral` 等）の HEX カラーを W3C CSS Color 4 の **OKLCH 色空間（$L$: 知覚明度, $C$: 彩度, $H$: 色相環角度）** へ変換し、**純粋な物理パレット（12色相汎用ヒュー ＋ `neutral` ＋ `smoke`、各15段階 `25–975`）** を生成した上で、セマンティック層で各役割へ割り当てます。
 
 $$\text{HEX} \xrightarrow{\text{Gamma 解除}} \text{Linear sRGB} \xrightarrow{\text{M1 行列}} \text{LMS} \xrightarrow{\sqrt[3]{\cdot}} \text{Oklab} \xrightarrow{\text{極座標変換}} \text{OKLCH}(L, C, H)$$
 
-| 役割キー | 自動導出アルゴリズム (OKLCH) | 数理的意図・設計理由 |
+| 役割キー | デフォルト割り当て / シフト規則 | 数理的意図・設計理由 |
 | :--- | :--- | :--- |
-| **`primary`** | 入力シード値を基底とし、11段階（50〜950）の知覚均等スケールを生成 | 主要CTA、主要操作、ブランドアイデンティティの中核 |
-| **`neutral`** | $H_{\text{neutral}} = H_{\text{primary}}$, $C_{\text{neutral}} \le 0.025$, $L=0.55$ | `primary` の色相ニュアンスを微かに継承した調和グレー（無機質感を排除） |
-| **`secondary`** | $H_{\text{secondary}} = (H_{\text{primary}} + 45^\circ) \bmod 360^\circ$ | 類似調和（Analogous）色相。プライマリを邪魔しないサブアクセント |
-| **`tertiary`** | $H_{\text{tertiary}} = (H_{\text{primary}} + 180^\circ) \bmod 360^\circ$, $C \times 0.85$ | 補色対比（Complementary）色相。高誘目性ハイライト・タグ用 |
-| **`success`** | $H_{\text{success}} = 145^\circ$, $L, C$ は `primary` トーンに追従 | 国際標準グリーン。完了・正常・安全の伝達 |
-| **`warning`** | $H_{\text{warning}} = 75^\circ$, $L, C$ は `primary` トーンに追従 | 国際標準アンバー。警告・注意・保留の伝達 |
-| **`danger`** | $H_{\text{danger}} = 25^\circ$, $L, C$ は `primary` トーンに追従 | 国際標準クリムゾン。エラー・破壊・警告の伝達 |
-| **`inverse`** | 純白（`#ffffff`）および極濃色（`#0d1219` / `#140e0b`） | コントラスト極大反転（ツールチップ、強調バッジ） |
+| **`default`** | `neutral`（無彩色スレート $C=0.004, H=255^\circ$、指定時は指定色） | フラットで中立な構造・文字色。ウォームグレー等のカスタマイズも可能 |
+| **`primary`** | Primary Anchor（`primary` 最近傍の汎用ヒュー。シード色を基準生成） | 主要CTA、主要操作、ブランドアイデンティティの中核 |
+| **`secondary`** | 対比・スプリット補色寄りの汎用ヒュー（ステータス・`yellow`/`lime`・Primary Anchor 回避） | 要所で目を引くアクセントカラー |
+| **`tertiary`** | `smoke`（`primary` 色相に馴染む低彩度 $C=0.035\text{–}0.06$） | `primary` / `secondary` より控えめな印象の第3色 |
+| **`success`** | `green`（`primary`/`secondary` が `green` の場合は `lime` へシフト） | 完了・正常・安全の伝達（ビビッド〜ストロング帯） |
+| **`warning`** | `amber`（`primary`/`secondary` が `amber` の場合は `orange` へシフト） | 警告・注意・保留の伝達（高明度時は `400` × `neutral.950` で AAA 級） |
+| **`danger`** | `red`（`primary`/`secondary` が `red` の場合は `orange` へシフト） | エラー・破壊・危険の伝達（ビビッド〜ディープ帯） |
+| **`inverse`** | Light: `neutral.900` / Dark: `neutral.100` | 目に優しいコントラスト反転（ツールチップ、強調カード） |
 
-### 2.3 11段階展開スケールと Gamut Clipping 回避
-各色相は、以下の知覚明度ターゲット（$L_{\text{target}}$）に展開されます。白近傍および黒近傍における色の破綻（Clipping）を防ぐため、正弦波エンベロープで彩度 $C$ を調整します。
+### 2.3 15段階展開スケールと色相適応リフト / Gamut Clipping 回避
+各色相は以下の15段階知覚明度ターゲット（$L_{\text{target}}$）に展開されます。イエロー／アンバー／ライム域（`100° ± 42°`）には残りヘッドルーム比例の単調増加明度リフト（および暗部 `effectiveL < 0.78` の暖色シフト最大 `-18°`）を適用し、彩度 $C$ はリフト前の $L_{\text{target}}$ を基準としたエンベロープで制御します。
 
-$$C_{\text{target}} = C_{\text{seed}} \times (0.4 + 0.6 \times \sin(L_{\text{target}} \times \pi))$$
+$$C_{\text{target}} = C_{\text{seed}} \times (0.06 + 0.94 \times \sin(L_{\text{target}} \times \pi)^{0.35})$$
 
 ```json
 {
-  "50": 0.97,  "100": 0.93, "200": 0.86, "300": 0.77, "400": 0.66,
-  "500": 0.55, "600": 0.45, "700": 0.36, "800": 0.27, "900": 0.18, "950": 0.11
+  "25": 0.985, "50": 0.965, "100": 0.935, "150": 0.9,  "200": 0.86,
+  "300": 0.805, "400": 0.74,  "500": 0.64,  "600": 0.54, "700": 0.44,
+  "800": 0.34,  "850": 0.27,  "900": 0.2,   "950": 0.145, "975": 0.1
 }
 ```
+
+背景色と文字色（`bg.<role>` × `text.on-<role>`）は `resolveAccessibleRolePair` により実測 WCAG コントラスト比で自動ペアリングされます（`amber`/`yellow`/`lime` は `400` × `neutral.950`、通常色相は `600` × `white`）。
 
 ---
 
@@ -85,29 +88,27 @@ $$C_{\text{target}} = C_{\text{seed}} \times (0.4 + 0.6 \times \sin(L_{\text{tar
 トークンは W3C Design Tokens Community Group (DTCG) 仕様に準拠し、`$value`, `$type`, `$description` で記述されます。
 
 ### 3.1 プリミティブトークン (`tokens/primitive.json`)
-* **Color Base**: `color.base.<role>.<step>`（50〜950）
-* **Alpha Scale**:
-  - `lowest`: 0.04 (4%)
-  - `lower`: 0.08 (8%)
-  - `low`: 0.16 (16%)
-  - `light`: 0.20 (20%)
-  - `high`: 0.30 (30%)
-  - `higher`: 0.60 (60%)
-  - `highest`: 0.88 (88%)
-* **Border Radius**:
-  - `base.sm`: 4px
+* **Color Base**: `color.base.<hue>.<step>`（12色相汎用ヒュー + `neutral` + `smoke`、各 `25〜975`）
+* **Alpha Scale (12段階・数値%)**: `0` / `4` / `8` / `12` / `16` / `20` / `30` / `45` / `60` / `75` / `88` / `100`
+* **Border Radius (9段階)**:
+  - `base.0`: 0px
+  - `base.2xs`: 2px
+  - `base.xs`: 4px
+  - `base.sm`: 6px
   - `base.md`: 8px
   - `base.lg`: 12px
+  - `base.xl`: 16px
+  - `base.2xl`: 24px
   - `base.full`: 9999px (capsule)
-* **Spacing**: 4px 基準の等比グリッド（px, 1〜16, auto）
+* **Spacing**: `brand.md` 連動 4px 基準の連番グリッド（`0〜32` = `0〜128px`、`px / 2px / 3px`、`em`、`fluid`、`auto`）
 
 ### 3.2 セマンティックトークン仕様 (`semantic-light.json` / `semantic-dark.json`)
 UIの役割・コンテキストに応じて、Light / Dark 各テーマで適切な Primitive トークンへバインドされます。
 
 | セマンティックキー | Light テーマバインディング | Dark テーマバインディング | 役割・用途 |
 | :--- | :--- | :--- | :--- |
-| `color.bg.base` | `neutral.50` | `neutral.950` | Canvas 最背面背景 |
-| `color.bg.surface` | `#ffffff` | `neutral.900` | Card, Panel, Modal 表面 |
+| `color.bg.base` | `neutral.25` | `neutral.950` | Canvas 最背面背景 |
+| `color.bg.surface` | `#ffffff` | `neutral.850` | Card, Panel, Modal 表面 |
 | `color.bg.muted` | `neutral.100` | `neutral.800` | 非アクティブ背景、補助サーフェス |
 | `color.bg.primary` | `primary.600` | `primary.500` | ソリッド Primary 背景 |
 | `color.text.base` | `neutral.900` | `neutral.50` | 主要本文テキスト (CR $\ge$ 7:1) |

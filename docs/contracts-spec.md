@@ -32,7 +32,7 @@ Layer 1 である `BRAND.md`（ブランド憲法・数理シード）を入力�
 
 ### 1.2 コア設計原則
 1. **完全なブランド非依存性**: 特定のブランド名（例: `sky`, `cafe`, `milk` 等）を直接契約内に保持せず、汎用的な 8 大役割キー（`neutral`, `inverse`, `primary`, `secondary`, `tertiary`, `success`, `warning`, `danger`）で抽象化します。
-2. **数理的OKLCH自動合成**: ブランドの最小シードカラーから、知覚的均一性とアクセシビリティを備えた 11 段階の全カラースケールを OKLCH 色空間で全自動算出します。
+2. **数理的OKLCH自動合成**: ブランドの最小シードカラーから、知覚的均一性とアクセシビリティを備えた **12色相汎用ヒューパレット ＋ `neutral` ＋ `smoke`（各15段階 `25–975`）** を OKLCH 色空間で全自動算出し、セマンティック層へ役割マッピングします。
 3. **Token Inversion（トークン反転）パターン**: コンポーネント契約はスタイルプロパティの直書きを避け、コンポーネント固有の抽象変数（例: `--btn-bg`, `--card-bg`）を経由してセマンティックトークンへ接続します。
 4. **標準コアコンポーネントの定義とハーネス組み込み**: どのようなブランドであっても必須となる基本コンポーネント群を「標準コアコンポーネント」として定義し、ハーネス（`harness`）が標準対応・最適化します。
 5. **宣言型パターンによる任意コンポーネント拡張**: 必須コア以外の任意コンポーネント（直交型・コンテナ型等）が追加された場合でも、個別コード修正を行わずスキームのパターン宣言（`pattern: "orthogonal"` 等）のみで自動合成・描画できる構造とします。
@@ -97,15 +97,16 @@ Layer 1 である `BRAND.md`（ブランド憲法・数理シード）を入力�
 
 | パラメータ | 必須/補完 | 補完条件・自動導出ロジック (OKLCH 知覚色空間) |
 | :--- | :--- | :--- |
-| `seeds.colors.primary` | **必須** | 未指定の場合はエラー。 |
-| `seeds.colors.secondary` | 補完 | `primary` の OKLCH 色相を +45° シフト（Analogous 類似色相）して自動合成。 |
-| `seeds.colors.tertiary` | 補完 | `primary` の OKLCH 色相を +180° シフト（Complementary 補色対比、彩度0.85）して自動合成。 |
-| `seeds.colors.neutral` | 補完 | `primary` の色相ニュアンスを継承した微量彩度 ($C \le 0.025, L=0.55$) の上品なグレーを自動合成。 |
-| `seeds.colors.success` | 補完 | 国際標準グリーン色相 ($H=145^\circ$) を `primary` の明度・彩度トーンに合わせてフィッティング。 |
-| `seeds.colors.warning` | 補完 | 国際標準アンバー色相 ($H=75^\circ$) を `primary` の明度・彩度トーンに合わせてフィッティング。 |
-| `seeds.colors.danger` | 補完 | 国際標準クリムゾン色相 ($H=25^\circ$) を `primary` の明度・彩度トーンに合わせてフィッティング。 |
-| `seeds.typography.sans` | 補完 | 未指定時は `"sans-serif"` |
-| `seeds.typography.mono` | 補完 | 未指定時は `"'Fira Code', monospace"` |
+| `seeds.colors.primary` | **必須** | 未指定の場合はエラー。最も近い汎用ヒュー（Primary Anchor）の基準スケールとして展開。 |
+| `seeds.colors.secondary` | マッピング | 未指定時はステータス・`yellow`/`lime`・Primary Anchor を避け、対比（スプリット補色寄り）の汎用ヒューへ自動割り当て。 |
+| `seeds.colors.tertiary` | マッピング | 未指定時は `primary` 色相に馴染む低彩度 `smoke`（$C=0.035\text{–}0.06$）へ自動割り当て。 |
+| `seeds.colors.neutral` | 補完 | 未指定時は無彩色スレート（$C=0.004, H=255^\circ$）。指定時はその色相・彩度を保持した15段階スケールを生成。 |
+| `seeds.colors.success` | マッピング | 未指定時は `green`（`primary`/`secondary` が `green` なら `lime` へシフト）。 |
+| `seeds.colors.warning` | マッピング | 未指定時は `amber`（`primary`/`secondary` が `amber` なら `orange` へシフト）。 |
+| `seeds.colors.danger` | マッピング | 未指定時は `red`（`primary`/`secondary` が `red` なら `orange` へシフト）。 |
+| `seeds.typography.language` | 補完 | 未指定時は `'ja'` |
+| `seeds.typography.sans` | 補完 | 未指定時は `'ja'` で `"Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", sans-serif`、`'en'` で `system-ui, -apple-system, 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', sans-serif` |
+| `seeds.typography.mono` | 補完 | 未指定時は `"'Fira Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace"` |
 | `seeds.shape.base_radius_px` | 補完 | 未指定時は `8` (8px) |
 | `seeds.shape.container_radius_px` | 補完 | 未指定時は `12` (12px) |
 | `seeds.shape.capsule_radius_px` | 補完 | 未指定時は `9999` (9999px) |
@@ -122,22 +123,27 @@ Layer 1 である `BRAND.md`（ブランド憲法・数理シード）を入力�
 #### 色空間変換パイプライン
 $$\text{HEX / sRGB} \xrightarrow{\text{ガンマ解除}} \text{Linear sRGB} \xrightarrow{\text{M1 行列}} \text{LMS} \xrightarrow{\sqrt[3]{\cdot}} \text{Oklab} \xrightarrow{\text{極座標変換}} \text{OKLCH} (L, C, H)$$
 
-#### 11段階展開スケール (`TARGET_LIGHTNESS`)
-汎用役割カラーキー（`neutral`, `primary`, `secondary`, `tertiary`, `success`, `warning`, `danger`）ごとに、以下の知覚明度ターゲットでステップを生成します。
+#### 15段階展開スケール (`TARGET_LIGHTNESS`)
+12色相汎用ヒュー（`red`, `orange`, `amber`, `yellow`, `lime`, `green`, `teal`, `cyan`, `blue`, `indigo`, `purple`, `pink`）、`neutral`、および `smoke`（＋明示指定された任意パレット）ごとに、以下の知覚明度ターゲットで15ステップを生成します。
 
 ```json
 {
-  "50": 0.97,  "100": 0.93, "200": 0.86, "300": 0.77, "400": 0.66,
-  "500": 0.55, "600": 0.45, "700": 0.36, "800": 0.27, "900": 0.18, "950": 0.11
+  "25": 0.985, "50": 0.965, "100": 0.935, "150": 0.9,  "200": 0.86,
+  "300": 0.805, "400": 0.74,  "500": 0.64,  "600": 0.54, "700": 0.44,
+  "800": 0.34,  "850": 0.27,  "900": 0.2,   "950": 0.145, "975": 0.1
 }
 ```
 
-#### クロマエンベロープ (Gamut Clipping 防止)
-高明度（白近傍）および低明度（黒近傍）において彩度が高すぎると sRGB の色域を超えて色が潰れる（Clipping）ため、以下の正弦波エンベロープで彩度 $C$ を補正します。
-$$C_{\text{target}} = C_{\text{seed}} \times (0.4 + 0.6 \times \sin(L_{\text{target}} \times \pi))$$
+#### 色相適応の明度リフトとクロマエンベロープ
+* **明度リフト（イエロー／アンバー／ライム域）**: `100° ± 42°` の色相に対し、`L ∈ (0.44, 0.985)` の範囲で残りヘッドルーム（`0.985 - targetL`）に比例した単調増加リフトを適用します。暗階調（`effectiveL < 0.78`）は最大 `-18°` の暖色シフトでオリーブ・茶濁を防止します。
+* **クロマエンベロープ**: リフト前のターゲット明度 $L_{\text{target}}$ を基準に、高明度・低明度での sRGB Gamut Clipping を防ぎつつ `200–600` の鮮やかさを保ちます。
+$$C_{\text{target}} = C_{\text{seed}} \times (0.06 + 0.94 \times \sin(L_{\text{target}} \times \pi)^{0.35})$$
 
 #### 入力 HEX 精度の厳格保持
-シードカラーの明度 $L_{\text{seed}}$ と特定のターゲット明度 $L_{\text{target}}$ の差が一定範囲内（$\Delta L < 0.03$）であり、かつ無色彩でない場合、入力された HEX コードをそのステップ（例: `500`）の値として厳密にそのまま採用します。
+シードカラーの明度 $L_{\text{seed}}$ とリフト後の実効明度 $L_{\text{effective}}$ の差が一定範囲内（$|L_{\text{effective}} - L_{\text{seed}}| < 0.03$）であり、かつ無色彩でない場合、入力された HEX コードを最近傍ステップにそのまま採用し、全15ステップの輝度単調性を維持します。
+
+#### セマンティック役割マッピングとコントラスト自動ペアリング
+`generator.ts` は `roleMapping` に従って `foundations/color-light.json` / `color-dark.json` を合成し、`resolveAccessibleRolePair` で背景ステップと文字色のコントラストを自動担保します（高明度ピーク色相 `amber`/`yellow`/`lime` は `400` × `neutral.950`、通常色相は `600` × `white`）。
 
 ### 3.2 プリミティブトークン出力 (`primitive.json`)
 合成された各カラースケールに加え、純白（`#ffffff`）、純黒（`#000000`）、フォント、角丸、および以下の共通透過度スケール（`alpha`）を出力・保持します。
@@ -145,13 +151,18 @@ $$C_{\text{target}} = C_{\text{seed}} \times (0.4 + 0.6 \times \sin(L_{\text{tar
 ```json
 {
   "alpha": {
-    "lowest":  { "$value": 0.04, "$type": "dimension" },
-    "lower":   { "$value": 0.08, "$type": "dimension" },
-    "low":     { "$value": 0.16, "$type": "dimension" },
-    "light":   { "$value": 0.20, "$type": "dimension" },
-    "high":    { "$value": 0.30, "$type": "dimension" },
-    "higher":  { "$value": 0.60, "$type": "dimension" },
-    "highest": { "$value": 0.88, "$type": "dimension" }
+    "0":   { "$value": 0,    "$type": "alpha" },
+    "4":   { "$value": 0.04, "$type": "alpha" },
+    "8":   { "$value": 0.08, "$type": "alpha" },
+    "12":  { "$value": 0.12, "$type": "alpha" },
+    "16":  { "$value": 0.16, "$type": "alpha" },
+    "20":  { "$value": 0.2,  "$type": "alpha" },
+    "30":  { "$value": 0.3,  "$type": "alpha" },
+    "45":  { "$value": 0.45, "$type": "alpha" },
+    "60":  { "$value": 0.6,  "$type": "alpha" },
+    "75":  { "$value": 0.75, "$type": "alpha" },
+    "88":  { "$value": 0.88, "$type": "alpha" },
+    "100": { "$value": 1,    "$type": "alpha" }
   }
 }
 ```
@@ -167,12 +178,12 @@ design/contracts/
 ├── tokens.schema.json           # W3C DTCG Token JSON Schema
 ├── components.schema.json       # Component Contract JSON Schema
 ├── primitives/                  # 【Tier 1: Primitives】文脈を持たない生の物理値・スケール
-│   ├── colors.json              # OKLCH 11段階パレット (neutral, primary 等) & alpha スケール
-│   ├── typography.json          # フォントファミリー、サイズ、ウェイト、行高スケール
-│   ├── spacing.json             # 4px基準スペーシング (base, em, fluid)
-│   ├── shape.json               # 角丸物理スケール (0, xs, sm, md, lg, xl, full)
-│   ├── elevation.json           # シャドウ・ブラー物理スケール
-│   └── motion.json              # duration, easing 物理スケール
+│   ├── colors.json              # OKLCH 12色相汎用ヒュー + neutral + smoke (各15段階 25–975) & alpha 12段階 (0–100)
+│   ├── typography.json          # フォントファミリー、サイズ、ウェイト、行高 (none〜loose)、文字詰め (punct-half〜wider)
+│   ├── spacing.json             # 4px基準 0〜128px 連番 (0〜32) + px/2px/3px + em/fluid/auto
+│   ├── shape.json               # 角丸物理スケール (0, 2xs, xs, sm, md, lg, xl, 2xl, full)
+│   ├── elevation.json           # neutral.950 動的シャドウ (none〜xl) & ブラー (0〜24px)
+│   └── motion.json              # duration (none〜slower), easing (linear〜ease-in-out)
 ├── foundations/                 # 【Tier 2: Foundations】UI上の意味・役割・ルール
 │   ├── color-light.json         # Lightテーマ意味論カラー (bg, text, border, tint)
 │   ├── color-dark.json          # Darkテーマ意味論カラー (bg, text, border, tint)
@@ -180,7 +191,7 @@ design/contracts/
 │   ├── shape.json               # 意味論的角丸 (element, container, nested-container, pill, sharp)
 │   ├── elevation.json           # 深度レベル (level-1〜3) & zIndex レイヤー順序
 │   ├── material.json            # サーフェス・すりガラス Mixin (surface, glass)
-│   ├── interaction.json         # 状態不透明度 (opacity) & focusRing 定義
+│   ├── interaction.json         # 状態不透明度 (opacity: invisible/disabled/pending/solid) & focusRing 定義
 │   └── motion.json              # セマンティックトランジション (colors, transform, fade)
 ├── layouts/                     # 【Tier 3: Layouts】純粋な空間秩序・配置プリミティブ
 │   ├── tokens.json              # レイアウト寸法 (container, column, proportion, ch/lh 単位)

@@ -5,18 +5,95 @@
  */
 
 export const TARGET_LIGHTNESS: Record<string, number> = {
-  '50': 0.97,
-  '100': 0.93,
+  '25': 0.985,
+  '50': 0.965,
+  '100': 0.935,
+  '150': 0.9,
   '200': 0.86,
-  '300': 0.77,
-  '400': 0.66,
-  '500': 0.55,
-  '600': 0.45,
-  '700': 0.36,
-  '800': 0.27,
-  '900': 0.18,
-  '950': 0.11
+  '300': 0.805,
+  '400': 0.74,
+  '500': 0.64,
+  '600': 0.54,
+  '700': 0.44,
+  '800': 0.34,
+  '850': 0.27,
+  '900': 0.2,
+  '950': 0.145,
+  '975': 0.1
 };
+
+export interface UniversalHueDef {
+  name: string;
+  hue: number;
+  baseChroma: number;
+  statusMinChroma: number;
+}
+
+export const UNIVERSAL_HUES: readonly UniversalHueDef[] = [
+  { name: 'red', hue: 25, baseChroma: 0.22, statusMinChroma: 0.18 },
+  { name: 'orange', hue: 52, baseChroma: 0.21, statusMinChroma: 0 },
+  { name: 'amber', hue: 78, baseChroma: 0.23, statusMinChroma: 0.19 },
+  { name: 'yellow', hue: 100, baseChroma: 0.25, statusMinChroma: 0 },
+  { name: 'lime', hue: 128, baseChroma: 0.22, statusMinChroma: 0 },
+  { name: 'green', hue: 152, baseChroma: 0.2, statusMinChroma: 0.17 },
+  { name: 'teal', hue: 185, baseChroma: 0.16, statusMinChroma: 0 },
+  { name: 'cyan', hue: 218, baseChroma: 0.17, statusMinChroma: 0 },
+  { name: 'blue', hue: 255, baseChroma: 0.21, statusMinChroma: 0 },
+  { name: 'indigo', hue: 282, baseChroma: 0.2, statusMinChroma: 0 },
+  { name: 'purple', hue: 308, baseChroma: 0.2, statusMinChroma: 0 },
+  { name: 'pink', hue: 345, baseChroma: 0.21, statusMinChroma: 0 }
+] as const;
+
+export interface SemanticRoleMapping {
+  default: string;
+  primary: string;
+  secondary: string;
+  tertiary: string;
+  success: string;
+  warning: string;
+  danger: string;
+}
+
+export interface UniversalPaletteResult {
+  scales: Record<string, Record<string, { $value: string; $type: string }>>;
+  primaryAnchorHue: string;
+  secondaryAccentHue: string;
+  roleMapping: SemanticRoleMapping;
+}
+
+const STATUS_HUE_NAMES = new Set(['red', 'amber', 'green']);
+const ACCENT_EXCLUDED_NAMES = new Set(['red', 'amber', 'green', 'yellow', 'lime']);
+
+function hueDistance(a: number, b: number): number {
+  const d = Math.abs((((a - b) % 360) + 360) % 360);
+  return Math.min(d, 360 - d);
+}
+
+function signedHueDiff(target: number, base: number): number {
+  return ((target - base + 540) % 360) - 180;
+}
+
+function applyHueLightnessLift(targetL: number, seedH: number): number {
+  const dist = hueDistance(seedH, 100);
+  if (dist >= 42 || targetL <= 0.44 || targetL >= 0.985) return targetL;
+  const hueWeight = Math.cos((dist / 42) * (Math.PI / 2));
+  const t = (targetL - 0.44) / (0.985 - 0.44);
+  const bell = Math.sin(t * Math.PI) * (1 - 0.35 * t);
+  const maxHeadroom = 0.985 - targetL;
+  const lift = maxHeadroom * 0.52 * hueWeight * bell;
+  return targetL + lift;
+}
+
+function applyYellowHueShift(seedH: number, targetL: number): number {
+  const dist = hueDistance(seedH, 92);
+  if (dist >= 34) return seedH;
+  const weight = Math.cos((dist / 34) * (Math.PI / 2));
+  const shift =
+    targetL < 0.78
+      ? -18 * weight * Math.min(1, (0.78 - targetL) / 0.35)
+      : 0;
+  return (seedH + shift + 360) % 360;
+}
 
 export interface DerivedColorSeeds {
   neutral: string;
@@ -170,16 +247,26 @@ export function oklchToHex(L: number, C: number, H: number): string {
 }
 
 /**
- * ベース HEX カラーから 11 段階 (50〜950) の OKLCH 知覚均等カラースケールを合成する
+ * OKLCH 値から 15 段階 (25〜975) の知覚均等カラースケールを合成する
  */
-export function generateOklchScale(baseHex: string): Record<string, { $value: string; $type: string }> {
-  const [seedL, seedC, seedH] = hexToOklch(baseHex);
-  const isPureNeutral = seedC < 0.01;
+function generateScaleFromOklch(
+  seedL: number,
+  seedC: number,
+  seedH: number,
+  exactHex?: string
+): Record<string, { $value: string; $type: string }> {
+  const isPureNeutral = seedC < 0.002;
+
+  const entries = Object.entries(TARGET_LIGHTNESS).map(([step, targetL]) => ({
+    step,
+    targetL,
+    effectiveL: isPureNeutral ? targetL : applyHueLightnessLift(targetL, seedH)
+  }));
 
   let closestStep = '500';
   let minDiff = 999;
-  for (const [step, targetL] of Object.entries(TARGET_LIGHTNESS)) {
-    const diff = Math.abs(targetL - seedL);
+  for (const { step, effectiveL } of entries) {
+    const diff = Math.abs(effectiveL - seedL);
     if (diff < minDiff) {
       minDiff = diff;
       closestStep = step;
@@ -188,18 +275,19 @@ export function generateOklchScale(baseHex: string): Record<string, { $value: st
 
   const result: Record<string, { $value: string; $type: string }> = {};
 
-  for (const [step, targetL] of Object.entries(TARGET_LIGHTNESS)) {
-    if (minDiff < 0.03 && step === closestStep && !isPureNeutral) {
-      result[step] = { $value: baseHex.toLowerCase(), $type: 'color' };
+  for (const { step, targetL, effectiveL } of entries) {
+    if (exactHex && minDiff < 0.03 && step === closestStep && !isPureNeutral) {
+      result[step] = { $value: exactHex.toLowerCase(), $type: 'color' };
       continue;
     }
 
     if (isPureNeutral) {
       result[step] = { $value: oklchToHex(targetL, 0, 0), $type: 'color' };
     } else {
-      const chromaEnvelope = Math.sin(targetL * Math.PI);
-      const targetC = seedC * (0.4 + 0.6 * chromaEnvelope);
-      result[step] = { $value: oklchToHex(targetL, targetC, seedH), $type: 'color' };
+      const chromaEnvelope = Math.pow(Math.sin(targetL * Math.PI), 0.35);
+      const targetC = seedC * (0.06 + 0.94 * chromaEnvelope);
+      const shiftedH = applyYellowHueShift(seedH, effectiveL);
+      result[step] = { $value: oklchToHex(effectiveL, targetC, shiftedH), $type: 'color' };
     }
   }
 
@@ -207,28 +295,148 @@ export function generateOklchScale(baseHex: string): Record<string, { $value: st
 }
 
 /**
- * primary カラーシード (Hex) を基準に、OKLCH 知覚色空間で他すべてのカラーシードを動的調和合成する
+ * ベース HEX カラーから 15 段階 (25〜975) の OKLCH 知覚均等カラースケールを合成する
+ */
+export function generateOklchScale(baseHex: string): Record<string, { $value: string; $type: string }> {
+  const [seedL, seedC, seedH] = hexToOklch(baseHex);
+  return generateScaleFromOklch(seedL, seedC, seedH, baseHex);
+}
+
+/**
+ * primary カラーシードを基準に、12色相の汎用ヒューパレット + neutral + smoke (各15段階) と
+ * セマンティック役割マッピングを自動合成する
+ */
+export function generateUniversalPalette(
+  primaryHex: string,
+  customNeutralHex?: string
+): UniversalPaletteResult {
+  const [, pC, pH] = hexToOklch(primaryHex);
+
+  // 1. Find primary anchor hue
+  let anchor = UNIVERSAL_HUES[0];
+  let bestDist = 999;
+  for (const uh of UNIVERSAL_HUES) {
+    const d = hueDistance(pH, uh.hue);
+    if (d < bestDist) {
+      bestDist = d;
+      anchor = uh;
+    }
+  }
+
+  const deltaH = Math.max(-10, Math.min(10, signedHueDiff(pH, anchor.hue) * 0.35));
+  const scales: Record<string, Record<string, { $value: string; $type: string }>> = {};
+
+  // 2. Generate all 12 universal hue scales
+  for (const uh of UNIVERSAL_HUES) {
+    if (uh.name === anchor.name && pC >= 0.02) {
+      scales[uh.name] = generateOklchScale(primaryHex);
+    } else {
+      const isStatus = STATUS_HUE_NAMES.has(uh.name);
+      const harmonizedH = (uh.hue + (isStatus ? deltaH * 0.3 : deltaH) + 360) % 360;
+      const blendedC = isStatus
+        ? Math.max(uh.statusMinChroma, uh.baseChroma * 0.7 + pC * 0.3)
+        : Math.max(0.08, Math.min(0.25, uh.baseChroma * 0.6 + pC * 0.4));
+      scales[uh.name] = generateScaleFromOklch(0.55, blendedC, harmonizedH);
+    }
+  }
+
+  // 3. Neutral scale (achromatic slate by default, or custom seed if provided)
+  if (customNeutralHex && customNeutralHex.startsWith('#')) {
+    scales.neutral = generateOklchScale(customNeutralHex);
+  } else {
+    scales.neutral = generateScaleFromOklch(0.55, 0.004, 255);
+  }
+
+  // 4. Smoke scale (subdued low-chroma palette harmonized with primary hue for default tertiary)
+  const smokeC = Math.max(0.035, Math.min(0.06, pC * 0.25));
+  scales.smoke = generateScaleFromOklch(0.55, smokeC, pC >= 0.02 ? pH : 255);
+
+  // 5. Select contrasting secondary accent hue (split-complementary, avoiding status/yellow/lime/anchor)
+  const accentCandidates = UNIVERSAL_HUES.filter(
+    (u) => !ACCENT_EXCLUDED_NAMES.has(u.name) && u.name !== anchor.name
+  );
+  let secondaryAccent = accentCandidates[0];
+  let bestScore = -Infinity;
+  for (const candidate of accentCandidates) {
+    const dToP = hueDistance(candidate.hue, pH);
+    const dToStatus = Math.min(
+      hueDistance(candidate.hue, 25),
+      hueDistance(candidate.hue, 78),
+      hueDistance(candidate.hue, 152)
+    );
+    const contrastScore = 180 - Math.abs(dToP - 145);
+    const score = contrastScore + Math.min(dToStatus, 45) * 1.2;
+    if (score > bestScore) {
+      bestScore = score;
+      secondaryAccent = candidate;
+    }
+  }
+
+  const secondaryAccentHue = secondaryAccent.name;
+  const brandHues = new Set([anchor.name, secondaryAccentHue]);
+  const successHue = brandHues.has('green') ? 'lime' : 'green';
+  const warningHue = brandHues.has('amber') ? 'orange' : 'amber';
+  const dangerHue = brandHues.has('red') ? 'orange' : 'red';
+
+  const roleMapping: SemanticRoleMapping = {
+    default: 'neutral',
+    primary: anchor.name,
+    secondary: secondaryAccentHue,
+    tertiary: 'smoke',
+    success: successHue,
+    warning: warningHue,
+    danger: dangerHue
+  };
+
+  return {
+    scales,
+    primaryAnchorHue: anchor.name,
+    secondaryAccentHue,
+    roleMapping
+  };
+}
+
+const HIGH_LIGHTNESS_PEAK_HUES = new Set(['amber', 'yellow', 'lime']);
+
+/**
+ * 色相スケールと実測 WCAG 2.1 コントラスト比から、最適な背景ステップと前景トークンを決定する
+ */
+export function resolveAccessibleRolePair(
+  hueName: string,
+  scales: Record<string, Record<string, { $value: string; $type: string }>>
+): { bgStep: string; onToken: string } {
+  const isHighPeak = HIGH_LIGHTNESS_PEAK_HUES.has(hueName);
+  const bgStep = isHighPeak ? '400' : '600';
+  const bgHex = scales[hueName]?.[bgStep]?.$value || '#000000';
+  const darkInkHex = scales.neutral?.['950']?.$value || '#09090a';
+  const whiteCr = getContrastRatio(bgHex, '#ffffff');
+  const darkCr = getContrastRatio(bgHex, darkInkHex);
+
+  if (isHighPeak) {
+    return {
+      bgStep,
+      onToken: whiteCr >= 4.5 && whiteCr >= darkCr ? '{color.base.white}' : '{color.base.neutral.950}'
+    };
+  }
+  return {
+    bgStep,
+    onToken: whiteCr >= 4.5 ? '{color.base.white}' : '{color.base.neutral.950}'
+  };
+}
+
+/**
+ * primary カラーシード (Hex) を基準に、汎用パレットの代表色 (500) から各役割シードを導出する（後方互換用）
  */
 export function deriveHarmonizedSeeds(primaryHex: string): DerivedColorSeeds {
-  const [L, C, H] = hexToOklch(primaryHex);
-
-  const secondaryHue = (H + 45) % 360;
-  const secondary = oklchToHex(L, C, secondaryHue);
-
-  const tertiaryHue = (H + 180) % 360;
-  const tertiary = oklchToHex(L, C * 0.85, tertiaryHue);
-
-  const neutralChroma = Math.min(C * 0.12, 0.025);
-  const neutral = oklchToHex(0.55, neutralChroma, H);
-
-  const targetL = Math.max(0.45, Math.min(0.65, L));
-  const targetC = Math.max(0.08, Math.min(0.20, C));
-
-  const success = oklchToHex(targetL, targetC, 145);
-  const warning = oklchToHex(targetL, targetC, 75);
-  const danger = oklchToHex(targetL, targetC, 25);
-
-  return { neutral, secondary, tertiary, success, warning, danger };
+  const { scales, roleMapping } = generateUniversalPalette(primaryHex);
+  return {
+    neutral: scales[roleMapping.default]['500'].$value,
+    secondary: scales[roleMapping.secondary]['500'].$value,
+    tertiary: scales[roleMapping.tertiary]['500'].$value,
+    success: scales[roleMapping.success]['500'].$value,
+    warning: scales[roleMapping.warning]['500'].$value,
+    danger: scales[roleMapping.danger]['500'].$value
+  };
 }
 
 /**

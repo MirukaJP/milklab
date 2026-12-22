@@ -7,37 +7,45 @@
         "$type": "dimension",
         "$description": "直角・シャープな要素・インジケーター用"
       },
-      "xs": {
+      "2xs": {
         "$value": "2px",
         "$type": "dimension",
         "$description": "極小の丸み・チェックボックス等"
       },
-      "sm": {
+      "xs": {
         "$value": "4px",
         "$type": "dimension",
-        "$description": "タグ、極小ボタン用"
+        "$description": "タグ・極小ボタン用"
       },
-      "6px": {
+      "sm": {
         "$value": "6px",
         "$type": "dimension",
-        "$description": "6pxの丸み"
+        "$description": "繊細な丸み・コンパクトなUI要素用"
       },
       "md": {
         "$value": "8px",
-        "$type": "dimension"
+        "$type": "dimension",
+        "$description": "標準要素（ボタン・入力欄）の丸み"
       },
       "lg": {
         "$value": "12px",
-        "$type": "dimension"
+        "$type": "dimension",
+        "$description": "中型コンテナ・入れ子カードの丸み"
       },
       "xl": {
+        "$value": "16px",
+        "$type": "dimension",
+        "$description": "大きめのカード・パネルの丸み"
+      },
+      "2xl": {
         "$value": "24px",
         "$type": "dimension",
-        "$description": "モーダル、大きな画像パネル等"
+        "$description": "大型コンテナ・モーダル・画像パネルの丸み"
       },
       "full": {
         "$value": "9999px",
-        "$type": "dimension"
+        "$type": "dimension",
+        "$description": "カプセル・ピル形状の完全な丸み"
       }
     }
   }

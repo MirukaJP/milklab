@@ -363,17 +363,12 @@
     "version": "1.0.0",
     "seeds": {
       "colors": {
-        "primary": "#3b82f6",
-        "neutral": "#6a727f",
-        "secondary": "#a262e0",
-        "tertiary": "#b07d00",
-        "success": "#18a332",
-        "warning": "#b57900",
-        "danger": "#e24b49"
+        "primary": "#3b82f6"
       },
       "typography": {
-        "sans": "sans-serif",
-        "mono": "'Fira Code', monospace",
+        "language": "ja",
+        "sans": "\"Helvetica Neue\", Arial, \"Hiragino Kaku Gothic ProN\", \"Hiragino Sans\", \"Noto Sans JP\", sans-serif",
+        "mono": "'Fira Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace",
         "base_size_px": 16,
         "scale_ratio": 1.25
       },
@@ -396,295 +391,39 @@
         "inner_color": "#ffd43d"
       }
     },
-    "body": "\n# Minimal Seed Brand Specification\n\n## 1. 概要とコンセプト\n最小シード（`primary` 色のみ）から知覚均等（OKLCH）カラースケール、セマンティックトークン、アクセシビリティ担保されたテーマを自動導出・生成するための検証用最小仕様書。\n"
+    "body": "\n# Minimal Seed Brand Specification\n\n## 1. 概要とコンセプト\n最小シード（`primary` 色のみ）から知覚均等（OKLCH）カラースケール、セマンティックトークン、アクセシビリティ担保されたテーマを自動導出・生成するための検証用最小仕様書。\n",
+    "explicitColorKeys": [
+      "primary"
+    ],
+    "roleMapping": {
+      "default": "neutral",
+      "primary": "blue",
+      "secondary": "orange",
+      "tertiary": "smoke",
+      "success": "green",
+      "warning": "amber",
+      "danger": "red"
+    }
   },
   "tokens": {
     "primitive": {
       "color": {
         "base": {
-          "primary": {
+          "red": {
+            "25": {
+              "$value": "#fff8f8",
+              "$type": "color"
+            },
             "50": {
-              "$value": "#f0f6ff",
+              "$value": "#ffefee",
               "$type": "color"
             },
             "100": {
-              "$value": "#dbe9ff",
+              "$value": "#ffe2de",
               "$type": "color"
             },
-            "200": {
-              "$value": "#b7d3ff",
-              "$type": "color"
-            },
-            "300": {
-              "$value": "#87b5ff",
-              "$type": "color"
-            },
-            "400": {
-              "$value": "#4d8ffb",
-              "$type": "color"
-            },
-            "500": {
-              "$value": "#246bdc",
-              "$type": "color"
-            },
-            "600": {
-              "$value": "#004cb7",
-              "$type": "color"
-            },
-            "700": {
-              "$value": "#003687",
-              "$type": "color"
-            },
-            "800": {
-              "$value": "#00225a",
-              "$type": "color"
-            },
-            "900": {
-              "$value": "#000f31",
-              "$type": "color"
-            },
-            "950": {
-              "$value": "#000314",
-              "$type": "color"
-            }
-          },
-          "neutral": {
-            "50": {
-              "$value": "#f1f5fc",
-              "$type": "color"
-            },
-            "100": {
-              "$value": "#e3e8f0",
-              "$type": "color"
-            },
-            "200": {
-              "$value": "#cbd1db",
-              "$type": "color"
-            },
-            "300": {
-              "$value": "#aeb5c0",
-              "$type": "color"
-            },
-            "400": {
-              "$value": "#8b939f",
-              "$type": "color"
-            },
-            "500": {
-              "$value": "#6a727f",
-              "$type": "color"
-            },
-            "600": {
-              "$value": "#4e5662",
-              "$type": "color"
-            },
-            "700": {
-              "$value": "#373d48",
-              "$type": "color"
-            },
-            "800": {
-              "$value": "#212730",
-              "$type": "color"
-            },
-            "900": {
-              "$value": "#0d1219",
-              "$type": "color"
-            },
-            "950": {
-              "$value": "#030408",
-              "$type": "color"
-            }
-          },
-          "secondary": {
-            "50": {
-              "$value": "#f8f2ff",
-              "$type": "color"
-            },
-            "100": {
-              "$value": "#eee1ff",
-              "$type": "color"
-            },
-            "200": {
-              "$value": "#dec3ff",
-              "$type": "color"
-            },
-            "300": {
-              "$value": "#ca9bff",
-              "$type": "color"
-            },
-            "400": {
-              "$value": "#ab72e6",
-              "$type": "color"
-            },
-            "500": {
-              "$value": "#8c4bc7",
-              "$type": "color"
-            },
-            "600": {
-              "$value": "#6e2ba6",
-              "$type": "color"
-            },
-            "700": {
-              "$value": "#540b85",
-              "$type": "color"
-            },
-            "800": {
-              "$value": "#37005b",
-              "$type": "color"
-            },
-            "900": {
-              "$value": "#1c0031",
-              "$type": "color"
-            },
-            "950": {
-              "$value": "#090014",
-              "$type": "color"
-            }
-          },
-          "tertiary": {
-            "50": {
-              "$value": "#fff4e1",
-              "$type": "color"
-            },
-            "100": {
-              "$value": "#ffe4b8",
-              "$type": "color"
-            },
-            "200": {
-              "$value": "#efcb91",
-              "$type": "color"
-            },
-            "300": {
-              "$value": "#d7ad65",
-              "$type": "color"
-            },
-            "400": {
-              "$value": "#b8892d",
-              "$type": "color"
-            },
-            "500": {
-              "$value": "#946900",
-              "$type": "color"
-            },
-            "600": {
-              "$value": "#704e00",
-              "$type": "color"
-            },
-            "700": {
-              "$value": "#513800",
-              "$type": "color"
-            },
-            "800": {
-              "$value": "#352300",
-              "$type": "color"
-            },
-            "900": {
-              "$value": "#1a0f00",
-              "$type": "color"
-            },
-            "950": {
-              "$value": "#080400",
-              "$type": "color"
-            }
-          },
-          "success": {
-            "50": {
-              "$value": "#e1ffe0",
-              "$type": "color"
-            },
-            "100": {
-              "$value": "#befabf",
-              "$type": "color"
-            },
-            "200": {
-              "$value": "#9ce79e",
-              "$type": "color"
-            },
-            "300": {
-              "$value": "#71cd76",
-              "$type": "color"
-            },
-            "400": {
-              "$value": "#3bad47",
-              "$type": "color"
-            },
-            "500": {
-              "$value": "#008a23",
-              "$type": "color"
-            },
-            "600": {
-              "$value": "#006818",
-              "$type": "color"
-            },
-            "700": {
-              "$value": "#004b0f",
-              "$type": "color"
-            },
-            "800": {
-              "$value": "#003007",
-              "$type": "color"
-            },
-            "900": {
-              "$value": "#001802",
-              "$type": "color"
-            },
-            "950": {
-              "$value": "#000700",
-              "$type": "color"
-            }
-          },
-          "warning": {
-            "50": {
-              "$value": "#fff3e4",
-              "$type": "color"
-            },
-            "100": {
-              "$value": "#ffe3bf",
-              "$type": "color"
-            },
-            "200": {
-              "$value": "#f3c991",
-              "$type": "color"
-            },
-            "300": {
-              "$value": "#dcaa65",
-              "$type": "color"
-            },
-            "400": {
-              "$value": "#be862d",
-              "$type": "color"
-            },
-            "500": {
-              "$value": "#996600",
-              "$type": "color"
-            },
-            "600": {
-              "$value": "#744c00",
-              "$type": "color"
-            },
-            "700": {
-              "$value": "#543600",
-              "$type": "color"
-            },
-            "800": {
-              "$value": "#372100",
-              "$type": "color"
-            },
-            "900": {
-              "$value": "#1b0f00",
-              "$type": "color"
-            },
-            "950": {
-              "$value": "#080300",
-              "$type": "color"
-            }
-          },
-          "danger": {
-            "50": {
-              "$value": "#fff2f0",
-              "$type": "color"
-            },
-            "100": {
-              "$value": "#ffdfdc",
+            "150": {
+              "$value": "#ffd2cd",
               "$type": "color"
             },
             "200": {
@@ -692,35 +431,849 @@
               "$type": "color"
             },
             "300": {
-              "$value": "#ff9088",
+              "$value": "#ffa39a",
               "$type": "color"
             },
             "400": {
-              "$value": "#e95e59",
+              "$value": "#ff7e76",
               "$type": "color"
             },
             "500": {
-              "$value": "#c73234",
+              "$value": "#ee4846",
               "$type": "color"
             },
             "600": {
-              "$value": "#a30017",
+              "$value": "#cd1624",
               "$type": "color"
             },
             "700": {
-              "$value": "#78000e",
+              "$value": "#9e0015",
               "$type": "color"
             },
             "800": {
+              "$value": "#6e000b",
+              "$type": "color"
+            },
+            "850": {
               "$value": "#4f0006",
               "$type": "color"
             },
             "900": {
-              "$value": "#2a0002",
+              "$value": "#320002",
               "$type": "color"
             },
             "950": {
-              "$value": "#100000",
+              "$value": "#1d0001",
+              "$type": "color"
+            },
+            "975": {
+              "$value": "#0d0000",
+              "$type": "color"
+            }
+          },
+          "orange": {
+            "25": {
+              "$value": "#fff9f5",
+              "$type": "color"
+            },
+            "50": {
+              "$value": "#fff0e7",
+              "$type": "color"
+            },
+            "100": {
+              "$value": "#ffe3d2",
+              "$type": "color"
+            },
+            "150": {
+              "$value": "#ffd4b9",
+              "$type": "color"
+            },
+            "200": {
+              "$value": "#ffc29b",
+              "$type": "color"
+            },
+            "300": {
+              "$value": "#ffa86d",
+              "$type": "color"
+            },
+            "400": {
+              "$value": "#ff8519",
+              "$type": "color"
+            },
+            "500": {
+              "$value": "#d46b00",
+              "$type": "color"
+            },
+            "600": {
+              "$value": "#a95400",
+              "$type": "color"
+            },
+            "700": {
+              "$value": "#803e00",
+              "$type": "color"
+            },
+            "800": {
+              "$value": "#592900",
+              "$type": "color"
+            },
+            "850": {
+              "$value": "#3f1b00",
+              "$type": "color"
+            },
+            "900": {
+              "$value": "#270e00",
+              "$type": "color"
+            },
+            "950": {
+              "$value": "#150600",
+              "$type": "color"
+            },
+            "975": {
+              "$value": "#080200",
+              "$type": "color"
+            }
+          },
+          "amber": {
+            "25": {
+              "$value": "#fff9f1",
+              "$type": "color"
+            },
+            "50": {
+              "$value": "#fff2de",
+              "$type": "color"
+            },
+            "100": {
+              "$value": "#ffe7c2",
+              "$type": "color"
+            },
+            "150": {
+              "$value": "#ffdca4",
+              "$type": "color"
+            },
+            "200": {
+              "$value": "#ffd084",
+              "$type": "color"
+            },
+            "300": {
+              "$value": "#ffc155",
+              "$type": "color"
+            },
+            "400": {
+              "$value": "#fbb100",
+              "$type": "color"
+            },
+            "500": {
+              "$value": "#e09b00",
+              "$type": "color"
+            },
+            "600": {
+              "$value": "#b77700",
+              "$type": "color"
+            },
+            "700": {
+              "$value": "#774500",
+              "$type": "color"
+            },
+            "800": {
+              "$value": "#532e00",
+              "$type": "color"
+            },
+            "850": {
+              "$value": "#3b1f00",
+              "$type": "color"
+            },
+            "900": {
+              "$value": "#241100",
+              "$type": "color"
+            },
+            "950": {
+              "$value": "#130700",
+              "$type": "color"
+            },
+            "975": {
+              "$value": "#070200",
+              "$type": "color"
+            }
+          },
+          "yellow": {
+            "25": {
+              "$value": "#fffcde",
+              "$type": "color"
+            },
+            "50": {
+              "$value": "#fff7b4",
+              "$type": "color"
+            },
+            "100": {
+              "$value": "#feee7e",
+              "$type": "color"
+            },
+            "150": {
+              "$value": "#f8e65f",
+              "$type": "color"
+            },
+            "200": {
+              "$value": "#f3de3b",
+              "$type": "color"
+            },
+            "300": {
+              "$value": "#ecd600",
+              "$type": "color"
+            },
+            "400": {
+              "$value": "#e3cd00",
+              "$type": "color"
+            },
+            "500": {
+              "$value": "#ceba00",
+              "$type": "color"
+            },
+            "600": {
+              "$value": "#aa9000",
+              "$type": "color"
+            },
+            "700": {
+              "$value": "#694e00",
+              "$type": "color"
+            },
+            "800": {
+              "$value": "#483500",
+              "$type": "color"
+            },
+            "850": {
+              "$value": "#332400",
+              "$type": "color"
+            },
+            "900": {
+              "$value": "#1e1400",
+              "$type": "color"
+            },
+            "950": {
+              "$value": "#100900",
+              "$type": "color"
+            },
+            "975": {
+              "$value": "#050300",
+              "$type": "color"
+            }
+          },
+          "lime": {
+            "25": {
+              "$value": "#f3ffe8",
+              "$type": "color"
+            },
+            "50": {
+              "$value": "#e2ffc7",
+              "$type": "color"
+            },
+            "100": {
+              "$value": "#cffba2",
+              "$type": "color"
+            },
+            "150": {
+              "$value": "#c2f38b",
+              "$type": "color"
+            },
+            "200": {
+              "$value": "#b4ea75",
+              "$type": "color"
+            },
+            "300": {
+              "$value": "#a3de5a",
+              "$type": "color"
+            },
+            "400": {
+              "$value": "#91cf39",
+              "$type": "color"
+            },
+            "500": {
+              "$value": "#78b500",
+              "$type": "color"
+            },
+            "600": {
+              "$value": "#5e8f00",
+              "$type": "color"
+            },
+            "700": {
+              "$value": "#3c5e00",
+              "$type": "color"
+            },
+            "800": {
+              "$value": "#284000",
+              "$type": "color"
+            },
+            "850": {
+              "$value": "#1a2d00",
+              "$type": "color"
+            },
+            "900": {
+              "$value": "#0e1a00",
+              "$type": "color"
+            },
+            "950": {
+              "$value": "#050d00",
+              "$type": "color"
+            },
+            "975": {
+              "$value": "#020400",
+              "$type": "color"
+            }
+          },
+          "green": {
+            "25": {
+              "$value": "#effff3",
+              "$type": "color"
+            },
+            "50": {
+              "$value": "#d9ffe2",
+              "$type": "color"
+            },
+            "100": {
+              "$value": "#b2ffc7",
+              "$type": "color"
+            },
+            "150": {
+              "$value": "#95f8b3",
+              "$type": "color"
+            },
+            "200": {
+              "$value": "#7deda1",
+              "$type": "color"
+            },
+            "300": {
+              "$value": "#5cdd8a",
+              "$type": "color"
+            },
+            "400": {
+              "$value": "#31ca71",
+              "$type": "color"
+            },
+            "500": {
+              "$value": "#00a857",
+              "$type": "color"
+            },
+            "600": {
+              "$value": "#008544",
+              "$type": "color"
+            },
+            "700": {
+              "$value": "#006431",
+              "$type": "color"
+            },
+            "800": {
+              "$value": "#004420",
+              "$type": "color"
+            },
+            "850": {
+              "$value": "#003014",
+              "$type": "color"
+            },
+            "900": {
+              "$value": "#001c0a",
+              "$type": "color"
+            },
+            "950": {
+              "$value": "#000e04",
+              "$type": "color"
+            },
+            "975": {
+              "$value": "#000501",
+              "$type": "color"
+            }
+          },
+          "teal": {
+            "25": {
+              "$value": "#ecfffc",
+              "$type": "color"
+            },
+            "50": {
+              "$value": "#cffff9",
+              "$type": "color"
+            },
+            "100": {
+              "$value": "#9afff4",
+              "$type": "color"
+            },
+            "150": {
+              "$value": "#75f7ea",
+              "$type": "color"
+            },
+            "200": {
+              "$value": "#51ecdf",
+              "$type": "color"
+            },
+            "300": {
+              "$value": "#00dcce",
+              "$type": "color"
+            },
+            "400": {
+              "$value": "#00c5b8",
+              "$type": "color"
+            },
+            "500": {
+              "$value": "#00a297",
+              "$type": "color"
+            },
+            "600": {
+              "$value": "#008077",
+              "$type": "color"
+            },
+            "700": {
+              "$value": "#006059",
+              "$type": "color"
+            },
+            "800": {
+              "$value": "#00423d",
+              "$type": "color"
+            },
+            "850": {
+              "$value": "#002e2a",
+              "$type": "color"
+            },
+            "900": {
+              "$value": "#001b19",
+              "$type": "color"
+            },
+            "950": {
+              "$value": "#000d0c",
+              "$type": "color"
+            },
+            "975": {
+              "$value": "#000504",
+              "$type": "color"
+            }
+          },
+          "cyan": {
+            "25": {
+              "$value": "#f3fcff",
+              "$type": "color"
+            },
+            "50": {
+              "$value": "#e2f8ff",
+              "$type": "color"
+            },
+            "100": {
+              "$value": "#c8f2ff",
+              "$type": "color"
+            },
+            "150": {
+              "$value": "#a8eaff",
+              "$type": "color"
+            },
+            "200": {
+              "$value": "#7ee1ff",
+              "$type": "color"
+            },
+            "300": {
+              "$value": "#0ed4ff",
+              "$type": "color"
+            },
+            "400": {
+              "$value": "#00bee5",
+              "$type": "color"
+            },
+            "500": {
+              "$value": "#009cbc",
+              "$type": "color"
+            },
+            "600": {
+              "$value": "#007b96",
+              "$type": "color"
+            },
+            "700": {
+              "$value": "#005c71",
+              "$type": "color"
+            },
+            "800": {
+              "$value": "#003f4e",
+              "$type": "color"
+            },
+            "850": {
+              "$value": "#002c37",
+              "$type": "color"
+            },
+            "900": {
+              "$value": "#001a21",
+              "$type": "color"
+            },
+            "950": {
+              "$value": "#000d12",
+              "$type": "color"
+            },
+            "975": {
+              "$value": "#000406",
+              "$type": "color"
+            }
+          },
+          "blue": {
+            "25": {
+              "$value": "#f7faff",
+              "$type": "color"
+            },
+            "50": {
+              "$value": "#edf4ff",
+              "$type": "color"
+            },
+            "100": {
+              "$value": "#deeaff",
+              "$type": "color"
+            },
+            "150": {
+              "$value": "#ccdfff",
+              "$type": "color"
+            },
+            "200": {
+              "$value": "#b7d3ff",
+              "$type": "color"
+            },
+            "300": {
+              "$value": "#9ac1ff",
+              "$type": "color"
+            },
+            "400": {
+              "$value": "#77abff",
+              "$type": "color"
+            },
+            "500": {
+              "$value": "#3b82f6",
+              "$type": "color"
+            },
+            "600": {
+              "$value": "#2068d9",
+              "$type": "color"
+            },
+            "700": {
+              "$value": "#004ab2",
+              "$type": "color"
+            },
+            "800": {
+              "$value": "#00317d",
+              "$type": "color"
+            },
+            "850": {
+              "$value": "#00225a",
+              "$type": "color"
+            },
+            "900": {
+              "$value": "#00133a",
+              "$type": "color"
+            },
+            "950": {
+              "$value": "#000822",
+              "$type": "color"
+            },
+            "975": {
+              "$value": "#000310",
+              "$type": "color"
+            }
+          },
+          "indigo": {
+            "25": {
+              "$value": "#f9faff",
+              "$type": "color"
+            },
+            "50": {
+              "$value": "#f2f2ff",
+              "$type": "color"
+            },
+            "100": {
+              "$value": "#e6e7ff",
+              "$type": "color"
+            },
+            "150": {
+              "$value": "#d9daff",
+              "$type": "color"
+            },
+            "200": {
+              "$value": "#caccff",
+              "$type": "color"
+            },
+            "300": {
+              "$value": "#b7b7ff",
+              "$type": "color"
+            },
+            "400": {
+              "$value": "#a09eff",
+              "$type": "color"
+            },
+            "500": {
+              "$value": "#8176f9",
+              "$type": "color"
+            },
+            "600": {
+              "$value": "#6655d9",
+              "$type": "color"
+            },
+            "700": {
+              "$value": "#4d34b7",
+              "$type": "color"
+            },
+            "800": {
+              "$value": "#360f92",
+              "$type": "color"
+            },
+            "850": {
+              "$value": "#25006f",
+              "$type": "color"
+            },
+            "900": {
+              "$value": "#150048",
+              "$type": "color"
+            },
+            "950": {
+              "$value": "#0a002b",
+              "$type": "color"
+            },
+            "975": {
+              "$value": "#030016",
+              "$type": "color"
+            }
+          },
+          "purple": {
+            "25": {
+              "$value": "#fcf8ff",
+              "$type": "color"
+            },
+            "50": {
+              "$value": "#f8f0ff",
+              "$type": "color"
+            },
+            "100": {
+              "$value": "#f2e2ff",
+              "$type": "color"
+            },
+            "150": {
+              "$value": "#ebd3ff",
+              "$type": "color"
+            },
+            "200": {
+              "$value": "#e3c1ff",
+              "$type": "color"
+            },
+            "300": {
+              "$value": "#d9a7ff",
+              "$type": "color"
+            },
+            "400": {
+              "$value": "#cc88fd",
+              "$type": "color"
+            },
+            "500": {
+              "$value": "#ae64e0",
+              "$type": "color"
+            },
+            "600": {
+              "$value": "#9042c1",
+              "$type": "color"
+            },
+            "700": {
+              "$value": "#721fa0",
+              "$type": "color"
+            },
+            "800": {
+              "$value": "#520078",
+              "$type": "color"
+            },
+            "850": {
+              "$value": "#3a0057",
+              "$type": "color"
+            },
+            "900": {
+              "$value": "#240037",
+              "$type": "color"
+            },
+            "950": {
+              "$value": "#130020",
+              "$type": "color"
+            },
+            "975": {
+              "$value": "#07000f",
+              "$type": "color"
+            }
+          },
+          "pink": {
+            "25": {
+              "$value": "#fff8fb",
+              "$type": "color"
+            },
+            "50": {
+              "$value": "#ffeef6",
+              "$type": "color"
+            },
+            "100": {
+              "$value": "#ffdfef",
+              "$type": "color"
+            },
+            "150": {
+              "$value": "#ffcee6",
+              "$type": "color"
+            },
+            "200": {
+              "$value": "#ffb9dd",
+              "$type": "color"
+            },
+            "300": {
+              "$value": "#ff99d1",
+              "$type": "color"
+            },
+            "400": {
+              "$value": "#f975c1",
+              "$type": "color"
+            },
+            "500": {
+              "$value": "#da4fa3",
+              "$type": "color"
+            },
+            "600": {
+              "$value": "#b92785",
+              "$type": "color"
+            },
+            "700": {
+              "$value": "#930066",
+              "$type": "color"
+            },
+            "800": {
+              "$value": "#670046",
+              "$type": "color"
+            },
+            "850": {
+              "$value": "#490031",
+              "$type": "color"
+            },
+            "900": {
+              "$value": "#2e001d",
+              "$type": "color"
+            },
+            "950": {
+              "$value": "#1a000f",
+              "$type": "color"
+            },
+            "975": {
+              "$value": "#0b0005",
+              "$type": "color"
+            }
+          },
+          "neutral": {
+            "25": {
+              "$value": "#f9fafb",
+              "$type": "color"
+            },
+            "50": {
+              "$value": "#f2f3f5",
+              "$type": "color"
+            },
+            "100": {
+              "$value": "#e8e9eb",
+              "$type": "color"
+            },
+            "150": {
+              "$value": "#dddee0",
+              "$type": "color"
+            },
+            "200": {
+              "$value": "#d0d1d3",
+              "$type": "color"
+            },
+            "300": {
+              "$value": "#bebfc1",
+              "$type": "color"
+            },
+            "400": {
+              "$value": "#a9abad",
+              "$type": "color"
+            },
+            "500": {
+              "$value": "#8a8c8e",
+              "$type": "color"
+            },
+            "600": {
+              "$value": "#6d6f71",
+              "$type": "color"
+            },
+            "700": {
+              "$value": "#515355",
+              "$type": "color"
+            },
+            "800": {
+              "$value": "#37383a",
+              "$type": "color"
+            },
+            "850": {
+              "$value": "#252628",
+              "$type": "color"
+            },
+            "900": {
+              "$value": "#151618",
+              "$type": "color"
+            },
+            "950": {
+              "$value": "#090a0b",
+              "$type": "color"
+            },
+            "975": {
+              "$value": "#030304",
+              "$type": "color"
+            }
+          },
+          "smoke": {
+            "25": {
+              "$value": "#f7faff",
+              "$type": "color"
+            },
+            "50": {
+              "$value": "#edf4ff",
+              "$type": "color"
+            },
+            "100": {
+              "$value": "#dfeafd",
+              "$type": "color"
+            },
+            "150": {
+              "$value": "#d2dff4",
+              "$type": "color"
+            },
+            "200": {
+              "$value": "#c4d2e9",
+              "$type": "color"
+            },
+            "300": {
+              "$value": "#b1c0d9",
+              "$type": "color"
+            },
+            "400": {
+              "$value": "#9bacc6",
+              "$type": "color"
+            },
+            "500": {
+              "$value": "#7c8da8",
+              "$type": "color"
+            },
+            "600": {
+              "$value": "#5f6f8a",
+              "$type": "color"
+            },
+            "700": {
+              "$value": "#43536d",
+              "$type": "color"
+            },
+            "800": {
+              "$value": "#2a384f",
+              "$type": "color"
+            },
+            "850": {
+              "$value": "#1a273b",
+              "$type": "color"
+            },
+            "900": {
+              "$value": "#0b1628",
+              "$type": "color"
+            },
+            "950": {
+              "$value": "#030a19",
+              "$type": "color"
+            },
+            "975": {
+              "$value": "#00030d",
               "$type": "color"
             }
           },
@@ -745,64 +1298,95 @@
         }
       },
       "alpha": {
-        "transparent": {
+        "0": {
           "$value": 0,
           "$type": "alpha",
-          "$description": "完全透明 (0%)"
+          "$description": "0%: 完全透明"
         },
-        "lowest": {
+        "4": {
           "$value": 0.04,
           "$type": "alpha",
-          "$description": "極微細なベール・最小透過度 (4%)"
+          "$description": "4%: 極微細ベール"
         },
-        "lower": {
+        "8": {
           "$value": 0.08,
           "$type": "alpha",
-          "$description": "ホバー等の微細ベール (8%)"
+          "$description": "8%: ホバー等の微細ベール"
         },
-        "low": {
+        "12": {
+          "$value": 0.12,
+          "$type": "alpha",
+          "$description": "12%: 繊細な枠線・状態ベール"
+        },
+        "16": {
           "$value": 0.16,
           "$type": "alpha",
-          "$description": "アクティブ・枠線等の弱透過 (16%)"
+          "$description": "16%: アクティブ・弱透過"
         },
-        "light": {
+        "20": {
           "$value": 0.2,
           "$type": "alpha",
-          "$description": "ボタンシャドウ等の軽やかな透過 (20%)"
+          "$description": "20%: Dark Tint背景・軽透過"
         },
-        "high": {
+        "30": {
           "$value": 0.3,
           "$type": "alpha",
-          "$description": "装飾面・インジケーター等のハイ透過 (30%)"
+          "$description": "30%: 強調ベール・インジケーター"
         },
-        "higher": {
+        "45": {
+          "$value": 0.45,
+          "$type": "alpha",
+          "$description": "45%: 中間透過・半透明オーバーレイ"
+        },
+        "60": {
           "$value": 0.6,
           "$type": "alpha",
-          "$description": "補助テキスト・Tint背景等のしっかりした透過 (60%)"
+          "$description": "60%: Light Tint背景・補助テキスト透過"
         },
-        "highest": {
+        "75": {
+          "$value": 0.75,
+          "$type": "alpha",
+          "$description": "75%: 強めの透過・遮蔽"
+        },
+        "88": {
           "$value": 0.88,
           "$type": "alpha",
-          "$description": "強い遮蔽・最上位透過ベール (88%)"
+          "$description": "88%: すりガラス・最上位透過ベール"
         },
-        "solid": {
+        "100": {
           "$value": 1,
           "$type": "alpha",
-          "$description": "完全不透明 (100%)"
+          "$description": "100%: 完全不透明"
         }
       },
       "shadow": {
         "base": {
+          "none": {
+            "$value": "none",
+            "$type": "shadow",
+            "$description": "影なし (フラット要素用)"
+          },
+          "xs": {
+            "$value": {
+              "offsetX": "0px",
+              "offsetY": "1px",
+              "blur": "3px",
+              "spread": "0px",
+              "color": "rgba(9, 10, 11, 0.06)"
+            },
+            "$type": "shadow",
+            "$description": "ボタン・インプット等の極微細な接地影"
+          },
           "sm": {
             "$value": {
               "offsetX": "0px",
               "offsetY": "2px",
               "blur": "8px",
               "spread": "0px",
-              "color": "rgba(25, 42, 70, 0.08)"
+              "color": "rgba(9, 10, 11, 0.08)"
             },
             "$type": "shadow",
-            "$description": "カードなどの静的で自然な薄い青み影"
+            "$description": "カードなどの静的で自然な薄い影"
           },
           "md": {
             "$value": {
@@ -810,10 +1394,10 @@
               "offsetY": "4px",
               "blur": "16px",
               "spread": "-1px",
-              "color": "rgba(25, 42, 70, 0.12)"
+              "color": "rgba(9, 10, 11, 0.12)"
             },
             "$type": "shadow",
-            "$description": "ドロップダウンなどの少し浮いた青み影"
+            "$description": "ドロップダウンなどの少し浮いた影"
           },
           "lg": {
             "$value": {
@@ -821,7 +1405,7 @@
               "offsetY": "8px",
               "blur": "24px",
               "spread": "-2px",
-              "color": "rgba(25, 42, 70, 0.16)"
+              "color": "rgba(9, 10, 11, 0.16)"
             },
             "$type": "shadow",
             "$description": "ホバー時やダイアログの強い浮遊感"
@@ -832,38 +1416,48 @@
               "offsetY": "16px",
               "blur": "36px",
               "spread": "-4px",
-              "color": "rgba(25, 42, 70, 0.20)"
+              "color": "rgba(9, 10, 11, 0.2)"
             },
             "$type": "shadow",
-            "$description": "モーダル等の最前面の深いリッチな影"
+            "$description": "モーダル等の最前面の深い影"
           }
         }
       },
       "blur": {
         "base": {
-          "sm": {
-            "$value": "2px",
+          "none": {
+            "$value": "0px",
             "$type": "dimension",
-            "$description": "すりガラス(極弱)"
+            "$description": "ブラーなし (0px)"
           },
-          "md": {
+          "sm": {
             "$value": "4px",
             "$type": "dimension",
-            "$description": "すりガラス(弱)"
+            "$description": "すりガラス (弱・4px)"
           },
-          "lg": {
-            "$value": "6px",
-            "$type": "dimension",
-            "$description": "すりガラス(中)"
-          },
-          "xl": {
+          "md": {
             "$value": "8px",
             "$type": "dimension",
-            "$description": "すりガラス(強)"
+            "$description": "すりガラス (標準・8px)"
+          },
+          "lg": {
+            "$value": "16px",
+            "$type": "dimension",
+            "$description": "すりガラス (強・16px)"
+          },
+          "xl": {
+            "$value": "24px",
+            "$type": "dimension",
+            "$description": "すりガラス (極強・24px)"
           }
         }
       },
       "duration": {
+        "none": {
+          "$value": "0ms",
+          "$type": "duration",
+          "$description": "アニメーション無効・prefers-reduced-motion対応 (0ms)"
+        },
         "instant": {
           "$value": "50ms",
           "$type": "duration",
@@ -883,9 +1477,19 @@
           "$value": "300ms",
           "$type": "duration",
           "$description": "モーダル・ドロワー等の大きな移動 (300ms)"
+        },
+        "slower": {
+          "$value": "450ms",
+          "$type": "duration",
+          "$description": "大型パネル・ページレベル遷移 (450ms)"
         }
       },
       "easing": {
+        "linear": {
+          "$value": "linear",
+          "$type": "cubicBezier",
+          "$description": "等速（ローディングスピナー等の連続回転用）"
+        },
         "standard": {
           "$value": "cubic-bezier(0.2, 0, 0, 1)",
           "$type": "cubicBezier",
@@ -900,6 +1504,11 @@
           "$value": "cubic-bezier(0.4, 0, 1, 1)",
           "$type": "cubicBezier",
           "$description": "滑らかな加速"
+        },
+        "ease-in-out": {
+          "$value": "cubic-bezier(0.4, 0, 0.2, 1)",
+          "$type": "cubicBezier",
+          "$description": "対称的な加減速（開閉・移動遷移用）"
         }
       },
       "borderRadius": {
@@ -909,37 +1518,45 @@
             "$type": "dimension",
             "$description": "直角・シャープな要素・インジケーター用"
           },
-          "xs": {
+          "2xs": {
             "$value": "2px",
             "$type": "dimension",
             "$description": "極小の丸み・チェックボックス等"
           },
-          "sm": {
+          "xs": {
             "$value": "4px",
             "$type": "dimension",
-            "$description": "タグ、極小ボタン用"
+            "$description": "タグ・極小ボタン用"
           },
-          "6px": {
+          "sm": {
             "$value": "6px",
             "$type": "dimension",
-            "$description": "6pxの丸み"
+            "$description": "繊細な丸み・コンパクトなUI要素用"
           },
           "md": {
             "$value": "8px",
-            "$type": "dimension"
+            "$type": "dimension",
+            "$description": "標準要素（ボタン・入力欄）の丸み"
           },
           "lg": {
             "$value": "12px",
-            "$type": "dimension"
+            "$type": "dimension",
+            "$description": "中型コンテナ・入れ子カードの丸み"
           },
           "xl": {
+            "$value": "16px",
+            "$type": "dimension",
+            "$description": "大きめのカード・パネルの丸み"
+          },
+          "2xl": {
             "$value": "24px",
             "$type": "dimension",
-            "$description": "モーダル、大きな画像パネル等"
+            "$description": "大型コンテナ・モーダル・画像パネルの丸み"
           },
           "full": {
             "$value": "9999px",
-            "$type": "dimension"
+            "$type": "dimension",
+            "$description": "カプセル・ピル形状の完全な丸み"
           }
         }
       },
@@ -953,114 +1570,209 @@
           "1": {
             "$value": "0.25rem",
             "$type": "dimension",
-            "$description": "4px: グリッドの起点"
+            "$description": "4px (1×4px グリッド)"
           },
           "2": {
             "$value": "0.5rem",
             "$type": "dimension",
-            "$description": "8px: 基準ミニマージン・ギャップ"
+            "$description": "8px (2×4px グリッド)"
           },
           "3": {
             "$value": "0.75rem",
             "$type": "dimension",
-            "$description": "12px: リッチな内部パディング"
+            "$description": "12px (3×4px グリッド)"
           },
           "4": {
             "$value": "1rem",
             "$type": "dimension",
-            "$description": "16px: 王道コンポーネント余白"
+            "$description": "16px (4×4px グリッド)"
           },
           "5": {
             "$value": "1.25rem",
             "$type": "dimension",
-            "$description": "20px: 豊かな余白"
+            "$description": "20px (5×4px グリッド)"
           },
           "6": {
             "$value": "1.5rem",
             "$type": "dimension",
-            "$description": "24px: 大きなコンポーネント区切り"
+            "$description": "24px (6×4px グリッド)"
+          },
+          "7": {
+            "$value": "1.75rem",
+            "$type": "dimension",
+            "$description": "28px (7×4px グリッド)"
           },
           "8": {
             "$value": "2rem",
             "$type": "dimension",
-            "$description": "32px: モジュールやセクションの区切り"
+            "$description": "32px (8×4px グリッド)"
+          },
+          "9": {
+            "$value": "2.25rem",
+            "$type": "dimension",
+            "$description": "36px (9×4px グリッド)"
           },
           "10": {
             "$value": "2.5rem",
             "$type": "dimension",
-            "$description": "40px: 重大ブロックの境界"
+            "$description": "40px (10×4px グリッド)"
+          },
+          "11": {
+            "$value": "2.75rem",
+            "$type": "dimension",
+            "$description": "44px (11×4px グリッド)"
           },
           "12": {
             "$value": "3rem",
             "$type": "dimension",
-            "$description": "48px: スキマ感溢れる開放マージン"
+            "$description": "48px (12×4px グリッド)"
+          },
+          "13": {
+            "$value": "3.25rem",
+            "$type": "dimension",
+            "$description": "52px (13×4px グリッド)"
+          },
+          "14": {
+            "$value": "3.5rem",
+            "$type": "dimension",
+            "$description": "56px (14×4px グリッド)"
+          },
+          "15": {
+            "$value": "3.75rem",
+            "$type": "dimension",
+            "$description": "60px (15×4px グリッド)"
           },
           "16": {
             "$value": "4rem",
             "$type": "dimension",
-            "$description": "64px: ラージセクション区切り"
+            "$description": "64px (16×4px グリッド)"
+          },
+          "17": {
+            "$value": "4.25rem",
+            "$type": "dimension",
+            "$description": "68px (17×4px グリッド)"
+          },
+          "18": {
+            "$value": "4.5rem",
+            "$type": "dimension",
+            "$description": "72px (18×4px グリッド)"
+          },
+          "19": {
+            "$value": "4.75rem",
+            "$type": "dimension",
+            "$description": "76px (19×4px グリッド)"
           },
           "20": {
             "$value": "5rem",
             "$type": "dimension",
-            "$description": "80px: トップレベル余白"
+            "$description": "80px (20×4px グリッド)"
+          },
+          "21": {
+            "$value": "5.25rem",
+            "$type": "dimension",
+            "$description": "84px (21×4px グリッド)"
+          },
+          "22": {
+            "$value": "5.5rem",
+            "$type": "dimension",
+            "$description": "88px (22×4px グリッド)"
+          },
+          "23": {
+            "$value": "5.75rem",
+            "$type": "dimension",
+            "$description": "92px (23×4px グリッド)"
           },
           "24": {
             "$value": "6rem",
             "$type": "dimension",
-            "$description": "96px: ヒーロー前後エリア用"
+            "$description": "96px (24×4px グリッド)"
+          },
+          "25": {
+            "$value": "6.25rem",
+            "$type": "dimension",
+            "$description": "100px (25×4px グリッド)"
+          },
+          "26": {
+            "$value": "6.5rem",
+            "$type": "dimension",
+            "$description": "104px (26×4px グリッド)"
+          },
+          "27": {
+            "$value": "6.75rem",
+            "$type": "dimension",
+            "$description": "108px (27×4px グリッド)"
+          },
+          "28": {
+            "$value": "7rem",
+            "$type": "dimension",
+            "$description": "112px (28×4px グリッド)"
+          },
+          "29": {
+            "$value": "7.25rem",
+            "$type": "dimension",
+            "$description": "116px (29×4px グリッド)"
+          },
+          "30": {
+            "$value": "7.5rem",
+            "$type": "dimension",
+            "$description": "120px (30×4px グリッド)"
+          },
+          "31": {
+            "$value": "7.75rem",
+            "$type": "dimension",
+            "$description": "124px (31×4px グリッド)"
           },
           "32": {
             "$value": "8rem",
             "$type": "dimension",
-            "$description": "128px: 広大ヴィジョン余白"
+            "$description": "128px (32×4px グリッド)"
           },
           "px": {
             "$value": "0.0625rem",
             "$type": "dimension",
-            "$description": "1px: 錯視・ストローク・極小オフセット補正用"
+            "$description": "1px: 錯視・ストローク・微小オフセット補正"
           },
           "2px": {
             "$value": "0.125rem",
             "$type": "dimension",
-            "$description": "2px: 錯視・アイコン隣の微粒子補正用"
+            "$description": "2px: 錯視・ストローク・微小オフセット補正"
           },
           "3px": {
             "$value": "0.1875rem",
             "$type": "dimension",
-            "$description": "3px: 錯視・中央軸・ミニバッジ調整用"
+            "$description": "3px: 錯視・ストローク・微小オフセット補正"
           }
         },
         "em": {
           "2xs": {
             "$value": "0.25em",
             "$type": "dimension",
-            "$description": "フォント同期: アイコンとテキスト間の締まった気高いギャップ"
+            "$description": "0.25em: アイコン・テキスト間の最小ギャップ"
           },
           "xs": {
             "$value": "0.5em",
             "$type": "dimension",
-            "$description": "フォント同期: 半文字分の心地の良いリズム・軽やかなインライン分離"
+            "$description": "0.5em: 半文字分のインライン間隔"
           },
           "sm": {
             "$value": "0.75em",
             "$type": "dimension",
-            "$description": "フォント同期: 見出しやリスト間におけるスマートな間引き"
+            "$description": "0.75em: 見出し・リスト間のコンパクトな間隔"
           },
           "base": {
             "$value": "1em",
             "$type": "dimension",
-            "$description": "フォント同期: ジャスト1文字分・確実で自然な段落・ブロック隔たり"
+            "$description": "1em: 1文字分の標準段落・ブロック間隔"
           },
           "lg": {
             "$value": "1.5em",
             "$type": "dimension",
-            "$description": "フォント同期: 見出し手前など、グループ構成をドラマチックに分割"
+            "$description": "1.5em: グループ区切りの広めの間隔"
           },
           "xl": {
             "$value": "2em",
             "$type": "dimension",
-            "$description": "フォント同期: 2文字分の深いブランクエリア・明示的な切り離し"
+            "$description": "2em: 2文字分の大きなセクション間隔"
           }
         },
         "fluid": {
@@ -1072,7 +1784,7 @@
               "max": "0.75rem"
             },
             "$type": "dimension",
-            "$description": "流動スケール: 8px ~ 12px (小さな可変隙間)"
+            "$description": "流動スケール: 8px〜12px (小ギャップ)"
           },
           "sm": {
             "$value": {
@@ -1082,7 +1794,7 @@
               "max": "1rem"
             },
             "$type": "dimension",
-            "$description": "流動スケール: 12px ~ 16px (気軽なモジュール間隔)"
+            "$description": "流動スケール: 12px〜16px (モジュール間隔)"
           },
           "base": {
             "$value": {
@@ -1092,7 +1804,7 @@
               "max": "1.5rem"
             },
             "$type": "dimension",
-            "$description": "流動スケール: 16px ~ 24px (標準・カード同士の可変距離感)"
+            "$description": "流動スケール: 16px〜24px (標準カード間隔)"
           },
           "lg": {
             "$value": {
@@ -1102,7 +1814,7 @@
               "max": "2.5rem"
             },
             "$type": "dimension",
-            "$description": "流動スケール: 24px ~ 40px (ブロックや主要要素の仕切り)"
+            "$description": "流動スケール: 24px〜40px (ブロック区切り)"
           },
           "xl": {
             "$value": {
@@ -1112,7 +1824,7 @@
               "max": "3.5rem"
             },
             "$type": "dimension",
-            "$description": "流動スケール: 32px ~ 56px (セクション間の優雅な間取り)"
+            "$description": "流動スケール: 32px〜56px (セクション間隔)"
           },
           "2xl": {
             "$value": {
@@ -1122,24 +1834,24 @@
               "max": "5rem"
             },
             "$type": "dimension",
-            "$description": "流動スケール: 40px ~ 80px (広域セクション間取り・至極の開放感)"
+            "$description": "流動スケール: 40px〜80px (大セクション間隔)"
           }
         },
         "auto": {
           "$value": "auto",
           "$type": "string",
-          "$description": "余白充填・中央寄せ。アプリ変換時はSpacer()/Modifier.weight(1f)等に解釈"
+          "$description": "自動充填・中央寄せ (ネイティブ変換時は Spacer / weight 等へ対応)"
         }
       },
       "font": {
         "family": {
           "sans": {
-            "$value": "sans-serif",
+            "$value": "\"Helvetica Neue\", Arial, \"Hiragino Kaku Gothic ProN\", \"Hiragino Sans\", \"Noto Sans JP\", sans-serif",
             "$type": "fontFamily",
             "$description": "Primary sans font"
           },
           "mono": {
-            "$value": "'Fira Code', monospace",
+            "$value": "'Fira Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace",
             "$type": "fontFamily",
             "$description": "Code and monospace font"
           }
@@ -1296,6 +2008,26 @@
           }
         },
         "letterSpacing": {
+          "punct-half": {
+            "$value": "-0.5em",
+            "$type": "dimension",
+            "$description": "日本語約物（「」。、）の半角詰め用"
+          },
+          "punct-quarter": {
+            "$value": "-0.25em",
+            "$type": "dimension",
+            "$description": "日本語約物・連続約物の四分詰め用"
+          },
+          "tight": {
+            "$value": "-0.02em",
+            "$type": "dimension",
+            "$description": "大見出し・ヒーローの引き締め用"
+          },
+          "snug": {
+            "$value": "-0.01em",
+            "$type": "dimension",
+            "$description": "中見出し・UIタイトルの微細な引き締め用"
+          },
           "normal": {
             "$value": "0em",
             "$type": "dimension",
@@ -1305,13 +2037,28 @@
             "$value": "0.08em",
             "$type": "dimension",
             "$description": "見出し・ナビゲーション用の広めの文字間隔"
+          },
+          "wider": {
+            "$value": "0.12em",
+            "$type": "dimension",
+            "$description": "キャプション・オーバーライン用の広い文字間隔"
           }
         },
         "lineHeight": {
+          "none": {
+            "$value": 1,
+            "$type": "lineHeight",
+            "$description": "バッジ・ボタン・単行ラベル向けの詰まった行間"
+          },
           "tight": {
             "$value": 1.25,
             "$type": "lineHeight",
             "$description": "見出し向け・タイトな行間"
+          },
+          "snug": {
+            "$value": 1.375,
+            "$type": "lineHeight",
+            "$description": "小見出し・カードタイトル向けのやや詰まった行間"
           },
           "normal": {
             "$value": 1.5,
@@ -1326,7 +2073,7 @@
           "loose": {
             "$value": 2,
             "$type": "lineHeight",
-            "$description": "さらに行間の広い開放的・詩的な長文および広大スペース向けの行間"
+            "$description": "さらに行間の広い開放的な長文向けの行間"
           }
         }
       }
@@ -1335,9 +2082,9 @@
       "color": {
         "bg": {
           "base": {
-            "$value": "{color.base.primary.50}",
+            "$value": "{color.base.neutral.25}",
             "$type": "color",
-            "$description": "画面メイン背景（浅明度のプライマリトーン）"
+            "$description": "画面メイン背景 (フラットな無彩色スレート neutral.25)"
           },
           "surface": {
             "$value": "{color.base.white}",
@@ -1345,64 +2092,64 @@
             "$description": "カード・サイドバー等の手前レイヤー"
           },
           "muted": {
-            "$value": "{color.base.primary.100}",
+            "$value": "{color.base.neutral.100}",
             "$type": "color",
-            "$description": "控えめな操作やコンテナの背景"
+            "$description": "控えめな操作やコンテナの背景 (neutral.100)"
           },
           "primary": {
-            "$value": "{color.base.primary.500}",
+            "$value": "{color.base.blue.600}",
             "$type": "color",
-            "$description": "プライマリ・アクション背景 (primary.500)"
+            "$description": "プライマリ・アクション背景 (blue.600)"
           },
           "secondary": {
-            "$value": "{color.base.secondary.500}",
+            "$value": "{color.base.orange.600}",
             "$type": "color",
-            "$description": "サブアクション・セカンダリ背景 (secondary.500)"
+            "$description": "アクセント・セカンダリ背景 (orange.600)"
           },
           "secondary-muted": {
-            "$value": "{color.base.secondary.50}",
+            "$value": "{color.base.orange.50}",
             "$type": "color",
-            "$description": "セカンダリのミュート背景"
+            "$description": "セカンダリのミュート背景 (orange.50)"
           },
           "tertiary": {
-            "$value": "{color.base.tertiary.500}",
+            "$value": "{color.base.smoke.600}",
             "$type": "color",
-            "$description": "サードアクション・サード背景 (tertiary.500)"
+            "$description": "控えめな第3アクション背景 (smoke.600)"
           },
           "tertiary-muted": {
-            "$value": "{color.base.tertiary.50}",
+            "$value": "{color.base.smoke.50}",
             "$type": "color",
-            "$description": "サードのミュート背景"
+            "$description": "サードのミュート背景 (smoke.50)"
           },
           "success": {
-            "$value": "{color.base.success.600}",
+            "$value": "{color.base.green.600}",
             "$type": "color",
-            "$description": "成功・完了ステータス背景 (success.600)"
+            "$description": "成功・完了ステータス背景 (green.600)"
           },
           "success-muted": {
-            "$value": "{color.base.success.50}",
+            "$value": "{color.base.green.50}",
             "$type": "color",
-            "$description": "成功・完了のミュート背景"
+            "$description": "成功・完了のミュート背景 (green.50)"
           },
           "warning": {
-            "$value": "{color.base.warning.500}",
+            "$value": "{color.base.amber.400}",
             "$type": "color",
-            "$description": "注意・警告ステータス背景 (warning.500)"
+            "$description": "注意・警告ステータス背景 (amber.400)"
           },
           "warning-muted": {
-            "$value": "{color.base.warning.50}",
+            "$value": "{color.base.amber.50}",
             "$type": "color",
-            "$description": "注意・警告のミュート背景"
+            "$description": "注意・警告のミュート背景 (amber.50)"
           },
           "danger": {
-            "$value": "{color.base.danger.500}",
+            "$value": "{color.base.red.600}",
             "$type": "color",
-            "$description": "危険・エラーステータス背景 (danger.500)"
+            "$description": "危険・エラーステータス背景 (red.600)"
           },
           "danger-muted": {
-            "$value": "{color.base.danger.50}",
+            "$value": "{color.base.red.50}",
             "$type": "color",
-            "$description": "危険・エラーのミュート背景"
+            "$description": "危険・エラーのミュート背景 (red.50)"
           },
           "inverse": {
             "$value": "{color.base.neutral.900}",
@@ -1410,11 +2157,11 @@
             "$description": "反転背景 (ダーク調コンテナ用)"
           },
           "overlay": {
-            "$type": "color",
             "$value": {
               "color": "{color.base.neutral.950}",
-              "alpha": "{alpha.higher}"
+              "alpha": "{alpha.60}"
             },
+            "$type": "color",
             "$description": "モーダル・ドロワー等の背景遮蔽オーバーレイ"
           }
         },
@@ -1423,167 +2170,167 @@
             "$type": "color",
             "$value": {
               "color": "{color.base.neutral.200}",
-              "alpha": "{alpha.higher}"
+              "alpha": "{alpha.60}"
             },
-            "$description": "Neutral Tinted背景 (neutral.200 + alpha.higher 60%)"
+            "$description": "Neutral Tinted背景 (neutral.200 + alpha.60)"
           },
           "primary": {
             "$type": "color",
             "$value": {
-              "color": "{color.base.primary.200}",
-              "alpha": "{alpha.higher}"
+              "color": "{color.base.blue.200}",
+              "alpha": "{alpha.60}"
             },
-            "$description": "Primary Tinted背景 (primary.200 + alpha.higher 60%)"
+            "$description": "Primary Tinted背景 (blue.200 + alpha.60)"
           },
           "secondary": {
             "$type": "color",
             "$value": {
-              "color": "{color.base.secondary.200}",
-              "alpha": "{alpha.higher}"
+              "color": "{color.base.orange.200}",
+              "alpha": "{alpha.60}"
             },
-            "$description": "Secondary Tinted背景 (secondary.200 + alpha.higher 60%)"
+            "$description": "Secondary Tinted背景 (orange.200 + alpha.60)"
           },
           "tertiary": {
             "$type": "color",
             "$value": {
-              "color": "{color.base.tertiary.200}",
-              "alpha": "{alpha.higher}"
+              "color": "{color.base.smoke.200}",
+              "alpha": "{alpha.60}"
             },
-            "$description": "Tertiary Tinted背景 (tertiary.200 + alpha.higher 60%)"
+            "$description": "Tertiary Tinted背景 (smoke.200 + alpha.60)"
           },
           "success": {
             "$type": "color",
             "$value": {
-              "color": "{color.base.success.200}",
-              "alpha": "{alpha.higher}"
+              "color": "{color.base.green.200}",
+              "alpha": "{alpha.60}"
             },
-            "$description": "Success Tinted背景 (success.200 + alpha.higher 60%)"
+            "$description": "Success Tinted背景 (green.200 + alpha.60)"
           },
           "warning": {
             "$type": "color",
             "$value": {
-              "color": "{color.base.warning.200}",
-              "alpha": "{alpha.higher}"
+              "color": "{color.base.amber.200}",
+              "alpha": "{alpha.60}"
             },
-            "$description": "Warning Tinted背景 (warning.200 + alpha.higher 60%)"
+            "$description": "Warning Tinted背景 (amber.200 + alpha.60)"
           },
           "danger": {
             "$type": "color",
             "$value": {
-              "color": "{color.base.danger.200}",
-              "alpha": "{alpha.higher}"
+              "color": "{color.base.red.200}",
+              "alpha": "{alpha.60}"
             },
-            "$description": "Danger Tinted背景 (danger.200 + alpha.higher 60%)"
+            "$description": "Danger Tinted背景 (red.200 + alpha.60)"
           }
         },
         "text": {
           "base": {
             "$value": "{color.base.neutral.900}",
             "$type": "color",
-            "$description": "基本テキスト(Neutral 900)"
+            "$description": "基本テキスト (neutral.900)"
           },
           "inverse": {
             "$value": "{color.base.white}",
             "$type": "color",
-            "$description": "反転テキスト(純白 #ffffff)"
+            "$description": "反転テキスト (純白 #ffffff)"
           },
           "muted": {
             "$value": "{color.base.neutral.700}",
             "$type": "color",
-            "$description": "補助テキスト(Neutral 700 - WCAG 4.5:1準拠)"
+            "$description": "補助テキスト (neutral.700 - WCAG 4.5:1準拠)"
           },
           "disabled": {
             "$value": "{color.base.neutral.500}",
             "$type": "color",
-            "$description": "無効・退行状態テキスト(Neutral 500)"
+            "$description": "無効・退行状態テキスト (neutral.500)"
           },
           "primary": {
-            "$value": "{color.base.primary.600}",
+            "$value": "{color.base.blue.700}",
             "$type": "color",
-            "$description": "プライマリテキスト・リンク (primary.600)"
+            "$description": "プライマリテキスト・リンク (blue.700)"
           },
           "visited": {
-            "$value": "{color.base.secondary.700}",
+            "$value": "{color.base.purple.700}",
             "$type": "color",
-            "$description": "訪問済みリンクテキスト (secondary.700 - WCAG 4.5:1準拠)"
+            "$description": "訪問済みリンクテキスト (purple.700 - WCAG 4.5:1準拠)"
           },
           "secondary": {
-            "$value": "{color.base.secondary.600}",
+            "$value": "{color.base.orange.700}",
             "$type": "color",
-            "$description": "セカンダリテキスト (secondary.600)"
+            "$description": "セカンダリテキスト (orange.700)"
           },
           "tertiary": {
-            "$value": "{color.base.tertiary.600}",
+            "$value": "{color.base.smoke.700}",
             "$type": "color",
-            "$description": "サードテキスト (tertiary.600)"
+            "$description": "サードテキスト (smoke.700)"
           },
           "success": {
-            "$value": "{color.base.success.600}",
+            "$value": "{color.base.green.700}",
             "$type": "color",
-            "$description": "成功・健康・安全を表すテキスト (success.600)"
+            "$description": "成功・健康・安全を表すテキスト (green.700)"
           },
           "warning": {
-            "$value": "{color.base.warning.700}",
+            "$value": "{color.base.amber.700}",
             "$type": "color",
-            "$description": "警告・注意を促すテキスト (warning.700)"
+            "$description": "警告・注意を促すテキスト (amber.700)"
           },
           "danger": {
-            "$value": "{color.base.danger.600}",
+            "$value": "{color.base.red.700}",
             "$type": "color",
-            "$description": "エラー・危険を表すテキスト (danger.600)"
+            "$description": "エラー・危険を表すテキスト (red.700)"
           },
           "on-primary": {
             "$value": "{color.base.white}",
             "$type": "color",
-            "$description": "bg.primary 上の文字色 (純白 #ffffff)"
+            "$description": "bg.primary 上の文字色 (コントラスト自動判定: {color.base.white})"
           },
           "on-secondary": {
             "$value": "{color.base.white}",
             "$type": "color",
-            "$description": "bg.secondary 上の文字色 (純白 #ffffff)"
+            "$description": "bg.secondary 上の文字色 (コントラスト自動判定: {color.base.white})"
           },
           "on-secondary-muted": {
-            "$value": "{color.base.secondary.800}",
+            "$value": "{color.base.orange.800}",
             "$type": "color",
             "$description": "bg.secondary-muted 上の文字色"
           },
           "on-tertiary": {
             "$value": "{color.base.white}",
             "$type": "color",
-            "$description": "bg.tertiary 上の文字色 (純白 #ffffff)"
+            "$description": "bg.tertiary 上の文字色 (コントラスト自動判定: {color.base.white})"
           },
           "on-tertiary-muted": {
-            "$value": "{color.base.tertiary.800}",
+            "$value": "{color.base.smoke.800}",
             "$type": "color",
             "$description": "bg.tertiary-muted 上の文字色"
           },
           "on-success": {
             "$value": "{color.base.white}",
             "$type": "color",
-            "$description": "bg.success 上の文字色 (純白 #ffffff)"
+            "$description": "bg.success 上の文字色 (コントラスト自動判定: {color.base.white})"
           },
           "on-success-muted": {
-            "$value": "{color.base.success.800}",
+            "$value": "{color.base.green.800}",
             "$type": "color",
             "$description": "bg.success-muted 上の文字色"
           },
           "on-warning": {
-            "$value": "{color.base.white}",
+            "$value": "{color.base.neutral.950}",
             "$type": "color",
-            "$description": "bg.warning 上の文字色 (純白 #ffffff)"
+            "$description": "bg.warning 上の文字色 (コントラスト自動判定: {color.base.neutral.950})"
           },
           "on-warning-muted": {
-            "$value": "{color.base.warning.900}",
+            "$value": "{color.base.amber.900}",
             "$type": "color",
             "$description": "bg.warning-muted 上の文字色"
           },
           "on-danger": {
             "$value": "{color.base.white}",
             "$type": "color",
-            "$description": "bg.danger 上の文字色 (純白 #ffffff)"
+            "$description": "bg.danger 上の文字色 (コントラスト自動判定: {color.base.white})"
           },
           "on-danger-muted": {
-            "$value": "{color.base.danger.800}",
+            "$value": "{color.base.red.800}",
             "$type": "color",
             "$description": "bg.danger-muted 上の文字色"
           }
@@ -1595,19 +2342,19 @@
             "$description": "標準的な区切り線・コンポーネント枠 (neutral.200)"
           },
           "control": {
-            "$value": "{color.base.neutral.500}",
+            "$value": "{color.base.neutral.600}",
             "$type": "color",
-            "$description": "操作可能なフォーム・コントロール境界線 (neutral.500 - WCAG 1.4.11 3:1以上準拠)"
+            "$description": "操作可能なフォーム・コントロール境界線 (neutral.600 - WCAG 1.4.11 3:1以上準拠)"
           },
           "neutral": {
             "$value": "{color.base.neutral.800}",
             "$type": "color",
-            "$description": "デフォルトのアウトライン枠線(neutral.800)"
+            "$description": "デフォルトのアウトライン枠線 (neutral.800)"
           },
           "muted": {
-            "$value": "{color.base.neutral.100}",
+            "$value": "{color.base.neutral.150}",
             "$type": "color",
-            "$description": "さらに控えめなミュート区切り線 (neutral.100)"
+            "$description": "さらに控えめなミュート区切り線 (neutral.150)"
           },
           "focus": {
             "$value": "{color.base.focus-outer}",
@@ -1620,72 +2367,72 @@
             "$description": "2重フォーカスリングの内側シャドウ色 (背景非依存の視認性担保)"
           },
           "primary": {
-            "$value": "{color.base.primary.500}",
+            "$value": "{color.base.blue.500}",
             "$type": "color",
-            "$description": "プライマリアクション枠線 (primary.500)"
+            "$description": "プライマリアクション枠線 (blue.500)"
           },
           "primary-muted": {
-            "$value": "{color.base.primary.200}",
+            "$value": "{color.base.blue.200}",
             "$type": "color",
             "$description": "プライマリ用の控えめな枠線・仕切り線"
           },
           "secondary": {
-            "$value": "{color.base.secondary.500}",
+            "$value": "{color.base.orange.500}",
             "$type": "color",
-            "$description": "セカンダリ枠線 (secondary.500)"
+            "$description": "セカンダリ枠線 (orange.500)"
           },
           "secondary-muted": {
-            "$value": "{color.base.secondary.200}",
+            "$value": "{color.base.orange.200}",
             "$type": "color",
             "$description": "セカンダリ用の控えめな枠線"
           },
           "tertiary": {
-            "$value": "{color.base.tertiary.500}",
+            "$value": "{color.base.smoke.500}",
             "$type": "color",
-            "$description": "サード枠線 (tertiary.500)"
+            "$description": "サード枠線 (smoke.500)"
           },
           "tertiary-muted": {
-            "$value": "{color.base.tertiary.200}",
+            "$value": "{color.base.smoke.200}",
             "$type": "color",
             "$description": "サード用の控えめな枠線"
           },
           "success": {
-            "$value": "{color.base.success.500}",
+            "$value": "{color.base.green.500}",
             "$type": "color",
-            "$description": "成功ステータス枠線 (success.500)"
+            "$description": "成功ステータス枠線 (green.500)"
           },
           "success-muted": {
-            "$value": "{color.base.success.200}",
+            "$value": "{color.base.green.200}",
             "$type": "color",
             "$description": "成功バッジ・通知用の控えめな枠線"
           },
           "warning": {
-            "$value": "{color.base.warning.500}",
+            "$value": "{color.base.amber.500}",
             "$type": "color",
-            "$description": "警告ステータス枠線 (warning.500)"
+            "$description": "警告ステータス枠線 (amber.500)"
           },
           "warning-muted": {
-            "$value": "{color.base.warning.200}",
+            "$value": "{color.base.amber.200}",
             "$type": "color",
             "$description": "注意・警告バッジ用ミュート枠線"
           },
           "danger": {
-            "$value": "{color.base.danger.500}",
+            "$value": "{color.base.red.500}",
             "$type": "color",
-            "$description": "危険ステータス枠線 (danger.500)"
+            "$description": "危険ステータス枠線 (red.500)"
           },
           "danger-muted": {
-            "$value": "{color.base.danger.200}",
+            "$value": "{color.base.red.200}",
             "$type": "color",
             "$description": "危険・エラー用バッジやソフトアラート枠"
           },
           "inverse": {
-            "$type": "color",
             "$value": {
               "color": "{color.base.neutral.50}",
-              "alpha": "{alpha.low}"
+              "alpha": "{alpha.16}"
             },
-            "$description": "反転コンテナ用の枠線・仕切り線 (neutral.50 + 16% alpha)"
+            "$type": "color",
+            "$description": "反転コンテナ用の枠線・仕切り線 (neutral.50 + alpha.16)"
           }
         },
         "state": {
@@ -1693,7 +2440,7 @@
             "$type": "color",
             "$value": {
               "color": "{color.base.neutral.900}",
-              "alpha": "{alpha.lower}"
+              "alpha": "{alpha.8}"
             },
             "$description": "ホバー時に被せる Neutral-900 ベースの半透明シャドウベール (8%)"
           },
@@ -1701,7 +2448,7 @@
             "$type": "color",
             "$value": {
               "color": "{color.base.neutral.900}",
-              "alpha": "{alpha.low}"
+              "alpha": "{alpha.16}"
             },
             "$description": "アクティブ・クリック時に被せる Neutral-900 ベースの半透明シャドウベール (16%)"
           }
@@ -1714,7 +2461,7 @@
           "$description": "標準要素の丸み"
         },
         "container": {
-          "$value": "{borderRadius.base.xl}",
+          "$value": "{borderRadius.base.2xl}",
           "$type": "dimension",
           "$description": "カード・コンテナの丸み (24px)"
         },
@@ -1794,7 +2541,12 @@
         "disabled": {
           "$value": 0.45,
           "$type": "opacity",
-          "$description": "要素の非活性・無効化状態 (45%透過)"
+          "$description": "要素の非活性・無効化状態 (45%不透明)"
+        },
+        "pending": {
+          "$value": 0.75,
+          "$type": "opacity",
+          "$description": "処理待ち・応答待機中の状態 (75%不透明)"
         },
         "solid": {
           "$value": 1,
@@ -1859,87 +2611,84 @@
           "base": {
             "$value": "{color.base.neutral.950}",
             "$type": "color",
-            "$description": "画面メイン背景(neutral.950)"
+            "$description": "画面メイン背景 (neutral.950)"
           },
           "surface": {
-            "$value": "{color.base.neutral.800}",
+            "$value": "{color.base.neutral.850}",
             "$type": "color",
-            "$description": "カード・サイドバーなどの手前レイヤー (neutral.800)"
+            "$description": "カード・サイドバーなどの手前レイヤー (neutral.850)"
           },
           "muted": {
+            "$value": "{color.base.neutral.900}",
             "$type": "color",
-            "$value": {
-              "color": "{color.base.white}",
-              "alpha": "{alpha.lower}"
-            },
-            "$description": "控えめな操作やコンテナの背景(白の8%微細ベール)"
+            "$description": "控えめな操作やコンテナの背景 (neutral.900)"
           },
           "primary": {
-            "$value": "{color.base.primary.500}",
+            "$value": "{color.base.blue.600}",
             "$type": "color",
-            "$description": "プライマリ・アクション背景 (primary.500)"
+            "$description": "プライマリ・アクション背景 (blue.600)"
           },
           "secondary": {
-            "$value": "{color.base.secondary.500}",
+            "$value": "{color.base.orange.600}",
             "$type": "color",
-            "$description": "セカンダリ・アクション背景 (secondary.500)"
+            "$description": "アクセント・セカンダリ背景 (orange.600)"
           },
           "secondary-muted": {
-            "$value": "{color.base.secondary.950}",
+            "$value": "{color.base.orange.950}",
             "$type": "color",
-            "$description": "セカンダリの極深ミュート背景"
+            "$description": "セカンダリの極深ミュート背景 (orange.950)"
           },
           "tertiary": {
-            "$value": "{color.base.tertiary.500}",
+            "$value": "{color.base.smoke.600}",
             "$type": "color",
-            "$description": "サード・アクション背景 (tertiary.500)"
+            "$description": "控えめな第3アクション背景 (smoke.600)"
           },
           "tertiary-muted": {
-            "$value": "{color.base.tertiary.950}",
+            "$value": "{color.base.smoke.950}",
             "$type": "color",
-            "$description": "サードの極深ミュート背景"
+            "$description": "サードの極深ミュート背景 (smoke.950)"
           },
           "success": {
-            "$value": "{color.base.success.600}",
+            "$value": "{color.base.green.600}",
             "$type": "color",
-            "$description": "成功・完了ステータス背景"
+            "$description": "成功・完了ステータス背景 (green.600)"
           },
           "success-muted": {
-            "$value": "{color.base.success.950}",
+            "$value": "{color.base.green.950}",
             "$type": "color",
-            "$description": "成功・完了の極深ミュート背景(バッジや通知用)"
+            "$description": "成功・完了の極深ミュート背景 (バッジや通知用)"
           },
           "warning": {
-            "$value": "{color.base.warning.500}",
+            "$value": "{color.base.amber.400}",
             "$type": "color",
-            "$description": "注意・警告ステータス背景"
+            "$description": "注意・警告ステータス背景 (amber.400)"
           },
           "warning-muted": {
-            "$value": "{color.base.warning.950}",
+            "$value": "{color.base.amber.950}",
             "$type": "color",
             "$description": "注意・警告の極深ミュート背景"
           },
           "danger": {
-            "$value": "{color.base.danger.500}",
+            "$value": "{color.base.red.600}",
             "$type": "color",
-            "$description": "危険・エラーステータス背景 (danger.500)"
+            "$description": "危険・エラーステータス背景 (red.600)"
           },
           "danger-muted": {
-            "$value": "{color.base.danger.950}",
+            "$value": "{color.base.red.950}",
             "$type": "color",
             "$description": "危険・エラーの極深ミュート背景"
           },
           "inverse": {
-            "$value": "{color.base.white}",
+            "$value": "{color.base.neutral.100}",
             "$type": "color",
-            "$description": "反転背景 (純白ハイライトコンテナ用 #ffffff)"
+            "$description": "反転背景 (目に優しいオフホワイト neutral.100)"
           },
           "overlay": {
-            "$type": "color",
             "$value": {
-              "color": "{color.base.neutral.950}",
-              "alpha": "{alpha.highest}"
+              "color": "{color.base.neutral.975}",
+              "alpha": "{alpha.88}"
             },
+            "$type": "color",
             "$description": "モーダル・ドロワー等の背景遮蔽オーバーレイ"
           }
         },
@@ -1948,179 +2697,179 @@
             "$type": "color",
             "$value": {
               "color": "{color.base.neutral.300}",
-              "alpha": "{alpha.light}"
+              "alpha": "{alpha.20}"
             },
-            "$description": "Neutral Tinted背景 (neutral.300 + alpha.light 20%)"
+            "$description": "Neutral Tinted背景 (neutral.300 + alpha.20)"
           },
           "primary": {
             "$type": "color",
             "$value": {
-              "color": "{color.base.primary.500}",
-              "alpha": "{alpha.light}"
+              "color": "{color.base.blue.500}",
+              "alpha": "{alpha.20}"
             },
-            "$description": "Primary Tinted背景 (primary.500 + alpha.light 20%)"
+            "$description": "Primary Tinted背景 (blue.500 + alpha.20)"
           },
           "secondary": {
             "$type": "color",
             "$value": {
-              "color": "{color.base.secondary.500}",
-              "alpha": "{alpha.light}"
+              "color": "{color.base.orange.500}",
+              "alpha": "{alpha.20}"
             },
-            "$description": "Secondary Tinted背景 (secondary.500 + alpha.light 20%)"
+            "$description": "Secondary Tinted背景 (orange.500 + alpha.20)"
           },
           "tertiary": {
             "$type": "color",
             "$value": {
-              "color": "{color.base.tertiary.500}",
-              "alpha": "{alpha.light}"
+              "color": "{color.base.smoke.500}",
+              "alpha": "{alpha.20}"
             },
-            "$description": "Tertiary Tinted背景 (tertiary.500 + alpha.light 20%)"
+            "$description": "Tertiary Tinted背景 (smoke.500 + alpha.20)"
           },
           "success": {
             "$type": "color",
             "$value": {
-              "color": "{color.base.success.500}",
-              "alpha": "{alpha.light}"
+              "color": "{color.base.green.500}",
+              "alpha": "{alpha.20}"
             },
-            "$description": "Success Tinted背景 (success.500 + alpha.light 20%)"
+            "$description": "Success Tinted背景 (green.500 + alpha.20)"
           },
           "warning": {
             "$type": "color",
             "$value": {
-              "color": "{color.base.warning.500}",
-              "alpha": "{alpha.light}"
+              "color": "{color.base.amber.500}",
+              "alpha": "{alpha.20}"
             },
-            "$description": "Warning Tinted背景 (warning.500 + alpha.light 20%)"
+            "$description": "Warning Tinted背景 (amber.500 + alpha.20)"
           },
           "danger": {
             "$type": "color",
             "$value": {
-              "color": "{color.base.danger.500}",
-              "alpha": "{alpha.light}"
+              "color": "{color.base.red.500}",
+              "alpha": "{alpha.20}"
             },
-            "$description": "Danger Tinted背景 (danger.500 + alpha.light 20%)"
+            "$description": "Danger Tinted背景 (red.500 + alpha.20)"
           }
         },
         "text": {
           "base": {
             "$value": "{color.base.neutral.100}",
             "$type": "color",
-            "$description": "基本テキスト(Neutral 100)"
+            "$description": "基本テキスト (neutral.100)"
           },
           "inverse": {
             "$value": "{color.base.neutral.900}",
             "$type": "color",
-            "$description": "反転テキスト(明るい背景の上用)"
+            "$description": "反転テキスト (明るい背景の上用)"
           },
           "muted": {
-            "$type": "color",
             "$value": {
               "color": "{color.text.base}",
-              "alpha": "{alpha.higher}"
+              "alpha": "{alpha.60}"
             },
-            "$description": "補助・ミュートテキスト(text.base + alpha.higher)"
+            "$type": "color",
+            "$description": "補助・ミュートテキスト (text.base + alpha.60)"
           },
           "disabled": {
-            "$value": "{color.base.neutral.700}",
+            "$value": "{color.base.neutral.500}",
             "$type": "color",
-            "$description": "無効・退行状態テキスト(Neutral 700)"
+            "$description": "無効・退行状態テキスト (neutral.500)"
           },
           "primary": {
-            "$value": "{color.base.primary.300}",
+            "$value": "{color.base.blue.300}",
             "$type": "color",
-            "$description": "プライマリテキスト・リンク"
+            "$description": "プライマリテキスト・リンク (blue.300)"
           },
           "visited": {
-            "$value": "{color.base.secondary.300}",
+            "$value": "{color.base.purple.300}",
             "$type": "color",
-            "$description": "訪問済みリンクテキスト (secondary.300 - WCAG 4.5:1準拠)"
+            "$description": "訪問済みリンクテキスト (purple.300 - WCAG 4.5:1準拠)"
           },
           "secondary": {
-            "$value": "{color.base.secondary.300}",
+            "$value": "{color.base.orange.300}",
             "$type": "color",
-            "$description": "セカンダリテキスト"
+            "$description": "セカンダリテキスト (orange.300)"
           },
           "tertiary": {
-            "$value": "{color.base.tertiary.300}",
+            "$value": "{color.base.smoke.300}",
             "$type": "color",
-            "$description": "サードテキスト"
+            "$description": "サードテキスト (smoke.300)"
           },
           "success": {
-            "$value": "{color.base.success.300}",
+            "$value": "{color.base.green.300}",
             "$type": "color",
-            "$description": "成功・健康・安全を表すテキスト"
+            "$description": "成功・健康・安全を表すテキスト (green.300)"
           },
           "warning": {
-            "$value": "{color.base.warning.300}",
+            "$value": "{color.base.amber.300}",
             "$type": "color",
-            "$description": "警告・注意を促すテキスト"
+            "$description": "警告・注意を促すテキスト (amber.300)"
           },
           "danger": {
-            "$value": "{color.base.danger.300}",
+            "$value": "{color.base.red.300}",
             "$type": "color",
-            "$description": "エラー・危険を表すテキスト"
+            "$description": "エラー・危険を表すテキスト (red.300)"
           },
           "on-primary": {
             "$value": "{color.base.white}",
             "$type": "color",
-            "$description": "bg.primary 上の文字色 (純白 #ffffff)"
+            "$description": "bg.primary 上の文字色 (コントラスト自動判定: {color.base.white})"
           },
           "on-secondary": {
             "$value": "{color.base.white}",
             "$type": "color",
-            "$description": "bg.secondary 上の文字色 (純白 #ffffff)"
+            "$description": "bg.secondary 上の文字色 (コントラスト自動判定: {color.base.white})"
           },
           "on-secondary-muted": {
-            "$value": "{color.base.secondary.300}",
+            "$value": "{color.base.orange.300}",
             "$type": "color",
             "$description": "bg.secondary-muted 上の文字色"
           },
           "on-tertiary": {
             "$value": "{color.base.white}",
             "$type": "color",
-            "$description": "bg.tertiary 上の文字色 (純白 #ffffff)"
+            "$description": "bg.tertiary 上の文字色 (コントラスト自動判定: {color.base.white})"
           },
           "on-tertiary-muted": {
-            "$value": "{color.base.tertiary.300}",
+            "$value": "{color.base.smoke.300}",
             "$type": "color",
             "$description": "bg.tertiary-muted 上の文字色"
           },
           "on-success": {
             "$value": "{color.base.white}",
             "$type": "color",
-            "$description": "bg.success 上の文字色 (純白 #ffffff)"
+            "$description": "bg.success 上の文字色 (コントラスト自動判定: {color.base.white})"
           },
           "on-success-muted": {
-            "$value": "{color.base.success.300}",
+            "$value": "{color.base.green.300}",
             "$type": "color",
             "$description": "bg.success-muted 上の文字色"
           },
           "on-warning": {
-            "$value": "{color.base.white}",
+            "$value": "{color.base.neutral.950}",
             "$type": "color",
-            "$description": "bg.warning 上の文字色 (純白 #ffffff)"
+            "$description": "bg.warning 上の文字色 (コントラスト自動判定: {color.base.neutral.950})"
           },
           "on-warning-muted": {
-            "$value": "{color.base.warning.300}",
+            "$value": "{color.base.amber.300}",
             "$type": "color",
             "$description": "bg.warning-muted 上の文字色"
           },
           "on-danger": {
             "$value": "{color.base.white}",
             "$type": "color",
-            "$description": "bg.danger 上の文字色 (純白 #ffffff)"
+            "$description": "bg.danger 上の文字色 (コントラスト自動判定: {color.base.white})"
           },
           "on-danger-muted": {
-            "$value": "{color.base.danger.300}",
+            "$value": "{color.base.red.300}",
             "$type": "color",
             "$description": "bg.danger-muted 上の文字色"
           }
         },
         "border": {
           "base": {
-            "$value": "{color.base.neutral.600}",
+            "$value": "{color.base.neutral.700}",
             "$type": "color",
-            "$description": "標準的な区切り線・コンポーネント枠 (neutral.600)"
+            "$description": "標準的な区切り線・コンポーネント枠 (neutral.700)"
           },
           "control": {
             "$value": "{color.base.neutral.400}",
@@ -2128,17 +2877,17 @@
             "$description": "操作可能なフォーム・コントロール境界線 (neutral.400 - WCAG 1.4.11 3:1以上準拠)"
           },
           "neutral": {
-            "$type": "color",
             "$value": {
               "color": "{color.base.neutral.200}",
-              "alpha": "{alpha.higher}"
+              "alpha": "{alpha.60}"
             },
-            "$description": "デフォルトのアウトライン枠線(neutral.200 + alpha.higher 60%)"
+            "$type": "color",
+            "$description": "デフォルトのアウトライン枠線 (neutral.200 + alpha.60)"
           },
           "muted": {
-            "$value": "{color.base.neutral.700}",
+            "$value": "{color.base.neutral.800}",
             "$type": "color",
-            "$description": "控えめな区切り線 (neutral.700)"
+            "$description": "控えめな区切り線 (neutral.800)"
           },
           "focus": {
             "$value": "{color.base.focus-outer}",
@@ -2151,67 +2900,67 @@
             "$description": "2重フォーカスリングの内側シャドウ色 (背景非依存の視認性担保)"
           },
           "primary": {
-            "$value": "{color.base.primary.500}",
+            "$value": "{color.base.blue.400}",
             "$type": "color",
-            "$description": "プライマリアクション枠線 (primary.500)"
+            "$description": "プライマリアクション枠線 (blue.400)"
           },
           "primary-muted": {
-            "$value": "{color.base.primary.200}",
+            "$value": "{color.base.blue.700}",
             "$type": "color",
             "$description": "プライマリ用の控えめな枠線・仕切り線"
           },
           "secondary": {
-            "$value": "{color.base.secondary.500}",
+            "$value": "{color.base.orange.400}",
             "$type": "color",
-            "$description": "セカンダリ枠線 (secondary.500)"
+            "$description": "セカンダリ枠線 (orange.400)"
           },
           "secondary-muted": {
-            "$value": "{color.base.secondary.200}",
+            "$value": "{color.base.orange.700}",
             "$type": "color",
             "$description": "セカンダリ用の控えめな枠線"
           },
           "tertiary": {
-            "$value": "{color.base.tertiary.500}",
+            "$value": "{color.base.smoke.400}",
             "$type": "color",
-            "$description": "サード枠線 (tertiary.500)"
+            "$description": "サード枠線 (smoke.400)"
           },
           "tertiary-muted": {
-            "$value": "{color.base.tertiary.200}",
+            "$value": "{color.base.smoke.700}",
             "$type": "color",
             "$description": "サード用の控えめな枠線"
           },
           "success": {
-            "$value": "{color.base.success.500}",
+            "$value": "{color.base.green.400}",
             "$type": "color",
-            "$description": "成功ステータス枠線 (success.500)"
+            "$description": "成功ステータス枠線 (green.400)"
           },
           "success-muted": {
-            "$value": "{color.base.success.200}",
+            "$value": "{color.base.green.700}",
             "$type": "color",
             "$description": "成功バッジ・通知用の控えめな枠線"
           },
           "warning": {
-            "$value": "{color.base.warning.500}",
+            "$value": "{color.base.amber.400}",
             "$type": "color",
-            "$description": "警告ステータス枠線 (warning.500)"
+            "$description": "警告ステータス枠線 (amber.400)"
           },
           "warning-muted": {
-            "$value": "{color.base.warning.200}",
+            "$value": "{color.base.amber.700}",
             "$type": "color",
             "$description": "注意・警告バッジ用ミュート枠線"
           },
           "danger": {
-            "$value": "{color.base.danger.500}",
+            "$value": "{color.base.red.400}",
             "$type": "color",
-            "$description": "危険ステータス枠線 (danger.500)"
+            "$description": "危険ステータス枠線 (red.400)"
           },
           "danger-muted": {
-            "$value": "{color.base.danger.200}",
+            "$value": "{color.base.red.700}",
             "$type": "color",
             "$description": "危険・エラー用バッジやソフトアラート枠"
           },
           "inverse": {
-            "$value": "{color.base.primary.200}",
+            "$value": "{color.base.neutral.300}",
             "$type": "color",
             "$description": "反転コンテナ用の枠線・仕切り線"
           }
@@ -2221,7 +2970,7 @@
             "$type": "color",
             "$value": {
               "color": "{color.base.white}",
-              "alpha": "{alpha.low}"
+              "alpha": "{alpha.16}"
             },
             "$description": "ホバー時に被せる半透明グロウベール (16%)"
           },
@@ -2229,7 +2978,7 @@
             "$type": "color",
             "$value": {
               "color": "{color.base.white}",
-              "alpha": "{alpha.high}"
+              "alpha": "{alpha.30}"
             },
             "$description": "アクティブ・クリック時に明瞭に灯る半透明グロウベール (30%)"
           }
@@ -2242,7 +2991,7 @@
           "$description": "標準要素の丸み"
         },
         "container": {
-          "$value": "{borderRadius.base.xl}",
+          "$value": "{borderRadius.base.2xl}",
           "$type": "dimension",
           "$description": "カード・コンテナの丸み (24px)"
         },
@@ -2322,7 +3071,12 @@
         "disabled": {
           "$value": 0.45,
           "$type": "opacity",
-          "$description": "要素の非活性・無効化状態 (45%透過)"
+          "$description": "要素の非活性・無効化状態 (45%不透明)"
+        },
+        "pending": {
+          "$value": 0.75,
+          "$type": "opacity",
+          "$description": "処理待ち・応答待機中の状態 (75%不透明)"
         },
         "solid": {
           "$value": 1,
@@ -2703,7 +3457,7 @@
           "$value": {
             "backgroundColor": {
               "color": "{color.bg.surface}",
-              "alpha": "{alpha.highest}"
+              "alpha": "{alpha.88}"
             },
             "backdropFilter": "{blur.base.md}",
             "border": {
@@ -2868,9 +3622,9 @@
     "colorLight": {
       "bg": {
         "base": {
-          "$value": "{color.base.primary.50}",
+          "$value": "{color.base.neutral.25}",
           "$type": "color",
-          "$description": "画面メイン背景（浅明度のプライマリトーン）"
+          "$description": "画面メイン背景 (フラットな無彩色スレート neutral.25)"
         },
         "surface": {
           "$value": "{color.base.white}",
@@ -2878,64 +3632,64 @@
           "$description": "カード・サイドバー等の手前レイヤー"
         },
         "muted": {
-          "$value": "{color.base.primary.100}",
+          "$value": "{color.base.neutral.100}",
           "$type": "color",
-          "$description": "控えめな操作やコンテナの背景"
+          "$description": "控えめな操作やコンテナの背景 (neutral.100)"
         },
         "primary": {
-          "$value": "{color.base.primary.500}",
+          "$value": "{color.base.blue.600}",
           "$type": "color",
-          "$description": "プライマリ・アクション背景 (primary.500)"
+          "$description": "プライマリ・アクション背景 (blue.600)"
         },
         "secondary": {
-          "$value": "{color.base.secondary.500}",
+          "$value": "{color.base.orange.600}",
           "$type": "color",
-          "$description": "サブアクション・セカンダリ背景 (secondary.500)"
+          "$description": "アクセント・セカンダリ背景 (orange.600)"
         },
         "secondary-muted": {
-          "$value": "{color.base.secondary.50}",
+          "$value": "{color.base.orange.50}",
           "$type": "color",
-          "$description": "セカンダリのミュート背景"
+          "$description": "セカンダリのミュート背景 (orange.50)"
         },
         "tertiary": {
-          "$value": "{color.base.tertiary.500}",
+          "$value": "{color.base.smoke.600}",
           "$type": "color",
-          "$description": "サードアクション・サード背景 (tertiary.500)"
+          "$description": "控えめな第3アクション背景 (smoke.600)"
         },
         "tertiary-muted": {
-          "$value": "{color.base.tertiary.50}",
+          "$value": "{color.base.smoke.50}",
           "$type": "color",
-          "$description": "サードのミュート背景"
+          "$description": "サードのミュート背景 (smoke.50)"
         },
         "success": {
-          "$value": "{color.base.success.600}",
+          "$value": "{color.base.green.600}",
           "$type": "color",
-          "$description": "成功・完了ステータス背景 (success.600)"
+          "$description": "成功・完了ステータス背景 (green.600)"
         },
         "success-muted": {
-          "$value": "{color.base.success.50}",
+          "$value": "{color.base.green.50}",
           "$type": "color",
-          "$description": "成功・完了のミュート背景"
+          "$description": "成功・完了のミュート背景 (green.50)"
         },
         "warning": {
-          "$value": "{color.base.warning.500}",
+          "$value": "{color.base.amber.400}",
           "$type": "color",
-          "$description": "注意・警告ステータス背景 (warning.500)"
+          "$description": "注意・警告ステータス背景 (amber.400)"
         },
         "warning-muted": {
-          "$value": "{color.base.warning.50}",
+          "$value": "{color.base.amber.50}",
           "$type": "color",
-          "$description": "注意・警告のミュート背景"
+          "$description": "注意・警告のミュート背景 (amber.50)"
         },
         "danger": {
-          "$value": "{color.base.danger.500}",
+          "$value": "{color.base.red.600}",
           "$type": "color",
-          "$description": "危険・エラーステータス背景 (danger.500)"
+          "$description": "危険・エラーステータス背景 (red.600)"
         },
         "danger-muted": {
-          "$value": "{color.base.danger.50}",
+          "$value": "{color.base.red.50}",
           "$type": "color",
-          "$description": "危険・エラーのミュート背景"
+          "$description": "危険・エラーのミュート背景 (red.50)"
         },
         "inverse": {
           "$value": "{color.base.neutral.900}",
@@ -2943,11 +3697,11 @@
           "$description": "反転背景 (ダーク調コンテナ用)"
         },
         "overlay": {
-          "$type": "color",
           "$value": {
             "color": "{color.base.neutral.950}",
-            "alpha": "{alpha.higher}"
+            "alpha": "{alpha.60}"
           },
+          "$type": "color",
           "$description": "モーダル・ドロワー等の背景遮蔽オーバーレイ"
         }
       },
@@ -2956,167 +3710,167 @@
           "$type": "color",
           "$value": {
             "color": "{color.base.neutral.200}",
-            "alpha": "{alpha.higher}"
+            "alpha": "{alpha.60}"
           },
-          "$description": "Neutral Tinted背景 (neutral.200 + alpha.higher 60%)"
+          "$description": "Neutral Tinted背景 (neutral.200 + alpha.60)"
         },
         "primary": {
           "$type": "color",
           "$value": {
-            "color": "{color.base.primary.200}",
-            "alpha": "{alpha.higher}"
+            "color": "{color.base.blue.200}",
+            "alpha": "{alpha.60}"
           },
-          "$description": "Primary Tinted背景 (primary.200 + alpha.higher 60%)"
+          "$description": "Primary Tinted背景 (blue.200 + alpha.60)"
         },
         "secondary": {
           "$type": "color",
           "$value": {
-            "color": "{color.base.secondary.200}",
-            "alpha": "{alpha.higher}"
+            "color": "{color.base.orange.200}",
+            "alpha": "{alpha.60}"
           },
-          "$description": "Secondary Tinted背景 (secondary.200 + alpha.higher 60%)"
+          "$description": "Secondary Tinted背景 (orange.200 + alpha.60)"
         },
         "tertiary": {
           "$type": "color",
           "$value": {
-            "color": "{color.base.tertiary.200}",
-            "alpha": "{alpha.higher}"
+            "color": "{color.base.smoke.200}",
+            "alpha": "{alpha.60}"
           },
-          "$description": "Tertiary Tinted背景 (tertiary.200 + alpha.higher 60%)"
+          "$description": "Tertiary Tinted背景 (smoke.200 + alpha.60)"
         },
         "success": {
           "$type": "color",
           "$value": {
-            "color": "{color.base.success.200}",
-            "alpha": "{alpha.higher}"
+            "color": "{color.base.green.200}",
+            "alpha": "{alpha.60}"
           },
-          "$description": "Success Tinted背景 (success.200 + alpha.higher 60%)"
+          "$description": "Success Tinted背景 (green.200 + alpha.60)"
         },
         "warning": {
           "$type": "color",
           "$value": {
-            "color": "{color.base.warning.200}",
-            "alpha": "{alpha.higher}"
+            "color": "{color.base.amber.200}",
+            "alpha": "{alpha.60}"
           },
-          "$description": "Warning Tinted背景 (warning.200 + alpha.higher 60%)"
+          "$description": "Warning Tinted背景 (amber.200 + alpha.60)"
         },
         "danger": {
           "$type": "color",
           "$value": {
-            "color": "{color.base.danger.200}",
-            "alpha": "{alpha.higher}"
+            "color": "{color.base.red.200}",
+            "alpha": "{alpha.60}"
           },
-          "$description": "Danger Tinted背景 (danger.200 + alpha.higher 60%)"
+          "$description": "Danger Tinted背景 (red.200 + alpha.60)"
         }
       },
       "text": {
         "base": {
           "$value": "{color.base.neutral.900}",
           "$type": "color",
-          "$description": "基本テキスト(Neutral 900)"
+          "$description": "基本テキスト (neutral.900)"
         },
         "inverse": {
           "$value": "{color.base.white}",
           "$type": "color",
-          "$description": "反転テキスト(純白 #ffffff)"
+          "$description": "反転テキスト (純白 #ffffff)"
         },
         "muted": {
           "$value": "{color.base.neutral.700}",
           "$type": "color",
-          "$description": "補助テキスト(Neutral 700 - WCAG 4.5:1準拠)"
+          "$description": "補助テキスト (neutral.700 - WCAG 4.5:1準拠)"
         },
         "disabled": {
           "$value": "{color.base.neutral.500}",
           "$type": "color",
-          "$description": "無効・退行状態テキスト(Neutral 500)"
+          "$description": "無効・退行状態テキスト (neutral.500)"
         },
         "primary": {
-          "$value": "{color.base.primary.600}",
+          "$value": "{color.base.blue.700}",
           "$type": "color",
-          "$description": "プライマリテキスト・リンク (primary.600)"
+          "$description": "プライマリテキスト・リンク (blue.700)"
         },
         "visited": {
-          "$value": "{color.base.secondary.700}",
+          "$value": "{color.base.purple.700}",
           "$type": "color",
-          "$description": "訪問済みリンクテキスト (secondary.700 - WCAG 4.5:1準拠)"
+          "$description": "訪問済みリンクテキスト (purple.700 - WCAG 4.5:1準拠)"
         },
         "secondary": {
-          "$value": "{color.base.secondary.600}",
+          "$value": "{color.base.orange.700}",
           "$type": "color",
-          "$description": "セカンダリテキスト (secondary.600)"
+          "$description": "セカンダリテキスト (orange.700)"
         },
         "tertiary": {
-          "$value": "{color.base.tertiary.600}",
+          "$value": "{color.base.smoke.700}",
           "$type": "color",
-          "$description": "サードテキスト (tertiary.600)"
+          "$description": "サードテキスト (smoke.700)"
         },
         "success": {
-          "$value": "{color.base.success.600}",
+          "$value": "{color.base.green.700}",
           "$type": "color",
-          "$description": "成功・健康・安全を表すテキスト (success.600)"
+          "$description": "成功・健康・安全を表すテキスト (green.700)"
         },
         "warning": {
-          "$value": "{color.base.warning.700}",
+          "$value": "{color.base.amber.700}",
           "$type": "color",
-          "$description": "警告・注意を促すテキスト (warning.700)"
+          "$description": "警告・注意を促すテキスト (amber.700)"
         },
         "danger": {
-          "$value": "{color.base.danger.600}",
+          "$value": "{color.base.red.700}",
           "$type": "color",
-          "$description": "エラー・危険を表すテキスト (danger.600)"
+          "$description": "エラー・危険を表すテキスト (red.700)"
         },
         "on-primary": {
           "$value": "{color.base.white}",
           "$type": "color",
-          "$description": "bg.primary 上の文字色 (純白 #ffffff)"
+          "$description": "bg.primary 上の文字色 (コントラスト自動判定: {color.base.white})"
         },
         "on-secondary": {
           "$value": "{color.base.white}",
           "$type": "color",
-          "$description": "bg.secondary 上の文字色 (純白 #ffffff)"
+          "$description": "bg.secondary 上の文字色 (コントラスト自動判定: {color.base.white})"
         },
         "on-secondary-muted": {
-          "$value": "{color.base.secondary.800}",
+          "$value": "{color.base.orange.800}",
           "$type": "color",
           "$description": "bg.secondary-muted 上の文字色"
         },
         "on-tertiary": {
           "$value": "{color.base.white}",
           "$type": "color",
-          "$description": "bg.tertiary 上の文字色 (純白 #ffffff)"
+          "$description": "bg.tertiary 上の文字色 (コントラスト自動判定: {color.base.white})"
         },
         "on-tertiary-muted": {
-          "$value": "{color.base.tertiary.800}",
+          "$value": "{color.base.smoke.800}",
           "$type": "color",
           "$description": "bg.tertiary-muted 上の文字色"
         },
         "on-success": {
           "$value": "{color.base.white}",
           "$type": "color",
-          "$description": "bg.success 上の文字色 (純白 #ffffff)"
+          "$description": "bg.success 上の文字色 (コントラスト自動判定: {color.base.white})"
         },
         "on-success-muted": {
-          "$value": "{color.base.success.800}",
+          "$value": "{color.base.green.800}",
           "$type": "color",
           "$description": "bg.success-muted 上の文字色"
         },
         "on-warning": {
-          "$value": "{color.base.white}",
+          "$value": "{color.base.neutral.950}",
           "$type": "color",
-          "$description": "bg.warning 上の文字色 (純白 #ffffff)"
+          "$description": "bg.warning 上の文字色 (コントラスト自動判定: {color.base.neutral.950})"
         },
         "on-warning-muted": {
-          "$value": "{color.base.warning.900}",
+          "$value": "{color.base.amber.900}",
           "$type": "color",
           "$description": "bg.warning-muted 上の文字色"
         },
         "on-danger": {
           "$value": "{color.base.white}",
           "$type": "color",
-          "$description": "bg.danger 上の文字色 (純白 #ffffff)"
+          "$description": "bg.danger 上の文字色 (コントラスト自動判定: {color.base.white})"
         },
         "on-danger-muted": {
-          "$value": "{color.base.danger.800}",
+          "$value": "{color.base.red.800}",
           "$type": "color",
           "$description": "bg.danger-muted 上の文字色"
         }
@@ -3128,19 +3882,19 @@
           "$description": "標準的な区切り線・コンポーネント枠 (neutral.200)"
         },
         "control": {
-          "$value": "{color.base.neutral.500}",
+          "$value": "{color.base.neutral.600}",
           "$type": "color",
-          "$description": "操作可能なフォーム・コントロール境界線 (neutral.500 - WCAG 1.4.11 3:1以上準拠)"
+          "$description": "操作可能なフォーム・コントロール境界線 (neutral.600 - WCAG 1.4.11 3:1以上準拠)"
         },
         "neutral": {
           "$value": "{color.base.neutral.800}",
           "$type": "color",
-          "$description": "デフォルトのアウトライン枠線(neutral.800)"
+          "$description": "デフォルトのアウトライン枠線 (neutral.800)"
         },
         "muted": {
-          "$value": "{color.base.neutral.100}",
+          "$value": "{color.base.neutral.150}",
           "$type": "color",
-          "$description": "さらに控えめなミュート区切り線 (neutral.100)"
+          "$description": "さらに控えめなミュート区切り線 (neutral.150)"
         },
         "focus": {
           "$value": "{color.base.focus-outer}",
@@ -3153,72 +3907,72 @@
           "$description": "2重フォーカスリングの内側シャドウ色 (背景非依存の視認性担保)"
         },
         "primary": {
-          "$value": "{color.base.primary.500}",
+          "$value": "{color.base.blue.500}",
           "$type": "color",
-          "$description": "プライマリアクション枠線 (primary.500)"
+          "$description": "プライマリアクション枠線 (blue.500)"
         },
         "primary-muted": {
-          "$value": "{color.base.primary.200}",
+          "$value": "{color.base.blue.200}",
           "$type": "color",
           "$description": "プライマリ用の控えめな枠線・仕切り線"
         },
         "secondary": {
-          "$value": "{color.base.secondary.500}",
+          "$value": "{color.base.orange.500}",
           "$type": "color",
-          "$description": "セカンダリ枠線 (secondary.500)"
+          "$description": "セカンダリ枠線 (orange.500)"
         },
         "secondary-muted": {
-          "$value": "{color.base.secondary.200}",
+          "$value": "{color.base.orange.200}",
           "$type": "color",
           "$description": "セカンダリ用の控えめな枠線"
         },
         "tertiary": {
-          "$value": "{color.base.tertiary.500}",
+          "$value": "{color.base.smoke.500}",
           "$type": "color",
-          "$description": "サード枠線 (tertiary.500)"
+          "$description": "サード枠線 (smoke.500)"
         },
         "tertiary-muted": {
-          "$value": "{color.base.tertiary.200}",
+          "$value": "{color.base.smoke.200}",
           "$type": "color",
           "$description": "サード用の控えめな枠線"
         },
         "success": {
-          "$value": "{color.base.success.500}",
+          "$value": "{color.base.green.500}",
           "$type": "color",
-          "$description": "成功ステータス枠線 (success.500)"
+          "$description": "成功ステータス枠線 (green.500)"
         },
         "success-muted": {
-          "$value": "{color.base.success.200}",
+          "$value": "{color.base.green.200}",
           "$type": "color",
           "$description": "成功バッジ・通知用の控えめな枠線"
         },
         "warning": {
-          "$value": "{color.base.warning.500}",
+          "$value": "{color.base.amber.500}",
           "$type": "color",
-          "$description": "警告ステータス枠線 (warning.500)"
+          "$description": "警告ステータス枠線 (amber.500)"
         },
         "warning-muted": {
-          "$value": "{color.base.warning.200}",
+          "$value": "{color.base.amber.200}",
           "$type": "color",
           "$description": "注意・警告バッジ用ミュート枠線"
         },
         "danger": {
-          "$value": "{color.base.danger.500}",
+          "$value": "{color.base.red.500}",
           "$type": "color",
-          "$description": "危険ステータス枠線 (danger.500)"
+          "$description": "危険ステータス枠線 (red.500)"
         },
         "danger-muted": {
-          "$value": "{color.base.danger.200}",
+          "$value": "{color.base.red.200}",
           "$type": "color",
           "$description": "危険・エラー用バッジやソフトアラート枠"
         },
         "inverse": {
-          "$type": "color",
           "$value": {
             "color": "{color.base.neutral.50}",
-            "alpha": "{alpha.low}"
+            "alpha": "{alpha.16}"
           },
-          "$description": "反転コンテナ用の枠線・仕切り線 (neutral.50 + 16% alpha)"
+          "$type": "color",
+          "$description": "反転コンテナ用の枠線・仕切り線 (neutral.50 + alpha.16)"
         }
       },
       "state": {
@@ -3226,7 +3980,7 @@
           "$type": "color",
           "$value": {
             "color": "{color.base.neutral.900}",
-            "alpha": "{alpha.lower}"
+            "alpha": "{alpha.8}"
           },
           "$description": "ホバー時に被せる Neutral-900 ベースの半透明シャドウベール (8%)"
         },
@@ -3234,7 +3988,7 @@
           "$type": "color",
           "$value": {
             "color": "{color.base.neutral.900}",
-            "alpha": "{alpha.low}"
+            "alpha": "{alpha.16}"
           },
           "$description": "アクティブ・クリック時に被せる Neutral-900 ベースの半透明シャドウベール (16%)"
         }
@@ -3245,87 +3999,84 @@
         "base": {
           "$value": "{color.base.neutral.950}",
           "$type": "color",
-          "$description": "画面メイン背景(neutral.950)"
+          "$description": "画面メイン背景 (neutral.950)"
         },
         "surface": {
-          "$value": "{color.base.neutral.800}",
+          "$value": "{color.base.neutral.850}",
           "$type": "color",
-          "$description": "カード・サイドバーなどの手前レイヤー (neutral.800)"
+          "$description": "カード・サイドバーなどの手前レイヤー (neutral.850)"
         },
         "muted": {
+          "$value": "{color.base.neutral.900}",
           "$type": "color",
-          "$value": {
-            "color": "{color.base.white}",
-            "alpha": "{alpha.lower}"
-          },
-          "$description": "控えめな操作やコンテナの背景(白の8%微細ベール)"
+          "$description": "控えめな操作やコンテナの背景 (neutral.900)"
         },
         "primary": {
-          "$value": "{color.base.primary.500}",
+          "$value": "{color.base.blue.600}",
           "$type": "color",
-          "$description": "プライマリ・アクション背景 (primary.500)"
+          "$description": "プライマリ・アクション背景 (blue.600)"
         },
         "secondary": {
-          "$value": "{color.base.secondary.500}",
+          "$value": "{color.base.orange.600}",
           "$type": "color",
-          "$description": "セカンダリ・アクション背景 (secondary.500)"
+          "$description": "アクセント・セカンダリ背景 (orange.600)"
         },
         "secondary-muted": {
-          "$value": "{color.base.secondary.950}",
+          "$value": "{color.base.orange.950}",
           "$type": "color",
-          "$description": "セカンダリの極深ミュート背景"
+          "$description": "セカンダリの極深ミュート背景 (orange.950)"
         },
         "tertiary": {
-          "$value": "{color.base.tertiary.500}",
+          "$value": "{color.base.smoke.600}",
           "$type": "color",
-          "$description": "サード・アクション背景 (tertiary.500)"
+          "$description": "控えめな第3アクション背景 (smoke.600)"
         },
         "tertiary-muted": {
-          "$value": "{color.base.tertiary.950}",
+          "$value": "{color.base.smoke.950}",
           "$type": "color",
-          "$description": "サードの極深ミュート背景"
+          "$description": "サードの極深ミュート背景 (smoke.950)"
         },
         "success": {
-          "$value": "{color.base.success.600}",
+          "$value": "{color.base.green.600}",
           "$type": "color",
-          "$description": "成功・完了ステータス背景"
+          "$description": "成功・完了ステータス背景 (green.600)"
         },
         "success-muted": {
-          "$value": "{color.base.success.950}",
+          "$value": "{color.base.green.950}",
           "$type": "color",
-          "$description": "成功・完了の極深ミュート背景(バッジや通知用)"
+          "$description": "成功・完了の極深ミュート背景 (バッジや通知用)"
         },
         "warning": {
-          "$value": "{color.base.warning.500}",
+          "$value": "{color.base.amber.400}",
           "$type": "color",
-          "$description": "注意・警告ステータス背景"
+          "$description": "注意・警告ステータス背景 (amber.400)"
         },
         "warning-muted": {
-          "$value": "{color.base.warning.950}",
+          "$value": "{color.base.amber.950}",
           "$type": "color",
           "$description": "注意・警告の極深ミュート背景"
         },
         "danger": {
-          "$value": "{color.base.danger.500}",
+          "$value": "{color.base.red.600}",
           "$type": "color",
-          "$description": "危険・エラーステータス背景 (danger.500)"
+          "$description": "危険・エラーステータス背景 (red.600)"
         },
         "danger-muted": {
-          "$value": "{color.base.danger.950}",
+          "$value": "{color.base.red.950}",
           "$type": "color",
           "$description": "危険・エラーの極深ミュート背景"
         },
         "inverse": {
-          "$value": "{color.base.white}",
+          "$value": "{color.base.neutral.100}",
           "$type": "color",
-          "$description": "反転背景 (純白ハイライトコンテナ用 #ffffff)"
+          "$description": "反転背景 (目に優しいオフホワイト neutral.100)"
         },
         "overlay": {
-          "$type": "color",
           "$value": {
-            "color": "{color.base.neutral.950}",
-            "alpha": "{alpha.highest}"
+            "color": "{color.base.neutral.975}",
+            "alpha": "{alpha.88}"
           },
+          "$type": "color",
           "$description": "モーダル・ドロワー等の背景遮蔽オーバーレイ"
         }
       },
@@ -3334,179 +4085,179 @@
           "$type": "color",
           "$value": {
             "color": "{color.base.neutral.300}",
-            "alpha": "{alpha.light}"
+            "alpha": "{alpha.20}"
           },
-          "$description": "Neutral Tinted背景 (neutral.300 + alpha.light 20%)"
+          "$description": "Neutral Tinted背景 (neutral.300 + alpha.20)"
         },
         "primary": {
           "$type": "color",
           "$value": {
-            "color": "{color.base.primary.500}",
-            "alpha": "{alpha.light}"
+            "color": "{color.base.blue.500}",
+            "alpha": "{alpha.20}"
           },
-          "$description": "Primary Tinted背景 (primary.500 + alpha.light 20%)"
+          "$description": "Primary Tinted背景 (blue.500 + alpha.20)"
         },
         "secondary": {
           "$type": "color",
           "$value": {
-            "color": "{color.base.secondary.500}",
-            "alpha": "{alpha.light}"
+            "color": "{color.base.orange.500}",
+            "alpha": "{alpha.20}"
           },
-          "$description": "Secondary Tinted背景 (secondary.500 + alpha.light 20%)"
+          "$description": "Secondary Tinted背景 (orange.500 + alpha.20)"
         },
         "tertiary": {
           "$type": "color",
           "$value": {
-            "color": "{color.base.tertiary.500}",
-            "alpha": "{alpha.light}"
+            "color": "{color.base.smoke.500}",
+            "alpha": "{alpha.20}"
           },
-          "$description": "Tertiary Tinted背景 (tertiary.500 + alpha.light 20%)"
+          "$description": "Tertiary Tinted背景 (smoke.500 + alpha.20)"
         },
         "success": {
           "$type": "color",
           "$value": {
-            "color": "{color.base.success.500}",
-            "alpha": "{alpha.light}"
+            "color": "{color.base.green.500}",
+            "alpha": "{alpha.20}"
           },
-          "$description": "Success Tinted背景 (success.500 + alpha.light 20%)"
+          "$description": "Success Tinted背景 (green.500 + alpha.20)"
         },
         "warning": {
           "$type": "color",
           "$value": {
-            "color": "{color.base.warning.500}",
-            "alpha": "{alpha.light}"
+            "color": "{color.base.amber.500}",
+            "alpha": "{alpha.20}"
           },
-          "$description": "Warning Tinted背景 (warning.500 + alpha.light 20%)"
+          "$description": "Warning Tinted背景 (amber.500 + alpha.20)"
         },
         "danger": {
           "$type": "color",
           "$value": {
-            "color": "{color.base.danger.500}",
-            "alpha": "{alpha.light}"
+            "color": "{color.base.red.500}",
+            "alpha": "{alpha.20}"
           },
-          "$description": "Danger Tinted背景 (danger.500 + alpha.light 20%)"
+          "$description": "Danger Tinted背景 (red.500 + alpha.20)"
         }
       },
       "text": {
         "base": {
           "$value": "{color.base.neutral.100}",
           "$type": "color",
-          "$description": "基本テキスト(Neutral 100)"
+          "$description": "基本テキスト (neutral.100)"
         },
         "inverse": {
           "$value": "{color.base.neutral.900}",
           "$type": "color",
-          "$description": "反転テキスト(明るい背景の上用)"
+          "$description": "反転テキスト (明るい背景の上用)"
         },
         "muted": {
-          "$type": "color",
           "$value": {
             "color": "{color.text.base}",
-            "alpha": "{alpha.higher}"
+            "alpha": "{alpha.60}"
           },
-          "$description": "補助・ミュートテキスト(text.base + alpha.higher)"
+          "$type": "color",
+          "$description": "補助・ミュートテキスト (text.base + alpha.60)"
         },
         "disabled": {
-          "$value": "{color.base.neutral.700}",
+          "$value": "{color.base.neutral.500}",
           "$type": "color",
-          "$description": "無効・退行状態テキスト(Neutral 700)"
+          "$description": "無効・退行状態テキスト (neutral.500)"
         },
         "primary": {
-          "$value": "{color.base.primary.300}",
+          "$value": "{color.base.blue.300}",
           "$type": "color",
-          "$description": "プライマリテキスト・リンク"
+          "$description": "プライマリテキスト・リンク (blue.300)"
         },
         "visited": {
-          "$value": "{color.base.secondary.300}",
+          "$value": "{color.base.purple.300}",
           "$type": "color",
-          "$description": "訪問済みリンクテキスト (secondary.300 - WCAG 4.5:1準拠)"
+          "$description": "訪問済みリンクテキスト (purple.300 - WCAG 4.5:1準拠)"
         },
         "secondary": {
-          "$value": "{color.base.secondary.300}",
+          "$value": "{color.base.orange.300}",
           "$type": "color",
-          "$description": "セカンダリテキスト"
+          "$description": "セカンダリテキスト (orange.300)"
         },
         "tertiary": {
-          "$value": "{color.base.tertiary.300}",
+          "$value": "{color.base.smoke.300}",
           "$type": "color",
-          "$description": "サードテキスト"
+          "$description": "サードテキスト (smoke.300)"
         },
         "success": {
-          "$value": "{color.base.success.300}",
+          "$value": "{color.base.green.300}",
           "$type": "color",
-          "$description": "成功・健康・安全を表すテキスト"
+          "$description": "成功・健康・安全を表すテキスト (green.300)"
         },
         "warning": {
-          "$value": "{color.base.warning.300}",
+          "$value": "{color.base.amber.300}",
           "$type": "color",
-          "$description": "警告・注意を促すテキスト"
+          "$description": "警告・注意を促すテキスト (amber.300)"
         },
         "danger": {
-          "$value": "{color.base.danger.300}",
+          "$value": "{color.base.red.300}",
           "$type": "color",
-          "$description": "エラー・危険を表すテキスト"
+          "$description": "エラー・危険を表すテキスト (red.300)"
         },
         "on-primary": {
           "$value": "{color.base.white}",
           "$type": "color",
-          "$description": "bg.primary 上の文字色 (純白 #ffffff)"
+          "$description": "bg.primary 上の文字色 (コントラスト自動判定: {color.base.white})"
         },
         "on-secondary": {
           "$value": "{color.base.white}",
           "$type": "color",
-          "$description": "bg.secondary 上の文字色 (純白 #ffffff)"
+          "$description": "bg.secondary 上の文字色 (コントラスト自動判定: {color.base.white})"
         },
         "on-secondary-muted": {
-          "$value": "{color.base.secondary.300}",
+          "$value": "{color.base.orange.300}",
           "$type": "color",
           "$description": "bg.secondary-muted 上の文字色"
         },
         "on-tertiary": {
           "$value": "{color.base.white}",
           "$type": "color",
-          "$description": "bg.tertiary 上の文字色 (純白 #ffffff)"
+          "$description": "bg.tertiary 上の文字色 (コントラスト自動判定: {color.base.white})"
         },
         "on-tertiary-muted": {
-          "$value": "{color.base.tertiary.300}",
+          "$value": "{color.base.smoke.300}",
           "$type": "color",
           "$description": "bg.tertiary-muted 上の文字色"
         },
         "on-success": {
           "$value": "{color.base.white}",
           "$type": "color",
-          "$description": "bg.success 上の文字色 (純白 #ffffff)"
+          "$description": "bg.success 上の文字色 (コントラスト自動判定: {color.base.white})"
         },
         "on-success-muted": {
-          "$value": "{color.base.success.300}",
+          "$value": "{color.base.green.300}",
           "$type": "color",
           "$description": "bg.success-muted 上の文字色"
         },
         "on-warning": {
-          "$value": "{color.base.white}",
+          "$value": "{color.base.neutral.950}",
           "$type": "color",
-          "$description": "bg.warning 上の文字色 (純白 #ffffff)"
+          "$description": "bg.warning 上の文字色 (コントラスト自動判定: {color.base.neutral.950})"
         },
         "on-warning-muted": {
-          "$value": "{color.base.warning.300}",
+          "$value": "{color.base.amber.300}",
           "$type": "color",
           "$description": "bg.warning-muted 上の文字色"
         },
         "on-danger": {
           "$value": "{color.base.white}",
           "$type": "color",
-          "$description": "bg.danger 上の文字色 (純白 #ffffff)"
+          "$description": "bg.danger 上の文字色 (コントラスト自動判定: {color.base.white})"
         },
         "on-danger-muted": {
-          "$value": "{color.base.danger.300}",
+          "$value": "{color.base.red.300}",
           "$type": "color",
           "$description": "bg.danger-muted 上の文字色"
         }
       },
       "border": {
         "base": {
-          "$value": "{color.base.neutral.600}",
+          "$value": "{color.base.neutral.700}",
           "$type": "color",
-          "$description": "標準的な区切り線・コンポーネント枠 (neutral.600)"
+          "$description": "標準的な区切り線・コンポーネント枠 (neutral.700)"
         },
         "control": {
           "$value": "{color.base.neutral.400}",
@@ -3514,17 +4265,17 @@
           "$description": "操作可能なフォーム・コントロール境界線 (neutral.400 - WCAG 1.4.11 3:1以上準拠)"
         },
         "neutral": {
-          "$type": "color",
           "$value": {
             "color": "{color.base.neutral.200}",
-            "alpha": "{alpha.higher}"
+            "alpha": "{alpha.60}"
           },
-          "$description": "デフォルトのアウトライン枠線(neutral.200 + alpha.higher 60%)"
+          "$type": "color",
+          "$description": "デフォルトのアウトライン枠線 (neutral.200 + alpha.60)"
         },
         "muted": {
-          "$value": "{color.base.neutral.700}",
+          "$value": "{color.base.neutral.800}",
           "$type": "color",
-          "$description": "控えめな区切り線 (neutral.700)"
+          "$description": "控えめな区切り線 (neutral.800)"
         },
         "focus": {
           "$value": "{color.base.focus-outer}",
@@ -3537,67 +4288,67 @@
           "$description": "2重フォーカスリングの内側シャドウ色 (背景非依存の視認性担保)"
         },
         "primary": {
-          "$value": "{color.base.primary.500}",
+          "$value": "{color.base.blue.400}",
           "$type": "color",
-          "$description": "プライマリアクション枠線 (primary.500)"
+          "$description": "プライマリアクション枠線 (blue.400)"
         },
         "primary-muted": {
-          "$value": "{color.base.primary.200}",
+          "$value": "{color.base.blue.700}",
           "$type": "color",
           "$description": "プライマリ用の控えめな枠線・仕切り線"
         },
         "secondary": {
-          "$value": "{color.base.secondary.500}",
+          "$value": "{color.base.orange.400}",
           "$type": "color",
-          "$description": "セカンダリ枠線 (secondary.500)"
+          "$description": "セカンダリ枠線 (orange.400)"
         },
         "secondary-muted": {
-          "$value": "{color.base.secondary.200}",
+          "$value": "{color.base.orange.700}",
           "$type": "color",
           "$description": "セカンダリ用の控えめな枠線"
         },
         "tertiary": {
-          "$value": "{color.base.tertiary.500}",
+          "$value": "{color.base.smoke.400}",
           "$type": "color",
-          "$description": "サード枠線 (tertiary.500)"
+          "$description": "サード枠線 (smoke.400)"
         },
         "tertiary-muted": {
-          "$value": "{color.base.tertiary.200}",
+          "$value": "{color.base.smoke.700}",
           "$type": "color",
           "$description": "サード用の控えめな枠線"
         },
         "success": {
-          "$value": "{color.base.success.500}",
+          "$value": "{color.base.green.400}",
           "$type": "color",
-          "$description": "成功ステータス枠線 (success.500)"
+          "$description": "成功ステータス枠線 (green.400)"
         },
         "success-muted": {
-          "$value": "{color.base.success.200}",
+          "$value": "{color.base.green.700}",
           "$type": "color",
           "$description": "成功バッジ・通知用の控えめな枠線"
         },
         "warning": {
-          "$value": "{color.base.warning.500}",
+          "$value": "{color.base.amber.400}",
           "$type": "color",
-          "$description": "警告ステータス枠線 (warning.500)"
+          "$description": "警告ステータス枠線 (amber.400)"
         },
         "warning-muted": {
-          "$value": "{color.base.warning.200}",
+          "$value": "{color.base.amber.700}",
           "$type": "color",
           "$description": "注意・警告バッジ用ミュート枠線"
         },
         "danger": {
-          "$value": "{color.base.danger.500}",
+          "$value": "{color.base.red.400}",
           "$type": "color",
-          "$description": "危険ステータス枠線 (danger.500)"
+          "$description": "危険ステータス枠線 (red.400)"
         },
         "danger-muted": {
-          "$value": "{color.base.danger.200}",
+          "$value": "{color.base.red.700}",
           "$type": "color",
           "$description": "危険・エラー用バッジやソフトアラート枠"
         },
         "inverse": {
-          "$value": "{color.base.primary.200}",
+          "$value": "{color.base.neutral.300}",
           "$type": "color",
           "$description": "反転コンテナ用の枠線・仕切り線"
         }
@@ -3607,7 +4358,7 @@
           "$type": "color",
           "$value": {
             "color": "{color.base.white}",
-            "alpha": "{alpha.low}"
+            "alpha": "{alpha.16}"
           },
           "$description": "ホバー時に被せる半透明グロウベール (16%)"
         },
@@ -3615,7 +4366,7 @@
           "$type": "color",
           "$value": {
             "color": "{color.base.white}",
-            "alpha": "{alpha.high}"
+            "alpha": "{alpha.30}"
           },
           "$description": "アクティブ・クリック時に明瞭に灯る半透明グロウベール (30%)"
         }
@@ -3926,7 +4677,7 @@
         "$description": "標準要素の丸み"
       },
       "container": {
-        "$value": "{borderRadius.base.xl}",
+        "$value": "{borderRadius.base.2xl}",
         "$type": "dimension",
         "$description": "カード・コンテナの丸み (24px)"
       },
@@ -4016,7 +4767,7 @@
         "$value": {
           "backgroundColor": {
             "color": "{color.bg.surface}",
-            "alpha": "{alpha.highest}"
+            "alpha": "{alpha.88}"
           },
           "backdropFilter": "{blur.base.md}",
           "border": {
@@ -4037,7 +4788,12 @@
         "disabled": {
           "$value": 0.45,
           "$type": "opacity",
-          "$description": "要素の非活性・無効化状態 (45%透過)"
+          "$description": "要素の非活性・無効化状態 (45%不透明)"
+        },
+        "pending": {
+          "$value": 0.75,
+          "$type": "opacity",
+          "$description": "処理待ち・応答待機中の状態 (75%不透明)"
         },
         "solid": {
           "$value": 1,
@@ -5819,17 +6575,17 @@
         {
           "title": "1. Tinted Variants (.badge--tinted)",
           "description": "淡い色合いの背景を持つ標準のステータスバッジです。",
-          "html": "<div class=\"stack stack--horizontal stack--gap-sm stack--wrap\"><span class=\"badge badge--tinted\"><span class=\"badge__label\">Default</span></span><span class=\"badge badge--tinted badge--primary\"><span class=\"badge__label\">Primary</span></span><span class=\"badge badge--tinted badge--accent\"><span class=\"badge__label\">Accent</span></span><span class=\"badge badge--tinted badge--success\"><span class=\"badge__label\">Success</span></span><span class=\"badge badge--tinted badge--warning\"><span class=\"badge__label\">Warning</span></span><span class=\"badge badge--tinted badge--danger\"><span class=\"badge__label\">Danger</span></span></div>"
+          "html": "<div class=\"stack stack--horizontal stack--gap-sm stack--wrap\"><span class=\"badge badge--tinted\"><span class=\"badge__label\">Default</span></span><span class=\"badge badge--tinted badge--primary\"><span class=\"badge__label\">Primary</span></span><span class=\"badge badge--tinted badge--secondary\"><span class=\"badge__label\">Secondary</span></span><span class=\"badge badge--tinted badge--tertiary\"><span class=\"badge__label\">Tertiary</span></span><span class=\"badge badge--tinted badge--success\"><span class=\"badge__label\">Success</span></span><span class=\"badge badge--tinted badge--warning\"><span class=\"badge__label\">Warning</span></span><span class=\"badge badge--tinted badge--danger\"><span class=\"badge__label\">Danger</span></span></div>"
         },
         {
           "title": "2. Outlined Variants (.badge--outlined)",
           "description": "境界線のみで構成された軽量なバッジです。",
-          "html": "<div class=\"stack stack--horizontal stack--gap-sm stack--wrap\"><span class=\"badge badge--outlined\"><span class=\"badge__label\">Default</span></span><span class=\"badge badge--outlined badge--primary\"><span class=\"badge__label\">Primary</span></span><span class=\"badge badge--outlined badge--accent\"><span class=\"badge__label\">Accent</span></span><span class=\"badge badge--outlined badge--success\"><span class=\"badge__label\">Success</span></span><span class=\"badge badge--outlined badge--warning\"><span class=\"badge__label\">Warning</span></span><span class=\"badge badge--outlined badge--danger\"><span class=\"badge__label\">Danger</span></span></div>"
+          "html": "<div class=\"stack stack--horizontal stack--gap-sm stack--wrap\"><span class=\"badge badge--outlined\"><span class=\"badge__label\">Default</span></span><span class=\"badge badge--outlined badge--primary\"><span class=\"badge__label\">Primary</span></span><span class=\"badge badge--outlined badge--secondary\"><span class=\"badge__label\">Secondary</span></span><span class=\"badge badge--outlined badge--tertiary\"><span class=\"badge__label\">Tertiary</span></span><span class=\"badge badge--outlined badge--success\"><span class=\"badge__label\">Success</span></span><span class=\"badge badge--outlined badge--warning\"><span class=\"badge__label\">Warning</span></span><span class=\"badge badge--outlined badge--danger\"><span class=\"badge__label\">Danger</span></span></div>"
         },
         {
           "title": "3. Filled Variants (.badge--filled)",
           "description": "高コントラストな面塗り背景を持つバッジです。",
-          "html": "<div class=\"stack stack--horizontal stack--gap-sm stack--wrap\"><span class=\"badge badge--filled\"><span class=\"badge__label\">Default</span></span><span class=\"badge badge--filled badge--primary\"><span class=\"badge__label\">Primary</span></span><span class=\"badge badge--filled badge--accent\"><span class=\"badge__label\">Accent</span></span><span class=\"badge badge--filled badge--success\"><span class=\"badge__label\">Success</span></span><span class=\"badge badge--filled badge--warning\"><span class=\"badge__label\">Warning</span></span><span class=\"badge badge--filled badge--danger\"><span class=\"badge__label\">Danger</span></span></div>"
+          "html": "<div class=\"stack stack--horizontal stack--gap-sm stack--wrap\"><span class=\"badge badge--filled\"><span class=\"badge__label\">Default</span></span><span class=\"badge badge--filled badge--primary\"><span class=\"badge__label\">Primary</span></span><span class=\"badge badge--filled badge--secondary\"><span class=\"badge__label\">Secondary</span></span><span class=\"badge badge--filled badge--tertiary\"><span class=\"badge__label\">Tertiary</span></span><span class=\"badge badge--filled badge--success\"><span class=\"badge__label\">Success</span></span><span class=\"badge badge--filled badge--warning\"><span class=\"badge__label\">Warning</span></span><span class=\"badge badge--filled badge--danger\"><span class=\"badge__label\">Danger</span></span></div>"
         }
       ]
     },
@@ -6447,7 +7203,7 @@
         "loading": {
           "container": {
             "opacity": {
-              "$value": "{opacity.disabled}",
+              "$value": "{opacity.pending}",
               "$type": "opacity"
             },
             "pointerEvents": {
@@ -6460,22 +7216,22 @@
         {
           "title": "1. Plain Variants (Default)",
           "description": "背景を持たないプレーンな基本バリアントです。",
-          "html": "<div class=\"stack stack--horizontal stack--gap-md stack--wrap\"><button class=\"btn\">Default</button><button class=\"btn btn--primary\">Primary</button><button class=\"btn btn--accent\">Accent</button><button class=\"btn btn--success\">Success</button><button class=\"btn btn--warning\">Warning</button><button class=\"btn btn--danger\">Danger</button></div>"
+          "html": "<div class=\"stack stack--horizontal stack--gap-md stack--wrap\"><button class=\"btn\">Default</button><button class=\"btn btn--primary\">Primary</button><button class=\"btn btn--secondary\">Secondary</button><button class=\"btn btn--tertiary\">Tertiary</button><button class=\"btn btn--success\">Success</button><button class=\"btn btn--warning\">Warning</button><button class=\"btn btn--danger\">Danger</button></div>"
         },
         {
           "title": "2. Tinted Variants (.btn--tinted)",
           "description": "淡い色合いの背景を持つ控えめなバリアントです。",
-          "html": "<div class=\"stack stack--horizontal stack--gap-md stack--wrap\"><button class=\"btn btn--tinted\">Default</button><button class=\"btn btn--tinted btn--primary\">Primary</button><button class=\"btn btn--tinted btn--accent\">Accent</button><button class=\"btn btn--tinted btn--success\">Success</button><button class=\"btn btn--tinted btn--warning\">Warning</button><button class=\"btn btn--tinted btn--danger\">Danger</button></div>"
+          "html": "<div class=\"stack stack--horizontal stack--gap-md stack--wrap\"><button class=\"btn btn--tinted\">Default</button><button class=\"btn btn--tinted btn--primary\">Primary</button><button class=\"btn btn--tinted btn--secondary\">Secondary</button><button class=\"btn btn--tinted btn--tertiary\">Tertiary</button><button class=\"btn btn--tinted btn--success\">Success</button><button class=\"btn btn--tinted btn--warning\">Warning</button><button class=\"btn btn--tinted btn--danger\">Danger</button></div>"
         },
         {
           "title": "3. Outlined Variants (.btn--outlined)",
           "description": "境界線のみで構成されたセカンダリアクション向けバリアントです。",
-          "html": "<div class=\"stack stack--horizontal stack--gap-md stack--wrap\"><button class=\"btn btn--outlined\">Default</button><button class=\"btn btn--outlined btn--primary\">Primary</button><button class=\"btn btn--outlined btn--accent\">Accent</button><button class=\"btn btn--outlined btn--success\">Success</button><button class=\"btn btn--outlined btn--warning\">Warning</button><button class=\"btn btn--outlined btn--danger\">Danger</button></div>"
+          "html": "<div class=\"stack stack--horizontal stack--gap-md stack--wrap\"><button class=\"btn btn--outlined\">Default</button><button class=\"btn btn--outlined btn--primary\">Primary</button><button class=\"btn btn--outlined btn--secondary\">Secondary</button><button class=\"btn btn--outlined btn--tertiary\">Tertiary</button><button class=\"btn btn--outlined btn--success\">Success</button><button class=\"btn btn--outlined btn--warning\">Warning</button><button class=\"btn btn--outlined btn--danger\">Danger</button></div>"
         },
         {
           "title": "4. Filled Variants (.btn--filled)",
           "description": "塗りつぶし背景と高コントラスト文字を持つ主要アクション向けバリアントです。※ステート系（Success / Warning / Danger）は主要アクションの視覚優先度を保護するため Filled を許可していません。",
-          "html": "<div class=\"stack stack--horizontal stack--gap-md stack--wrap\"><button class=\"btn btn--filled\">Default</button><button class=\"btn btn--filled btn--primary\">Primary</button><button class=\"btn btn--filled btn--accent\">Accent</button></div>"
+          "html": "<div class=\"stack stack--horizontal stack--gap-md stack--wrap\"><button class=\"btn btn--filled\">Default</button><button class=\"btn btn--filled btn--primary\">Primary</button><button class=\"btn btn--filled btn--secondary\">Secondary</button><button class=\"btn btn--filled btn--tertiary\">Tertiary</button></div>"
         },
         {
           "title": "5. Sizes Scale (5 Levels)",
@@ -7106,7 +7862,7 @@
         {
           "title": "4. Modifiers (Color Variations)",
           "description": "セマンティックカラーを用いた面塗り（Filled）およびボーダー（Bordered）のカラーバリエーションです。",
-          "html": "<div class=\"stack stack--gap-lg\"><div class=\"stack stack--gap-sm\"><div class=\"typography-caption-xs text-muted\">Filled Modifiers</div><div class=\"grid grid--gap-lg grid--cols-wide\"><div class=\"card card--muted\"><div class=\"card__header\"><div class=\"card__title\">Muted (.card--muted)</div></div><div class=\"card__content\">淡いミュート背景（color.bg.muted）のカードです。</div><div class=\"card__footer typography-caption-sm text-muted\">Muted Footer</div></div><div class=\"card card--inverse\"><div class=\"card__header\"><div class=\"card__title\">Inverse (.card--inverse)</div></div><div class=\"card__content\">反転背景（color.bg.inverse）＋反転文字（color.text.inverse）のカードです。</div><div class=\"card__footer typography-caption-sm\">Inverse Footer</div></div><div class=\"card card--accent\"><div class=\"card__header\"><div class=\"card__title\">Accent (.card--accent)</div></div><div class=\"card__content\">アクセント背景（color.bg.accent）＋反転文字のカードです。</div><div class=\"card__footer typography-caption-sm\">Accent Footer</div></div><div class=\"card card--primary\"><div class=\"card__header\"><div class=\"card__title\">Primary (.card--primary)</div></div><div class=\"card__content\">プライマリ背景（color.bg.primary）＋反転文字のカードです。</div><div class=\"card__footer typography-caption-sm\">Primary Footer</div></div></div></div><div class=\"stack stack--gap-sm\"><div class=\"typography-caption-xs text-muted\">Bordered Modifiers (Surface Background + Colored Borders)</div><div class=\"grid grid--gap-lg grid--cols-wide\"><div class=\"card card--bordered card--primary\"><div class=\"card__header\"><div class=\"card__title\">Bordered Primary (.card--bordered.card--primary)</div></div><div class=\"card__content\">面塗り背景（color.bg.surface）に、プライマリ枠線・仕切り線（color.border.primary）を適用したカードです。</div><div class=\"card__footer typography-caption-sm text-muted\">Bordered Primary Footer</div></div><div class=\"card card--bordered card--accent\"><div class=\"card__header\"><div class=\"card__title\">Bordered Accent (.card--bordered.card--accent)</div></div><div class=\"card__content\">面塗り背景（color.bg.surface）に、アクセント枠線・仕切り線（color.border.accent）を適用したカードです。</div><div class=\"card__footer typography-caption-sm text-muted\">Bordered Accent Footer</div></div><div class=\"card card--bordered card--muted\"><div class=\"card__header\"><div class=\"card__title\">Bordered Muted (.card--bordered.card--muted)</div></div><div class=\"card__content\">面塗り背景（color.bg.surface）に、ミュート枠線・仕切り線（color.border.base）を適用したカードです。</div><div class=\"card__footer typography-caption-sm text-muted\">Bordered Muted Footer</div></div></div></div></div>"
+          "html": "<div class=\"stack stack--gap-lg\"><div class=\"stack stack--gap-sm\"><div class=\"typography-caption-xs text-muted\">Filled Modifiers</div><div class=\"grid grid--gap-lg grid--cols-wide\"><div class=\"card card--muted\"><div class=\"card__header\"><div class=\"card__title\">Muted (.card--muted)</div></div><div class=\"card__content\">淡いミュート背景（color.bg.muted）のカードです。</div><div class=\"card__footer typography-caption-sm text-muted\">Muted Footer</div></div><div class=\"card card--inverse\"><div class=\"card__header\"><div class=\"card__title\">Inverse (.card--inverse)</div></div><div class=\"card__content\">反転背景（color.bg.inverse）＋反転文字（color.text.inverse）のカードです。</div><div class=\"card__footer typography-caption-sm\">Inverse Footer</div></div><div class=\"card card--secondary\"><div class=\"card__header\"><div class=\"card__title\">Secondary (.card--secondary)</div></div><div class=\"card__content\">セカンダリ（アクセント）背景（color.bg.secondary）＋反転文字のカードです。</div><div class=\"card__footer typography-caption-sm\">Secondary Footer</div></div><div class=\"card card--tertiary\"><div class=\"card__header\"><div class=\"card__title\">Tertiary (.card--tertiary)</div></div><div class=\"card__content\">サード（控えめ）背景（color.bg.tertiary）＋反転文字のカードです。</div><div class=\"card__footer typography-caption-sm\">Tertiary Footer</div></div><div class=\"card card--primary\"><div class=\"card__header\"><div class=\"card__title\">Primary (.card--primary)</div></div><div class=\"card__content\">プライマリ背景（color.bg.primary）＋反転文字のカードです。</div><div class=\"card__footer typography-caption-sm\">Primary Footer</div></div></div></div><div class=\"stack stack--gap-sm\"><div class=\"typography-caption-xs text-muted\">Bordered Modifiers (Surface Background + Colored Borders)</div><div class=\"grid grid--gap-lg grid--cols-wide\"><div class=\"card card--bordered card--primary\"><div class=\"card__header\"><div class=\"card__title\">Bordered Primary (.card--bordered.card--primary)</div></div><div class=\"card__content\">面塗り背景（color.bg.surface）に、プライマリ枠線・仕切り線（color.border.primary）を適用したカードです。</div><div class=\"card__footer typography-caption-sm text-muted\">Bordered Primary Footer</div></div><div class=\"card card--bordered card--secondary\"><div class=\"card__header\"><div class=\"card__title\">Bordered Secondary (.card--bordered.card--secondary)</div></div><div class=\"card__content\">面塗り背景（color.bg.surface）に、セカンダリ枠線・仕切り線（color.border.secondary）を適用したカードです。</div><div class=\"card__footer typography-caption-sm text-muted\">Bordered Secondary Footer</div></div><div class=\"card card--bordered card--tertiary\"><div class=\"card__header\"><div class=\"card__title\">Bordered Tertiary (.card--bordered.card--tertiary)</div></div><div class=\"card__content\">面塗り背景（color.bg.surface）に、サード枠線・仕切り線（color.border.tertiary）を適用したカードです。</div><div class=\"card__footer typography-caption-sm text-muted\">Bordered Tertiary Footer</div></div><div class=\"card card--bordered card--muted\"><div class=\"card__header\"><div class=\"card__title\">Bordered Muted (.card--bordered.card--muted)</div></div><div class=\"card__content\">面塗り背景（color.bg.surface）に、ミュート枠線・仕切り線（color.border.base）を適用したカードです。</div><div class=\"card__footer typography-caption-sm text-muted\">Bordered Muted Footer</div></div></div></div></div>"
         }
       ]
     },
@@ -13364,17 +14120,17 @@
         {
           "title": "1. Tinted Variants (.badge--tinted)",
           "description": "淡い色合いの背景を持つ標準のステータスバッジです。",
-          "html": "<div class=\"stack stack--horizontal stack--gap-sm stack--wrap\"><span class=\"badge badge--tinted\"><span class=\"badge__label\">Default</span></span><span class=\"badge badge--tinted badge--primary\"><span class=\"badge__label\">Primary</span></span><span class=\"badge badge--tinted badge--accent\"><span class=\"badge__label\">Accent</span></span><span class=\"badge badge--tinted badge--success\"><span class=\"badge__label\">Success</span></span><span class=\"badge badge--tinted badge--warning\"><span class=\"badge__label\">Warning</span></span><span class=\"badge badge--tinted badge--danger\"><span class=\"badge__label\">Danger</span></span></div>"
+          "html": "<div class=\"stack stack--horizontal stack--gap-sm stack--wrap\"><span class=\"badge badge--tinted\"><span class=\"badge__label\">Default</span></span><span class=\"badge badge--tinted badge--primary\"><span class=\"badge__label\">Primary</span></span><span class=\"badge badge--tinted badge--secondary\"><span class=\"badge__label\">Secondary</span></span><span class=\"badge badge--tinted badge--tertiary\"><span class=\"badge__label\">Tertiary</span></span><span class=\"badge badge--tinted badge--success\"><span class=\"badge__label\">Success</span></span><span class=\"badge badge--tinted badge--warning\"><span class=\"badge__label\">Warning</span></span><span class=\"badge badge--tinted badge--danger\"><span class=\"badge__label\">Danger</span></span></div>"
         },
         {
           "title": "2. Outlined Variants (.badge--outlined)",
           "description": "境界線のみで構成された軽量なバッジです。",
-          "html": "<div class=\"stack stack--horizontal stack--gap-sm stack--wrap\"><span class=\"badge badge--outlined\"><span class=\"badge__label\">Default</span></span><span class=\"badge badge--outlined badge--primary\"><span class=\"badge__label\">Primary</span></span><span class=\"badge badge--outlined badge--accent\"><span class=\"badge__label\">Accent</span></span><span class=\"badge badge--outlined badge--success\"><span class=\"badge__label\">Success</span></span><span class=\"badge badge--outlined badge--warning\"><span class=\"badge__label\">Warning</span></span><span class=\"badge badge--outlined badge--danger\"><span class=\"badge__label\">Danger</span></span></div>"
+          "html": "<div class=\"stack stack--horizontal stack--gap-sm stack--wrap\"><span class=\"badge badge--outlined\"><span class=\"badge__label\">Default</span></span><span class=\"badge badge--outlined badge--primary\"><span class=\"badge__label\">Primary</span></span><span class=\"badge badge--outlined badge--secondary\"><span class=\"badge__label\">Secondary</span></span><span class=\"badge badge--outlined badge--tertiary\"><span class=\"badge__label\">Tertiary</span></span><span class=\"badge badge--outlined badge--success\"><span class=\"badge__label\">Success</span></span><span class=\"badge badge--outlined badge--warning\"><span class=\"badge__label\">Warning</span></span><span class=\"badge badge--outlined badge--danger\"><span class=\"badge__label\">Danger</span></span></div>"
         },
         {
           "title": "3. Filled Variants (.badge--filled)",
           "description": "高コントラストな面塗り背景を持つバッジです。",
-          "html": "<div class=\"stack stack--horizontal stack--gap-sm stack--wrap\"><span class=\"badge badge--filled\"><span class=\"badge__label\">Default</span></span><span class=\"badge badge--filled badge--primary\"><span class=\"badge__label\">Primary</span></span><span class=\"badge badge--filled badge--accent\"><span class=\"badge__label\">Accent</span></span><span class=\"badge badge--filled badge--success\"><span class=\"badge__label\">Success</span></span><span class=\"badge badge--filled badge--warning\"><span class=\"badge__label\">Warning</span></span><span class=\"badge badge--filled badge--danger\"><span class=\"badge__label\">Danger</span></span></div>"
+          "html": "<div class=\"stack stack--horizontal stack--gap-sm stack--wrap\"><span class=\"badge badge--filled\"><span class=\"badge__label\">Default</span></span><span class=\"badge badge--filled badge--primary\"><span class=\"badge__label\">Primary</span></span><span class=\"badge badge--filled badge--secondary\"><span class=\"badge__label\">Secondary</span></span><span class=\"badge badge--filled badge--tertiary\"><span class=\"badge__label\">Tertiary</span></span><span class=\"badge badge--filled badge--success\"><span class=\"badge__label\">Success</span></span><span class=\"badge badge--filled badge--warning\"><span class=\"badge__label\">Warning</span></span><span class=\"badge badge--filled badge--danger\"><span class=\"badge__label\">Danger</span></span></div>"
         }
       ]
     },
@@ -13992,7 +14748,7 @@
         "loading": {
           "container": {
             "opacity": {
-              "$value": "{opacity.disabled}",
+              "$value": "{opacity.pending}",
               "$type": "opacity"
             },
             "pointerEvents": {
@@ -14005,22 +14761,22 @@
         {
           "title": "1. Plain Variants (Default)",
           "description": "背景を持たないプレーンな基本バリアントです。",
-          "html": "<div class=\"stack stack--horizontal stack--gap-md stack--wrap\"><button class=\"btn\">Default</button><button class=\"btn btn--primary\">Primary</button><button class=\"btn btn--accent\">Accent</button><button class=\"btn btn--success\">Success</button><button class=\"btn btn--warning\">Warning</button><button class=\"btn btn--danger\">Danger</button></div>"
+          "html": "<div class=\"stack stack--horizontal stack--gap-md stack--wrap\"><button class=\"btn\">Default</button><button class=\"btn btn--primary\">Primary</button><button class=\"btn btn--secondary\">Secondary</button><button class=\"btn btn--tertiary\">Tertiary</button><button class=\"btn btn--success\">Success</button><button class=\"btn btn--warning\">Warning</button><button class=\"btn btn--danger\">Danger</button></div>"
         },
         {
           "title": "2. Tinted Variants (.btn--tinted)",
           "description": "淡い色合いの背景を持つ控えめなバリアントです。",
-          "html": "<div class=\"stack stack--horizontal stack--gap-md stack--wrap\"><button class=\"btn btn--tinted\">Default</button><button class=\"btn btn--tinted btn--primary\">Primary</button><button class=\"btn btn--tinted btn--accent\">Accent</button><button class=\"btn btn--tinted btn--success\">Success</button><button class=\"btn btn--tinted btn--warning\">Warning</button><button class=\"btn btn--tinted btn--danger\">Danger</button></div>"
+          "html": "<div class=\"stack stack--horizontal stack--gap-md stack--wrap\"><button class=\"btn btn--tinted\">Default</button><button class=\"btn btn--tinted btn--primary\">Primary</button><button class=\"btn btn--tinted btn--secondary\">Secondary</button><button class=\"btn btn--tinted btn--tertiary\">Tertiary</button><button class=\"btn btn--tinted btn--success\">Success</button><button class=\"btn btn--tinted btn--warning\">Warning</button><button class=\"btn btn--tinted btn--danger\">Danger</button></div>"
         },
         {
           "title": "3. Outlined Variants (.btn--outlined)",
           "description": "境界線のみで構成されたセカンダリアクション向けバリアントです。",
-          "html": "<div class=\"stack stack--horizontal stack--gap-md stack--wrap\"><button class=\"btn btn--outlined\">Default</button><button class=\"btn btn--outlined btn--primary\">Primary</button><button class=\"btn btn--outlined btn--accent\">Accent</button><button class=\"btn btn--outlined btn--success\">Success</button><button class=\"btn btn--outlined btn--warning\">Warning</button><button class=\"btn btn--outlined btn--danger\">Danger</button></div>"
+          "html": "<div class=\"stack stack--horizontal stack--gap-md stack--wrap\"><button class=\"btn btn--outlined\">Default</button><button class=\"btn btn--outlined btn--primary\">Primary</button><button class=\"btn btn--outlined btn--secondary\">Secondary</button><button class=\"btn btn--outlined btn--tertiary\">Tertiary</button><button class=\"btn btn--outlined btn--success\">Success</button><button class=\"btn btn--outlined btn--warning\">Warning</button><button class=\"btn btn--outlined btn--danger\">Danger</button></div>"
         },
         {
           "title": "4. Filled Variants (.btn--filled)",
           "description": "塗りつぶし背景と高コントラスト文字を持つ主要アクション向けバリアントです。※ステート系（Success / Warning / Danger）は主要アクションの視覚優先度を保護するため Filled を許可していません。",
-          "html": "<div class=\"stack stack--horizontal stack--gap-md stack--wrap\"><button class=\"btn btn--filled\">Default</button><button class=\"btn btn--filled btn--primary\">Primary</button><button class=\"btn btn--filled btn--accent\">Accent</button></div>"
+          "html": "<div class=\"stack stack--horizontal stack--gap-md stack--wrap\"><button class=\"btn btn--filled\">Default</button><button class=\"btn btn--filled btn--primary\">Primary</button><button class=\"btn btn--filled btn--secondary\">Secondary</button><button class=\"btn btn--filled btn--tertiary\">Tertiary</button></div>"
         },
         {
           "title": "5. Sizes Scale (5 Levels)",
@@ -14651,7 +15407,7 @@
         {
           "title": "4. Modifiers (Color Variations)",
           "description": "セマンティックカラーを用いた面塗り（Filled）およびボーダー（Bordered）のカラーバリエーションです。",
-          "html": "<div class=\"stack stack--gap-lg\"><div class=\"stack stack--gap-sm\"><div class=\"typography-caption-xs text-muted\">Filled Modifiers</div><div class=\"grid grid--gap-lg grid--cols-wide\"><div class=\"card card--muted\"><div class=\"card__header\"><div class=\"card__title\">Muted (.card--muted)</div></div><div class=\"card__content\">淡いミュート背景（color.bg.muted）のカードです。</div><div class=\"card__footer typography-caption-sm text-muted\">Muted Footer</div></div><div class=\"card card--inverse\"><div class=\"card__header\"><div class=\"card__title\">Inverse (.card--inverse)</div></div><div class=\"card__content\">反転背景（color.bg.inverse）＋反転文字（color.text.inverse）のカードです。</div><div class=\"card__footer typography-caption-sm\">Inverse Footer</div></div><div class=\"card card--accent\"><div class=\"card__header\"><div class=\"card__title\">Accent (.card--accent)</div></div><div class=\"card__content\">アクセント背景（color.bg.accent）＋反転文字のカードです。</div><div class=\"card__footer typography-caption-sm\">Accent Footer</div></div><div class=\"card card--primary\"><div class=\"card__header\"><div class=\"card__title\">Primary (.card--primary)</div></div><div class=\"card__content\">プライマリ背景（color.bg.primary）＋反転文字のカードです。</div><div class=\"card__footer typography-caption-sm\">Primary Footer</div></div></div></div><div class=\"stack stack--gap-sm\"><div class=\"typography-caption-xs text-muted\">Bordered Modifiers (Surface Background + Colored Borders)</div><div class=\"grid grid--gap-lg grid--cols-wide\"><div class=\"card card--bordered card--primary\"><div class=\"card__header\"><div class=\"card__title\">Bordered Primary (.card--bordered.card--primary)</div></div><div class=\"card__content\">面塗り背景（color.bg.surface）に、プライマリ枠線・仕切り線（color.border.primary）を適用したカードです。</div><div class=\"card__footer typography-caption-sm text-muted\">Bordered Primary Footer</div></div><div class=\"card card--bordered card--accent\"><div class=\"card__header\"><div class=\"card__title\">Bordered Accent (.card--bordered.card--accent)</div></div><div class=\"card__content\">面塗り背景（color.bg.surface）に、アクセント枠線・仕切り線（color.border.accent）を適用したカードです。</div><div class=\"card__footer typography-caption-sm text-muted\">Bordered Accent Footer</div></div><div class=\"card card--bordered card--muted\"><div class=\"card__header\"><div class=\"card__title\">Bordered Muted (.card--bordered.card--muted)</div></div><div class=\"card__content\">面塗り背景（color.bg.surface）に、ミュート枠線・仕切り線（color.border.base）を適用したカードです。</div><div class=\"card__footer typography-caption-sm text-muted\">Bordered Muted Footer</div></div></div></div></div>"
+          "html": "<div class=\"stack stack--gap-lg\"><div class=\"stack stack--gap-sm\"><div class=\"typography-caption-xs text-muted\">Filled Modifiers</div><div class=\"grid grid--gap-lg grid--cols-wide\"><div class=\"card card--muted\"><div class=\"card__header\"><div class=\"card__title\">Muted (.card--muted)</div></div><div class=\"card__content\">淡いミュート背景（color.bg.muted）のカードです。</div><div class=\"card__footer typography-caption-sm text-muted\">Muted Footer</div></div><div class=\"card card--inverse\"><div class=\"card__header\"><div class=\"card__title\">Inverse (.card--inverse)</div></div><div class=\"card__content\">反転背景（color.bg.inverse）＋反転文字（color.text.inverse）のカードです。</div><div class=\"card__footer typography-caption-sm\">Inverse Footer</div></div><div class=\"card card--secondary\"><div class=\"card__header\"><div class=\"card__title\">Secondary (.card--secondary)</div></div><div class=\"card__content\">セカンダリ（アクセント）背景（color.bg.secondary）＋反転文字のカードです。</div><div class=\"card__footer typography-caption-sm\">Secondary Footer</div></div><div class=\"card card--tertiary\"><div class=\"card__header\"><div class=\"card__title\">Tertiary (.card--tertiary)</div></div><div class=\"card__content\">サード（控えめ）背景（color.bg.tertiary）＋反転文字のカードです。</div><div class=\"card__footer typography-caption-sm\">Tertiary Footer</div></div><div class=\"card card--primary\"><div class=\"card__header\"><div class=\"card__title\">Primary (.card--primary)</div></div><div class=\"card__content\">プライマリ背景（color.bg.primary）＋反転文字のカードです。</div><div class=\"card__footer typography-caption-sm\">Primary Footer</div></div></div></div><div class=\"stack stack--gap-sm\"><div class=\"typography-caption-xs text-muted\">Bordered Modifiers (Surface Background + Colored Borders)</div><div class=\"grid grid--gap-lg grid--cols-wide\"><div class=\"card card--bordered card--primary\"><div class=\"card__header\"><div class=\"card__title\">Bordered Primary (.card--bordered.card--primary)</div></div><div class=\"card__content\">面塗り背景（color.bg.surface）に、プライマリ枠線・仕切り線（color.border.primary）を適用したカードです。</div><div class=\"card__footer typography-caption-sm text-muted\">Bordered Primary Footer</div></div><div class=\"card card--bordered card--secondary\"><div class=\"card__header\"><div class=\"card__title\">Bordered Secondary (.card--bordered.card--secondary)</div></div><div class=\"card__content\">面塗り背景（color.bg.surface）に、セカンダリ枠線・仕切り線（color.border.secondary）を適用したカードです。</div><div class=\"card__footer typography-caption-sm text-muted\">Bordered Secondary Footer</div></div><div class=\"card card--bordered card--tertiary\"><div class=\"card__header\"><div class=\"card__title\">Bordered Tertiary (.card--bordered.card--tertiary)</div></div><div class=\"card__content\">面塗り背景（color.bg.surface）に、サード枠線・仕切り線（color.border.tertiary）を適用したカードです。</div><div class=\"card__footer typography-caption-sm text-muted\">Bordered Tertiary Footer</div></div><div class=\"card card--bordered card--muted\"><div class=\"card__header\"><div class=\"card__title\">Bordered Muted (.card--bordered.card--muted)</div></div><div class=\"card__content\">面塗り背景（color.bg.surface）に、ミュート枠線・仕切り線（color.border.base）を適用したカードです。</div><div class=\"card__footer typography-caption-sm text-muted\">Bordered Muted Footer</div></div></div></div></div>"
         }
       ]
     },

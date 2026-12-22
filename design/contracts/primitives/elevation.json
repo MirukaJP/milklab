@@ -2,16 +2,32 @@
   "$schema": "https://design-tokens.github.io/dtcg/1.0/schema.json",
   "shadow": {
     "base": {
+      "none": {
+        "$value": "none",
+        "$type": "shadow",
+        "$description": "影なし (フラット要素用)"
+      },
+      "xs": {
+        "$value": {
+          "offsetX": "0px",
+          "offsetY": "1px",
+          "blur": "3px",
+          "spread": "0px",
+          "color": "rgba(9, 10, 11, 0.06)"
+        },
+        "$type": "shadow",
+        "$description": "ボタン・インプット等の極微細な接地影"
+      },
       "sm": {
         "$value": {
           "offsetX": "0px",
           "offsetY": "2px",
           "blur": "8px",
           "spread": "0px",
-          "color": "rgba(25, 42, 70, 0.08)"
+          "color": "rgba(9, 10, 11, 0.08)"
         },
         "$type": "shadow",
-        "$description": "カードなどの静的で自然な薄い青み影"
+        "$description": "カードなどの静的で自然な薄い影"
       },
       "md": {
         "$value": {
@@ -19,10 +35,10 @@
           "offsetY": "4px",
           "blur": "16px",
           "spread": "-1px",
-          "color": "rgba(25, 42, 70, 0.12)"
+          "color": "rgba(9, 10, 11, 0.12)"
         },
         "$type": "shadow",
-        "$description": "ドロップダウンなどの少し浮いた青み影"
+        "$description": "ドロップダウンなどの少し浮いた影"
       },
       "lg": {
         "$value": {
@@ -30,7 +46,7 @@
           "offsetY": "8px",
           "blur": "24px",
           "spread": "-2px",
-          "color": "rgba(25, 42, 70, 0.16)"
+          "color": "rgba(9, 10, 11, 0.16)"
         },
         "$type": "shadow",
         "$description": "ホバー時やダイアログの強い浮遊感"
@@ -41,34 +57,39 @@
           "offsetY": "16px",
           "blur": "36px",
           "spread": "-4px",
-          "color": "rgba(25, 42, 70, 0.20)"
+          "color": "rgba(9, 10, 11, 0.2)"
         },
         "$type": "shadow",
-        "$description": "モーダル等の最前面の深いリッチな影"
+        "$description": "モーダル等の最前面の深い影"
       }
     }
   },
   "blur": {
     "base": {
-      "sm": {
-        "$value": "2px",
+      "none": {
+        "$value": "0px",
         "$type": "dimension",
-        "$description": "すりガラス(極弱)"
+        "$description": "ブラーなし (0px)"
       },
-      "md": {
+      "sm": {
         "$value": "4px",
         "$type": "dimension",
-        "$description": "すりガラス(弱)"
+        "$description": "すりガラス (弱・4px)"
       },
-      "lg": {
-        "$value": "6px",
-        "$type": "dimension",
-        "$description": "すりガラス(中)"
-      },
-      "xl": {
+      "md": {
         "$value": "8px",
         "$type": "dimension",
-        "$description": "すりガラス(強)"
+        "$description": "すりガラス (標準・8px)"
+      },
+      "lg": {
+        "$value": "16px",
+        "$type": "dimension",
+        "$description": "すりガラス (強・16px)"
+      },
+      "xl": {
+        "$value": "24px",
+        "$type": "dimension",
+        "$description": "すりガラス (極強・24px)"
       }
     }
   }

@@ -3,12 +3,12 @@
   "font": {
     "family": {
       "sans": {
-        "$value": "sans-serif",
+        "$value": "\"Helvetica Neue\", Arial, \"Hiragino Kaku Gothic ProN\", \"Hiragino Sans\", \"Noto Sans JP\", sans-serif",
         "$type": "fontFamily",
         "$description": "Primary sans font"
       },
       "mono": {
-        "$value": "'Fira Code', monospace",
+        "$value": "'Fira Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace",
         "$type": "fontFamily",
         "$description": "Code and monospace font"
       }
@@ -165,6 +165,26 @@
       }
     },
     "letterSpacing": {
+      "punct-half": {
+        "$value": "-0.5em",
+        "$type": "dimension",
+        "$description": "日本語約物（「」。、）の半角詰め用"
+      },
+      "punct-quarter": {
+        "$value": "-0.25em",
+        "$type": "dimension",
+        "$description": "日本語約物・連続約物の四分詰め用"
+      },
+      "tight": {
+        "$value": "-0.02em",
+        "$type": "dimension",
+        "$description": "大見出し・ヒーローの引き締め用"
+      },
+      "snug": {
+        "$value": "-0.01em",
+        "$type": "dimension",
+        "$description": "中見出し・UIタイトルの微細な引き締め用"
+      },
       "normal": {
         "$value": "0em",
         "$type": "dimension",
@@ -174,13 +194,28 @@
         "$value": "0.08em",
         "$type": "dimension",
         "$description": "見出し・ナビゲーション用の広めの文字間隔"
+      },
+      "wider": {
+        "$value": "0.12em",
+        "$type": "dimension",
+        "$description": "キャプション・オーバーライン用の広い文字間隔"
       }
     },
     "lineHeight": {
+      "none": {
+        "$value": 1,
+        "$type": "lineHeight",
+        "$description": "バッジ・ボタン・単行ラベル向けの詰まった行間"
+      },
       "tight": {
         "$value": 1.25,
         "$type": "lineHeight",
         "$description": "見出し向け・タイトな行間"
+      },
+      "snug": {
+        "$value": 1.375,
+        "$type": "lineHeight",
+        "$description": "小見出し・カードタイトル向けのやや詰まった行間"
       },
       "normal": {
         "$value": 1.5,
@@ -195,7 +230,7 @@
       "loose": {
         "$value": 2,
         "$type": "lineHeight",
-        "$description": "さらに行間の広い開放的・詩的な長文および広大スペース向けの行間"
+        "$description": "さらに行間の広い開放的な長文向けの行間"
       }
     }
   }

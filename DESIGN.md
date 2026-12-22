@@ -73,8 +73,8 @@ AIアシスタント（エージェント）および開発者が本プロジェ
 
 ### 4.1 最小シード自律展開原則 (Zero-to-One Autonomous Derivation)
 本システムは、`BRAND.md` に `seeds.colors.primary`（HEX 1色）と基本メタデータしか存在しない場合でも、UIシステム全体を完全に自己展開できなければならない。
-* **知覚均等色空間（OKLCH）の採用**: 人間の視覚特性に基づき、11段階（50〜950）のトーンスケールを等歩度で合成。
-* **調和色の自動導出**: `primary` を基準に、類似色（`secondary`: +45°）、補色対比（`tertiary`: +180°）、調和グレー（`neutral`: 微小彩度）、およびセマンティックステータス（`success`: 145°, `warning`: 75°, `danger`: 25°）を破綻なく自動計算する。
+* **12色相 × 15段階の汎用 OKLCH プリミティブ**: `primary` を基準アンカーとして 12色相汎用ヒュー（`red`〜`pink`）、無彩色スレート `neutral`（指定時は色相・彩度を保持）、低彩度 `smoke` の各15段階（`25–975`）を合成する。イエロー／アンバー／ライム域には単調増加の明度リフトと暗部暖色シフトを適用し、`effectiveL` 基準でシード色を保持する。
+* **セマンティック役割マッピングとコントラスト自動ペアリング**: `default` は `neutral`、`secondary` は対比・スプリット補色系の汎用ヒュー、`tertiary` は控えめな `smoke`、`success`/`warning`/`danger` は `green`/`amber`/`red`（`primary`/`secondary` と衝突時は `lime`/`orange` へ自動シフト）へ割り当て、`bg.<role>` × `text.on-<role>` は実測 WCAG コントラスト比で自動選択する（高明度色相は `400` × `neutral.950`、通常色相は `600` × `white`）。
 
 ### 4.2 分離の原則とトークン反転 (Token Inversion Pattern)
 スタイルの定義（Tokens）と、構造・振る舞い（Components）は完全に分離される。

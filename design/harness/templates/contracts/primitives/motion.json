@@ -1,6 +1,11 @@
 {
   "$schema": "https://design-tokens.github.io/dtcg/1.0/schema.json",
   "duration": {
+    "none": {
+      "$value": "0ms",
+      "$type": "duration",
+      "$description": "アニメーション無効・prefers-reduced-motion対応 (0ms)"
+    },
     "instant": {
       "$value": "50ms",
       "$type": "duration",
@@ -20,9 +25,19 @@
       "$value": "300ms",
       "$type": "duration",
       "$description": "モーダル・ドロワー等の大きな移動 (300ms)"
+    },
+    "slower": {
+      "$value": "450ms",
+      "$type": "duration",
+      "$description": "大型パネル・ページレベル遷移 (450ms)"
     }
   },
   "easing": {
+    "linear": {
+      "$value": "linear",
+      "$type": "cubicBezier",
+      "$description": "等速（ローディングスピナー等の連続回転用）"
+    },
     "standard": {
       "$value": "cubic-bezier(0.2, 0, 0, 1)",
       "$type": "cubicBezier",
@@ -37,6 +52,11 @@
       "$value": "cubic-bezier(0.4, 0, 1, 1)",
       "$type": "cubicBezier",
       "$description": "滑らかな加速"
+    },
+    "ease-in-out": {
+      "$value": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "$type": "cubicBezier",
+      "$description": "対称的な加減速（開閉・移動遷移用）"
     }
   }
 }

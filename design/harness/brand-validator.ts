@@ -1,6 +1,11 @@
 import * as fs from 'fs';
 import * as path from 'path';
-import { deriveHarmonizedSeeds, deriveHarmonizedFocusColors, DADS_FOCUS_COLORS } from './core/color-engine';
+import {
+  generateUniversalPalette,
+  deriveHarmonizedFocusColors,
+  DADS_FOCUS_COLORS,
+  type SemanticRoleMapping
+} from './core/color-engine';
 
 const rootDir = path.resolve(__dirname, '../../');
 export function getBrandMdPath(root = rootDir): string {
@@ -24,6 +29,7 @@ export interface BrandSeeds {
     [key: string]: string | undefined;
   };
   typography?: {
+    language?: 'ja' | 'en';
     sans?: string;
     mono?: string;
     base_size_px?: number;
@@ -53,6 +59,8 @@ export interface BrandMetadata {
   version: string;
   description?: string;
   seeds: BrandSeeds;
+  roleMapping?: SemanticRoleMapping;
+  explicitColorKeys?: string[];
   body: string;
 }
 
@@ -161,42 +169,61 @@ export function validateAndEnrichBrand(brand: BrandMetadata): { valid: boolean; 
     errors.push('❌ [Critical] "seeds.colors.primary" is required. Specify a valid hex/color code.');
   }
 
-  // 2. Semi-Critical (Primary-based OKLCH Dynamic Harmony Defaults)
+  // 2. Semi-Critical (12-Hue Universal Palette + Semantic Role Mapping)
   const colors = brand.seeds.colors || (brand.seeds.colors = { primary: '#3b74bc' });
 
-  if (colors.primary) {
-    const harmonized = deriveHarmonizedSeeds(colors.primary);
+  const explicitColorKeys = Object.entries(colors)
+    .filter(([, val]) => typeof val === 'string' && val.trim().startsWith('#'))
+    .map(([key]) => key);
+  brand.explicitColorKeys = explicitColorKeys;
+  const explicitKeySet = new Set(explicitColorKeys);
 
-    if (!colors.neutral) {
-      colors.neutral = harmonized.neutral;
-      warnings.push(`ℹ️ [Derived] "seeds.colors.neutral" not provided. Primary-harmonized OKLCH gray (${harmonized.neutral}) applied.`);
-    }
-    if (!colors.secondary) {
-      colors.secondary = harmonized.secondary;
-      warnings.push(`ℹ️ [Derived] "seeds.colors.secondary" not provided. Primary-harmonized OKLCH tone (${harmonized.secondary}) applied.`);
-    }
-    if (!colors.tertiary) {
-      colors.tertiary = harmonized.tertiary;
-      warnings.push(`ℹ️ [Derived] "seeds.colors.tertiary" not provided. Primary-harmonized OKLCH tone (${harmonized.tertiary}) applied.`);
-    }
-    if (!colors.success) {
-      colors.success = harmonized.success;
-      warnings.push(`ℹ️ [Derived] "seeds.colors.success" not provided. Primary-fitted OKLCH green (${harmonized.success}) applied.`);
-    }
-    if (!colors.warning) {
-      colors.warning = harmonized.warning;
-      warnings.push(`ℹ️ [Derived] "seeds.colors.warning" not provided. Primary-fitted OKLCH amber (${harmonized.warning}) applied.`);
-    }
-    if (!colors.danger) {
-      colors.danger = harmonized.danger;
-      warnings.push(`ℹ️ [Derived] "seeds.colors.danger" not provided. Primary-fitted OKLCH crimson (${harmonized.danger}) applied.`);
+  if (colors.primary) {
+    const hasExplicitNeutral = explicitKeySet.has('neutral');
+    const palette = generateUniversalPalette(
+      colors.primary,
+      hasExplicitNeutral ? colors.neutral : undefined
+    );
+
+    const roleMapping: SemanticRoleMapping = {
+      default: 'neutral',
+      primary: palette.primaryAnchorHue,
+      secondary: explicitKeySet.has('secondary') ? 'secondary' : palette.roleMapping.secondary,
+      tertiary: explicitKeySet.has('tertiary') ? 'tertiary' : palette.roleMapping.tertiary,
+      success: explicitKeySet.has('success') ? 'success' : palette.roleMapping.success,
+      warning: explicitKeySet.has('warning') ? 'warning' : palette.roleMapping.warning,
+      danger: explicitKeySet.has('danger') ? 'danger' : palette.roleMapping.danger
+    };
+    brand.roleMapping = roleMapping;
+
+    warnings.push(
+      `ℹ️ [Mapped] "default" -> neutral (${hasExplicitNeutral ? colors.neutral : 'achromatic slate'}).`
+    );
+    warnings.push(
+      `ℹ️ [Mapped] "primary" -> ${roleMapping.primary} (anchor from ${colors.primary}).`
+    );
+    for (const role of ['secondary', 'tertiary', 'success', 'warning', 'danger'] as const) {
+      if (explicitKeySet.has(role)) {
+        warnings.push(
+          `ℹ️ [Mapped] "${role}" -> ${role} (explicit seed ${colors[role]}).`
+        );
+      } else {
+        warnings.push(
+          `ℹ️ [Mapped] "${role}" -> ${roleMapping[role]} (universal palette auto-mapping).`
+        );
+      }
     }
   }
 
   // 3. Optional (Fallbacks)
+  const DEFAULT_SANS_JA = '"Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", sans-serif';
+  const DEFAULT_SANS_EN = "system-ui, -apple-system, 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', sans-serif";
+  const DEFAULT_MONO = "'Fira Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace";
+
   const typography = brand.seeds.typography || (brand.seeds.typography = {});
-  typography.sans = typography.sans || "sans-serif";
-  typography.mono = typography.mono || "'Fira Code', monospace";
+  typography.language = typography.language || 'ja';
+  typography.sans = typography.sans || (typography.language === 'en' ? DEFAULT_SANS_EN : DEFAULT_SANS_JA);
+  typography.mono = typography.mono || DEFAULT_MONO;
   typography.base_size_px = typography.base_size_px || 16;
   typography.scale_ratio = typography.scale_ratio || 1.25;
 

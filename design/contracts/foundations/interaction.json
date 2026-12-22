@@ -9,7 +9,12 @@
     "disabled": {
       "$value": 0.45,
       "$type": "opacity",
-      "$description": "要素の非活性・無効化状態 (45%透過)"
+      "$description": "要素の非活性・無効化状態 (45%不透明)"
+    },
+    "pending": {
+      "$value": 0.75,
+      "$type": "opacity",
+      "$description": "処理待ち・応答待機中の状態 (75%不透明)"
     },
     "solid": {
       "$value": 1,

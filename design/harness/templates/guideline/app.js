@@ -443,7 +443,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   // =========================================================
   const typoGroups = document.getElementById('typography-groups');
   if (typoGroups && tokens?.primitive?.font) {
-    const { size, weight, lineHeight, family } = tokens.primitive.font;
+    const { size, weight, lineHeight, letterSpacing, family } = tokens.primitive.font;
     let typoScalesHtml = '';
 
     // Font Family
@@ -521,6 +521,30 @@ document.addEventListener('DOMContentLoaded', async () => {
           <div class="stack stack--gap-xs" style="border-bottom: var(--spacing-base-px) solid var(--color-border-muted); padding-bottom: var(--spacing-base-3);">
             <div class="font-mono text-muted typography-caption-xs">lineHeight.${k} (${val})</div>
             <div class="typography-body-base" style="line-height: var(--font-lineHeight-${k});">デザインシステムは単なる規則の集積ではなく、プロダクト全体で心地よい視覚体験を紡ぎ出すための共通言語です。タイポグラフィにおける行間（Line Height）は、文字の大きさや視線移動の負荷に直結し、長文読解の快適さや情報伝達の明瞭さを左右する極めて重要な要素です。適切な垂直リズムを保つことで、どのような画面幅やデバイスにおいても破綻のない自然で調和のとれた組版を実現します。</div>
+          </div>
+        `;
+      }
+      typoScalesHtml += `</div></div>`;
+    }
+
+    // Letter Spacing (文字詰め・トラッキング)
+    if (letterSpacing) {
+      typoScalesHtml += `
+        <div class="card card--bordered">
+          <div class="card__header"><div class="card__title">Letter Spacing Scales</div></div>
+          <div class="card__content stack stack--gap-lg">
+      `;
+      for (const [k, v] of Object.entries(letterSpacing)) {
+        const val = v?.$value || v;
+        const desc = v?.$description || '';
+        const isPunct = k.startsWith('punct-');
+        const sampleHtml = isPunct
+          ? `日本語<span style="letter-spacing: var(--font-letterSpacing-${k});">の</span>「約物詰め<span style="letter-spacing: var(--font-letterSpacing-${k});">」</span>を比較します<span style="letter-spacing: var(--font-letterSpacing-${k});">。</span>たとえば<span style="letter-spacing: var(--font-letterSpacing-${k});">、</span>「デザイン<span style="letter-spacing: var(--font-letterSpacing-${k});">」</span>の視認性<span style="letter-spacing: var(--font-letterSpacing-${k});">。</span>`
+          : `<span style="letter-spacing: var(--font-letterSpacing-${k});">${brand?.title || 'Design System'} 美しい日本語と欧文のトラッキング 0123</span>`;
+        typoScalesHtml += `
+          <div class="stack stack--gap-xs" style="border-bottom: var(--spacing-base-px) solid var(--color-border-muted); padding-bottom: var(--spacing-base-3);">
+            <div class="font-mono text-muted typography-caption-xs">letterSpacing.${k} (${val})${desc ? ` — ${desc}` : ''}</div>
+            <div class="typography-body-base" style="font-size: var(--font-size-lg);">${sampleHtml}</div>
           </div>
         `;
       }

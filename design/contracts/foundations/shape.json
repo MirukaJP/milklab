@@ -7,7 +7,7 @@
       "$description": "標準要素の丸み"
     },
     "container": {
-      "$value": "{borderRadius.base.xl}",
+      "$value": "{borderRadius.base.2xl}",
       "$type": "dimension",
       "$description": "カード・コンテナの丸み (24px)"
     },
